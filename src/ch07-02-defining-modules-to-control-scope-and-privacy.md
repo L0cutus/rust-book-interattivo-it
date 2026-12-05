@@ -2,11 +2,11 @@
 
 <a id="defining-modules-to-control-scope-and-privacy"></a>
 
-## Controllo dell'ambito (scope) e della privacy con i moduli
+## Controllo dell'ambito (scope) e della privacy con i moduli {#control-scope-and-privacy-with-modules}
 
 In questa sezione parleremo dei moduli e di altre parti del sistema dei moduli, ovvero i _percorsi_ (paths), che ti permettono di nominare gli elementi; la parola chiave `use` che porta un percorso nell'ambito (scope); e la parola chiave `pub` per rendere pubblici gli elementi. Discuteremo anche la parola chiave `as`, i pacchetti esterni e l'operatore glob.
 
-### Foglio di riferimento rapido sui moduli
+### Foglio di riferimento rapido sui moduli {#modules-cheat-sheet}
 
 Prima di entrare nei dettagli di moduli e percorsi, forniamo un rapido riferimento su come funzionano nel compilatore i moduli, i percorsi, la parola chiave `use` e la parola chiave `pub`, e su come la maggior parte degli sviluppatori organizza il proprio codice. Attraverseremo esempi di ciascuna di queste regole nel corso di questo capitolo, ma questo è un ottimo punto di riferimento per ricordare come funzionano i moduli.
 
@@ -64,7 +64,7 @@ Qui, `pub mod vegetables;` significa che anche il codice in _src/garden/vegetabl
 
 Ora entriamo nei dettagli di queste regole e dimostriamole in azione!
 
-### Raggruppare codice correlato nei moduli
+### Raggruppare codice correlato nei moduli {#grouping-related-code-in-modules}
 
 I _moduli_ ci permettono di organizzare il codice all'interno di una crate per una migliore leggibilità e un facile riutilizzo. I moduli ci permettono anche di controllare la _privacy_ degli elementi perché il codice all'interno di un modulo è privato per impostazione predefinita. Gli elementi privati sono dettagli di implementazione interni non disponibili per l'uso esterno. Possiamo scegliere di rendere pubblici i moduli e gli elementi al loro interno, esponendoli per consentire al codice esterno di utilizzarli e dipenderne.
 

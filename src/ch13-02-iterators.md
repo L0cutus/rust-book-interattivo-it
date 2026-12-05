@@ -1,4 +1,4 @@
-## Elaborare una serie di elementi con gli iteratori
+## Elaborare una serie di elementi con gli iteratori {#processing-a-series-of-items-with-iterators}
 
 Il pattern dell'iteratore ti consente di eseguire un'operazione su una sequenza di elementi, uno alla volta. L'iteratore è responsabile della logica per iterare su ogni elemento e determinare quando la sequenza è terminata. Quando usi gli iteratori, non devi reimplementare tu stesso quella logica.
 
@@ -28,7 +28,7 @@ Nei linguaggi che non forniscono iteratori nella loro libreria standard, probabi
 
 Gli iteratori gestiscono tutta quella logica per te, riducendo il codice ripetitivo che potresti potenzialmente sbagliare. Gli iteratori ti danno più flessibilità per usare la stessa logica con molti tipi diversi di sequenze, non solo strutture dati indicizzabili, come i vettori. Esaminiamo come gli iteratori fanno questo.
 
-### Il trait `Iterator` e il metodo `next`
+### Il trait `Iterator` e il metodo `next` {#the-iterator-trait-and-the-next-method}
 
 Tutti gli iteratori implementano un trait chiamato `Iterator` che è definito nella libreria standard. La definizione del trait è simile a questa:
 
@@ -60,7 +60,7 @@ Nota che abbiamo dovuto rendere `v1_iter` mutabile: chiamare il metodo `next` su
 
 Nota anche che i valori che otteniamo dalle chiamate a `next` sono riferimenti immutabili ai valori nel vettore. Il metodo `iter` produce un iteratore su riferimenti immutabili. Se vogliamo creare un iteratore che prende l'ownership di `v1` e restituisce valori posseduti, possiamo chiamare `into_iter` invece di `iter`. Allo stesso modo, se vogliamo iterare su riferimenti mutabili, possiamo chiamare `iter_mut` invece di `iter`.
 
-### Metodi che consumano l'iteratore
+### Metodi che consumano l'iteratore {#methods-that-consume-the-iterator}
 
 Il trait `Iterator` ha un certo numero di metodi diversi con implementazioni predefinite fornite dalla libreria standard; puoi scoprire di questi metodi cercando nella documentazione API della libreria standard per il trait `Iterator`. Alcuni di questi metodi chiamano il metodo `next` nella loro definizione, ed è per questo che sei tenuto a implementare il metodo `next` quando implementi il trait `Iterator`.
 
@@ -76,7 +76,7 @@ I metodi che chiamano `next` sono chiamati _adattatori consumatori_ (consuming a
 
 Non ci è permesso usare `v1_iter` dopo la chiamata a `sum`, perché `sum` prende l'ownership dell'iteratore su cui viene chiamato.
 
-### Metodi che producono altri iteratori
+### Metodi che producono altri iteratori {#methods-that-produce-other-iterators}
 
 Gli _adattatori di iteratori_ (iterator adapters) sono metodi definiti sul trait `Iterator` che non consumano l'iteratore. Invece, producono iteratori diversi modificando qualche aspetto dell'iteratore originale.
 
@@ -118,7 +118,7 @@ Puoi concatenare più chiamate agli adattatori di iteratori per eseguire azioni 
 
 <a id="using-closures-that-capture-their-environment"></a>
 
-### Closure che catturano il loro ambiente
+### Closure che catturano il loro ambiente {#closures-that-capture-their-environment}
 
 Molti adattatori di iteratori accettano closure come argomenti, e comunemente le closure che specificheremo come argomenti agli adattatori di iteratori saranno closure che catturano il loro ambiente.
 

@@ -1,4 +1,4 @@
-## Funzioni
+## Funzioni {#functions}
 
 Le funzioni sono onnipresenti nel codice Rust. Hai già visto una delle funzioni più importanti del linguaggio: la funzione `main`, che è il punto di ingresso di molti programmi. Hai anche visto la parola chiave `fn`, che ti permette di dichiarare nuove funzioni.
 
@@ -22,7 +22,7 @@ Iniziamo un nuovo progetto binario chiamato _functions_ per esplorare ulteriorme
 
 Le righe vengono eseguite nell'ordine in cui appaiono nella funzione `main`. Per prima cosa viene stampato il messaggio “Hello, world!”, poi viene chiamata `another_function` e viene stampato il suo messaggio.
 
-### Parametri
+### Parametri {#parameters}
 
 Possiamo definire funzioni che hanno _parametri_, che sono variabili speciali che fanno parte della firma di una funzione. Quando una funzione ha parametri, puoi fornirle valori concreti per quei parametri. Tecnicamente, i valori concreti sono chiamati _argomenti_, ma nella conversazione informale, le persone tendono a usare i termini _parametro_ e _argomento_ in modo intercambiabile per riferirsi sia alle variabili nella definizione di una funzione sia ai valori concreti passati quando si chiama una funzione.
 
@@ -64,7 +64,7 @@ Poiché abbiamo chiamato la funzione con `5` come valore per `value` e `'h'` com
 
 {{#quiz ../quizzes/ch03-03-functions-sec1-parameters.toml}}
 
-### Istruzioni ed Espressioni
+### Istruzioni ed Espressioni {#statements-and-expressions}
 
 I corpi delle funzioni sono composti da una serie di istruzioni che terminano opzionalmente con un'espressione. Finora, le funzioni che abbiamo trattato non includevano un'espressione finale, ma hai visto un'espressione come parte di un'istruzione. Poiché Rust è un linguaggio basato sulle espressioni, questa è una distinzione importante da capire. Altri linguaggi non hanno le stesse distinzioni, quindi diamo un'occhiata a cosa sono le istruzioni e le espressioni e come le loro differenze influenzano i corpi delle funzioni.
 
@@ -119,7 +119,7 @@ Questa espressione:
 
 è un blocco che, in questo caso, viene valutato in `4`. Quel valore viene legato a `y` come parte dell'istruzione `let`. Nota la riga `x + 1` senza un punto e virgola alla fine, a differenza della maggior parte delle righe che hai visto finora. Le espressioni non includono punti e virgola finali. Se aggiungi un punto e virgola alla fine di un'espressione, la trasformi in un'istruzione, e quindi non restituirà più un valore. Tieni a mente questo mentre esplori i valori di ritorno delle funzioni e le espressioni nel prossimo capitolo.
 
-### Funzioni con Valori di Ritorno
+### Funzioni con Valori di Ritorno {#functions-with-return-values}
 
 Le funzioni possono restituire valori al codice che le chiama. Non diamo un nome ai valori di ritorno, ma dobbiamo dichiararne il tipo dopo una freccia (`->`). In Rust, il valore di ritorno della funzione è sinonimo del valore dell'ultima espressione nel blocco del corpo di una funzione. Puoi uscire in anticipo da una funzione usando la parola chiave `return` e specificando un valore, ma la maggior parte delle funzioni restituisce implicitamente l'ultima espressione. Ecco un esempio di una funzione che restituisce un valore:
 

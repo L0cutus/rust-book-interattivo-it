@@ -1,4 +1,4 @@
-## Leggere un file
+## Leggere un file {#reading-a-file}
 
 Ora aggiungeremo la funzionalità per leggere il file specificato nell'argomento `file_path`. Per prima cosa, ci serve un file di esempio con cui testarla: useremo un file con una piccola quantità di testo su più righe, con alcune parole ripetute. La Lista 12-3 contiene una poesia di Emily Dickinson che andrà benissimo! Crea un file chiamato _poem.txt_ al livello radice del tuo progetto e inserisci la poesia “I’m Nobody! Who are you?”
 

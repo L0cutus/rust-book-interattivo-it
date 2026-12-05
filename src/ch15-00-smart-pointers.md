@@ -1,4 +1,4 @@
-# Smart pointer
+# Smart pointer {#smart-pointers}
 
 Un puntatore è un concetto generale per una variabile che contiene un indirizzo in memoria. Questo indirizzo fa riferimento, o "punta a", ad altri dati. Il tipo di puntatore più comune in Rust è il riferimento, di cui hai letto nel Capitolo 4. I riferimenti sono indicati dal simbolo `&` e prendono in prestito il valore a cui puntano. Non hanno capacità speciali oltre al fatto di riferire i dati e non hanno alcun sovraccarico.
 

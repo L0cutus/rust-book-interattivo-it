@@ -1,4 +1,4 @@
-# Compromessi di progettazione
+# Compromessi di progettazione {#design-trade-offs}
 
 Questa sezione riguarda i **compromessi di progettazione** in Rust. Per essere un ingegnere Rust efficace, non basta sapere come funziona Rust. Devi decidere quali tra i molti strumenti di Rust siano appropriati per un dato compito. In questa sezione, ti proporremo una serie di quiz sulla tua comprensione dei compromessi di progettazione in Rust. Dopo ogni quiz, spiegheremo in dettaglio la nostra motivazione per ogni domanda.
 
@@ -67,7 +67,7 @@ Ora prova tu con le domande qui sotto! Ogni sezione contiene un quiz incentrato 
 
 Insieme a ogni quiz, abbiamo anche fornito link a crate Rust popolari che hanno ispirato il quiz.
 
-## Riferimenti
+## Riferimenti {#references}
 
 *Ispirazione:* [Bevy assets], [Petgraph node indices], [Cargo units]
 
@@ -78,7 +78,7 @@ Insieme a ogni quiz, abbiamo anche fornito link a crate Rust popolari che hanno 
 [Petgraph node indices]: https://docs.rs/petgraph/0.6.4/petgraph/graph/struct.NodeIndex.html
 [Cargo units]: https://docs.rs/cargo/0.73.1/cargo/core/compiler/struct.Unit.html
 
-## Alberi di trait
+## Alberi di trait {#trait-trees}
 
 *Ispirazione:* [Yew components], [Druid widgets]
 
@@ -87,7 +87,7 @@ Insieme a ogni quiz, abbiamo anche fornito link a crate Rust popolari che hanno 
 [Yew components]: https://docs.rs/yew/0.20.0/yew/html/trait.Component.html
 [Druid widgets]: https://docs.rs/druid/0.8.3/druid/trait.Widget.html
 
-## Dispatch
+## Dispatch {#dispatch}
 
 *Ispirazione:* [Bevy systems], [Diesel queries], [Axum handlers]
 
@@ -97,7 +97,7 @@ Insieme a ogni quiz, abbiamo anche fornito link a crate Rust popolari che hanno 
 [Diesel queries]: https://docs.diesel.rs/2.1.x/diesel/query_dsl/trait.BelongingToDsl.html
 [Axum handlers]: https://docs.rs/axum/0.6.20/axum/handler/trait.Handler.html
 
-## Intermediari
+## Intermediari {#intermediates}
 
 *Ispirazione:* [Serde] e [miniserde]
 

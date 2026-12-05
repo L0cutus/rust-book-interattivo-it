@@ -1,8 +1,8 @@
-## Inventario dell'Ownership #1
+## Inventario dell'Ownership #1 {#ownership-inventory-1}
 
 L'Inventario dell'Ownership è una serie di quiz che verifica la tua comprensione dell'ownership in scenari del mondo reale. Questi scenari sono ispirati a domande comuni su StackOverflow relative a Rust. Puoi usare queste domande per testare quanto bene hai compreso l'ownership finora.
 
-### Una nuova tecnologia: l'IDE nel browser
+### Una nuova tecnologia: l'IDE nel browser {#a-new-technology-the-in-browser-ide}
 
 Queste domande coinvolgeranno programmi Rust che utilizzano funzioni che non hai ancora visto. Pertanto, useremo una tecnologia sperimentale che supporta le funzionalità IDE nel browser. L'IDE ti permette di ottenere informazioni su funzioni e tipi sconosciuti. Ad esempio, prova a eseguire le seguenti azioni nel programma qui sotto:
 
@@ -35,6 +35,6 @@ Alcune avvertenze importanti su questa tecnologia sperimentale:
 
 **TEMPI DI CARICAMENTO:** l'IDE potrebbe impiegare fino a 15 secondi per inizializzarsi per un nuovo programma. Mostrerà "Loading..." mentre interagisci con il codice nell'editor.
 
-### Il Quiz
+### Il Quiz {#the-quiz}
 
 {{#quiz ../quizzes/ch06-04-inventory.toml}}

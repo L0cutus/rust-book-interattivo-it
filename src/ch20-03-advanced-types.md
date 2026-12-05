@@ -1,4 +1,4 @@
-## Tipi avanzati
+## Tipi avanzati {#advanced-types}
 
 Il sistema di tipi di Rust possiede alcune funzionalità che abbiamo menzionato finora ma che non abbiamo ancora approfondito. Inizieremo discutendo in generale dei newtype, esaminando perché sono utili come tipi. Poi passeremo agli alias di tipo, una funzionalità simile ai newtype ma con una semantica leggermente diversa. Discuteremo anche il tipo `!` e i tipi a dimensione dinamica.
 
@@ -6,7 +6,7 @@ Il sistema di tipi di Rust possiede alcune funzionalità che abbiamo menzionato 
 
 <a id="using-the-newtype-pattern-for-type-safety-and-abstraction"></a>
 
-### Sicurezza dei tipi e astrazione con il pattern Newtype
+### Sicurezza dei tipi e astrazione con il pattern Newtype {#type-safety-and-abstraction-with-the-newtype-pattern}
 
 Questa sezione presuppone che tu abbia letto la sezione precedente [“Implementare trait esterni con il pattern Newtype”][newtype]<!-- ignore -->. Il pattern newtype è utile anche per compiti oltre a quelli discussi finora, inclusi l'imposizione statica che i valori non vengano mai confusi e l'indicazione delle unità di un valore. Hai visto un esempio dell'uso dei newtype per indicare le unità nella Lista 20-16: ricorda che le struct `Millimeters` e `Meters` incapsulavano valori `u32` in un newtype. Se avessimo scritto una funzione con un parametro di tipo `Millimeters`, non saremmo stati in grado di compilare un programma che tentasse accidentalmente di chiamare quella funzione con un valore di tipo `Meters` o un semplice `u32`.
 
@@ -18,7 +18,7 @@ I newtype possono anche nascondere l'implementazione interna. Ad esempio, potrem
 
 <a id="creating-type-synonyms-with-type-aliases"></a>
 
-### Sinonimi di tipo e alias di tipo
+### Sinonimi di tipo e alias di tipo {#type-synonyms-and-type-aliases}
 
 Rust fornisce la possibilità di dichiarare un _alias di tipo_ per dare a un tipo esistente un altro nome. Per questo usiamo la parola chiave `type`. Ad esempio, possiamo creare l'alias `Kilometers` per `i32` così:
 
@@ -82,7 +82,7 @@ Poiché questa dichiarazione è nel modulo `std::io`, possiamo usare l'alias com
 
 L'alias di tipo aiuta in due modi: rende il codice più facile da scrivere _e_ ci fornisce un'interfaccia coerente in tutto `std::io`. Poiché è un alias, è solo un altro `Result<T, E>`, il che significa che possiamo usare qualsiasi metodo che funziona su `Result<T, E>` con esso, così come sintassi speciale come l'operatore `?`.
 
-### Il tipo Never che non restituisce mai
+### Il tipo Never che non restituisce mai {#the-never-type-that-never-returns}
 
 Rust ha un tipo speciale chiamato `!` che è noto nel gergo della teoria dei tipi come _tipo vuoto_ perché non ha valori. Preferiamo chiamarlo _tipo never_ perché sta al posto del tipo di ritorno quando una funzione non restituirà mai. Ecco un esempio:
 
@@ -92,7 +92,7 @@ Rust ha un tipo speciale chiamato `!` che è noto nel gergo della teoria dei tip
 
 Questo codice si legge come “la funzione `bar` restituisce never”. Le funzioni che restituiscono never sono chiamate _funzioni divergenti_. Non possiamo creare valori del tipo `!`, quindi `bar` non può mai restituire.
 
-Ma a cosa serve un tipo per cui non puoi mai creare valori? Ricorda il codice della Lista 2-5, parte del gioco di indovinare il numero; ne abbiamo riprodotto una parte qui nella Lista 20-27.
+Ma a cosa serve un tipo per cui non puoi mai creare valori? Ricorda il codice della Lista 2-5, parte del gioco per indovinare il numero; ne abbiamo riprodotto una parte qui nella Lista 20-27.
 
 <Listing number="20-27" caption="Un `match` con un ramo che termina in `continue`">
 
@@ -130,7 +130,7 @@ Un'ultima espressione che ha il tipo `!` è un loop:
 
 Qui, il loop non finisce mai, quindi `!` è il valore dell'espressione. Tuttavia, questo non sarebbe vero se includessimo un `break`, perché il loop terminerebbe quando arrivasse al `break`.
 
-### Tipi a dimensione dinamica e il trait `Sized`
+### Tipi a dimensione dinamica e il trait `Sized` {#dynamically-sized-types-and-the-sized-trait}
 
 Rust deve conoscere alcuni dettagli sui suoi tipi, come quanto spazio allocare per un valore di un particolare tipo. Questo lascia un angolo del suo sistema di tipi un po' confuso all'inizio: il concetto di _tipi a dimensione dinamica_. A volte indicati come _DST_ o _tipi non dimensionati_, questi tipi ci permettono di scrivere codice usando valori la cui dimensione possiamo conoscere solo a runtime.
 

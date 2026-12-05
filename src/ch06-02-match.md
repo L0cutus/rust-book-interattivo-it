@@ -2,7 +2,7 @@
 
 <a id="the-match-control-flow-operator"></a>
 
-## La struttura di controllo del flusso `match`
+## La struttura di controllo del flusso `match` {#the-match-control-flow-construct}
 
 Rust possiede una struttura di controllo del flusso estremamente potente chiamata `match`, che ti consente di confrontare un valore con una serie di pattern e poi eseguire codice in base al pattern che corrisponde. I pattern possono essere composti da valori letterali, nomi di variabili, caratteri jolly e molte altre cose; il [Capitolo 19][ch19-00-patterns]<!-- ignore --> copre tutti i diversi tipi di pattern e cosa fanno. La potenza di `match` deriva dall'espressività dei pattern e dal fatto che il compilatore conferma che tutti i casi possibili siano gestiti.
 
@@ -32,7 +32,7 @@ In genere non usiamo le parentesi graffe se il codice del ramo match è breve, c
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-08-match-arm-multiple-lines/src/main.rs:here}}
 ```
 
-### Pattern che legano valori
+### Pattern che legano valori {#patterns-that-bind-to-values}
 
 Un'altra caratteristica utile dei rami match è che possono legarsi alle parti dei valori che corrispondono al pattern. Questo è il modo in cui possiamo estrarre valori dalle varianti enum.
 
@@ -60,7 +60,7 @@ Se chiamassimo `value_in_cents(Coin::Quarter(UsState::Alaska))`, `coin` sarebbe 
 
 <a id="matching-with-optiont"></a>
 
-### Il pattern `match` per `Option<T>`
+### Il pattern `match` per `Option<T>` {#the-optiont-match-pattern}
 
 Nella sezione precedente, volevamo ottenere il valore `T` interno dal caso `Some` quando usavamo `Option<T>`; possiamo anche gestire `Option<T>` usando `match`, come abbiamo fatto con l'enum `Coin`! Invece di confrontare monete, confronteremo le varianti di `Option<T>`, ma il modo in cui funziona l'espressione `match` rimane lo stesso.
 
@@ -100,7 +100,7 @@ Corrisponde! Non c'è alcun valore a cui aggiungere, quindi il programma si ferm
 
 Combinare `match` ed enum è utile in molte situazioni. Vedrai questo pattern spesso nel codice Rust: `match` contro un enum, lega una variabile ai dati interni, e poi esegui codice in base ad essi. È un po' complicato all'inizio, ma una volta che ci si abitua, si vorrà averlo in tutti i linguaggi. È costantemente un preferito dagli utenti.
 
-### I match sono esaustivi
+### I match sono esaustivi {#matches-are-exhaustive}
 
 C'è un altro aspetto di `match` di cui dobbiamo discutere: i pattern dei rami devono coprire tutte le possibilità. Considera questa versione della nostra funzione `plus_one`, che ha un bug e non compila:
 
@@ -116,7 +116,7 @@ Non abbiamo gestito il caso `None`, quindi questo codice causerà un bug. Per fo
 
 Rust sa che non abbiamo coperto ogni possibile caso e sa anche quale pattern abbiamo dimenticato! I match in Rust sono _esaustivi_: dobbiamo esaurire ogni ultima possibilità affinché il codice sia valido. Specialmente nel caso di `Option<T>`, quando Rust ci impedisce di dimenticare di gestire esplicitamente il caso `None`, ci protegge dall'assumere che abbiamo un valore quando potremmo avere null, rendendo così impossibile l'errore da un miliardo di dollari discusso in precedenza.
 
-### Pattern catch-all e il segnaposto `_`
+### Pattern catch-all e il segnaposto `_` {#catch-all-patterns-and-the-_-placeholder}
 
 Usando gli enum, possiamo anche intraprendere azioni speciali per alcuni valori particolari, ma per tutti gli altri valori intraprendere un'azione predefinita. Immagina di implementare un gioco in cui, se ottieni un 3 al lancio dei dadi, il tuo giocatore non si muove ma ottiene invece un nuovo cappello elegante. Se ottieni un 7, il tuo giocatore perde un cappello elegante. Per tutti gli altri valori, il tuo giocatore si muove di quel numero di caselle sulla plancia di gioco. Ecco un `match` che implementa quella logica, con il risultato del lancio dei dadi codificato piuttosto che un valore casuale, e tutta l'altra logica rappresentata da funzioni senza corpi perché implementarle effettivamente è fuori dall'ambito (scope) di questo esempio:
 
@@ -149,7 +149,7 @@ Qui, stiamo dicendo esplicitamente a Rust che non useremo nessun altro valore ch
 C'è altro sui pattern e sul matching che tratteremo nel [Capitolo 19][ch19-00-patterns]<!-- ignore -->.
 
 <!-- BEGIN INTERVENTION: 1e4f082c-ffa4-4d33-8726-2dbcd72e1aa2 -->
-### Come i match interagiscono con l'ownership
+### Come i match interagiscono con l'ownership {#how-matches-interact-with-ownership}
 
 Se un enum contiene dati non copiabili come una String, dovresti fare attenzione a se un match sposterà o presterà (borrow) quei dati. Ad esempio, questo programma che usa un `Option<String>` compila:
 

@@ -2,7 +2,7 @@
 
 <a id="writing-error-messages-to-standard-error-instead-of-standard-output"></a>
 
-## Reindirizzare gli errori verso lo standard error
+## Reindirizzare gli errori verso lo standard error {#redirecting-errors-to-standard-error}
 
 Al momento, scriviamo tutta la nostra uscita nel terminale usando la macro
 `println!`. Nella maggior parte dei terminali, esistono due tipi di uscita:
@@ -14,7 +14,7 @@ file, continuando comunque a stampare i messaggi di errore sullo schermo.
 La macro `println!` è in grado di stampare solo sull'uscita standard, quindi
 dobbiamo usare qualcos'altro per stampare sull'errore standard.
 
-### Verificare dove vengono scritti gli errori
+### Verificare dove vengono scritti gli errori {#checking-where-errors-are-written}
 
 Prima di tutto, osserviamo come il contenuto stampato da `minigrep` viene
 attualmente scritto sull'uscita standard, inclusi eventuali messaggi di errore
@@ -51,7 +51,7 @@ più utile che messaggi di errore come questo vengano stampati sull'errore
 standard, così che solo i dati di un'esecuzione corretta finiscano nel file.
 Cambieremo questo comportamento.
 
-### Stampare gli errori sull'errore standard
+### Stampare gli errori sull'errore standard {#printing-errors-to-standard-error}
 
 Useremo il codice nella Lista 12-24 per cambiare il modo in cui vengono
 stampati i messaggi di errore. A causa del refactoring che abbiamo fatto
@@ -100,7 +100,7 @@ How dreary to be somebody!
 Questo dimostra che ora usiamo l'uscita standard per l'uscita corretta e
 l'errore standard per l'uscita degli errori, come appropriato.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Questo capitolo ha riassunto alcuni dei concetti principali che hai imparato
 finora e ha trattato come eseguire operazioni di I/O comuni in Rust. Usando gli

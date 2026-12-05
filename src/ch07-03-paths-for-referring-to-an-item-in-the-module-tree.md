@@ -1,4 +1,4 @@
-## Percorsi per fare riferimento a un elemento nell'albero dei moduli
+## Percorsi per fare riferimento a un elemento nell'albero dei moduli {#paths-for-referring-to-an-item-in-the-module-tree}
 
 Per indicare a Rust dove trovare un elemento nell'albero dei moduli, usiamo un percorso nello stesso modo in cui usiamo un percorso quando navighiamo nel filesystem. Per chiamare una funzione, dobbiamo conoscerne il percorso.
 
@@ -45,7 +45,7 @@ Gli elementi in un modulo genitore non possono usare gli elementi privati all'in
 
 Rust ha scelto di far funzionare il sistema dei moduli in questo modo affinché nascondere i dettagli di implementazione interni sia il comportamento predefinito. In questo modo, sai quali parti del codice interno puoi modificare senza rompere il codice esterno. Tuttavia, Rust ti dà la possibilità di esporre le parti interne del codice dei moduli figli ai moduli antenati esterni usando la parola chiave `pub` per rendere pubblico un elemento.
 
-### Esporre i percorsi con la parola chiave `pub`
+### Esporre i percorsi con la parola chiave `pub` {#exposing-paths-with-the-pub-keyword}
 
 Torniamo all'errore nella Listing 7-4 che ci diceva che il modulo `hosting` è privato. Vogliamo che la funzione `eat_at_restaurant` nel modulo genitore abbia accesso alla funzione `add_to_waitlist` nel modulo figlio, quindi contrassegniamo il modulo `hosting` con la parola chiave `pub`, come mostrato nella Listing 7-5.
 
@@ -89,7 +89,7 @@ Nel percorso relativo, la logica è la stessa del percorso assoluto tranne che p
 
 Se prevedi di condividere la tua crate libreria in modo che altri progetti possano usare il tuo codice, la tua API pubblica è il tuo contratto con gli utenti della tua crate che determina come possono interagire con il tuo codice. Ci sono molte considerazioni sulla gestione delle modifiche alla tua API pubblica per rendere più facile per le persone dipendere dalla tua crate. Queste considerazioni sono oltre l'ambito di questo libro; se sei interessato a questo argomento, vedi [le Linee Guida per l'API di Rust][api-guidelines].
 
-> #### Buone pratiche per pacchetti con un binario e una libreria
+> #### Buone pratiche per pacchetti con un binario e una libreria {#best-practices-for-packages-with-a-binary-and-a-library}
 >
 > Abbiamo menzionato che un pacchetto può contenere sia una radice della crate binaria _src/main.rs_ sia una radice della crate libreria _src/lib.rs_, e entrambe le crate avranno il nome del pacchetto per impostazione predefinita. Tipicamente, i pacchetti con questo modello di contenimento sia di una libreria che di una crate binaria avranno solo abbastanza codice nella crate binaria per avviare un eseguibile che chiama il codice definito nella crate libreria. Questo permette ad altri progetti di beneficiare della maggior parte delle funzionalità che il pacchetto fornisce perché il codice della crate libreria può essere condiviso.
 >
@@ -99,7 +99,7 @@ Se prevedi di condividere la tua crate libreria in modo che altri progetti possa
 
 {{#quiz ../quizzes/ch07-03-paths-sec1.toml}}
 
-### Iniziare i percorsi relativi con `super`
+### Iniziare i percorsi relativi con `super` {#starting-relative-paths-with-super}
 
 Possiamo costruire percorsi relativi che iniziano nel modulo genitore, piuttosto che nel modulo corrente o nella radice della crate, usando `super` all'inizio del percorso. Questo è come iniziare un percorso nel filesystem con la sintassi `..` che significa andare alla directory genitore. Usare `super` ci permette di riferirci a un elemento che sappiamo essere nel modulo genitore, il che può rendere più facile riorganizzare l'albero dei moduli quando il modulo è strettamente correlato al genitore ma il genitore potrebbe essere spostato altrove nell'albero dei moduli un giorno.
 
@@ -115,7 +115,7 @@ Considera il codice nella Listing 7-8 che modella la situazione in cui uno chef 
 
 La funzione `fix_incorrect_order` è nel modulo `back_of_house`, quindi possiamo usare `super` per andare al modulo genitore di `back_of_house`, che in questo caso è `crate`, la radice. Da lì, cerchiamo `deliver_order` e lo troviamo. Successo! Pensiamo che il modulo `back_of_house` e la funzione `deliver_order` siano probabilmente destinati a mantenere la stessa relazione reciproca e a essere spostati insieme se decidessimo di riorganizzare l'albero dei moduli della crate. Pertanto, abbiamo usato `super` così che avremo meno posti da aggiornare in futuro se questo codice viene spostato in un modulo diverso.
 
-### Rendere pubblici Struct ed Enum
+### Rendere pubblici Struct ed Enum {#making-structs-and-enums-public}
 
 Possiamo anche usare `pub` per designare struct ed enum come pubblici, ma ci sono alcuni dettagli aggiuntivi nell'uso di `pub` con struct ed enum. Se usiamo `pub` prima di una definizione di struct, rendiamo pubblica la struct, ma i campi della struct saranno ancora privati. Possiamo rendere pubblici ogni campo o meno caso per caso. Nella Listing 7-9, abbiamo definito una struct pubblica `back_of_house::Breakfast` con un campo pubblico `toast` ma un campo privato `seasonal_fruit`. Questo modella il caso in un ristorante dove il cliente può scegliere il tipo di pane che accompagna un pasto, ma lo chef decide quale frutta accompagna il pasto in base a ciò che è di stagione e disponibile. La frutta disponibile cambia rapidamente, quindi i clienti non possono scegliere la frutta o nemmeno vedere quale frutta riceveranno.
 

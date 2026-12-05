@@ -1,4 +1,4 @@
-## Mettere tutto insieme: future, task e thread
+## Mettere tutto insieme: future, task e thread {#putting-it-all-together-futures-tasks-and-threads}
 
 Come abbiamo visto nel [Capitolo 16][ch16]<!-- ignore -->, i thread offrono un approccio alla concorrenza. In questo capitolo ne abbiamo visto un altro: l'uso di `async` con future e stream. Se ti stai chiedendo quando scegliere un metodo rispetto all'altro, la risposta è: dipende! E in molti casi, la scelta non è tra thread _o_ async, ma piuttosto tra thread _e_ async.
 
@@ -31,7 +31,7 @@ Iniziamo creando un canale async, quindi avviamo un thread che assume la proprie
 
 Per tornare allo scenario con cui abbiamo aperto il capitolo, immagina di eseguire un insieme di task di codifica video usando un thread dedicato (perché la codifica video è limitata dalla CPU) ma notificando all'interfaccia utente che queste operazioni sono terminate tramite un canale async. Ci sono innumerevoli esempi di questo tipo di combinazioni in casi d'uso reali.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Non è l'ultima volta che vedrai la concorrenza in questo libro. Il progetto nel [Capitolo 21][ch21]<!-- ignore --> applicherà questi concetti in una situazione più realistica rispetto ai semplici esempi discussi qui e confronterà più direttamente la risoluzione dei problemi con i thread rispetto ai task e alle future.
 

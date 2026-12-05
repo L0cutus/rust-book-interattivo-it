@@ -1,10 +1,10 @@
-## Appendice A: Parole chiave
+## Appendice A: Parole chiave {#appendix-a-keywords}
 
 I seguenti elenchi contengono parole chiave riservate per l'uso attuale o futuro da parte del linguaggio Rust. Di conseguenza, non possono essere utilizzate come identificatori (tranne che come identificatori raw, come discusso nella sezione [“Identificatori Raw”][raw-identifiers]<!-- ignore -->). Gli _identificatori_ sono i nomi di funzioni, variabili, parametri, campi di struct, moduli, crate, costanti, macro, valori statici, attributi, tipi, trait o lifetime.
 
 [raw-identifiers]: #raw-identifiers
 
-### Parole chiave attualmente in uso
+### Parole chiave attualmente in uso {#keywords-currently-in-use}
 
 Di seguito è riportato un elenco delle parole chiave attualmente in uso, con la descrizione della loro funzionalità.
 
@@ -50,7 +50,7 @@ Di seguito è riportato un elenco delle parole chiave attualmente in uso, con la
 
 [union]: https://doc.rust-lang.org/reference/items/unions.html
 
-### Parole chiave riservate per uso futuro
+### Parole chiave riservate per uso futuro {#keywords-reserved-for-future-use}
 
 Le seguenti parole chiave non hanno ancora alcuna funzionalità ma sono riservate da Rust per un potenziale uso futuro:
 
@@ -69,7 +69,7 @@ Le seguenti parole chiave non hanno ancora alcuna funzionalità ma sono riservat
 - `virtual`
 - `yield`
 
-### Identificatori Raw
+### Identificatori Raw {#raw-identifiers}
 
 Gli _identificatori raw_ sono la sintassi che ti consente di usare le parole chiave dove normalmente non sarebbero ammesse. Si usa un identificatore raw anteponendo `r#` a una parola chiave.
 

@@ -2,7 +2,7 @@
 
 <a id="installing-binaries-from-cratesio-with-cargo-install"></a>
 
-## Installare binari con `cargo install`
+## Installare binari con `cargo install` {#installing-binaries-with-cargo-install}
 
 Il comando `cargo install` ti consente di installare e utilizzare crate binarie localmente. Questo non è pensato per sostituire i pacchetti di sistema; è piuttosto un modo comodo per gli sviluppatori Rust di installare strumenti condivisi da altri su [crates.io](https://crates.io/)<!-- ignore -->. Nota che puoi installare solo pacchetti che hanno target binari. Un _target binario_ è il programma eseguibile creato se la crate contiene un file _src/main.rs_ o un altro file specificato come binario, a differenza di un target libreria che non è eseguibile da solo ma è adatto per essere incluso in altri programmi. Di solito, le crate hanno informazioni nel file README su che tipo di crate sono: una libreria, un binario o entrambe.
 

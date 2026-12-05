@@ -1,4 +1,4 @@
-## Errori recuperabili con `Result`
+## Errori recuperabili con `Result` {#recoverable-errors-with-result}
 
 La maggior parte degli errori non è abbastanza grave da richiedere l'arresto completo del programma. A volte, quando una funzione fallisce, lo fa per un motivo che puoi facilmente interpretare e gestire. Ad esempio, se provi ad aprire un file e l'operazione fallisce perché il file non esiste, potresti voler creare il file invece di terminare il processo.
 
@@ -83,7 +83,7 @@ eseguiamo questo codice, vedremo il seguente output dalla macro `panic!`:
 
 Come al solito, questo output ci dice esattamente cosa è andato storto.
 
-### Corrispondere a Errori Diversi
+### Corrispondere a Errori Diversi {#matching-on-different-errors}
 
 Il codice nella Lista 9-4 eseguirà `panic!` indipendentemente dal motivo per cui
 `File::open` è fallito. Tuttavia, vogliamo intraprendere azioni diverse per
@@ -124,7 +124,7 @@ stampato un messaggio di errore diverso. Il secondo ramo del `match` esterno
 rimane lo stesso, quindi il programma va in panic su qualsiasi errore diverso
 dall'errore di file mancante.
 
-> #### Alternative all'uso di `match` con `Result<T, E>`
+> #### Alternative all'uso di `match` con `Result<T, E>` {#alternatives-to-using-match-with-resultt-e}
 >
 > È un sacco di `match`! L'espressione `match` è molto utile ma è anche molto
 > primitiva. Nel Capitolo 13, imparerai a conoscere le closure, che vengono
@@ -167,7 +167,7 @@ dall'errore di file mancante.
 
 <a id="shortcuts-for-panic-on-error-unwrap-and-expect"></a>
 
-#### Scorciatoie per il Panic sugli Errori
+#### Scorciatoie per il Panic sugli Errori {#shortcuts-for-panic-on-error}
 
 Usare `match` funziona abbastanza bene, ma può essere un po' verboso e non
 comunica sempre bene l'intento. Il tipo `Result<T, E>` ha molti metodi di
@@ -234,7 +234,7 @@ Nel codice di qualità di produzione, la maggior parte dei Rustacean sceglie
 che l'operazione abbia sempre successo. In questo modo, se le tue assunzioni
 dovessero mai rivelarsi errate, avrai più informazioni da usare nel debugging.
 
-### Propagare gli Errori
+### Propagare gli Errori {#propagating-errors}
 
 Quando l'implementazione di una funzione chiama qualcosa che potrebbe fallire,
 invece di gestire l'errore all'interno della funzione stessa, puoi restituire
@@ -316,7 +316,7 @@ fornisce l'operatore punto interrogativo `?` per rendere questo più facile.
 
 <a id="a-shortcut-for-propagating-errors-the--operator"></a>
 
-#### La Scorciatoia dell'Operatore `?`
+#### La Scorciatoia dell'Operatore `?` {#the--operator-shortcut}
 
 La Lista 9-7 mostra un'implementazione di `read_username_from_file` che ha la
 stessa funzionalità della Lista 9-6, ma questa implementazione usa l'operatore
@@ -418,7 +418,7 @@ l'abbiamo fatto nel modo più lungo prima.
 
 <a id="where-the--operator-can-be-used"></a>
 
-#### Dove Usare l'Operatore `?`
+#### Dove Usare l'Operatore `?` {#where-to-use-the--operator}
 
 L'operatore `?` può essere usato solo in funzioni il cui tipo di ritorno è
 compatibile con il valore su cui viene usato il `?`. Questo perché l'operatore

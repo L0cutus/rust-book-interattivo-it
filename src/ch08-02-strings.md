@@ -1,4 +1,4 @@
-## Memorizzare testo codificato in UTF-8 con le stringhe
+## Memorizzare testo codificato in UTF-8 con le stringhe {#storing-utf-8-encoded-text-with-strings}
 
 Abbiamo parlato delle stringhe nel Capitolo 4, ma ora le esamineremo più in profondità. I nuovi Rustacean spesso si bloccano sulle stringhe per una combinazione di tre motivi: la propensione di Rust a esporre gli errori possibili, il fatto che le stringhe siano una struttura dati più complicata di quanto molti programmatori credano, e UTF-8. Questi fattori si combinano in un modo che può sembrare difficile quando si proviene da altri linguaggi di programmazione.
 
@@ -8,13 +8,13 @@ Discutiamo delle stringhe nel contesto delle collezioni perché le stringhe sono
 
 <a id="what-is-a-string"></a>
 
-### Definire le stringhe
+### Definire le stringhe {#defining-strings}
 
 Definiremo prima cosa intendiamo con il termine _stringa_. Rust ha solo un tipo di stringa nel linguaggio principale, che è la slice di stringa `str`, che di solito si vede nella sua forma presa in prestito, `&str`. Nel Capitolo 4, abbiamo parlato delle slice di stringa, che sono riferimenti a dati di stringa codificati in UTF-8 memorizzati altrove. Le stringhe letterali, ad esempio, sono memorizzate nel binario del programma e sono quindi slice di stringa.
 
 Il tipo `String`, fornito dalla libreria standard di Rust piuttosto che codificato nel linguaggio principale, è un tipo di stringa codificata in UTF-8, espandibile, mutabile e di proprietà. Quando i Rustacean si riferiscono alle "stringhe" in Rust, potrebbero riferirsi sia al tipo `String` che al tipo slice di stringa `&str`, non solo a uno di questi tipi. Sebbene questa sezione riguardi principalmente `String`, entrambi i tipi sono ampiamente utilizzati nella libreria standard di Rust, e sia `String` che le slice di stringa sono codificate in UTF-8.
 
-### Creare una nuova Stringa
+### Creare una nuova Stringa {#creating-a-new-string}
 
 Molte delle stesse operazioni disponibili con `Vec<T>` sono disponibili anche con `String`, perché `String` è effettivamente implementato come un wrapper attorno a un vettore di byte con alcune garanzie, restrizioni e capacità aggiuntive. Un esempio di una funzione che funziona allo stesso modo con `Vec<T>` e `String` è la funzione `new` per creare un'istanza, mostrata nella Lista 8-11.
 
@@ -62,7 +62,7 @@ Ricorda che le stringhe sono codificate in UTF-8, quindi possiamo includere qual
 
 Tutti questi sono valori `String` validi.
 
-### Aggiornare una Stringa
+### Aggiornare una Stringa {#updating-a-string}
 
 Una `String` può crescere in dimensione e il suo contenuto può cambiare, proprio come il contenuto di un `Vec<T>`, se si aggiungono più dati. Inoltre, puoi comodamente usare l'operatore `+` o la macro `format!` per concatenare valori `String`.
 
@@ -70,7 +70,7 @@ Una `String` può crescere in dimensione e il suo contenuto può cambiare, propr
 
 <a id="appending-to-a-string-with-push_str-and-push"></a>
 
-#### Aggiungere con `push_str` o `push`
+#### Aggiungere con `push_str` o `push` {#appending-with-push_str-or-push}
 
 Possiamo far crescere una `String` usando il metodo `push_str` per aggiungere una slice di stringa, come mostrato nella Lista 8-15.
 
@@ -110,7 +110,7 @@ Di conseguenza, `s` conterrà `lol`.
 
 <a id="concatenation-with-the--operator-or-the-format-macro"></a>
 
-#### Concatenare con `+` o `format!`
+#### Concatenare con `+` o `format!` {#concatenating-with--or-format}
 
 Spesso, vorrai combinare due stringhe esistenti. Un modo per farlo è usare l'operatore `+`, come mostrato nella Lista 8-18.
 
@@ -159,7 +159,7 @@ Questo codice imposta anche `s` su `tic-tac-toe`. La macro `format!` funziona co
 
 {{#quiz ../quizzes/ch08-02-string-sec1.toml}}
 
-### Indicizzare nelle stringhe
+### Indicizzare nelle stringhe {#indexing-into-strings}
 
 In molti altri linguaggi di programmazione, accedere ai singoli caratteri in una stringa referenziandoli per indice è un'operazione valida e comune. Tuttavia, se provi ad accedere a parti di una `String` usando la sintassi di indicizzazione in Rust, otterrai un errore. Considera il codice non valido nella Lista 8-19.
 
@@ -179,7 +179,7 @@ Questo codice risulterà nel seguente errore:
 
 L'errore racconta la storia: le stringhe di Rust non supportano l'indicizzazione. Ma perché no? Per rispondere a quella domanda, dobbiamo discutere di come Rust memorizza le stringhe in memoria.
 
-#### Rappresentazione interna
+#### Rappresentazione interna {#internal-representation}
 
 Una `String` è un wrapper sopra un `Vec<u8>`. Diamo un'occhiata ad alcuni dei nostri esempi di stringhe correttamente codificate in UTF-8 dalla Lista 8-14. Prima, questa:
 
@@ -208,7 +208,7 @@ La risposta, quindi, è che per evitare di restituire un valore inaspettato e ca
 
 <a id="bytes-and-scalar-values-and-grapheme-clusters-oh-my"></a>
 
-#### Byte, valori scalari e cluster di grafemi
+#### Byte, valori scalari e cluster di grafemi {#bytes-scalar-values-and-grapheme-clusters}
 
 Un altro punto riguardo a UTF-8 è che ci sono effettivamente tre modi rilevanti per guardare le stringhe dalla prospettiva di Rust: come byte, valori scalari e cluster di grafemi (la cosa più vicina a ciò che chiameremmo _lettere_).
 
@@ -235,7 +235,7 @@ Rust fornisce diversi modi per interpretare i dati grezzi delle stringhe che i c
 
 Un'ultima ragione per cui Rust non ci permette di indicizzare una `String` per ottenere un carattere è che le operazioni di indicizzazione ci si aspetta che richiedano sempre tempo costante (O(1)). Ma non è possibile garantire quella performance con una `String`, perché Rust dovrebbe attraversare il contenuto dall'inizio all'indice per determinare quanti caratteri validi c'erano.
 
-### Slicing delle stringhe
+### Slicing delle stringhe {#slicing-strings}
 
 Indicizzare una stringa è spesso una cattiva idea perché non è chiaro quale dovrebbe essere il tipo di ritorno dell'operazione di indicizzazione della stringa: un valore di byte, un carattere, un cluster di grafemi o una slice di stringa. Se hai davvero bisogno di usare gli indici per creare slice di stringa, quindi, Rust ti chiede di essere più specifico.
 
@@ -261,7 +261,7 @@ Dovresti usare cautela quando crei slice di stringa con intervalli, perché farl
 
 <a id="methods-for-iterating-over-strings"></a>
 
-### Iterare sulle stringhe
+### Iterare sulle stringhe {#iterating-over-strings}
 
 Il modo migliore per operare su pezzi di stringhe è essere espliciti sul fatto che si vogliano caratteri o byte. Per singoli valori scalari Unicode, usa il metodo `chars`. Chiamare `chars` su "Зд" separa e restituisce due valori di tipo `char`, e puoi iterare sul risultato per accedere a ogni elemento:
 
@@ -303,7 +303,7 @@ Ottenere cluster di grafemi dalle stringhe, come con lo script Devanagari, è co
 
 <a id="strings-are-not-so-simple"></a>
 
-### Gestire le complessità delle stringhe
+### Gestire le complessità delle stringhe {#handling-the-complexities-of-strings}
 
 Per riassumere, le stringhe sono complicate. Diversi linguaggi di programmazione fanno scelte diverse su come presentare questa complessità al programmatore. Rust ha scelto di rendere la gestione corretta dei dati `String` il comportamento predefinito per tutti i programmi Rust, il che significa che i programmatori devono dedicare più pensiero alla gestione dei dati UTF-8 in anticipo. Questo compromesso espone più della complessità delle stringhe di quanto sia apparente in altri linguaggi di programmazione, ma ti impedisce di dover gestire errori che coinvolgono caratteri non-ASCII più tardi nel tuo ciclo di vita di sviluppo.
 

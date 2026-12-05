@@ -1,10 +1,10 @@
-## Pubblicare una crate su Crates.io
+## Pubblicare una crate su Crates.io {#publishing-a-crate-to-cratesio}
 
 Abbiamo usato pacchetti da [crates.io](https://crates.io/)<!-- ignore --> come dipendenze del nostro progetto, ma puoi anche condividere il tuo codice con altre persone pubblicando i tuoi pacchetti. Il registro delle crate su [crates.io](https://crates.io/)<!-- ignore --> distribuisce il codice sorgente dei tuoi pacchetti, quindi ospita principalmente codice open source.
 
 Rust e Cargo offrono funzionalità che rendono i tuoi pacchetti pubblicati più facili da trovare e usare. Discuteremo alcune di queste funzionalità e poi spiegheremo come pubblicare un pacchetto.
 
-### Creare commenti di documentazione utili
+### Creare commenti di documentazione utili {#making-useful-documentation-comments}
 
 Documentare accuratamente i tuoi pacchetti aiuterà gli altri utenti a sapere come e quando usarli, quindi vale la pena investire tempo nella scrittura della documentazione. Nel Capitolo 3, abbiamo discusso come commentare il codice Rust usando due barre, `//`. Rust ha anche un tipo particolare di commento per la documentazione, noto convenientemente come _commento di documentazione_, che genererà documentazione HTML. L'HTML mostra il contenuto dei commenti di documentazione per gli elementi dell'API pubblica destinati ai programmatori interessati a sapere come _usare_ la tua crate, piuttosto che come la tua crate è _implementata_.
 
@@ -26,7 +26,7 @@ Per comodità, eseguire `cargo doc --open` costruirà l'HTML per la documentazio
 
 <span class="caption">Figura 14-1: La documentazione HTML per la funzione `add_one`</span>
 
-#### Sezioni comunemente usate
+#### Sezioni comunemente usate {#commonly-used-sections}
 
 Abbiamo usato l'intestazione Markdown `# Examples` nella Listing 14-1 per creare una sezione nell'HTML con il titolo "Examples". Ecco alcune altre sezioni che gli autori delle crate usano comunemente nella loro documentazione:
 
@@ -36,7 +36,7 @@ Abbiamo usato l'intestazione Markdown `# Examples` nella Listing 14-1 per creare
 
 La maggior parte dei commenti di documentazione non ha bisogno di tutte queste sezioni, ma questa è una buona checklist per ricordarti gli aspetti del tuo codice di cui gli utenti saranno interessati a sapere.
 
-#### Commenti di documentazione come test
+#### Commenti di documentazione come test {#documentation-comments-as-tests}
 
 Aggiungere blocchi di codice di esempio nei tuoi commenti di documentazione può aiutare a dimostrare come usare la tua libreria e ha un bonus aggiuntivo: eseguire `cargo test` eseguirà gli esempi di codice nella tua documentazione come test! Niente è meglio di una documentazione con esempi. Ma niente è peggio di esempi che non funzionano perché il codice è cambiato da quando la documentazione è stata scritta. Se eseguiamo `cargo test` con la documentazione per la funzione `add_one` dalla Listing 14-1, vedremo una sezione nei risultati dei test che assomiglia a questa:
 
@@ -61,7 +61,7 @@ Ora, se modifichiamo sia la funzione che l'esempio in modo che l'`assert_eq!` ne
 
 <a id="commenting-contained-items"></a>
 
-#### Commenti per elementi contenuti
+#### Commenti per elementi contenuti {#contained-item-comments}
 
 Lo stile del commento di documentazione `//!` aggiunge documentazione all'elemento che *contiene* i commenti piuttosto che agli elementi che *seguono* i commenti. Tipicamente usiamo questi commenti di documentazione all'interno del file radice della crate (_src/lib.rs_ per convenzione) o all'interno di un modulo per documentare la crate o il modulo nel suo insieme.
 
@@ -91,7 +91,7 @@ I commenti di documentazione all'interno degli elementi sono utili per descriver
 
 <a id="exporting-a-convenient-public-api-with-pub-use"></a>
 
-### Esportare un'API pubblica conveniente
+### Esportare un'API pubblica conveniente {#exporting-a-convenient-public-api}
 
 La struttura della tua API pubblica è una considerazione importante quando pubblichi una crate. Le persone che usano la tua crate hanno meno familiarità con la struttura rispetto a te e potrebbero avere difficoltà a trovare i pezzi che vogliono usare se la tua crate ha una gerarchia di moduli ampia.
 
@@ -159,7 +159,7 @@ Nei casi in cui ci sono molti moduli annidati, riesportare i tipi al livello sup
 
 Creare una struttura di API pubblica utile è più un'arte che una scienza, e puoi iterare per trovare l'API che funziona meglio per i tuoi utenti. Scegliere `pub use` ti dà flessibilità su come strutturi la tua crate internamente e disaccoppia quella struttura interna da ciò che presenti ai tuoi utenti. Guarda un po' di codice delle crate che hai installato per vedere se la loro struttura interna differisce dalla loro API pubblica.
 
-### Configurare un account su Crates.io
+### Configurare un account su Crates.io {#setting-up-a-cratesio-account}
 
 Prima di poter pubblicare qualsiasi crate, devi creare un account su [crates.io](https://crates.io/)<!-- ignore --> e ottenere un token API. Per farlo, visita la pagina principale su [crates.io](https://crates.io/)<!-- ignore --> e accedi tramite un account GitHub. (L'account GitHub è attualmente un requisito, ma il sito potrebbe supportare altri modi di creare un account in futuro.) Una volta effettuato l'accesso, visita le impostazioni del tuo account su [https://crates.io/me/](https://crates.io/me/)<!-- ignore --> e recupera la tua chiave API. Poi, esegui il comando `cargo login` e incolla la tua chiave API quando richiesto, così:
 
@@ -170,7 +170,7 @@ abcdefghijklmnopqrstuvwxyz012345
 
 Questo comando informerà Cargo del tuo token API e lo memorizzerà localmente in _~/.cargo/credentials.toml_. Nota che questo token è un segreto: non condividerlo con nessun altro. Se lo condividi con qualcuno per qualsiasi motivo, dovresti revocarlo e generare un nuovo token su [crates.io](https://crates.io/)<!-- ignore -->.
 
-### Aggiungere metadati a una nuova crate
+### Aggiungere metadati a una nuova crate {#adding-metadata-to-a-new-crate}
 
 Supponiamo di avere una crate che vuoi pubblicare. Prima di pubblicare, dovrai aggiungere alcuni metadati nella sezione `[package]` del file _Cargo.toml_ della crate.
 
@@ -235,7 +235,7 @@ license = "MIT OR Apache-2.0"
 
 [La documentazione di Cargo](https://doc.rust-lang.org/cargo/) descrive altri metadati che puoi specificare per garantire che altri possano scoprire e usare la tua crate più facilmente.
 
-### Pubblicare su Crates.io
+### Pubblicare su Crates.io {#publishing-to-cratesio}
 
 Ora che hai creato un account, salvato il tuo token API, scelto un nome per la tua crate e specificato i metadati richiesti, sei pronto per pubblicare! Pubblicare una crate carica una versione specifica su [crates.io](https://crates.io/)<!-- ignore --> per l'uso da parte di altri.
 
@@ -268,7 +268,7 @@ You may press ctrl-c to skip waiting; the crate should be available shortly.
 
 Congratulazioni! Ora hai condiviso il tuo codice con la comunità Rust, e chiunque può facilmente aggiungere la tua crate come dipendenza del loro progetto.
 
-### Pubblicare una nuova versione di una crate esistente
+### Pubblicare una nuova versione di una crate esistente {#publishing-a-new-version-of-an-existing-crate}
 
 Quando hai apportato modifiche alla tua crate e sei pronto per rilasciare una nuova versione, cambi il valore `version` specificato nel tuo file _Cargo.toml_ e ripubblichi. Usa le [regole di Versionamento Semantico][semver] per decidere quale sia un appropriato numero di versione successivo, basato sui tipi di modifiche che hai apportato. Poi, esegui `cargo publish` per caricare la nuova versione.
 
@@ -277,7 +277,7 @@ Quando hai apportato modifiche alla tua crate e sei pronto per rilasciare una nu
 <a id="removing-versions-from-cratesio-with-cargo-yank"></a>
 <a id="deprecating-versions-from-cratesio-with-cargo-yank"></a>
 
-### Deprecare versioni da Crates.io
+### Deprecare versioni da Crates.io {#deprecating-versions-from-cratesio}
 
 Sebbene tu non possa rimuovere versioni precedenti di una crate, puoi impedire a qualsiasi progetto futuro di aggiungerle come nuova dipendenza. Questo è utile quando una versione di una crate è rotta per una ragione o per l'altra. In tali situazioni, Cargo supporta lo yanking di una versione di crate.
 

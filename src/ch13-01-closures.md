@@ -3,7 +3,7 @@
 <a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
 <a id="closures-anonymous-functions-that-capture-their-environment"></a>
 
-## Closure
+## Closure {#closures}
 
 Le closure di Rust sono funzioni anonime che puoi salvare in una variabile o passare come argomenti ad altre funzioni. Puoi creare la closure in un punto e poi chiamarla altrove per valutarla in un contesto diverso. A differenza delle funzioni, le closure possono catturare valori dall'ambito (scope) in cui sono definite. Dimostreremo come queste caratteristiche delle closure consentano il riutilizzo del codice e la personalizzazione del comportamento.
 
@@ -14,7 +14,7 @@ Le closure di Rust sono funzioni anonime che puoi salvare in una variabile o pas
 <a id="refactoring-with-closures-to-store-code"></a>
 <a id="capturing-the-environment-with-closures"></a>
 
-### Catturare l'ambiente
+### Catturare l'ambiente {#capturing-the-environment}
 
 Esamineremo prima come possiamo usare le closure per catturare valori dall'ambiente in cui sono definite, per un uso successivo. Ecco lo scenario: di tanto in tanto, la nostra azienda di magliette regala una maglietta esclusiva in edizione limitata a qualcuno nella nostra mailing list come promozione. Le persone nella mailing list possono opzionalmente aggiungere il loro colore preferito al loro profilo. Se la persona scelta per la maglietta gratuita ha impostato il suo colore preferito, riceve una maglietta di quel colore. Se la persona non ha specificato un colore preferito, riceve qualsiasi colore l'azienda abbia attualmente in maggiore quantità.
 
@@ -46,7 +46,7 @@ Un aspetto interessante qui è che abbiamo passato una closure che chiama `self.
 
 <a id="closure-type-inference-and-annotation"></a>
 
-### Inferenza e annotazione dei tipi di closure
+### Inferenza e annotazione dei tipi di closure {#inferring-and-annotating-closure-types}
 
 Ci sono altre differenze tra funzioni e closure. Le closure di solito non richiedono di annotare i tipi dei parametri o del valore restituito come fanno le funzioni `fn`. Le annotazioni di tipo sono richieste sulle funzioni perché i tipi fanno parte di un'interfaccia esplicita esposta agli utenti. Definire rigidamente questa interfaccia è importante per garantire che tutti siano d'accordo su quali tipi di valori una funzione usa e restituisce. Le closure, d'altra parte, non sono usate in un'interfaccia esposta in questo modo: sono memorizzate in variabili e sono usate senza nominarle ed esporle agli utenti della nostra libreria.
 
@@ -93,7 +93,7 @@ La prima volta che chiamiamo `example_closure` con il valore `String`, il compil
 
 {{#quiz ../quizzes/ch13-01-closures-sec1.toml}}
 
-### Catturare riferimenti o spostare l'ownership
+### Catturare riferimenti o spostare l'ownership {#capturing-references-or-moving-ownership}
 
 Le closure possono catturare valori dal loro ambiente in tre modi, che corrispondono direttamente ai tre modi in cui una funzione può prendere un parametro: prestito (borrowing) immutabile, prestito mutabile e assunzione di ownership. La closure deciderà quale di questi usare in base a ciò che il corpo della funzione fa con i valori catturati.
 
@@ -154,7 +154,7 @@ Avviamo un nuovo thread, dando al thread una closure da eseguire come argomento.
 <a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
 <a id="moving-captured-values-out-of-closures-and-the-fn-traits"></a>
 
-### Spostare i valori catturati fuori dalle closure
+### Spostare i valori catturati fuori dalle closure {#moving-captured-values-out-of-closures}
 
 Una volta che una closure ha catturato un riferimento o ha catturato l'ownership di un valore dall'ambiente in cui la closure è definita (influenzando così cosa, se qualcosa, viene spostato _dentro_ la closure), il codice nel corpo della closure definisce cosa succede ai riferimenti o ai valori quando la closure viene valutata in seguito (influenzando così cosa, se qualcosa, viene spostato _fuori_ dalla closure).
 

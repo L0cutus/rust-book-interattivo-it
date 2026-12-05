@@ -1,4 +1,4 @@
-## Installazione
+## Installazione {#installation}
 
 Il primo passo è installare Rust. Scaricheremo Rust tramite `rustup`, uno strumento da riga di comando per gestire le versioni di Rust e gli strumenti associati. Avrai bisogno di una connessione a Internet per il download.
 
@@ -6,11 +6,11 @@ Il primo passo è installare Rust. Scaricheremo Rust tramite `rustup`, uno strum
 
 I passaggi seguenti installano l'ultima versione stabile del compilatore Rust. Le garanzie di stabilità di Rust assicurano che tutti gli esempi nel libro che compilano continueranno a compilare con le versioni più recenti di Rust. L'output potrebbe variare leggermente tra le versioni perché Rust migliora spesso i messaggi di errore e gli avvisi. In altre parole, qualsiasi versione stabile più recente di Rust che installi seguendo questi passaggi dovrebbe funzionare come previsto con i contenuti di questo libro.
 
-> ### Notazione della riga di comando
+> ### Notazione della riga di comando {#command-line-notation}
 >
 > In questo capitolo e in tutto il libro, mostreremo alcuni comandi usati nel terminale. Le righe che devi inserire in un terminale iniziano tutte con `$`. Non devi digitare il carattere `$`; è il prompt della riga di comando mostrato per indicare l'inizio di ogni comando. Le righe che non iniziano con `$` mostrano tipicamente l'output del comando precedente. Inoltre, gli esempi specifici per PowerShell useranno `>` invece di `$`.
 
-### Installare `rustup` su Linux o macOS
+### Installare `rustup` su Linux o macOS {#installing-rustup-on-linux-or-macos}
 
 Se usi Linux o macOS, apri un terminale e inserisci il seguente comando:
 
@@ -34,7 +34,7 @@ $ xcode-select --install
 
 Gli utenti Linux dovrebbero generalmente installare GCC o Clang, secondo la documentazione della loro distribuzione. Ad esempio, se usi Ubuntu, puoi installare il pacchetto `build-essential`.
 
-### Installare `rustup` su Windows
+### Installare `rustup` su Windows {#installing-rustup-on-windows}
 
 Su Windows, vai su [https://www.rust-lang.org/tools/install][install]<!-- ignore
 --> e segui le istruzioni per installare Rust. In un certo punto dell'installazione, ti verrà chiesto di installare Visual Studio. Questo fornisce un linker e le librerie native necessarie per compilare i programmi. Se hai bisogno di ulteriore aiuto in questo passaggio, consulta
@@ -43,7 +43,7 @@ ignore -->.
 
 Il resto del libro usa comandi che funzionano sia in _cmd.exe_ che in PowerShell. Se ci sono differenze specifiche, spiegheremo quale usare.
 
-### Risoluzione dei problemi
+### Risoluzione dei problemi {#troubleshooting}
 
 Per verificare se hai installato Rust correttamente, apri una shell e inserisci questa riga:
 
@@ -79,7 +79,7 @@ $ echo $PATH
 
 Se tutto è corretto e Rust ancora non funziona, ci sono diversi posti dove puoi ottenere aiuto. Scopri come contattare altri Rustacean (un soprannome buffo che ci diamo) sulla [the community page][community].
 
-### Aggiornamento e disinstallazione
+### Aggiornamento e disinstallazione {#updating-and-uninstalling}
 
 Una volta che Rust è installato tramite `rustup`, aggiornare a una versione appena rilasciata è facile. Dalla tua shell, esegui il seguente script di aggiornamento:
 
@@ -96,7 +96,7 @@ $ rustup self uninstall
 <!-- Old headings. Do not remove or links may break. -->
 <a id="local-documentation"></a>
 
-### Leggere la documentazione locale
+### Leggere la documentazione locale {#reading-the-local-documentation}
 
 L'installazione di Rust include anche una copia locale della documentazione così puoi leggerla offline. Esegui `rustup doc` per aprire la documentazione locale nel tuo browser.
 
@@ -105,11 +105,11 @@ Ogni volta che un tipo o una funzione è fornita dalla libreria standard e non s
 <!-- Old headings. Do not remove or links may break. -->
 <a id="text-editors-and-integrated-development-environments"></a>
 
-### Usare editor di testo e IDE
+### Usare editor di testo e IDE {#using-text-editors-and-ides}
 
 Questo libro non fa assunzioni sugli strumenti che usi per scrivere codice Rust. Quasi qualsiasi editor di testo farà il lavoro! Tuttavia, molti editor di testo e ambienti di sviluppo integrati (IDE) hanno supporto integrato per Rust. Puoi sempre trovare un elenco abbastanza aggiornato di molti editor e IDE sulla [the tools page][tools] sul sito web di Rust.
 
-### Lavorare offline con questo libro
+### Lavorare offline con questo libro {#working-offline-with-this-book}
 
 In diversi esempi, useremo pacchetti Rust oltre alla libreria standard. Per lavorare attraverso quegli esempi, avrai bisogno di una connessione a Internet o di aver scaricato quelle dipendenze in anticipo. Per scaricare le dipendenze in anticipo, puoi eseguire i seguenti comandi. (Spiegheremo cos'è `cargo` e cosa fa ciascuno di questi comandi in dettaglio più tardi.)
 

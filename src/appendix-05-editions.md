@@ -1,4 +1,4 @@
-## Appendice E: Edizioni
+## Appendice E: Edizioni {#appendix-e-editions}
 
 Nel Capitolo 1, hai visto che `cargo new` aggiunge un po' di metadati al tuo file _Cargo.toml_ riguardo a un'edizione. Questo appendice spiega cosa significa!
 

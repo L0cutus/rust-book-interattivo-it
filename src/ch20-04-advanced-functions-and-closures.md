@@ -1,8 +1,8 @@
-## Funzioni e closure avanzate
+## Funzioni e closure avanzate {#advanced-functions-and-closures}
 
 Questa sezione esplora alcune funzionalità avanzate relative a funzioni e closure, inclusi i puntatori a funzione e la restituzione di closure.
 
-### Puntatori a funzione
+### Puntatori a funzione {#function-pointers}
 
 Abbiamo parlato di come passare le closure alle funzioni; puoi anche passare funzioni regolari alle funzioni! Questa tecnica è utile quando si desidera passare una funzione già definita invece di definirne una nuova. Le funzioni vengono convertite nel tipo `fn` (con la _f_ minuscola), da non confondere con il trait di closure `Fn`. Il tipo `fn` è chiamato _puntatore a funzione_. Passare funzioni tramite puntatori a funzione ti permetterà di usare le funzioni come argomenti per altre funzioni.
 
@@ -60,7 +60,7 @@ Ricorda dalla sezione [“Valori enum”][enum-values]<!-- ignore --> nel Capito
 
 Qui creiamo istanze `Status::Value` usando ogni valore `u32` nell'intervallo su cui viene chiamato `map` utilizzando la funzione di inizializzazione di `Status::Value`. Alcune persone preferiscono questo stile e altre preferiscono usare le closure. Vengono compilati nello stesso codice, quindi usa lo stile che ti risulta più chiaro.
 
-### Restituzione di closure
+### Restituzione di closure {#returning-closures}
 
 Le closure sono rappresentate da trait, il che significa che non puoi restituire le closure direttamente. Nella maggior parte dei casi in cui potresti voler restituire un trait, puoi invece usare il tipo concreto che implementa il trait come valore di ritorno della funzione. Tuttavia, di solito non puoi farlo con le closure perché non hanno un tipo concreto restituibile; non è consentito usare il puntatore a funzione `fn` come tipo di ritorno se la closure cattura qualsiasi valore dal suo ambito (scope), ad esempio.
 

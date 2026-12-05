@@ -1,4 +1,4 @@
-## Controllo di flusso conciso con `if let` e `let...else`
+## Controllo di flusso conciso con `if let` e `let...else` {#concise-control-flow-with-if-let-and-letelse}
 
 La sintassi `if let` ti consente di combinare `if` e `let` in un modo meno verboso per gestire i valori che corrispondono a un solo pattern, ignorando tutti gli altri. Considera il programma nella Lista 6-6 che effettua un match su un valore `Option<u8>` nella variabile `config_max`, ma vuole eseguire il codice solo se il valore è la variante `Some`.
 
@@ -36,7 +36,7 @@ Oppure potremmo usare un'espressione `if let` e `else`, così:
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-14-count-and-announce-if-let-else/src/main.rs:here}}
 ```
 
-## Rimanere sul "percorso felice" con `let...else`
+## Rimanere sul "percorso felice" con `let...else` {#staying-on-the-happy-path-with-letelse}
 
 Il pattern comune è eseguire un certo calcolo quando un valore è presente e restituire un valore predefinito in caso contrario. Continuando con il nostro esempio delle monete con un valore `UsState`, se volessimo dire qualcosa di divertente a seconda di quanto fosse antico lo stato sulla quarter, potremmo introdurre un metodo su `UsState` per controllare l'età di uno stato, così:
 
@@ -84,7 +84,7 @@ Se hai una situazione in cui la logica del tuo programma è troppo verbosa da es
 
 {{#quiz ../quizzes/ch06-03-if-let.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Abbiamo ora trattato come usare gli enum per creare tipi personalizzati che possono essere uno di un insieme di valori enumerati. Abbiamo mostrato come il tipo `Option<T>` della libreria standard ti aiuti a usare il sistema dei tipi per prevenire errori. Quando i valori degli enum contengono dati al loro interno, puoi usare `match` o `if let` per estrarre e usare quei valori, a seconda di quanti casi devi gestire.
 

@@ -1,4 +1,4 @@
-## Memorizzare liste di valori con i vettori
+## Memorizzare liste di valori con i vettori {#storing-lists-of-values-with-vectors}
 
 La prima raccolta che esamineremo è `Vec<T>`, nota anche come vettore.
 I vettori ti permettono di memorizzare più di un valore in una singola struttura dati
@@ -6,7 +6,7 @@ che posiziona tutti i valori uno accanto all'altro in memoria. I vettori possono
 dello stesso tipo. Sono utili quando hai una lista di elementi, come le
 righe di testo in un file o i prezzi degli articoli in un carrello della spesa.
 
-### Creare un nuovo vettore
+### Creare un nuovo vettore {#creating-a-new-vector}
 
 Per creare un nuovo vettore vuoto, chiamiamo la funzione `Vec::new`, come mostrato
 nella Lista 8-1.
@@ -48,7 +48,7 @@ Poiché abbiamo fornito valori `i32` iniziali, Rust può dedurre che il tipo di 
 è `Vec<i32>`, e l'annotazione di tipo non è necessaria. Successivamente, vedremo come
 modificare un vettore.
 
-### Aggiornare un vettore
+### Aggiornare un vettore {#updating-a-vector}
 
 Per creare un vettore e poi aggiungere elementi ad esso, possiamo usare il metodo `push`,
 come mostrato nella Lista 8-3.
@@ -66,7 +66,7 @@ renderla mutabile usando la parola chiave `mut`, come discusso nel Capitolo 3. I
 che inseriamo sono tutti di tipo `i32`, e Rust lo deduce dai dati, quindi
 non abbiamo bisogno dell'annotazione `Vec<i32>`.
 
-### Leggere gli elementi di un vettore
+### Leggere gli elementi di un vettore {#reading-elements-of-vectors}
 
 Ci sono due modi per fare riferimento a un valore memorizzato in un vettore: tramite l'indicizzazione o
 usando il metodo `get`. Negli esempi seguenti, abbiamo annotato i tipi dei
@@ -155,7 +155,7 @@ finire in quella situazione.
 > Nota: Per maggiori dettagli sull'implementazione del tipo `Vec<T>`, vedi ["The
 > Rustonomicon"][nomicon].
 
-### Iterare sui valori in un vettore
+### Iterare sui valori in un vettore {#iterating-over-the-values-in-a-vector}
 
 Per accedere a ogni elemento in un vettore a turno, itereremmo attraverso tutti gli
 elementi piuttosto che usare gli indici per accedervi uno alla volta. La Lista 8-7 mostra come
@@ -188,7 +188,7 @@ Per cambiare il valore a cui il riferimento mutabile fa riferimento, usiamo di n
 
 {{#quiz ../quizzes/ch08-01-vec-sec1.toml}}
 
-### Usare gli iteratori in modo sicuro
+### Usare gli iteratori in modo sicuro {#safely-using-iterators}
 
 Discuteremo più dettagliatamente su come funzionano gli iteratori nel Capitolo 13.2 ["Elaborare una serie di elementi con gli iteratori"](ch13-02-iterators.html).
 Per ora, un dettaglio importante è che gli iteratori contengono un puntatore ai dati all'interno del vettore. Possiamo vedere come
@@ -261,7 +261,7 @@ let n1: &i32               = &v[i1];`[]`
 #}
 ```
 
-### Using an Enum to Store Multiple Types
+### Using an Enum to Store Multiple Types {#using-an-enum-to-store-multiple-types}
 
 Vectors can only store values that are of the same type. This can be
 inconvenient; there are definitely use cases for needing to store a list of
@@ -301,7 +301,7 @@ to review [the API documentation][vec-api]<!-- ignore --> for all of the many
 useful methods defined on `Vec<T>` by the standard library. For example, in
 addition to `push`, a `pop` method removes and returns the last element.
 
-### Dropping a Vector Drops Its Elements
+### Dropping a Vector Drops Its Elements {#dropping-a-vector-drops-its-elements}
 
 Like any other `struct`, a vector is freed when it goes out of scope, as
 annotated in Listing 8-10.

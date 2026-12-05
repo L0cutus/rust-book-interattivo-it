@@ -1,4 +1,4 @@
-## Correzione degli errori di ownership
+## Correzione degli errori di ownership {#fixing-ownership-errors}
 
 Imparare a correggere un errore di ownership è una competenza fondamentale di Rust. Quando il borrow checker rifiuta il tuo codice, come dovresti reagire? In questa sezione discuteremo diversi casi studio di comuni errori di ownership. Ogni caso studio presenterà una funzione rifiutata dal compilatore. Poi spiegheremo perché Rust rifiuta la funzione e mostreremo diversi modi per correggerla.
 
@@ -6,7 +6,7 @@ Un tema comune sarà capire se una funzione è *effettivamente* sicura o insicur
 
 <!-- The last two sections have shown how a Rust program can be **unsafe** if it triggers undefined behavior. The ownership guarantee is that Rust will reject all unsafe programs. However, Rust will also reject *some* safe programs. Fixing an ownership error will depend on whether your program is *actually* safe or unsafe. -->
 
-### Correzione di un programma insicuro: restituire un riferimento allo stack
+### Correzione di un programma insicuro: restituire un riferimento allo stack {#fixing-an-unsafe-program-returning-a-reference-to-the-stack}
 
 Il nostro primo caso studio riguarda la restituzione di un riferimento allo stack, proprio come abbiamo discusso nella sezione precedente in ["I dati devono sopravvivere a tutti i loro riferimenti"](ch04-02-references-and-borrowing.html#data-must-outlive-all-of-its-references). Ecco la funzione che abbiamo esaminato:
 
@@ -61,7 +61,7 @@ Con questa strategia, il chiamante è responsabile della creazione dello spazio 
 Quale strategia sia la più appropriata dipenderà dalla tua applicazione. Ma l'idea chiave è riconoscere il problema radice sottostante l'errore di ownership superficiale. Quanto a lungo dovrebbe vivere la mia stringa? Chi dovrebbe essere responsabile della sua deallocazione? Una volta che hai una risposta chiara a queste domande, si tratta solo di modificare la tua API per adattarla.
 
 
-### Correzione di un programma insicuro: permessi insufficienti
+### Correzione di un programma insicuro: permessi insufficienti {#fixing-an-unsafe-program-not-enough-permissions}
 
 Un altro problema comune è tentare di modificare dati di sola lettura, o tentare di rilasciare dati dietro un riferimento. Ad esempio, supponiamo di aver provato a scrivere una funzione `stringify_name_with_title`. Questa funzione dovrebbe creare il nome completo di una persona da un vettore di parti del nome, includendo un titolo extra.
 
@@ -144,7 +144,7 @@ In generale, scrivere funzioni Rust è un attento equilibrio nel richiedere il l
 
 {{#quiz ../quizzes/ch04-03-fixing-ownership-errors-sec1-idioms.toml}}
 
-### Correzione di un programma insicuro: aliasing e modifica di una struttura dati
+### Correzione di un programma insicuro: aliasing e modifica di una struttura dati {#fixing-an-unsafe-program-aliasing-and-mutating-a-data-structure}
 
 Un'altra operazione insicura è usare un riferimento a dati sull'heap che vengono deallocati da un altro alias. Ad esempio, ecco una funzione che ottiene un riferimento alla stringa più grande in un vettore, e poi lo usa mentre modifica il vettore:
 
@@ -208,7 +208,7 @@ fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
 
 Queste soluzioni hanno tutte in comune l'idea chiave: accorciare il lifetime dei prestiti su `dst` in modo che non si sovrappongano a una modifica di `dst`.
 
-### Correzione di un programma insicuro: copiare vs. spostare fuori da una collezione
+### Correzione di un programma insicuro: copiare vs. spostare fuori da una collezione {#fixing-an-unsafe-program-copying-vs-moving-out-of-a-collection}
 
 Una confusione comune per chi impara Rust accade quando si copiano dati fuori da una collezione, come un vettore. Ad esempio, ecco un programma sicuro che copia un numero fuori da un vettore:
 
@@ -315,7 +315,7 @@ assert!(v.len() == 0);
 ```
 
 
-### Correzione di un programma sicuro: modificare campi diversi di una tupla
+### Correzione di un programma sicuro: modificare campi diversi di una tupla {#fixing-a-safe-program-mutating-different-tuple-fields}
 
 Gli esempi sopra sono casi in cui un programma è insicuro. Rust può anche rifiutare programmi sicuri. Un problema comune è che Rust cerca di tracciare i permessi a un livello granulare. Tuttavia, Rust può confondere due posti diversi come lo stesso posto.
  
@@ -373,7 +373,7 @@ Il problema è che Rust non guarda l'implementazione di `get_first` quando decid
 
 Ricorda, l'idea chiave è che **il programma sopra è sicuro.** Non ha alcun comportamento indefinito! Una versione futura di Rust potrebbe essere abbastanza intelligente da permettergli di compilare, ma per oggi, viene rifiutato. Quindi come dovremmo aggirare il borrow checker oggi? Una possibilità è inlineare l'espressione `&name.0`, come nel programma originale. Un'altra possibilità è rimandare il controllo dei prestiti al runtime con [cell], che discuteremo in capitoli futuri.
 
-### Correzione di un programma sicuro: modificare elementi diversi di un array
+### Correzione di un programma sicuro: modificare elementi diversi di un array {#fixing-a-safe-program-mutating-different-array-elements}
 
 Un problema simile sorge quando prendiamo in prestito elementi di un array. Ad esempio, osserva quali posti vengono presi in prestito quando prendiamo un riferimento mutabile a un array:
 
@@ -448,7 +448,7 @@ Il codice unsafe è a volte necessario per aggirare i limiti del borrow checker.
 
 {{#quiz ../quizzes/ch04-03-fixing-ownership-errors-sec2-safety.toml}}
 
-### Riepilogo
+### Riepilogo {#summary}
 
 Quando correggi un errore di ownership, dovresti chiederti: il mio programma è effettivamente insicuro? Se sì, allora devi capire la causa radice dell'insicurezza. Se no, allora devi capire i limiti del borrow checker per aggirarli.
 

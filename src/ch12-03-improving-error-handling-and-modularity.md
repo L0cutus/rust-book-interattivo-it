@@ -1,4 +1,4 @@
-## Refactoring per migliorare la modularità e la gestione degli errori
+## Refactoring per migliorare la modularità e la gestione degli errori {#refactoring-to-improve-modularity-and-error-handling}
 
 Per migliorare il nostro programma, correggeremo quattro problemi relativi alla struttura del programma e al modo in cui gestisce i potenziali errori. In primo luogo, la nostra funzione `main` ora svolge due compiti: analizza gli argomenti e legge i file. Man mano che il nostro programma cresce, aumenterà il numero di compiti separati che la funzione `main` gestisce. Quando una funzione acquisisce più responsabilità, diventa più difficile da ragionare, più difficile da testare e più difficile da modificare senza rompere una delle sue parti. È meglio separare le funzionalità in modo che ogni funzione sia responsabile di un solo compito.
 
@@ -14,7 +14,7 @@ Affrontiamo questi quattro problemi rifattorizzando il nostro progetto.
 
 <a id="separation-of-concerns-for-binary-projects"></a>
 
-### Separare le preoccupazioni nei progetti binari
+### Separare le preoccupazioni nei progetti binari {#separating-concerns-in-binary-projects}
 
 Il problema organizzativo di assegnare la responsabilità di più compiti alla funzione `main` è comune a molti progetti binari. Di conseguenza, molti programmatori Rust trovano utile dividere le diverse preoccupazioni di un programma binario quando la funzione `main` inizia a diventare grande. Questo processo prevede i seguenti passaggi:
 
@@ -31,7 +31,7 @@ Le responsabilità che rimangono nella funzione `main` dopo questo processo dovr
 
 Questo modello riguarda la separazione delle preoccupazioni: _main.rs_ gestisce l'esecuzione del programma e _lib.rs_ gestisce tutta la logica del compito in questione. Poiché non puoi testare direttamente la funzione `main`, questa struttura ti permette di testare tutta la logica del tuo programma spostandola fuori dalla funzione `main`. Il codice che rimane nella funzione `main` sarà abbastanza piccolo da verificarne la correttezza leggendolo. Rielaboriamo il nostro programma seguendo questo processo.
 
-#### Estrarre l'analizzatore di argomenti
+#### Estrarre l'analizzatore di argomenti {#extracting-the-argument-parser}
 
 Estrarremo la funzionalità per l'analisi degli argomenti in una funzione che `main` chiamerà. La Lista 12-5 mostra il nuovo inizio della funzione `main` che chiama una nuova funzione `parse_config`, che definiremo in _src/main.rs_.
 
@@ -47,7 +47,7 @@ Stiamo ancora raccogliendo gli argomenti della riga di comando in un vettore, ma
 
 Questa rielaborazione potrebbe sembrare eccessiva per il nostro piccolo programma, ma stiamo rifattorizzando in piccoli passi incrementali. Dopo aver apportato questa modifica, esegui di nuovo il programma per verificare che l'analisi degli argomenti funzioni ancora. È bene controllare spesso i progressi, per aiutare a identificare la causa dei problemi quando si verificano.
 
-#### Raggruppare i valori di configurazione
+#### Raggruppare i valori di configurazione {#grouping-configuration-values}
 
 Possiamo fare un altro piccolo passo per migliorare ulteriormente la funzione `parse_config`. Al momento, restituiamo una tupla, ma poi la rompiamo immediatamente di nuovo in parti individuali. Questo è un segno che forse non abbiamo ancora l'astrazione giusta.
 
@@ -67,7 +67,7 @@ Abbiamo aggiunto una struct chiamata `Config` definita per avere campi chiamati 
 
 Ci sono diversi modi in cui potremmo gestire i dati `String`; la strada più semplice, sebbene alquanto inefficiente, è chiamare il metodo `clone` sui valori. Questo farà una copia completa dei dati per l'istanza `Config` da possedere, il che richiede più tempo e memoria rispetto all'archiviazione di un riferimento ai dati della stringa. Tuttavia, clonare i dati rende anche il nostro codice molto semplice perché non dobbiamo gestire i lifetime dei riferimenti; in questa circostanza, rinunciare a un po' di prestazioni per guadagnare in semplicità è un compromesso valido.
 
-> ### I compromessi dell'uso di `clone`
+> ### I compromessi dell'uso di `clone` {#the-trade-offs-of-using-clone}
 >
 > C'è una tendenza tra molti Rustacean a evitare di usare `clone` per risolvere i problemi di ownership a causa del suo costo in fase di esecuzione. Nel [Capitolo 13][ch13]<!-- ignore -->, imparerai come usare metodi più efficienti in questo tipo di situazione. Ma per ora, va bene copiare alcune stringhe per continuare a fare progressi perché farai queste copie solo una volta e il tuo percorso del file e la stringa della query sono molto piccoli. È meglio avere un programma funzionante che è un po' inefficiente piuttosto che cercare di iperoptimizzare il codice al primo tentativo. Man mano che diventi più esperto con Rust, sarà più facile iniziare con la soluzione più efficiente, ma per ora, è perfettamente accettabile chiamare `clone`.
 
@@ -75,7 +75,7 @@ Abbiamo aggiornato `main` in modo che metta l'istanza di `Config` restituita da 
 
 Ora il nostro codice trasmette più chiaramente che `query` e `file_path` sono correlati e che il loro scopo è configurare come funzionerà il programma. Qualsiasi codice che usa questi valori sa di trovarli nell'istanza `config` nei campi nominati per il loro scopo.
 
-#### Creare un costruttore per `Config`
+#### Creare un costruttore per `Config` {#creating-a-constructor-for-config}
 
 Finora, abbiamo estratto la logica responsabile dell'analisi degli argomenti della riga di comando da `main` e l'abbiamo messa nella funzione `parse_config`. Questo ci ha aiutato a vedere che i valori `query` e `file_path` erano correlati, e che questa relazione dovrebbe essere trasmessa nel nostro codice. Abbiamo poi aggiunto una struct `Config` per nominare lo scopo correlato di `query` e `file_path` e per essere in grado di restituire i nomi dei valori come nomi dei campi della struct dalla funzione `parse_config`.
 
@@ -91,7 +91,7 @@ Quindi, ora che lo scopo della funzione `parse_config` è creare un'istanza di `
 
 Abbiamo aggiornato `main` dove stavamo chiamando `parse_config` per chiamare invece `Config::new`. Abbiamo cambiato il nome di `parse_config` in `new` e l'abbiamo spostata all'interno di un blocco `impl`, che associa la funzione `new` a `Config`. Prova a compilare di nuovo questo codice per assicurarti che funzioni.
 
-### Correggere la gestione degli errori
+### Correggere la gestione degli errori {#fixing-the-error-handling}
 
 Ora lavoreremo sulla correzione della nostra gestione degli errori. Ricorda che tentare di accedere ai valori nel vettore `args` all'indice 1 o all'indice 2 causerà un panic del programma se il vettore contiene meno di tre elementi. Prova a eseguire il programma senza alcun argomento; sembrerà così:
 
@@ -101,7 +101,7 @@ Ora lavoreremo sulla correzione della nostra gestione degli errori. Ricorda che 
 
 La riga `index out of bounds: the len is 1 but the index is 1` è un messaggio di errore destinato ai programmatori. Non aiuterà i nostri utenti finali a capire cosa dovrebbero fare invece. Correggiamolo ora.
 
-#### Migliorare il messaggio di errore
+#### Migliorare il messaggio di errore {#improving-the-error-message}
 
 Nella Lista 12-8, aggiungiamo un controllo nella funzione `new` che verificherà che la slice sia abbastanza lunga prima di accedere all'indice 1 e all'indice 2. Se la slice non è abbastanza lunga, il programma va in panic e visualizza un messaggio di errore migliore.
 
@@ -127,7 +127,7 @@ Questa uscita è migliore: ora abbiamo un messaggio di errore ragionevole. Tutta
 
 <a id="returning-a-result-from-new-instead-of-calling-panic"></a>
 
-#### Restituire un `Result` invece di chiamare `panic!`
+#### Restituire un `Result` invece di chiamare `panic!` {#returning-a-result-instead-of-calling-panic}
 
 Possiamo invece restituire un valore `Result` che conterrà un'istanza di `Config` nel caso di successo e descriverà il problema nel caso di errore. Cambieremo anche il nome della funzione da `new` a `build` perché molti programmatori si aspettano che le funzioni `new` non falliscano mai. Quando `Config::build` comunica con `main`, possiamo usare il tipo `Result` per segnalare che c'è stato un problema. Poi, possiamo cambiare `main` per convertire una variante `Err` in un errore più pratico per i nostri utenti senza il testo circostante su `thread 'main'` e `RUST_BACKTRACE` che una chiamata a `panic!` causa.
 
@@ -151,7 +151,7 @@ Restituire un valore `Err` da `Config::build` consente alla funzione `main` di g
 
 <a id="calling-confignew-and-handling-errors"></a>
 
-#### Chiamare `Config::build` e gestire gli errori
+#### Chiamare `Config::build` e gestire gli errori {#calling-configbuild-and-handling-errors}
 
 Per gestire il caso di errore e stampare un messaggio amichevole per l'utente, dobbiamo aggiornare `main` per gestire il `Result` restituito da `Config::build`, come mostrato nella Lista 12-10. Assumeremo anche la responsabilità di uscire dallo strumento della riga di comando con un codice di errore diverso da zero, allontanandola da `panic!` e implementandola invece a mano. Uno stato di uscita diverso da zero è una convenzione per segnalare al processo che ha chiamato il nostro programma che il programma è uscito con uno stato di errore.
 
@@ -177,7 +177,7 @@ Fantastico! Questa uscita è molto più amichevole per i nostri utenti.
 
 <a id="extracting-logic-from-the-main-function"></a>
 
-### Estrarre la logica da `main`
+### Estrarre la logica da `main` {#extracting-logic-from-main}
 
 Ora che abbiamo finito di rifattorizzare l'analisi della configurazione, passiamo alla logica del programma. Come abbiamo affermato in ["Separare le preoccupazioni nei progetti binari"](#separation-of-concerns-for-binary-projects)<!-- ignore -->, estrarremo una funzione chiamata `run` che conterrà tutta la logica attualmente nella funzione `main` che non è coinvolta nella configurazione o nella gestione degli errori. Quando avremo finito, la funzione `main` sarà concisa e facile da verificare per ispezione, e saremo in grado di scrivere test per tutta l'altra logica.
 
@@ -197,7 +197,7 @@ La funzione `run` ora contiene tutta la logica rimanente da `main`, a partire da
 
 <a id="returning-errors-from-the-run-function"></a>
 
-#### Restituire errori da `run`
+#### Restituire errori da `run` {#returning-errors-from-run}
 
 Con la logica rimanente del programma separata nella funzione `run`, possiamo migliorare la gestione degli errori, come abbiamo fatto con `Config::build` nella Lista 12-9. Invece di permettere al programma di andare in panic chiamando `expect`, la funzione `run` restituirà un `Result<T, E>` quando qualcosa va storto. Questo ci permetterà di consolidare ulteriormente la logica attorno alla gestione degli errori in `main` in modo amichevole per l'utente. La Lista 12-12 mostra le modifiche che dobbiamo apportare alla firma e al corpo di `run`.
 
@@ -225,7 +225,7 @@ Quando esegui questo codice, compilerà ma visualizzerà un avvertimento:
 
 Rust ci dice che il nostro codice ha ignorato il valore `Result` e che il valore `Result` potrebbe indicare che si è verificato un errore. Ma non stiamo controllando se c'è stato o meno un errore, e il compilatore ci ricorda che probabilmente intendevamo avere del codice di gestione degli errori qui! Correggiamo quel problema ora.
 
-#### Gestire gli errori restituiti da `run` in `main`
+#### Gestire gli errori restituiti da `run` in `main` {#handling-errors-returned-from-run-in-main}
 
 Controlleremo gli errori e li gestiremo usando una tecnica simile a quella che abbiamo usato con `Config::build` nella Lista 12-10, ma con una leggera differenza:
 
@@ -239,7 +239,7 @@ Usiamo `if let` invece di `unwrap_or_else` per controllare se `run` restituisce 
 
 I corpi delle funzioni `if let` e `unwrap_or_else` sono gli stessi in entrambi i casi: stampiamo l'errore e usciamo.
 
-### Dividere il codice in una crate libreria
+### Dividere il codice in una crate libreria {#splitting-code-into-a-library-crate}
 
 Il nostro progetto `minigrep` sembra buono finora! Ora divideremo il file _src/main.rs_ e metteremo del codice nel file _src/lib.rs_. In questo modo, possiamo testare il codice e avere un file _src/main.rs_ con meno responsabilità.
 

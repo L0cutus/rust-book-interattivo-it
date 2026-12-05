@@ -1,4 +1,4 @@
-# Per iniziare
+# Per iniziare {#getting-started}
 
 Iniziamo il tuo viaggio in Rust! C'è molto da imparare, ma ogni viaggio inizia da qualche parte. In questo capitolo, discuteremo:
 

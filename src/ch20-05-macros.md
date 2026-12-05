@@ -1,4 +1,4 @@
-## Macro
+## Macro {#macros}
 
 Abbiamo usato macro come `println!` per tutto il libro, ma non abbiamo ancora esplorato a fondo cosa sia una macro e come funzioni. Il termine _macro_ si riferisce a una famiglia di funzionalità in Rust: le macro dichiarative con `macro_rules!` e tre tipi di macro procedurali:
 
@@ -8,7 +8,7 @@ Abbiamo usato macro come `println!` per tutto il libro, ma non abbiamo ancora es
 
 Tratteremo ciascuna di queste in dettaglio, ma prima, diamo un'occhiata al motivo per cui abbiamo bisogno delle macro quando abbiamo già le funzioni.
 
-### La differenza tra macro e funzioni
+### La differenza tra macro e funzioni {#the-difference-between-macros-and-functions}
 
 Fondamentalmente, le macro sono un modo per scrivere codice che scrive altro codice, noto come _metaprogrammazione_. Nell'Appendice C, discutiamo dell'attributo `derive`, che genera per te un'implementazione di varie trait. Abbiamo anche usato le macro `println!` e `vec!` per tutto il libro. Tutte queste macro si _espandono_ per produrre più codice di quello che hai scritto manualmente.
 
@@ -24,7 +24,7 @@ Un'altra importante differenza tra macro e funzioni è che devi definire le macr
 
 <a id="declarative-macros-with-macro_rules-for-general-metaprogramming"></a>
 
-### Macro dichiarative per la metaprogrammazione generale
+### Macro dichiarative per la metaprogrammazione generale {#declarative-macros-for-general-metaprogramming}
 
 La forma di macro più utilizzata in Rust è la _macro dichiarativa_. Queste sono anche talvolta chiamate "macro per esempio", "macro `macro_rules!`" o semplicemente "macro". Nel loro nucleo, le macro dichiarative ti permettono di scrivere qualcosa di simile a un'espressione `match` di Rust. Come discusso nel Capitolo 6, le espressioni `match` sono strutture di controllo che prendono un'espressione, confrontano il valore risultante dell'espressione con dei pattern e poi eseguono il codice associato al pattern corrispondente. Anche le macro confrontano un valore con dei pattern associati a codice specifico: in questa situazione, il valore è il codice sorgente Rust letterale passato alla macro; i pattern vengono confrontati con la struttura di quel codice sorgente; e il codice associato a ciascun pattern, quando corrisponde, sostituisce il codice passato alla macro. Tutto questo avviene durante la compilazione.
 
@@ -78,7 +78,7 @@ Abbiamo definito una macro che può accettare qualsiasi numero di argomenti di q
 
 Per imparare di più su come scrivere macro, consulta la documentazione online o altre risorse, come ["The Little Book of Rust Macros"][tlborm] iniziato da Daniel Keep e continuato da Lukas Wirth.
 
-### Macro procedurali per generare codice dagli attributi
+### Macro procedurali per generare codice dagli attributi {#procedural-macros-for-generating-code-from-attributes}
 
 La seconda forma di macro è la macro procedurale, che agisce più come una funzione (ed è un tipo di procedura). Le _macro procedurali_ accettano del codice come input, operano su quel codice e producono del codice come output piuttosto che confrontarsi con pattern e sostituire il codice con altro codice come fanno le macro dichiarative. I tre tipi di macro procedurali sono `derive` personalizzate, simili ad attributi e simili a funzioni, e tutti funzionano in modo simile.
 
@@ -104,7 +104,7 @@ Diamo un'occhiata ai diversi tipi di macro procedurali. Inizieremo con una macro
 
 <a id="how-to-write-a-custom-derive-macro"></a>
 
-### Macro `derive` personalizzate
+### Macro `derive` personalizzate {#custom-derive-macros}
 
 Creiamo una crate chiamata `hello_macro` che definisce una trait chiamata `HelloMacro` con una funzione associata chiamata `hello_macro`. Invece di far implementare ai nostri utenti la trait `HelloMacro` per ciascuno dei loro tipi, forniremo una macro procedurale in modo che gli utenti possano annotare il loro tipo con `#[derive(HelloMacro)]` per ottenere un'implementazione predefinita della funzione `hello_macro`. L'implementazione predefinita stamperà `Hello, Macro! My name is TypeName!` dove `TypeName` è il nome del tipo su cui questa trait è stata definita. In altre parole, scriveremo una crate che permette a un altro programmatore di scrivere codice come nella Lista 20-37 usando la nostra crate.
 
@@ -244,7 +244,7 @@ Metti il codice nella Lista 20-37 in _src/main.rs_, ed esegui `cargo run`: dovre
 
 Poi, esploriamo come gli altri tipi di macro procedurali differiscono dalle macro `derive` personalizzate.
 
-### Macro simili ad attributi
+### Macro simili ad attributi {#attribute-like-macros}
 
 Le macro simili ad attributi sono simili alle macro `derive` personalizzate, ma invece di generare codice per l'attributo `derive`, ti permettono di creare nuovi attributi. Sono anche più flessibili: `derive` funziona solo per struct ed enum; gli attributi possono essere applicati ad altri item, come le funzioni. Ecco un esempio di uso di una macro simile ad attributo. Supponiamo che tu abbia un attributo chiamato `route` che annota le funzioni quando usi un framework per applicazioni web:
 
@@ -264,7 +264,7 @@ Qui, abbiamo due parametri di tipo `TokenStream`. Il primo è per i contenuti de
 
 A parte questo, le macro simili ad attributi funzionano allo stesso modo delle macro `derive` personalizzate: crei una crate con il tipo di crate `proc-macro` e implementi una funzione che genera il codice che vuoi!
 
-### Macro simili a funzioni
+### Macro simili a funzioni {#function-like-macros}
 
 Le macro simili a funzioni definiscono macro che sembrano chiamate a funzioni. Similmente alle macro `macro_rules!`, sono più flessibili delle funzioni; per esempio, possono prendere un numero sconosciuto di argomenti. Tuttavia, le macro `macro_rules!` possono essere definite solo usando la sintassi simile a match che abbiamo discusso nella sezione ["Macro dichiarative per la metaprogrammazione generale"][decl]<!-- ignore --> prima. Le macro simili a funzioni prendono un parametro `TokenStream`, e la loro definizione manipola quel `TokenStream` usando codice Rust come fanno gli altri due tipi di macro procedurali. Un esempio di macro simile a funzione è una macro `sql!` che potrebbe essere chiamata così:
 
@@ -283,7 +283,7 @@ Questa definizione è simile alla firma della macro `derive` personalizzata: ric
 
 {{#quiz ../quizzes/ch19-06-macros.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Uff! Ora hai alcune funzionalità Rust nella tua cassetta degli attrezzi che probabilmente non userai spesso, ma saprai che sono disponibili in circostanze molto particolari. Abbiamo introdotto diversi argomenti complessi in modo che quando li incontri nei suggerimenti dei messaggi di errore o nel codice di altre persone, sarai in grado di riconoscere questi concetti e sintassi. Usa questo capitolo come riferimento per guidarti verso le soluzioni.
 

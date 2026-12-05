@@ -1,4 +1,4 @@
-## Personalizzare le build con i profili di rilascio
+## Personalizzare le build con i profili di rilascio {#customizing-builds-with-release-profiles}
 
 In Rust, i _profili di rilascio_ sono profili predefiniti e personalizzabili con configurazioni diverse che consentono a un programmatore di avere un maggiore controllo su varie opzioni per la compilazione del codice. Ogni profilo è configurato indipendentemente dagli altri.
 

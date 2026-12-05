@@ -2,13 +2,13 @@
 
 <a id="traits-defining-shared-behavior"></a>
 
-## Definire comportamenti condivisi con i trait
+## Definire comportamenti condivisi con i trait {#defining-shared-behavior-with-traits}
 
 Un _trait_ definisce le funzionalità che un particolare tipo possiede e può condividere con altri tipi. Possiamo usare i trait per definire comportamenti condivisi in modo astratto. Possiamo usare i _trait bound_ per specificare che un tipo generico può essere qualsiasi tipo che abbia un certo comportamento.
 
 > Nota: I trait sono simili a una funzionalità spesso chiamata _interfacce_ in altri linguaggi, sebbene con alcune differenze.
 
-### Definire un trait
+### Definire un trait {#defining-a-trait}
 
 Il comportamento di un tipo consiste nei metodi che possiamo chiamare su quel tipo. Diversi tipi condividono lo stesso comportamento se possiamo chiamare gli stessi metodi su tutti quei tipi. Le definizioni dei trait sono un modo per raggruppare le firme dei metodi per definire un insieme di comportamenti necessari per raggiungere uno scopo.
 
@@ -30,7 +30,7 @@ Dopo la firma del metodo, invece di fornire un'implementazione all'interno delle
 
 Un trait può avere più metodi nel suo corpo: le firme dei metodi sono elencate una per riga e ogni riga termina con un punto e virgola.
 
-### Implementare un trait su un tipo
+### Implementare un trait su un tipo {#implementing-a-trait-on-a-type}
 
 Ora che abbiamo definito le firme desiderate dei metodi del trait `Summary`, possiamo implementarlo sui tipi nella nostra aggregazione media. La Listing 10-13 mostra un'implementazione del trait `Summary` sulla struct `NewsArticle` che usa il titolo, l'autore e la località per creare il valore restituito di `summarize`. Per la struct `SocialPost`, definiamo `summarize` come il nome utente seguito dall'intero testo del post, assumendo che il contenuto del post sia già limitato a 280 caratteri.
 
@@ -60,7 +60,7 @@ Ma non possiamo implementare trait esterni su tipi esterni. Ad esempio, non poss
 
 <a id="default-implementations"></a>
 
-### Usare implementazioni predefinite
+### Usare implementazioni predefinite {#using-default-implementations}
 
 A volte è utile avere un comportamento predefinito per alcuni o tutti i metodi in un trait invece di richiedere implementazioni per tutti i metodi su ogni tipo. Poi, quando implementiamo il trait su un particolare tipo, possiamo mantenere o sovrascrivere il comportamento predefinito di ogni metodo.
 
@@ -114,7 +114,7 @@ Nota che non è possibile chiamare l'implementazione predefinita da un'implement
 
 <a id="traits-as-parameters"></a>
 
-### Usare i trait come parametri
+### Usare i trait come parametri {#using-traits-as-parameters}
 
 Ora che sai come definire e implementare i trait, possiamo esplorare come usare i trait per definire funzioni che accettano molti tipi diversi. Useremo il trait `Summary` che abbiamo implementato sui tipi `NewsArticle` e `SocialPost` nella Listing 10-13 per definire una funzione `notify` che chiama il metodo `summarize` sul suo parametro `item`, che è di un certo tipo che implementa il trait `Summary`. Per fare ciò, usiamo la sintassi `impl Trait`, così:
 
@@ -128,7 +128,7 @@ Invece di un tipo concreto per il parametro `item`, specifichiamo la parola chia
 
 <a id="fixing-the-largest-function-with-trait-bounds"></a>
 
-#### Sintassi dei trait bound
+#### Sintassi dei trait bound {#trait-bound-syntax}
 
 La sintassi `impl Trait` funziona per casi semplici ma è in realtà una sintassi zuccherata per una forma più lunga nota come _trait bound_; assomiglia a questo:
 
@@ -158,7 +158,7 @@ Il tipo generico `T` specificato come tipo dei parametri `item1` e `item2` vinco
 
 <a id="specifying-multiple-trait-bounds-with-the--syntax"></a>
 
-#### Più trait bound con la sintassi `+`
+#### Più trait bound con la sintassi `+` {#multiple-trait-bounds-with-the--syntax}
 
 Possiamo anche specificare più di un trait bound. Supponiamo che volessimo che `notify` usasse la formattazione di visualizzazione così come `summarize` su `item`: specifichiamo nella definizione di `notify` che `item` deve implementare sia `Display` che `Summary`. Possiamo farlo usando la sintassi `+`:
 
@@ -174,7 +174,7 @@ pub fn notify<T: Summary + Display>(item: &T) {
 
 Con i due trait bound specificati, il corpo di `notify` può chiamare `summarize` e usare `{}` per formattare `item`.
 
-#### Trait bound più chiari con le clausole `where`
+#### Trait bound più chiari con le clausole `where` {#clearer-trait-bounds-with-where-clauses}
 
 Usare troppi trait bound ha i suoi svantaggi. Ogni generico ha i suoi trait bound, quindi le funzioni con più parametri di tipo generico possono contenere molte informazioni sui trait bound tra il nome della funzione e la sua lista di parametri, rendendo la firma della funzione difficile da leggere. Per questo motivo, Rust ha una sintassi alternativa per specificare i trait bound dentro una clausola `where` dopo la firma della funzione. Quindi, invece di scrivere questo:
 
@@ -190,7 +190,7 @@ possiamo usare una clausola `where`, così:
 
 La firma di questa funzione è meno affollata: il nome della funzione, la lista dei parametri e il tipo restituito sono vicini, simile a una funzione senza molti trait bound.
 
-### Restituire tipi che implementano i trait
+### Restituire tipi che implementano i trait {#returning-types-that-implement-traits}
 
 Possiamo anche usare la sintassi `impl Trait` nella posizione di restituzione per restituire un valore di un certo tipo che implementa un trait, come mostrato qui:
 
@@ -210,7 +210,7 @@ Tuttavia, puoi usare `impl Trait` solo se stai restituendo un singolo tipo. Ad e
 
 Restituire o un `NewsArticle` o un `SocialPost` non è permesso a causa delle restrizioni su come la sintassi `impl Trait` è implementata nel compiler. Tratteremo come scrivere una funzione con questo comportamento nella sezione ["Usare gli oggetti trait per astrarsi sul comportamento condiviso"][trait-objects]<!-- ignore --> del Capitolo 18.
 
-### Usare i trait bound per implementare metodi condizionalmente
+### Usare i trait bound per implementare metodi condizionalmente {#using-trait-bounds-to-conditionally-implement-methods}
 
 Usando un trait bound con un blocco `impl` che usa parametri di tipo generico, possiamo implementare metodi condizionalmente per i tipi che implementano i trait specificati. Ad esempio, il tipo `Pair<T>` nella Listing 10-15 implementa sempre la funzione `new` per restituire una nuova istanza di `Pair<T>` (ricorda dalla sezione ["Sintassi dei metodi"][methods]<!-- ignore --> del Capitolo 5 che `Self` è un alias di tipo per il tipo del blocco `impl`, che in questo caso è `Pair<T>`). Ma nel prossimo blocco `impl`, `Pair<T>` implementa il metodo `cmp_display` solo se il suo tipo interno `T` implementa il trait `PartialOrd` che abilita il confronto _e_ il trait `Display` che abilita la stampa.
 

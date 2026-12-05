@@ -1,4 +1,4 @@
-## Ciao, mondo!
+## Ciao, mondo! {#hello-world}
 
 Ora che hai installato Rust, è il momento di scrivere il tuo primo programma Rust.
 È tradizione, quando si impara un nuovo linguaggio, scrivere un piccolo programma
@@ -15,7 +15,7 @@ che stampi a schermo il testo `Hello, world!`, quindi faremo lo stesso qui!
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="creating-a-project-directory"></a>
 
-### Configurazione della directory del progetto
+### Configurazione della directory del progetto {#project-directory-setup}
 
 Inizierai creando una directory per memorizzare il tuo codice Rust. A Rust non importa
 dove risiede il tuo codice, ma per gli esercizi e i progetti in questo libro,
@@ -46,7 +46,7 @@ Per CMD su Windows, inserisci questo:
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="writing-and-running-a-rust-program"></a>
 
-### Nozioni di base su un programma Rust
+### Nozioni di base su un programma Rust {#rust-program-basics}
 
 Successivamente, crea un nuovo file sorgente e chiamalo _main.rs_. I file Rust terminano sempre
 con l'estensione _.rs_. Se usi più di una parola nel nome del file, la convenzione è usare
@@ -95,7 +95,7 @@ Rust. Questo ti rende un programmatore Rust—benvenuto!
 
 <a id="anatomy-of-a-rust-program"></a>
 
-### Anatomia di un programma Rust
+### Anatomia di un programma Rust {#the-anatomy-of-a-rust-program}
 
 Rivediamo questo programma “Hello, world!” in dettaglio. Ecco il primo pezzo del puzzle:
 
@@ -147,7 +147,7 @@ termina con un punto e virgola.
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="compiling-and-running-are-separate-steps"></a>
 
-### Compilazione ed esecuzione
+### Compilazione ed esecuzione {#compilation-and-execution}
 
 Hai appena eseguito un programma appena creato, quindi esaminiamo ogni passaggio nel
 processo.

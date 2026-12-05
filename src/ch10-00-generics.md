@@ -1,4 +1,4 @@
-# Tipi generici, trait e lifetime
+# Tipi generici, trait e lifetime {#generic-types-traits-and-lifetimes}
 
 Ogni linguaggio di programmazione dispone di strumenti per gestire efficacemente la duplicazione dei concetti. In Rust, uno di questi strumenti è rappresentato dai _generics_: sostituti astratti per tipi concreti o altre proprietà. Possiamo esprimere il comportamento dei generics o come si relazionano ad altri generics senza sapere cosa ci sarà al loro posto durante la compilazione e l'esecuzione del codice.
 
@@ -10,7 +10,7 @@ Successivamente, imparerai come usare i trait per definire il comportamento in m
 
 Infine, discuteremo le _lifetime_: una varietà di generics che fornisce al compilatore informazioni su come i riferimenti si relazionano tra loro. Le lifetime ci permettono di fornire al compilatore informazioni sufficienti sui valori presi in prestito (borrowed) in modo che possa garantire che i riferimenti saranno validi in più situazioni rispetto a quanto potrebbe fare senza il nostro aiuto.
 
-## Rimuovere la duplicazione estraendo una funzione
+## Rimuovere la duplicazione estraendo una funzione {#removing-duplication-by-extracting-a-function}
 
 I generics ci permettono di sostituire tipi specifici con un segnaposto che rappresenta più tipi per rimuovere la duplicazione del codice. Prima di addentrarci nella sintassi dei generics, diamo prima un'occhiata a come rimuovere la duplicazione in un modo che non coinvolga tipi generici, estraendo una funzione che sostituisce valori specifici con un segnaposto che rappresenta più valori. Poi, applicheremo la stessa tecnica per estrarre una funzione generica! Guardando come riconoscere il codice duplicato che puoi estrarre in una funzione, inizierai a riconoscere il codice duplicato che può usare i generics.
 

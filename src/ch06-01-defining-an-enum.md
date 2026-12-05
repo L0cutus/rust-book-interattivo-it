@@ -1,4 +1,4 @@
-## Definire un Enum
+## Definire un Enum {#defining-an-enum}
 
 Mentre le struct ti offrono un modo per raggruppare campi e dati correlati, come un `Rectangle` con la sua `width` e `height`, gli enum ti offrono un modo per dire che un valore è uno di un insieme possibile di valori. Ad esempio, potremmo voler dire che `Rectangle` è uno di un insieme di forme possibili che include anche `Circle` e `Triangle`. Per fare ciò, Rust ci consente di codificare queste possibilità come un enum.
 
@@ -14,7 +14,7 @@ Possiamo esprimere questo concetto nel codice definendo un'enumerazione `IpAddrK
 
 `IpAddrKind` è ora un tipo di dati personalizzato che possiamo usare altrove nel nostro codice.
 
-### Valori Enum
+### Valori Enum {#enum-values}
 
 Possiamo creare istanze di ciascuna delle due varianti di `IpAddrKind` in questo modo:
 
@@ -155,7 +155,7 @@ Diamo un'occhiata a un altro enum nella libreria standard che è molto comune e 
 
 <a id="the-option-enum-and-its-advantages-over-null-values"></a>
 
-### L'Enum `Option`
+### L'Enum `Option` {#the-option-enum}
 
 Questa sezione esplora un caso di studio di `Option`, che è un altro enum definito dalla libreria standard. Il tipo `Option` codifica lo scenario molto comune in cui un valore potrebbe essere qualcosa, o potrebbe non essere nulla.
 

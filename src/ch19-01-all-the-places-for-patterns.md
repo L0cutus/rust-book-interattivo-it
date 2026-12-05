@@ -1,8 +1,8 @@
-## Tutti i posti in cui si possono usare i pattern
+## Tutti i posti in cui si possono usare i pattern {#all-the-places-patterns-can-be-used}
 
 I pattern compaiono in diversi punti in Rust e li hai usati molto spesso senza rendertene conto! Questa sezione descrive tutti i posti in cui i pattern sono validi.
 
-### Bracci di `match`
+### Bracci di `match` {#match-arms}
 
 Come discusso nel Capitolo 6, usiamo i pattern nei bracci delle espressioni `match`. Formalmente, le espressioni `match` sono definite dalla parola chiave `match`, un valore su cui effettuare il match e uno o più bracci di match che consistono in un pattern e un'espressione da eseguire se il valore corrisponde al pattern di quel braccio, come questo:
 
@@ -32,7 +32,7 @@ Un requisito per le espressioni `match` è che devono essere esaustive nel senso
 
 Il pattern particolare `_` corrisponderà a qualsiasi cosa, ma non si lega mai a una variabile, quindi è spesso usato nell'ultimo braccio di match. Il pattern `_` può essere utile quando si desidera ignorare qualsiasi valore non specificato, ad esempio. Tratteremo il pattern `_` in modo più dettagliato in ["Ignorare i valori in un pattern"][ignoring-values-in-a-pattern]<!-- ignore --> più avanti in questo capitolo.
 
-### Istruzioni `let`
+### Istruzioni `let` {#let-statements}
 
 Prima di questo capitolo, avevamo discusso esplicitamente solo dell'uso dei pattern con `match` e `if let`, ma in realtà abbiamo usato i pattern anche in altri posti, incluse le istruzioni `let`. Ad esempio, considera questa semplice assegnazione di variabile con `let`:
 
@@ -84,7 +84,7 @@ Tentare di compilare questo codice risulta in questo errore di tipo:
 
 Per correggere l'errore, potremmo ignorare uno o più valori nella tupla usando `_` o `..`, come vedrai nella sezione ["Ignorare i valori in un pattern"][ignoring-values-in-a-pattern]<!-- ignore -->. Se il problema è che abbiamo troppe variabili nel pattern, la soluzione è far corrispondere i tipi rimuovendo le variabili in modo che il numero di variabili sia uguale al numero di elementi nella tupla.
 
-### Espressioni condizionali `if let`
+### Espressioni condizionali `if let` {#conditional-if-let-expressions}
 
 Nel Capitolo 6, abbiamo discusso come usare le espressioni `if let` principalmente come un modo più breve per scrivere l'equivalente di un `match` che corrisponde a un solo caso. Opzionalmente, `if let` può avere un `else` corrispondente contenente codice da eseguire se il pattern in `if let` non corrisponde.
 
@@ -108,7 +108,7 @@ Puoi vedere che `if let` può anche introdurre nuove variabili che oscurano (sha
 
 Lo svantaggio dell'uso delle espressioni `if let` è che il compilatore non controlla l'esaustività, mentre con le espressioni `match` lo fa. Se omettessimo l'ultimo blocco `else` e quindi mancassimo di gestire alcuni casi, il compilatore non ci avviserebbe del possibile bug logico.
 
-### Cicli condizionali `while let`
+### Cicli condizionali `while let` {#while-let-conditional-loops}
 
 Simile nella costruzione a `if let`, il ciclo condizionale `while let` consente a un ciclo `while` di funzionare finché un pattern continua a corrispondere. Nella Lista 19-4, mostriamo un ciclo `while let` che attende messaggi inviati tra thread, ma in questo caso controlla un `Result` invece di un `Option`.
 
@@ -122,7 +122,7 @@ Simile nella costruzione a `if let`, il ciclo condizionale `while let` consente 
 
 Questo esempio stampa `1`, `2` e poi `3`. Il metodo `recv` prende il primo messaggio dal lato ricevitore del canale e restituisce un `Ok(value)`. Quando abbiamo visto per la prima volta `recv` nel Capitolo 16, abbiamo estratto l'errore direttamente, oppure abbiamo interagito con esso come un iteratore usando un ciclo `for`. Come mostra la Lista 19-4, tuttavia, possiamo anche usare `while let`, perché il metodo `recv` restituisce un `Ok` ogni volta che arriva un messaggio, finché esiste il mittente, e poi produce un `Err` una volta che il lato mittente si disconnette.
 
-### Cicli `for`
+### Cicli `for` {#for-loops}
 
 In un ciclo `for`, il valore che segue direttamente la parola chiave `for` è un pattern. Ad esempio, in `for x in y`, `x` è il pattern. La Lista 19-5 dimostra come usare un pattern in un ciclo `for` per destrutturare, o scomporre, una tupla come parte del ciclo `for`.
 
@@ -145,7 +145,7 @@ Il codice nella Lista 19-5 stamperà quanto segue:
 Adattiamo un iteratore usando il metodo `enumerate` in modo che produca un valore e l'indice per quel valore, posizionati in una tupla. Il primo valore prodotto è la tupla `(0, 'a')`. Quando questo valore corrisponde al pattern `(index, value)`, `index` sarà `0` e `value` sarà `'a'`, stampando la prima riga dell'output.
 
 
-### Parametri di funzione
+### Parametri di funzione {#function-parameters}
 
 Anche i parametri di funzione possono essere pattern. Il codice nella Lista 19-6, che dichiara una funzione chiamata `foo` che accetta un parametro chiamato `x` di tipo `i32`, dovrebbe ormai sembrarti familiare.
 

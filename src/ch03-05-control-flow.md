@@ -1,8 +1,8 @@
-## Controllo del flusso
+## Controllo del flusso {#control-flow}
 
 La capacità di eseguire del codice a seconda che una condizione sia `true` e la capacità di eseguire del codice ripetutamente finché una condizione è `true` sono blocchi fondamentali nella maggior parte dei linguaggi di programmazione. Le costruzioni più comuni che ti permettono di controllare il flusso di esecuzione del codice Rust sono le espressioni `if` e i cicli.
 
-### Espressioni `if`
+### Espressioni `if` {#if-expressions}
 
 Un'espressione `if` ti permette di diramare il tuo codice in base a delle condizioni. Fornisci una condizione e poi dichiari: "Se questa condizione è soddisfatta, esegui questo blocco di codice. Se la condizione non è soddisfatta, non eseguire questo blocco di codice."
 
@@ -60,7 +60,7 @@ L'errore indica che Rust si aspettava un `bool` ma ha ottenuto un intero. A diff
 
 Eseguendo questo codice verrà stampato `number was something other than zero`.
 
-#### Gestire più condizioni con `else if`
+#### Gestire più condizioni con `else if` {#handling-multiple-conditions-with-else-if}
 
 Puoi usare più condizioni combinando `if` e `else` in un'espressione `else if`. Ad esempio:
 
@@ -80,7 +80,7 @@ Quando questo programma viene eseguito, controlla ogni espressione `if` a turno 
 
 L'uso di troppe espressioni `else if` può appesantire il tuo codice, quindi se ne hai più di una, potresti voler rifattorizzare il tuo codice. Il Capitolo 6 descrive una potente costruzione di diramazione di Rust chiamata `match` per questi casi.
 
-#### Usare `if` in un'istruzione `let`
+#### Usare `if` in un'istruzione `let` {#using-if-in-a-let-statement}
 
 Poiché `if` è un'espressione, possiamo usarla sul lato destro di un'istruzione `let` per assegnare il risultato a una variabile, come nella Lista 3-2.
 
@@ -116,13 +116,13 @@ L'espressione nel blocco `if` valuta a un intero, e l'espressione nel blocco `el
 
 {{#quiz ../quizzes/ch03-05-control-flow-sec1-if.toml}}
 
-### Ripetizione con i cicli
+### Ripetizione con i cicli {#repetition-with-loops}
 
 Spesso è utile eseguire un blocco di codice più di una volta. Per questo compito, Rust fornisce diversi _cicli_, che eseguiranno il codice all'interno del corpo del ciclo fino alla fine e poi ricominceranno immediatamente dall'inizio. Per sperimentare con i cicli, creiamo un nuovo progetto chiamato _loops_.
 
 Rust ha tre tipi di cicli: `loop`, `while` e `for`. Proviamoli uno per uno.
 
-#### Ripetere il codice con `loop`
+#### Ripetere il codice con `loop` {#repeating-code-with-loop}
 
 La parola chiave `loop` dice a Rust di eseguire un blocco di codice più e più volte, per sempre o finché non gli dici esplicitamente di fermarsi.
 
@@ -158,11 +158,11 @@ Il simbolo `^C` rappresenta il punto in cui hai premuto <kbd>ctrl</kbd>-<kbd>C</
 
 Potresti o meno vedere la parola `again!` stampata dopo il `^C`, a seconda di dove si trovava il codice nel ciclo quando ha ricevuto il segnale di interruzione.
 
-Fortunatamente, Rust fornisce anche un modo per uscire da un ciclo usando il codice. Puoi posizionare la parola chiave `break` all'interno del ciclo per dire al programma quando smettere di eseguire il ciclo. Ricorda che abbiamo fatto questo nel gioco di indovinamento nella sezione ["Uscire dopo un indovinamento corretto"][quitting-after-a-correct-guess]<!-- ignore --> del Capitolo 2 per uscire dal programma quando l'utente vinceva il gioco indovinando il numero corretto.
+Fortunatamente, Rust fornisce anche un modo per uscire da un ciclo usando il codice. Puoi posizionare la parola chiave `break` all'interno del ciclo per dire al programma quando smettere di eseguire il ciclo. Ricorda che abbiamo fatto questo nel gioco per indovinare il numero nella sezione ["Uscire dopo un indovinamento corretto"][quitting-after-a-correct-guess]<!-- ignore --> del Capitolo 2 per uscire dal programma quando l'utente vinceva il gioco indovinando il numero corretto.
 
-Abbiamo anche usato `continue` nel gioco di indovinamento, che in un ciclo dice al programma di saltare qualsiasi codice rimanente in questa iterazione del ciclo e passare all'iterazione successiva.
+Abbiamo anche usato `continue` nel gioco per indovinare il numero, che in un ciclo dice al programma di saltare qualsiasi codice rimanente in questa iterazione del ciclo e passare all'iterazione successiva.
 
-#### Restituire valori dai cicli
+#### Restituire valori dai cicli {#returning-values-from-loops}
 
 Uno degli usi di un `loop` è ritentare un'operazione che sai potrebbe fallire, come controllare se un thread ha completato il suo lavoro. Potresti anche dover passare il risultato di quell'operazione fuori dal ciclo al resto del tuo codice. Per fare questo, puoi aggiungere il valore che vuoi restituito dopo l'espressione `break` che usi per fermare il ciclo; quel valore sarà restituito fuori dal ciclo così che tu possa usarlo, come mostrato qui:
 
@@ -179,7 +179,7 @@ Puoi anche usare `return` all'interno di un ciclo. Mentre `break` esce solo dal 
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="loop-labels-to-disambiguate-between-multiple-loops"></a>
 
-#### Disambiguare con le etichette dei cicli
+#### Disambiguare con le etichette dei cicli {#disambiguating-with-loop-labels}
 
 Se hai cicli dentro altri cicli, `break` e `continue` si applicano al ciclo più interno in quel punto. Puoi opzionalmente specificare un'_etichetta del ciclo_ su un ciclo che puoi poi usare con `break` o `continue` per specificare che quelle parole chiave si applicano al ciclo etichettato invece che al ciclo più interno. Le etichette dei cicli devono iniziare con un singolo apice. Ecco un esempio con due cicli annidati:
 
@@ -196,7 +196,7 @@ Il ciclo esterno ha l'etichetta `'counting_up`, e conterà da 0 a 2. Il ciclo in
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="conditional-loops-with-while"></a>
 
-#### Semplificare i cicli condizionali con while
+#### Semplificare i cicli condizionali con while {#streamlining-conditional-loops-with-while}
 
 Un programma spesso deve valutare una condizione all'interno di un ciclo. Finché la condizione è `true`, il ciclo viene eseguito. Quando la condizione smette di essere `true`, il programma chiama `break`, fermando il ciclo. È possibile implementare un comportamento del genere usando una combinazione di `loop`, `if`, `else` e `break`; potresti provare a farlo ora in un programma, se vuoi. Tuttavia, questo modello è così comune che Rust ha una costruzione linguistica integrata per esso, chiamata ciclo `while`. Nella Lista 3-3, usiamo `while` per far girare il programma tre volte, contando alla rovescia ogni volta, e poi, dopo il ciclo, per stampare un messaggio ed uscire.
 
@@ -210,7 +210,7 @@ Un programma spesso deve valutare una condizione all'interno di un ciclo. Finch�
 
 Questa costruzione elimina molta annidamento che sarebbe necessario se usassi `loop`, `if`, `else` e `break`, ed è più chiara. Finché una condizione valuta a `true`, il codice viene eseguito; altrimenti, esce dal ciclo.
 
-#### Iterare su una collezione con `for`
+#### Iterare su una collezione con `for` {#looping-through-a-collection-with-for}
 
 Puoi anche usare la costruzione `while` per iterare sugli elementi di una collezione, come un array. Ad esempio, il ciclo nella Lista 3-4 stampa ogni elemento nell'array `a`.
 
@@ -260,7 +260,7 @@ Questo codice è un po' più carino, non è vero?
 
 {{#quiz ../quizzes/ch03-05-control-flow-sec2-loops.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Ce l'hai fatta! Questo è stato un capitolo piuttosto lungo: hai imparato le variabili, i tipi di dati scalari e composti, le funzioni, i commenti, le espressioni `if` e i cicli! Per esercitarti con i concetti discussi in questo capitolo, prova a costruire programmi che facciano quanto segue:
 

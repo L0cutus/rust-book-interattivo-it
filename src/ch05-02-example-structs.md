@@ -1,4 +1,4 @@
-## Un programma di esempio che usa gli struct
+## Un programma di esempio che usa gli struct {#an-example-program-using-structs}
 
 Per capire quando potremmo voler usare gli struct, scriviamo un programma che
 calcola l'area di un rettangolo. Inizieremo usando singole variabili e poi
@@ -40,7 +40,7 @@ raggruppare larghezza e altezza insieme. Abbiamo già discusso un modo per farlo
 nella sezione ["Il tipo Tuple"][the-tuple-type]<!-- ignore --> del Capitolo 3:
 usando le tuple.
 
-### Rifattorizzazione con le tuple
+### Rifattorizzazione con le tuple {#refactoring-with-tuples}
 
 La Lista 5-9 mostra un'altra versione del nostro programma che usa le tuple.
 
@@ -70,7 +70,7 @@ introdurre errori.
 
 <a id="refactoring-with-structs-adding-more-meaning"></a>
 
-### Rifattorizzazione con gli struct
+### Rifattorizzazione con gli struct {#refactoring-with-structs}
 
 Usiamo gli struct per aggiungere significato etichettando i dati. Possiamo
 trasformare la tupla che stiamo usando in uno struct con un nome per l'insieme
@@ -109,7 +109,7 @@ e dà nomi descrittivi ai valori invece di usare i valori di indice della tupla
 
 <a id="adding-useful-functionality-with-derived-traits"></a>
 
-### Aggiungere funzionalità con trait derivati
+### Aggiungere funzionalità con trait derivati {#adding-functionality-with-derived-traits}
 
 Sarebbe utile poter stampare un'istanza di `Rectangle` mentre stiamo facendo il
 debug del nostro programma e vedere i valori di tutti i suoi campi. La Lista

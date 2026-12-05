@@ -1,4 +1,4 @@
-# Ulteriori informazioni su Cargo e Crates.io
+# Ulteriori informazioni su Cargo e Crates.io {#more-about-cargo-and-cratesio}
 
 Finora abbiamo utilizzato solo le funzionalità più basilari di Cargo per compilare, eseguire e testare il nostro codice, ma può fare molto di più. In questo capitolo, discuteremo alcune delle sue altre funzionalità più avanzate per mostrarti come fare quanto segue:
 

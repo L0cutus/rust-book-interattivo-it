@@ -10,7 +10,7 @@
   - [Hello, World!](ch01-02-hello-world.md)
   - [Hello, Cargo!](ch01-03-hello-cargo.md)
 
-- [Programmare un gioco di indovinelli](ch02-00-guessing-game-tutorial.md)
+- [Programmare un gioco per indovinare un numero](ch02-00-guessing-game-tutorial.md)
 
 - [Concetti di programmazione comuni](ch03-00-common-programming-concepts.md)
   - [Variabili e mutabilità](ch03-01-variables-and-mutability.md)

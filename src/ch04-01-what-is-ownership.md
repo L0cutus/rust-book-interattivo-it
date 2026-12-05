@@ -1,8 +1,8 @@
-## Cos'è l'Ownership?
+## Cos'è l'Ownership? {#what-is-ownership}
 
 L'ownership è una disciplina volta a garantire la **sicurezza** dei programmi Rust. Per comprendere l'ownership, dobbiamo prima capire cosa rende un programma Rust sicuro (o insicuro).
 
-### La sicurezza è l'assenza di comportamento indefinito
+### La sicurezza è l'assenza di comportamento indefinito {#safety-is-the-absence-of-undefined-behavior}
 
 Iniziamo con un esempio. Questo programma è sicuro da eseguire:
 
@@ -96,7 +96,7 @@ Un obiettivo secondario di Rust è prevenire il comportamento indefinito a _comp
 
 Rust non può prevenire tutti i bug. Se un'applicazione espone un endpoint pubblico e non autenticato `/delete-production-database`, un attore malintenzionato non ha bisogno di un'istruzione if sospetta per cancellare il database. Ma le protezioni di Rust rendono comunque i programmi più sicuri rispetto all'uso di un linguaggio con meno protezioni, come scoperto dal [team Android di Google](https://security.googleblog.com/2022/12/memory-safe-languages-in-android-13.html).
 
-### L'ownership come disciplina per la sicurezza della memoria
+### L'ownership come disciplina per la sicurezza della memoria {#ownership-as-a-discipline-for-memory-safety}
 
 Poiché la sicurezza è l'assenza di comportamento indefinito, e poiché l'ownership riguarda la sicurezza, dobbiamo capire l'ownership in termini dei comportamenti indefiniti che previene. Il Riferimento Rust mantiene una lunga lista di ["Comportamenti considerati indefiniti"](https://doc.rust-lang.org/reference/behavior-considered-undefined.html). Per ora, ci concentreremo su una categoria: le operazioni sulla memoria.
 
@@ -109,7 +109,7 @@ Entrambi questi modelli di memoria sono _validi_, ma non sono modi _utili_ per p
 
 Rust fornisce un modo particolare di pensare alla memoria. L'ownership è una disciplina per usare la memoria in modo sicuro all'interno di quel modo di pensare. Il resto di questo capitolo spiegherà il modello di memoria di Rust.
 
-### Le variabili vivono nello stack
+### Le variabili vivono nello stack {#variables-live-in-the-stack}
 
 Ecco un programma simile a quello visto nella Sezione 3.3 che definisce un numero `n` e chiama una funzione `plus_one` su `n`. Sotto il programma c'è un nuovo tipo di diagramma. Questo diagramma visualizza il contenuto della memoria durante l'esecuzione del programma nei tre punti contrassegnati.
 
@@ -147,7 +147,7 @@ b += 1;`[]`
 
 Il valore di `a` viene copiato in `b`, e `a` rimane invariato, anche dopo aver modificato `b`.
 
-### I Box vivono nell'heap
+### I Box vivono nell'heap {#boxes-live-in-the-heap}
 
 Tuttavia, copiare i dati può occupare molta memoria. Ad esempio, ecco un programma leggermente diverso. Questo programma copia un array con 1 milione di elementi:
 
@@ -173,7 +173,7 @@ Osserva che ora, c'è solo un array alla volta. In L1, il valore di `a` è un pu
 
 {{#quiz ../quizzes/ch04-01-ownership-sec1-stackheap.toml}}
 
-### Rust non permette la gestione manuale della memoria
+### Rust non permette la gestione manuale della memoria {#rust-does-not-permit-manual-memory-management}
 
 La gestione della memoria è il processo di allocazione e deallocazione della memoria. In altre parole, è il processo di trovare memoria inutilizzata e successivamente restituirla quando non è più usata. I frame dello stack sono gestiti automaticamente da Rust. Quando una funzione viene chiamata, Rust alloca un frame dello stack per la funzione chiamata. Quando la chiamata termina, Rust dealloca il frame dello stack.
 
@@ -196,7 +196,7 @@ Il comportamento indefinito accade quando proviamo a *usare* il puntatore leggen
 
 Rust non permette ai programmi di deallocare manualmente la memoria. Questa politica evita i tipi di comportamenti indefiniti mostrati sopra.
 
-### Il proprietario di un Box gestisce la deallocazione
+### Il proprietario di un Box gestisce la deallocazione {#a-boxs-owner-manages-deallocation}
 
 Invece, Rust libera _automaticamente_ la memoria dell'heap di un box. Ecco una descrizione _quasi_ corretta della politica di Rust per liberare i box:
 
@@ -235,7 +235,7 @@ Per evitare questa situazione, arriviamo finalmente all'ownership. Quando `a` è
 Nell'esempio sopra, `b` possiede l'array boxed. Pertanto quando l'ambito termina, Rust dealloca il box solo una volta per conto di `b`, non di `a`.
 
 
-### Le collezioni usano i Box
+### Le collezioni usano i Box {#collections-use-boxes}
 
 I Box sono usati dalle strutture dati di Rust[^boxed-data-structures] come [`Vec`](https://doc.rust-lang.org/std/vec/struct.Vec.html), [`String`](https://doc.rust-lang.org/std/string/struct.String.html) e [`HashMap`](https://doc.rust-lang.org/std/collections/struct.HashMap.html) per contenere un numero variabile di elementi. Ad esempio, ecco un programma che crea, muove e modifica una stringa:
 
@@ -260,7 +260,7 @@ Questo programma è più complesso, quindi assicurati di seguire ogni passo:
 4. In L4, il frame per `add_suffix` è sparito. Questa funzione ha restituito `name`, trasferendo l'ownership della stringa a `full`.
 
 
-### Le variabili non possono essere usate dopo essere state mosse
+### Le variabili non possono essere usate dopo essere state mosse {#variables-cannot-be-used-after-being-moved}
 
 Il programma della stringa aiuta a illustrare un principio di sicurezza chiave per l'ownership. Immagina che `first` fosse usato in `main` dopo aver chiamato `add_suffix`. Possiamo simulare un tale programma e vedere il comportamento indefinito che ne risulta:
 
@@ -301,7 +301,7 @@ Quindi, se muovi una variabile, Rust ti impedirà di usare quella variabile in s
 
 Ora dovresti iniziare a vedere la relazione tra ownership, mosse e sicurezza. Muovere l'ownership dei dati dell'heap evita il comportamento indefinito derivante dalla lettura di memoria deallocata.
 
-### Il cloning evita le mosse
+### Il cloning evita le mosse {#cloning-avoids-moves}
 
 Un modo per evitare di muovere i dati è *clonarli* usando il metodo `.clone()`. Ad esempio, possiamo risolvere il problema di sicurezza nel programma precedente con un clone:
 
@@ -323,7 +323,7 @@ Osserva che in L1, `first_clone` non ha fatto una copia "superficiale" del punta
 
 {{#quiz ../quizzes/ch04-01-ownership-sec2-moves.toml}}
 
-### Riepilogo
+### Riepilogo {#summary}
 
 L'ownership è principalmente una disciplina di gestione dell'heap:[^pointer-management]
 

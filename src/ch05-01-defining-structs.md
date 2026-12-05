@@ -1,4 +1,4 @@
-## Definire e istanziare gli struct
+## Definire e istanziare gli struct {#defining-and-instantiating-structs}
 
 Gli struct sono simili alle tuple, discusse nella sezione ["Il tipo Tuple"][tuples]<!--
 ignore -->, in quanto entrambi contengono più valori correlati. Come le tuple, le parti di uno struct possono essere di tipi diversi. A differenza delle tuple, in uno struct si assegna un nome a ogni parte dei dati, in modo che sia chiaro cosa rappresentano i valori. Aggiungere questi nomi rende gli struct più flessibili delle tuple: non è necessario fare affidamento sull'ordine dei dati per specificare o accedere ai valori di un'istanza.
@@ -71,7 +71,7 @@ Ha senso nominare i parametri della funzione con lo stesso nome dei campi dello 
 
 <a id="using-the-field-init-shorthand-when-variables-and-fields-have-the-same-name"></a>
 
-### Usare la scorciatoia per l'inizializzazione dei campi
+### Usare la scorciatoia per l'inizializzazione dei campi {#using-the-field-init-shorthand}
 
 Poiché i nomi dei parametri e i nomi dei campi dello struct sono esattamente gli stessi nella Lista 5-4, possiamo usare la sintassi di _scorciatoia per l'inizializzazione dei campi_ per riscrivere `build_user` in modo che si comporti esattamente allo stesso modo ma senza la ripetizione di `username` e `email`, come mostrato nella Lista 5-5.
 
@@ -89,7 +89,7 @@ Qui stiamo creando una nuova istanza dello struct `User`, che ha un campo chiama
 
 <a id="creating-instances-from-other-instances-with-struct-update-syntax"></a>
 
-### Creare istanze con la sintassi di aggiornamento dello struct
+### Creare istanze con la sintassi di aggiornamento dello struct {#creating-instances-with-struct-update-syntax}
 
 Spesso è utile creare una nuova istanza di uno struct che includa la maggior parte dei valori di un'altra istanza dello stesso tipo, ma ne modifichi alcuni. Puoi farlo usando la sintassi di aggiornamento dello struct.
 
@@ -140,7 +140,7 @@ Nota che la sintassi di aggiornamento dello struct usa `=` come un'assegnazione;
 
 <a id="using-tuple-structs-without-named-fields-to-create-different-types"></a>
 
-### Creare tipi diversi con gli struct tuple
+### Creare tipi diversi con gli struct tuple {#creating-different-types-with-tuple-structs}
 
 Rust supporta anche gli struct che sembrano simili alle tuple, chiamati _struct tuple_. Gli struct tuple hanno il significato aggiuntivo fornito dal nome dello struct ma non hanno nomi associati ai loro campi; piuttosto, hanno solo i tipi dei campi. Gli struct tuple sono utili quando si vuole dare un nome all'intera tupla e renderla un tipo diverso da altre tuple, e quando nominare ogni campo come in uno struct normale sarebbe prolisso o ridondante.
 
@@ -166,7 +166,7 @@ Nota che i valori `black` e `origin` sono di tipi diversi perché sono istanze d
 
 <a id="unit-like-structs-without-any-fields"></a>
 
-### Definire struct simili a unit
+### Definire struct simili a unit {#defining-unit-like-structs}
 
 Puoi anche definire struct che non hanno campi! Questi sono chiamati _struct simili a unit_ perché si comportano in modo simile a `()`, il tipo unit che abbiamo menzionato nella sezione ["Il tipo Tuple"][tuples]<!-- ignore -->. Gli struct simili a unit possono essere utili quando hai bisogno di implementare un trait su un certo tipo ma non hai dati che vuoi memorizzare nel tipo stesso. Discuteremo i trait nel Capitolo 10. Ecco un esempio di dichiarazione e istanziazione di uno struct unit chiamato `AlwaysEqual`:
 
@@ -180,7 +180,7 @@ fn main() {
 
 Per definire `AlwaysEqual`, usiamo la parola chiave `struct`, il nome che vogliamo, e poi un punto e virgola. Non servono parentesi graffe o tonde! Quindi, possiamo ottenere un'istanza di `AlwaysEqual` nella variabile `subject` in modo simile: usando il nome che abbiamo definito, senza parentesi graffe o tonde. Immagina che in seguito implementeremo un comportamento per questo tipo tale che ogni istanza di `AlwaysEqual` sia sempre uguale a ogni istanza di qualsiasi altro tipo, forse per avere un risultato noto per scopi di test. Non avremmo bisogno di alcun dato per implementare quel comportamento! Vedrai nel Capitolo 10 come definire i trait e implementarli su qualsiasi tipo, inclusi gli struct simili a unit.
 
-> ### Ownership dei dati dello struct
+> ### Ownership dei dati dello struct {#ownership-of-struct-data}
 >
 > Nella definizione dello struct `User` nella Lista 5-1, abbiamo usato il tipo `String` posseduto piuttosto che il tipo slice di stringa `&str`. Questa è una scelta deliberata perché vogliamo che ogni istanza di questo struct possieda tutti i suoi dati e che quei dati siano validi finché l'intero struct è valido.
 >
@@ -248,7 +248,7 @@ Per definire `AlwaysEqual`, usiamo la parola chiave `struct`, il nome che voglia
 >
 > Nel Capitolo 10, discuteremo come correggere questi errori in modo da poter memorizzare riferimenti negli struct, ma per ora correggeremo errori come questi usando tipi posseduti come `String` invece di riferimenti come `&str`.
 
-### Prendere in prestito i campi di uno struct
+### Prendere in prestito i campi di uno struct {#borrowing-fields-of-a-struct}
 
 Simile alla nostra discussione in ["Campi di tuple diversi"][differentfields], il borrow checker di Rust traccerà i permessi di ownership sia a livello di struct che a livello di campo. Ad esempio, se prendiamo in prestito un campo `x` di una struttura `Point`, allora sia `p` che `p.x` perdono temporaneamente i loro permessi (ma non `p.y`):
 

@@ -1,4 +1,4 @@
-## Usare `Box<T>` per puntare ai dati sull'heap
+## Usare `Box<T>` per puntare ai dati sull'heap {#using-boxt-to-point-to-data-on-the-heap}
 
 Il puntatore intelligente più semplice è la box, il cui tipo è scritto come
 `Box<T>`. Le _box_ ti permettono di memorizzare i dati sull'heap anziché sullo
@@ -31,7 +31,7 @@ argomento. Quindi, ciò che impari qui lo applicherai di nuovo in quella sezione
 
 <a id="using-boxt-to-store-data-on-the-heap"></a>
 
-### Memorizzare dati sull'heap
+### Memorizzare dati sull'heap {#storing-data-on-the-heap}
 
 Prima di discutere il caso d'uso dell'archiviazione sull'heap per `Box<T>`, tratteremo la
 sintassi e come interagire con i valori memorizzati all'interno di una `Box<T>`.
@@ -60,7 +60,7 @@ stack, dove sono memorizzati per impostazione predefinita, è più appropriato n
 situazioni. Diamo un'occhiata a un caso in cui le box ci permettono di definire tipi che
 non ci sarebbe permesso definire se non avessimo le box.
 
-### Abilitare tipi ricorsivi con le box
+### Abilitare tipi ricorsivi con le box {#enabling-recursive-types-with-boxes}
 
 Un valore di un _tipo ricorsivo_ può avere un altro valore dello stesso tipo come parte di
 sé stesso. I tipi ricorsivi pongono un problema perché Rust deve sapere in fase di compilazione
@@ -79,7 +79,7 @@ situazioni più complesse che coinvolgono tipi ricorsivi.
 
 <a id="more-information-about-the-cons-list"></a>
 
-#### Capire la cons list
+#### Capire la cons list {#understanding-the-cons-list}
 
 Una _cons list_ è una struttura dati che proviene dal linguaggio di programmazione Lisp
 e dai suoi dialetti, è composta da coppie annidate ed è la versione Lisp di una
@@ -158,7 +158,7 @@ direttamente. Di conseguenza, Rust non può capire quanto spazio gli serve per m
 valore `List`. Analizziamo perché otteniamo questo errore. Prima, guarderemo come
 Rust decide quanto spazio gli serve per memorizzare un valore di un tipo non ricorsivo.
 
-#### Calcolare la dimensione di un tipo non ricorsivo
+#### Calcolare la dimensione di un tipo non ricorsivo {#computing-the-size-of-a-non-recursive-type}
 
 Ricorda l'enum `Message` che abbiamo definito nella Listing 6-2 quando abbiamo discusso le definizioni di enum
 nel Capitolo 6:
@@ -191,7 +191,7 @@ varianti `Cons`</span>
 
 <a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a>
 
-#### Ottenere un tipo ricorsivo con una dimensione nota
+#### Ottenere un tipo ricorsivo con una dimensione nota {#getting-a-recursive-type-with-a-known-size}
 
 Poiché Rust non può capire quanto spazio allocare per tipi definiti ricorsivamente,
 il compilatore dà un errore con questo utile suggerimento:

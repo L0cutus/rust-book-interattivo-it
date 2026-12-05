@@ -1,4 +1,4 @@
-## Validare i riferimenti con i lifetime
+## Validare i riferimenti con i lifetime {#validating-references-with-lifetimes}
 
 I lifetime sono un altro tipo di generico che abbiamo già utilizzato. Invece di garantire che un tipo abbia il comportamento desiderato, i lifetime assicurano che i riferimenti siano validi per tutto il tempo in cui ne abbiamo bisogno.
 
@@ -10,7 +10,7 @@ Annotare i lifetime non è nemmeno un concetto che la maggior parte degli altri 
 
 <a id="preventing-dangling-references-with-lifetimes"></a>
 
-### Riferimenti pendenti (Dangling References)
+### Riferimenti pendenti (Dangling References) {#dangling-references}
 
 L'obiettivo principale dei lifetime è prevenire i riferimenti pendenti, che, se fossero permessi, causerebbero un programma che fa riferimento a dati diversi da quelli a cui dovrebbe riferirsi. Considera il programma nella Lista 10-16, che ha un ambito esterno e un ambito interno.
 
@@ -42,7 +42,7 @@ L'ambito esterno dichiara una variabile chiamata `r` senza valore iniziale, e l'
 
 Il messaggio di errore dice che la variabile `x` "non vive abbastanza a lungo". La ragione è che `x` sarà fuori dall'ambito quando l'ambito interno termina alla riga 7. Ma `r` è ancora valido per l'ambito esterno; poiché il suo ambito è più grande, diciamo che "vive più a lungo". Se Rust permettesse a questo codice di funzionare, `r` farebbe riferimento a memoria che è stata deallocata quando `x` è uscito dall'ambito, e qualsiasi cosa tentassimo di fare con `r` non funzionerebbe correttamente. Quindi, come determina Rust che questo codice è non valido? Usa il borrow checker.
 
-### Il Borrow Checker assicura che i dati sopravvivano ai loro riferimenti
+### Il Borrow Checker assicura che i dati sopravvivano ai loro riferimenti {#the-borrow-checker-ensures-data-outlives-its-references}
 
 Il compilatore Rust ha un _borrow checker_ che confronta gli ambiti per determinare se tutti i prestiti sono validi. La Lista 10-17 mostra lo stesso codice della Lista 10-16 ma con annotazioni che mostrano i lifetime delle variabili.
 
@@ -70,7 +70,7 @@ Qui, `x` ha il lifetime `'b`, che in questo caso è più grande di `'a`. Questo 
 
 Ora che sai dove sono i lifetime dei riferimenti e come Rust analizza i lifetime per garantire che i riferimenti saranno sempre validi, esploriamo i lifetime generici nei parametri e nei valori restituiti delle funzioni.
 
-### Lifetime generici nelle funzioni
+### Lifetime generici nelle funzioni {#generic-lifetimes-in-functions}
 
 Scriveremo una funzione che restituisce la più lunga di due slice di stringhe. Questa funzione prenderà due slice di stringhe e restituirà una singola slice di stringa. Dopo aver implementato la funzione `longest`, il codice nella Lista 10-19 dovrebbe stampare `The longest string is abcd`.
 
@@ -104,7 +104,7 @@ Il testo di aiuto rivela che il tipo restituito ha bisogno di un parametro di li
 
 Quando definiamo questa funzione, non conosciamo i valori concreti che verranno passati a questa funzione, quindi non sappiamo se il caso `if` o il caso `else` verrà eseguito. Non conosciamo nemmeno i lifetime concreti dei riferimenti che verranno passati, quindi non possiamo guardare gli ambiti come abbiamo fatto nelle Liste 10-17 e 10-18 per determinare se il riferimento che restituiamo sarà sempre valido. Il borrow checker non può determinarlo nemmeno lui, perché non sa come i lifetime di `x` e `y` si relazionano al lifetime del valore restituito. Per correggere questo errore, aggiungeremo parametri di lifetime generici che definiscono la relazione tra i riferimenti in modo che il borrow checker possa eseguire la sua analisi.
 
-### Sintassi di annotazione dei lifetime
+### Sintassi di annotazione dei lifetime {#lifetime-annotation-syntax}
 
 Le annotazioni dei lifetime non cambiano quanto a lungo vivono i riferimenti. Piuttosto, descrivono le relazioni dei lifetime di più riferimenti tra loro senza influenzare i lifetime. Proprio come le funzioni possono accettare qualsiasi tipo quando la firma specifica un parametro di tipo generico, le funzioni possono accettare riferimenti con qualsiasi lifetime specificando un parametro di lifetime generico.
 
@@ -124,7 +124,7 @@ Una singola annotazione di lifetime da sola non ha molto significato, perché le
 
 <a id="lifetime-annotations-in-function-signatures"></a>
 
-### Nelle firme delle funzioni
+### Nelle firme delle funzioni {#in-function-signatures}
 
 Per usare le annotazioni dei lifetime nelle firme delle funzioni, dobbiamo dichiarare i parametri di lifetime generici dentro le parentesi angolari tra il nome della funzione e la lista dei parametri, proprio come abbiamo fatto con i parametri di tipo generico.
 
@@ -188,7 +188,7 @@ Prova a progettare più esperimenti che variano i valori e i lifetime dei riferi
 
 <a id="thinking-in-terms-of-lifetimes"></a>
 
-### Relazioni
+### Relazioni {#relationships}
 
 Il modo in cui devi specificare i parametri di lifetime dipende da cosa fa la tua funzione. Per esempio, se cambiassimo l'implementazione della funzione `longest` per restituire sempre il primo parametro piuttosto che la slice di stringa più lunga, non avremmo bisogno di specificare un lifetime sul parametro `y`. Il seguente codice compila:
 
@@ -226,7 +226,7 @@ In definitiva, la sintassi dei lifetime riguarda il collegare i lifetime di vari
 
 <a id="lifetime-annotations-in-struct-definitions"></a>
 
-### Nelle definizioni di struct
+### Nelle definizioni di struct {#in-struct-definitions}
 
 Finora, le struct che abbiamo definito contenevano tutte tipi posseduti. Possiamo definire struct che contengono riferimenti, ma in quel caso, dovremmo aggiungere un'annotazione di lifetime su ogni riferimento nella definizione della struct. La Lista 10-24 ha una struct chiamata `ImportantExcerpt` che contiene una slice di stringa.
 
@@ -242,7 +242,7 @@ Questa struct ha il singolo campo `part` che contiene una slice di stringa, che 
 
 La funzione `main` qui crea un'istanza della struct `ImportantExcerpt` che contiene un riferimento alla prima frase della `String` posseduta dalla variabile `novel`. I dati in `novel` esistono prima che l'istanza di `ImportantExcerpt` venga creata. Inoltre, `novel` non esce dall'ambito fino a dopo che `ImportantExcerpt` esce dall'ambito, quindi il riferimento nell'istanza di `ImportantExcerpt` è valido.
 
-### Elisione dei lifetime
+### Elisione dei lifetime {#lifetime-elision}
 
 Hai imparato che ogni riferimento ha un lifetime e che devi specificare i parametri di lifetime per le funzioni o le struct che usano riferimenti. Tuttavia, avevamo una funzione nella Lista 4-9, mostrata di nuovo nella Lista 10-25, che compilava senza annotazioni di lifetime.
 
@@ -323,7 +323,7 @@ Poiché la terza regola si applica davvero solo nelle firme dei metodi, esaminer
 
 <a id="lifetime-annotations-in-method-definitions"></a>
 
-### Nelle definizioni di metodi
+### Nelle definizioni di metodi {#in-method-definitions}
 
 Quando implementiamo metodi su una struct con lifetime, usiamo la stessa sintassi di quella dei parametri di tipo generico, come mostrato nella Lista 10-11. Dove dichiariamo e usiamo i parametri di lifetime dipende da se sono correlati ai campi della struct o ai parametri e ai valori restituiti del metodo.
 
@@ -347,7 +347,7 @@ Ecco un esempio dove la terza regola di elisione dei lifetime si applica:
 
 Ci sono due lifetime di input, quindi Rust applica la prima regola di elisione dei lifetime e dà a entrambi `&self` e `announcement` i loro propri lifetime. Poi, poiché uno dei parametri è `&self`, il tipo restituito ottiene il lifetime di `&self`, e tutti i lifetime sono stati presi in considerazione.
 
-### Il lifetime statico
+### Il lifetime statico {#the-static-lifetime}
 
 Un lifetime speciale di cui dobbiamo discutere è `'static`, che indica che il riferimento interessato _può_ vivere per l'intera durata del programma. Tutti i letterali di stringa hanno il lifetime `'static`, che possiamo annotare come segue:
 
@@ -363,7 +363,7 @@ Potresti vedere suggerimenti nei messaggi di errore per usare il lifetime `'stat
 
 <a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a>
 
-## Parametri di tipo generico, vincoli di trait e lifetime
+## Parametri di tipo generico, vincoli di trait e lifetime {#generic-type-parameters-trait-bounds-and-lifetimes}
 
 Diamo un'occhiata brevemente alla sintassi per specificare parametri di tipo generico, vincoli di trait e lifetime tutti in una funzione!
 
@@ -375,7 +375,7 @@ Questa è la funzione `longest` dalla Lista 10-21 che restituisce la più lunga 
 
 {{#quiz ../quizzes/ch10-03-lifetimes-sec2.toml}}
 
-### Riepilogo
+### Riepilogo {#summary}
 
 Abbiamo coperto molto in questo capitolo! Ora che sai dei parametri di tipo generico, dei trait e dei vincoli di trait, e dei parametri di lifetime generici, sei pronto per scrivere codice senza ripetizione che funziona in molte situazioni diverse. I parametri di tipo generico ti permettono di applicare il codice a tipi diversi. I trait e i vincoli di trait assicurano che, anche se i tipi sono generici, avranno il comportamento di cui il codice ha bisogno. Hai imparato come usare le annotazioni dei lifetime per assicurarti che questo codice flessibile non abbia riferimenti pendenti. E tutta questa analisi avviene in fase di compilazione, il che non influisce sulle prestazioni a runtime!
 

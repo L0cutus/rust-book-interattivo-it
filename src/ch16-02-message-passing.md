@@ -2,7 +2,7 @@
 
 <a id="using-message-passing-to-transfer-data-between-threads"></a>
 
-## Trasferire dati tra thread con il passaggio di messaggi
+## Trasferire dati tra thread con il passaggio di messaggi {#transfer-data-between-threads-with-message-passing}
 
 Un approccio sempre più popolare per garantire una concorrenza sicura è il passaggio di messaggi, in cui i thread o gli attori comunicano inviandosi reciprocamente messaggi contenenti dati. Ecco l'idea riassunta in uno slogan dalla [documentazione del linguaggio Go](https://golang.org/doc/effective_go.html#concurrency): “Non comunicare condividendo la memoria; invece, condividi la memoria comunicando.”
 
@@ -74,7 +74,7 @@ Perfetto!
 
 <a id="channels-and-ownership-transference"></a>
 
-### Trasferire l'ownership attraverso i canali
+### Trasferire l'ownership attraverso i canali {#transferring-ownership-through-channels}
 
 Le regole di ownership svolgono un ruolo vitale nell'invio di messaggi perché ti aiutano a scrivere codice concorrente sicuro. Prevenire gli errori nella programmazione concorrente è il vantaggio di pensare all'ownership in tutti i tuoi programmi Rust. Facciamo un esperimento per mostrare come canali e ownership lavorano insieme per prevenire problemi: proveremo a usare un valore `val` nel thread generato _dopo_ averlo inviato attraverso il canale. Prova a compilare il codice nella Lista 16-9 per vedere perché questo codice non è permesso.
 
@@ -98,7 +98,7 @@ Il nostro errore di concorrenza ha causato un errore in fase di compilazione. La
 
 <a id="sending-multiple-values-and-seeing-the-receiver-waiting"></a>
 
-### Inviare più valori
+### Inviare più valori {#sending-multiple-values}
 
 Il codice nella Lista 16-8 è stato compilato ed eseguito, ma non ci ha mostrato chiaramente che due thread separati stavano parlando tra loro attraverso il canale.
 
@@ -135,7 +135,7 @@ Poiché non abbiamo alcun codice che fa pause o ritardi nel ciclo `for` nel thre
 
 <a id="creating-multiple-producers-by-cloning-the-transmitter"></a>
 
-### Creare più produttori
+### Creare più produttori {#creating-multiple-producers}
 
 Prima abbiamo menzionato che `mpsc` era un acronimo per _multiple producer, single consumer_. Mettiamo `mpsc` in uso ed espandiamo il codice nella Lista 16-10 per creare più thread che inviano tutti valori allo stesso ricevitore. Possiamo farlo clonando il trasmettitore, come mostrato nella Lista 16-11.
 

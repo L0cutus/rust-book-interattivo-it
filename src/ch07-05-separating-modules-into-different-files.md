@@ -1,4 +1,4 @@
-## Separare i moduli in file diversi
+## Separare i moduli in file diversi {#separating-modules-into-different-files}
 
 Finora, tutti gli esempi in questo capitolo hanno definito più moduli in un unico file.
 Quando i moduli diventano grandi, potresti voler spostare le loro definizioni in un file
@@ -78,7 +78,7 @@ crate e non dichiarato come figlio del modulo `front_of_house`. Le regole del co
 su quali file controllare per il codice di quali moduli significano che le directory e i
 file corrispondono più strettamente all'albero dei moduli.
 
-> ### Percorsi dei file alternativi
+> ### Percorsi dei file alternativi {#alternate-file-paths}
 >
 > Finora abbiamo trattato i percorsi dei file più idiomatici utilizzati dal compiler Rust,
 > ma Rust supporta anche uno stile più vecchio di percorso dei file. Per un modulo chiamato
@@ -114,7 +114,7 @@ stesso nome del modulo il codice che va in quel modulo.
 
 {{#quiz ../quizzes/ch07-05-files.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Rust ti permette di dividere un package in più crate e una crate in moduli in modo da
 poter fare riferimento agli elementi definiti in un modulo da un altro modulo. Puoi farlo

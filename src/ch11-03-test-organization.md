@@ -1,14 +1,14 @@
-## Organizzazione dei test
+## Organizzazione dei test {#test-organization}
 
 Come menzionato all'inizio del capitolo, il testing è una disciplina complessa e persone diverse utilizzano terminologia e organizzazione differenti. La community Rust pensa ai test in termini di due categorie principali: unit test e test di integrazione. Gli _unit test_ sono piccoli e più mirati, testano un modulo in isolamento alla volta e possono testare interfacce private. I _test di integrazione_ sono interamente esterni alla tua libreria e usano il tuo codice nello stesso modo in cui lo userebbe qualsiasi altro codice esterno, utilizzando solo l'interfaccia pubblica e potenzialmente esercitando più moduli per test.
 
 Scrivere entrambi i tipi di test è importante per garantire che le parti della tua libreria facciano ciò che ti aspetti, sia separatamente che insieme.
 
-### Unit Test
+### Unit Test {#unit-tests}
 
 Lo scopo degli unit test è testare ogni unità di codice in isolamento dal resto del codice per individuare rapidamente dove il codice funziona o non funziona come previsto. Metterai gli unit test nella directory _src_ in ogni file con il codice che stanno testando. La convenzione è creare un modulo chiamato `tests` in ogni file per contenere le funzioni di test e annotare il modulo con `cfg(test)`.
 
-#### Il modulo `tests` e `#[cfg(test)]`
+#### Il modulo `tests` e `#[cfg(test)]` {#the-tests-module-and-cfgtest}
 
 L'annotazione `#[cfg(test)]` sul modulo `tests` dice a Rust di compilare ed eseguire il codice di test solo quando esegui `cargo test`, non quando esegui `cargo build`. Questo fa risparmiare tempo di compilazione quando vuoi solo costruire la libreria e fa risparmiare spazio nell'artefatto compilato risultante perché i test non sono inclusi. Vedrai che poiché i test di integrazione vanno in una directory diversa, non hanno bisogno dell'annotazione `#[cfg(test)]`. Tuttavia, poiché gli unit test vanno negli stessi file del codice, userai `#[cfg(test)]` per specificare che non dovrebbero essere inclusi nel risultato compilato.
 
@@ -26,7 +26,7 @@ Sul modulo `tests` generato automaticamente, l'attributo `cfg` sta per _configur
 
 <a id="testing-private-functions"></a>
 
-#### Test di funzioni private
+#### Test di funzioni private {#private-function-tests}
 
 C'è un dibattito all'interno della community del testing sul fatto che le funzioni private debbano o meno essere testate direttamente, e altri linguaggi rendono difficile o impossibile testare le funzioni private. Indipendentemente dall'ideologia di testing a cui aderisci, le regole di privacy di Rust ti permettono di testare le funzioni private. Considera il codice nella Listing 11-12 con la funzione privata `internal_adder`.
 
@@ -40,11 +40,11 @@ C'è un dibattito all'interno della community del testing sul fatto che le funzi
 
 Nota che la funzione `internal_adder` non è marcata come `pub`. I test sono solo codice Rust, e il modulo `tests` è solo un altro modulo. Come abbiamo discusso in ["Percorsi per riferirsi a un elemento nell'albero dei moduli"][paths]<!-- ignore -->, gli elementi nei moduli figli possono usare gli elementi nei loro moduli antenati. In questo test, portiamo tutti gli elementi appartenenti al genitore del modulo `tests` nell'ambito (scope) con `use super::*`, e poi il test può chiamare `internal_adder`. Se non pensi che le funzioni private debbano essere testate, non c'è nulla in Rust che ti costringerà a farlo.
 
-### Test di integrazione
+### Test di integrazione {#integration-tests}
 
 In Rust, i test di integrazione sono interamente esterni alla tua libreria. Usano la tua libreria nello stesso modo in cui lo farebbe qualsiasi altro codice, il che significa che possono chiamare solo le funzioni che fanno parte dell'API pubblica della tua libreria. Il loro scopo è verificare che molte parti della tua libreria funzionino insieme correttamente. Unità di codice che funzionano correttamente da sole potrebbero avere problemi quando integrate, quindi la copertura dei test del codice integrato è importante anch'essa. Per creare test di integrazione, hai prima bisogno di una directory _tests_.
 
-#### La directory _tests_
+#### La directory _tests_ {#the-tests-directory}
 
 Creiamo una directory _tests_ al livello superiore della directory del nostro progetto, accanto a _src_. Cargo sa di cercare i file di test di integrazione in questa directory. Possiamo poi creare tutti i file di test che vogliamo, e Cargo compilerà ciascuno dei file come un crate individuale.
 
@@ -94,7 +94,7 @@ Possiamo comunque eseguire una particolare funzione di test di integrazione spec
 
 Questo comando esegue solo i test nel file _tests/integration_test.rs_.
 
-#### Sottomoduli nei test di integrazione
+#### Sottomoduli nei test di integrazione {#submodules-in-integration-tests}
 
 Man mano che aggiungi più test di integrazione, potresti voler creare più file nella directory _tests_ per organizzarli; ad esempio, puoi raggruppare le funzioni di test in base alla funzionalità che stanno testando. Come menzionato in precedenza, ogni file nella directory _tests_ è compilato come un proprio crate separato, il che è utile per creare ambiti (scope) separati per imitare più da vicino il modo in cui gli utenti finali useranno il tuo crate. Tuttavia, questo significa che i file nella directory _tests_ non condividono lo stesso comportamento dei file in _src_, come hai imparato nel Capitolo 7 riguardo a come separare il codice in moduli e file.
 
@@ -137,13 +137,13 @@ Dopo aver creato _tests/common/mod.rs_, possiamo usarlo da uno qualsiasi dei fil
 
 Nota che la dichiarazione `mod common;` è la stessa della dichiarazione del modulo che abbiamo dimostrato nella Listing 7-21. Poi, nella funzione di test, possiamo chiamare la funzione `common::setup()`.
 
-#### Test di integrazione per crate binari
+#### Test di integrazione per crate binari {#integration-tests-for-binary-crates}
 
 Se il nostro progetto è un crate binario che contiene solo un file _src/main.rs_ e non ha un file _src/lib.rs_, non possiamo creare test di integrazione nella directory _tests_ e portare le funzioni definite nel file _src/main.rs_ nell'ambito con un'istruzione `use`. Solo i crate libreria espongono funzioni che altri crate possono usare; i crate binari sono destinati a essere eseguiti da soli.
 
 Questo è uno dei motivi per cui i progetti Rust che forniscono un binario hanno un file _src/main.rs_ semplice che chiama la logica che vive nel file _src/lib.rs_. Utilizzando quella struttura, i test di integrazione _possono_ testare il crate libreria con `use` per rendere disponibile la funzionalità importante. Se la funzionalità importante funziona, la piccola quantità di codice nel file _src/main.rs_ funzionerà altrettanto bene, e quella piccola quantità di codice non ha bisogno di essere testata.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Le funzionalità di testing di Rust forniscono un modo per specificare come il codice dovrebbe funzionare per garantire che continui a funzionare come ti aspetti, anche mentre apporti modifiche. Gli unit test esercitano diverse parti di una libreria separatamente e possono testare dettagli di implementazione privati. I test di integrazione verificano che molte parti della libreria funzionino insieme correttamente, e usano l'API pubblica della libreria per testare il codice nello stesso modo in cui lo userebbe il codice esterno. Anche se il sistema di tipi di Rust e le regole di ownership aiutano a prevenire alcuni tipi di bug, i test sono ancora importanti per ridurre i bug logici relativi a come ci si aspetta che il tuo codice si comporti.
 

@@ -1,4 +1,4 @@
-## Futures e la sintassi Async
+## Futures e la sintassi Async {#futures-and-the-async-syntax}
 
 Gli elementi chiave della programmazione asincrona in Rust sono i _futures_ e le parole chiave `async` e `await` di Rust.
 
@@ -12,7 +12,7 @@ Quando scriviamo Rust asincrono, usiamo le parole chiave `async` e `await` la ma
 
 Tutto ciò potrebbe sembrare un po' astratto, quindi scriviamo il nostro primo programma asincrono: un piccolo web scraper. Passeremo due URL dalla riga di comando, li recupereremo contemporaneamente e restituirò il risultato di quello che finisce per primo. Questo esempio avrà una buona quantità di nuova sintassi, ma non preoccuparti: spiegheremo tutto ciò che devi sapere man mano che procediamo.
 
-## Il nostro primo programma asincrono
+## Il nostro primo programma asincrono {#our-first-async-program}
 
 Per mantenere il focus di questo capitolo sull'apprendimento dell'asincrono piuttosto che sul destreggiarsi tra parti dell'ecosistema, abbiamo creato la crate `trpl` (`trpl` sta per "The Rust Programming Language"). Ri-esporta tutti i tipi, i trait e le funzioni di cui avrai bisogno, principalmente dalle crate [`futures`][futures-crate]<!-- ignore --> e [`tokio`][tokio]<!-- ignore -->. La crate `futures` è una sede ufficiale per la sperimentazione di Rust per il codice asincrono, ed è effettivamente dove il trait `Future` è stato originariamente progettato. Tokio è il runtime asincrono più utilizzato in Rust oggi, specialmente per le applicazioni web. Ci sono altri ottimi runtime là fuori, e potrebbero essere più adatti ai tuoi scopi. Usiamo la crate `tokio` sotto il cofano per `trpl` perché è ben testata e ampiamente utilizzata.
 
@@ -28,7 +28,7 @@ $ cargo add trpl
 
 Ora possiamo usare i vari pezzi forniti da `trpl` per scrivere il nostro primo programma asincrono. Costruiremo un piccolo strumento da riga di comando che recupera due pagine web, estrae l'elemento `<title>` da ciascuna e stampa il titolo della pagina che completa l'intero processo per prima.
 
-### Definire la funzione page_title
+### Definire la funzione page_title {#defining-the-page_title-function}
 
 Iniziamo scrivendo una funzione che prende un URL di pagina come parametro, fa una richiesta ad esso e restituisce il testo dell'elemento `<title>` (vedi Listing 17-1).
 
@@ -93,7 +93,7 @@ Ora possiamo chiamare `page_title` in `main`.
 
 <a id ="determining-a-single-pages-title"></a>
 
-### Eseguire una funzione asincrona con un runtime
+### Eseguire una funzione asincrona con un runtime {#executing-an-async-function-with-a-runtime}
 
 Per iniziare, otterremo il titolo per una singola pagina, mostrato nel Listing 17-3. Sfortunatamente, questo codice non compila ancora.
 
@@ -180,7 +180,7 @@ Ora mettiamo insieme questi pezzi e vediamo come possiamo scrivere codice concor
 
 <a id="racing-our-two-urls-against-each-other"></a>
 
-### Far competere due URL l'uno contro l'altro contemporaneamente
+### Far competere due URL l'uno contro l'altro contemporaneamente {#racing-two-urls-against-each-other-concurrently}
 
 Nel Listing 17-5, chiamiamo `page_title` con due diversi URL passati dalla riga di comando e li facciamo competere selezionando whichever future finisce per primo.
 

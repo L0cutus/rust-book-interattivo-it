@@ -1,4 +1,4 @@
-## Come scrivere test
+## Come scrivere test {#how-to-write-tests}
 
 I _test_ sono funzioni Rust che verificano che il codice non di test funzioni nel modo previsto. I corpi delle funzioni di test in genere eseguono queste tre azioni:
 
@@ -12,7 +12,7 @@ Diamo un’occhiata alle funzionalità che Rust fornisce specificamente per scri
 
 <a id="the-anatomy-of-a-test-function"></a>
 
-### Struttura delle funzioni di test
+### Struttura delle funzioni di test {#structuring-test-functions}
 
 Nella sua forma più semplice, un test in Rust è una funzione annotata con l’attributo `test`. Gli attributi sono metadati su parti di codice Rust; un esempio è l’attributo `derive` che abbiamo usato con gli struct nel Capitolo 5. Per trasformare una funzione in una funzione di test, aggiungi `#[test]` sulla riga prima di `fn`. Quando esegui i tuoi test con il comando `cargo test`, Rust compila un binario di esecuzione dei test che esegue le funzioni annotate e riporta se ogni funzione di test passa o fallisce.
 
@@ -122,7 +122,7 @@ Ora che hai visto come appaiono i risultati dei test in diversi scenari, diamo u
 
 <a id="checking-results-with-the-assert-macro"></a>
 
-### Verificare i risultati con `assert!`
+### Verificare i risultati con `assert!` {#checking-results-with-assert}
 
 La macro `assert!`, fornita dalla libreria standard, è utile quando vuoi assicurarti che una certa condizione in un test valuti a `true`. Passiamo alla macro `assert!` un argomento che valuta a un Booleano. Se il valore è `true`, non succede nulla e il test passa. Se il valore è `false`, la macro `assert!` chiama `panic!` per causare il fallimento del test. Usare la macro `assert!` ci aiuta a verificare che il nostro codice funzioni nel modo in cui intendiamo.
 
@@ -186,7 +186,7 @@ I nostri test hanno individuato il bug! Poiché `larger.width` è `8` e `smaller
 
 <a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a>
 
-### Testare l’uguaglianza con `assert_eq!` e `assert_ne!`
+### Testare l’uguaglianza con `assert_eq!` e `assert_ne!` {#testing-equality-with-assert_eq-and-assert_ne}
 
 Un modo comune per verificare la funzionalità è testare l’uguaglianza tra il risultato del codice sotto test e il valore che ti aspetti che il codice restituisca. Potresti farlo usando la macro `assert!` e passandole un’espressione che usa l’operatore `==`. Tuttavia, questo è un test così comune che la libreria standard fornisce una coppia di macro—`assert_eq!` e `assert_ne!`—per eseguire questo test in modo più conveniente. Queste macro confrontano due argomenti per uguaglianza o disuguaglianza, rispettivamente. Stamperanno anche i due valori se l’affermazione fallisce, il che rende più facile vedere _perché_ il test è fallito; al contrario, la macro `assert!` indica solo che ha ottenuto un valore `false` per l’espressione `==`, senza stampare i valori che hanno portato al valore `false`.
 
@@ -228,7 +228,7 @@ La macro `assert_ne!` passerà se i due valori che le diamo non sono uguali e fa
 
 Sotto la superficie, le macro `assert_eq!` e `assert_ne!` usano gli operatori `==` e `!=`, rispettivamente. Quando le affermazioni falliscono, queste macro stampano i loro argomenti usando la formattazione debug, il che significa che i valori confrontati devono implementare i trait `PartialEq` e `Debug`. Tutti i tipi primitivi e la maggior parte dei tipi della libreria standard implementano questi trait. Per gli struct e gli enum che definisci tu stesso, dovrai implementare `PartialEq` per affermare l’uguaglianza di quei tipi. Dovrai anche implementare `Debug` per stampare i valori quando l’affermazione fallisce. Poiché entrambi i trait sono derivabili, come menzionato nella Lista 5-12 nel Capitolo 5, questo è di solito semplice come aggiungere l’annotazione `#[derive(PartialEq, Debug)]` alla definizione del tuo struct o enum. Vedi l’Appendice C, [“Trait derivabili”][derivable-traits]<!-- ignore --> per maggiori dettagli su questi e altri trait derivabili.
 
-### Aggiungere messaggi di fallimento personalizzati
+### Aggiungere messaggi di fallimento personalizzati {#adding-custom-failure-messages}
 
 Puoi anche aggiungere un messaggio personalizzato da stampare con il messaggio di fallimento come argomenti opzionali alle macro `assert!`, `assert_eq!` e `assert_ne!`. Qualsiasi argomento specificato dopo gli argomenti obbligatori viene passato alla macro `format!` (discusso in [“Concatenare con `+` o `format!`”][concatenating]<!-- ignore --> nel Capitolo 8), quindi puoi passare una stringa di formato che contiene segnaposto `{}` e valori da inserire in quei segnaposto. I messaggi personalizzati sono utili per documentare cosa significa un’affermazione; quando un test fallisce, avrai un’idea migliore di quale sia il problema con il codice.
 
@@ -267,7 +267,7 @@ Ora quando eseguiamo il test, otterremo un messaggio di errore più informativo:
 
 Possiamo vedere il valore che abbiamo effettivamente ottenuto nell’output del test, il che ci aiuterebbe a debuggare cosa è successo invece di cosa ci aspettavamo che succedesse.
 
-### Verificare i panic con `should_panic`
+### Verificare i panic con `should_panic` {#checking-for-panics-with-should_panic}
 
 Oltre a verificare i valori restituiti, è importante verificare che il nostro codice gestisca le condizioni di errore come ci aspettiamo. Ad esempio, considera il tipo `Guess` che abbiamo creato nel Capitolo 9, Lista 9-13. Altro codice che usa `Guess` dipende dalla garanzia che le istanze di `Guess` conterranno solo valori tra 1 e 100. Possiamo scrivere un test che assicuri che tentare di creare un’istanza di `Guess` con un valore fuori da quell’intervallo vada in panic.
 
@@ -329,7 +329,7 @@ Questa volta quando eseguiamo il test `should_panic`, fallirà:
 
 Il messaggio di fallimento indica che questo test ha effettivamente fatto panic come ci aspettavamo, ma il messaggio di panic non includeva la stringa attesa `less than or equal to 100`. Il messaggio di panic che abbiamo ottenuto in questo caso era `Guess value must be greater than or equal to 1, got 200`. Ora possiamo iniziare a capire dove è il nostro bug!
 
-### Usare `Result<T, E>` nei test
+### Usare `Result<T, E>` nei test {#using-resultt-e-in-tests}
 
 Tutti i nostri test finora vanno in panic quando falliscono. Possiamo anche scrivere test che usano `Result<T, E>`! Ecco il test dalla Lista 11-1, riscritto per usare `Result<T,
 E>` e restituire un `Err` invece di andare in panic:

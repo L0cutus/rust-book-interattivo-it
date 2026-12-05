@@ -1,4 +1,4 @@
-# Un progetto I/O: creare un programma da riga di comando
+# Un progetto I/O: creare un programma da riga di comando {#an-io-project-building-a-command-line-program}
 
 Questo capitolo è un riepilogo delle molte competenze acquisite finora e un'esplorazione di alcune altre funzionalità della libreria standard. Costruiremo uno strumento da riga di comando che interagisce con l'input/output dei file e della riga di comando per mettere in pratica alcuni dei concetti di Rust che ormai padroneggi.
 

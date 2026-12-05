@@ -1,4 +1,4 @@
-## Appendice C: Trait derivabili
+## Appendice C: Trait derivabili {#appendix-c-derivable-traits}
 
 In vari punti del libro, abbiamo discusso dell'attributo `derive`, che puoi applicare alla definizione di una struct o di un enum. L'attributo `derive` genera codice che implementa un trait con la sua implementazione predefinita sul tipo che hai annotato con la sintassi `derive`.
 
@@ -18,7 +18,7 @@ Un esempio di un trait che non può essere derivato è `Display`, che gestisce l
 
 L'elenco dei trait derivabili fornito in questo appendice non è esaustivo: le librerie possono implementare `derive` per i propri trait, rendendo l'elenco dei trait con cui puoi usare `derive` davvero aperto. L'implementazione di `derive` comporta l'uso di una macro procedurale, che è trattata nella sezione ["Macro `derive` personalizzate"][custom-derive-macros]<!-- ignore --> nel Capitolo 20.
 
-### `Debug` per l'output del programmatore
+### `Debug` per l'output del programmatore {#debug-for-programmer-output}
 
 Il trait `Debug` abilita la formattazione di debug nelle stringhe di formattazione, che indichi aggiungendo `:?` all'interno dei segnaposto `{}`.
 
@@ -26,7 +26,7 @@ Il trait `Debug` ti consente di stampare istanze di un tipo a scopo di debug, co
 
 Il trait `Debug` è richiesto, ad esempio, nell'uso della macro `assert_eq!`. Questa macro stampa i valori delle istanze fornite come argomenti se l'asserzione di uguaglianza fallisce, in modo che i programmatori possano vedere perché le due istanze non erano uguali.
 
-### `PartialEq` ed `Eq` per i confronti di uguaglianza
+### `PartialEq` ed `Eq` per i confronti di uguaglianza {#partialeq-and-eq-for-equality-comparisons}
 
 Il trait `PartialEq` ti consente di confrontare istanze di un tipo per verificare l'uguaglianza e abilita l'uso degli operatori `==` e `!=`.
 
@@ -38,7 +38,7 @@ Il trait `Eq` non ha metodi. Il suo scopo è segnalare che per ogni valore del t
 
 Un esempio di quando `Eq` è richiesto è per le chiavi in una `HashMap<K, V>`, affinché la `HashMap<K, V>` possa determinare se due chiavi sono le stesse.
 
-### `PartialOrd` e `Ord` per i confronti di ordinamento
+### `PartialOrd` e `Ord` per i confronti di ordinamento {#partialord-and-ord-for-ordering-comparisons}
 
 Il trait `PartialOrd` ti consente di confrontare istanze di un tipo a scopo di ordinamento. Un tipo che implementa `PartialOrd` può essere utilizzato con gli operatori `<`, `>`, `<=` e `>=`. Puoi applicare il trait `PartialOrd` solo ai tipi che implementano anche `PartialEq`.
 
@@ -52,7 +52,7 @@ Il trait `Ord` ti consente di sapere che per qualsiasi due valori del tipo annot
 
 Un esempio di quando `Ord` è richiesto è quando si memorizzano valori in un `BTreeSet<T>`, una struttura dati che memorizza i dati in base all'ordine di ordinamento dei valori.
 
-### `Clone` e `Copy` per duplicare i valori
+### `Clone` e `Copy` per duplicare i valori {#clone-and-copy-for-duplicating-values}
 
 Il trait `Clone` ti consente di creare esplicitamente una copia profonda di un valore, e il processo di duplicazione potrebbe coinvolgere l'esecuzione di codice arbitrario e la copia di dati sull'heap.
 
@@ -70,13 +70,13 @@ Il trait `Copy` è raramente richiesto; i tipi che implementano `Copy` hanno ott
 
 Tutto ciò che è possibile con `Copy` puoi anche realizzarlo con `Clone`, ma il codice potrebbe essere più lento o dover usare `clone` in alcuni punti.
 
-### `Hash` per mappare un valore a un valore di dimensione fissa
+### `Hash` per mappare un valore a un valore di dimensione fissa {#hash-for-mapping-a-value-to-a-value-of-fixed-size}
 
 Il trait `Hash` ti consente di prendere un'istanza di un tipo di dimensione arbitraria e mappare quell'istanza a un valore di dimensione fissa usando una funzione hash. Derivare `Hash` implementa il metodo `hash`. L'implementazione derivata del metodo `hash` combina il risultato della chiamata a `hash` su ciascuna delle parti del tipo, il che significa che tutti i campi o i valori devono anche implementare `Hash` per derivare `Hash`.
 
 Un esempio di quando `Hash` è richiesto è nella memorizzazione delle chiavi in una `HashMap<K, V>` per memorizzare i dati in modo efficiente.
 
-### `Default` per i valori predefiniti
+### `Default` per i valori predefiniti {#default-for-default-values}
 
 Il trait `Default` ti consente di creare un valore predefinito per un tipo. Derivare `Default` implementa la funzione `default`. L'implementazione derivata della funzione `default` chiama la funzione `default` su ogni parte del tipo, il che significa che tutti i campi o i valori nel tipo devono anche implementare `Default` per derivare `Default`.
 

@@ -1,10 +1,10 @@
-## `panic!` o no `panic!`
+## `panic!` o no `panic!` {#to-panic-or-not-to-panic}
 
 Quindi, come si decide quando chiamare `panic!` e quando restituire un `Result`? Quando il codice va in panic, non c'è modo di recuperare. Potresti chiamare `panic!` per qualsiasi situazione di errore, che ci sia o meno un modo possibile per recuperare, ma in tal caso stai prendendo tu la decisione che una situazione è irrecuperabile per conto del codice chiamante. Quando scegli di restituire un valore `Result`, offri al codice chiamante delle opzioni. Il codice chiamante potrebbe scegliere di tentare un recupero in un modo appropriato per la sua situazione, oppure potrebbe decidere che un valore `Err` in questo caso è irrecuperabile, quindi può chiamare `panic!` e trasformare il tuo errore recuperabile in uno irrecuperabile. Pertanto, restituire `Result` è una buona scelta predefinita quando stai definendo una funzione che potrebbe fallire.
 
 In situazioni come esempi, codice prototipale e test, è più appropriato scrivere codice che va in panic invece di restituire un `Result`. Esploriamo perché, poi discuteremo le situazioni in cui il compilatore non può stabilire che il fallimento è impossibile, ma tu come essere umano puoi. Il capitolo si concluderà con alcune linee guida generali su come decidere se andare in panic nel codice di una libreria.
 
-### Esempi, Codice Prototipale e Test
+### Esempi, Codice Prototipale e Test {#examples-prototype-code-and-tests}
 
 Quando stai scrivendo un esempio per illustrare un concetto, includere anche codice robusto per la gestione degli errori può rendere l'esempio meno chiaro. Negli esempi, si intende che una chiamata a un metodo come `unwrap` che potrebbe andare in panic è un segnaposto per il modo in cui vorresti che la tua applicazione gestisse gli errori, il che può variare in base a ciò che il resto del tuo codice sta facendo.
 
@@ -16,7 +16,7 @@ Se una chiamata a un metodo fallisce in un test, vorresti che l'intero test fall
 
 <a id="cases-in-which-you-have-more-information-than-the-compiler"></a>
 
-### Quando Hai Più Informazioni del Compilatore
+### Quando Hai Più Informazioni del Compilatore {#when-you-have-more-information-than-the-compiler}
 
 Sarebbe anche appropriato chiamare `expect` quando hai qualche altra logica che garantisce che il `Result` avrà un valore `Ok`, ma la logica non è qualcosa che il compilatore comprende. Avrai comunque un valore `Result` che devi gestire: qualunque operazione tu stia chiamando ha ancora la possibilità di fallire in generale, anche se è logicamente impossibile nella tua situazione particolare. Se puoi garantire ispezionando manualmente il codice che non avrai mai una variante `Err`, è perfettamente accettabile chiamare `expect` e documentare il motivo per cui pensi che non avrai mai una variante `Err` nel testo dell'argomento. Ecco un esempio:
 
@@ -26,7 +26,7 @@ Sarebbe anche appropriato chiamare `expect` quando hai qualche altra logica che 
 
 Stiamo creando un'istanza `IpAddr` analizzando una stringa hardcoded. Possiamo vedere che `127.0.0.1` è un indirizzo IP valido, quindi è accettabile usare `expect` qui. Tuttavia, avere una stringa hardcoded valida non cambia il tipo di ritorno del metodo `parse`: otteniamo ancora un valore `Result`, e il compilatore ci farà comunque gestire il `Result` come se la variante `Err` fosse una possibilità perché il compilatore non è abbastanza intelligente da vedere che questa stringa è sempre un indirizzo IP valido. Se la stringa dell'indirizzo IP provenisse da un utente invece di essere hardcoded nel programma e quindi _avesse_ una possibilità di fallimento, vorremmo definitely gestire il `Result` in un modo più robusto. Menzionare l'assunzione che questo indirizzo IP è hardcoded ci spingerà a cambiare `expect` con codice di gestione degli errori migliore se, in futuro, dovremo ottenere l'indirizzo IP da un'altra fonte.
 
-### Linee Guida per la Gestione degli Errori
+### Linee Guida per la Gestione degli Errori {#guidelines-for-error-handling}
 
 È consigliabile far andare in panic il tuo codice quando è possibile che il tuo codice finisca in uno stato errato. In questo contesto, uno _stato errato_ è quando qualche assunzione, garanzia, contratto o invariante è stato violato, come quando valori non validi, valori contraddittori o valori mancanti vengono passati al tuo codice, più una o più delle seguenti condizioni:
 
@@ -46,9 +46,9 @@ Tuttavia, avere molti controlli di errore in tutte le tue funzioni sarebbe verbo
 
 <a id="creating-custom-types-for-validation"></a>
 
-### Tipi Personalizzati per la Validazione
+### Tipi Personalizzati per la Validazione {#custom-types-for-validation}
 
-Portiamo l'idea di usare il sistema di tipi di Rust per garantire di avere un valore valido un passo oltre e guardiamo alla creazione di un tipo personalizzato per la validazione. Ricorda il gioco di indovinare il numero nel Capitolo 2 in cui il nostro codice chiedeva all'utente di indovinare un numero tra 1 e 100. Non abbiamo mai validato che il tentativo dell'utente fosse tra quei numeri prima di controllarlo contro il nostro numero segreto; abbiamo solo validato che il tentativo fosse positivo. In questo caso, le conseguenze non erano molto gravi: la nostra uscita "Troppo alto" o "Troppo basso" sarebbe comunque stata corretta. Ma sarebbe stato un miglioramento utile guidare l'utente verso tentativi validi e avere un comportamento diverso quando l'utente indovina un numero fuori gamma rispetto a quando l'utente digita, per esempio, lettere invece.
+Portiamo l'idea di usare il sistema di tipi di Rust per garantire di avere un valore valido un passo oltre e guardiamo alla creazione di un tipo personalizzato per la validazione. Ricorda il gioco per indovinare il numero nel Capitolo 2 in cui il nostro codice chiedeva all'utente di indovinare un numero tra 1 e 100. Non abbiamo mai validato che il tentativo dell'utente fosse tra quei numeri prima di controllarlo contro il nostro numero segreto; abbiamo solo validato che il tentativo fosse positivo. In questo caso, le conseguenze non erano molto gravi: la nostra uscita "Troppo alto" o "Troppo basso" sarebbe comunque stata corretta. Ma sarebbe stato un miglioramento utile guidare l'utente verso tentativi validi e avere un comportamento diverso quando l'utente indovina un numero fuori gamma rispetto a quando l'utente digita, per esempio, lettere invece.
 
 Un modo per farlo sarebbe analizzare il tentativo come un `i32` invece che solo un `u32` per permettere numeri potenzialmente negativi, e poi aggiungere un controllo che il numero sia nella gamma, così:
 
@@ -84,7 +84,7 @@ Una funzione che ha un parametro o restituisce solo numeri tra 1 e 100 potrebbe 
 
 {{#quiz ../quizzes/ch09-03-panic-or-not.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Le funzionalità di gestione degli errori di Rust sono progettate per aiutarti a scrivere codice più robusto. La macro `panic!` segnala che il tuo programma è in uno stato che non può gestire e ti permette di dire al processo di fermarsi invece di provare a procedere con valori non validi o errati. L'enum `Result` usa il sistema di tipi di Rust per indicare che le operazioni potrebbero fallire in un modo da cui il tuo codice potrebbe recuperare. Puoi usare `Result` per dire al codice che chiama il tuo codice che deve gestire il potenziale successo o fallimento. Usare `panic!` e `Result` nelle situazioni appropriate renderà il tuo codice più affidabile di fronte a problemi inevitabili.
 

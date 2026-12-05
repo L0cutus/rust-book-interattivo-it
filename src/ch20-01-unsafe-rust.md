@@ -1,4 +1,4 @@
-## Unsafe Rust
+## Unsafe Rust {#unsafe-rust}
 
 Tutto il codice che abbiamo discusso finora ha fatto rispettare le garanzie di sicurezza della memoria di Rust in fase di compilazione. Tuttavia, Rust contiene un secondo linguaggio nascosto al suo interno che non impone queste garanzie di sicurezza della memoria: si chiama _unsafe Rust_ e funziona proprio come il Rust regolare, ma ci conferisce superpoteri aggiuntivi.
 
@@ -10,7 +10,7 @@ Un altro motivo per cui Rust ha un alter ego unsafe è che l'hardware informatic
 
 <a id="unsafe-superpowers"></a>
 
-### Esercitare i Superpoteri Unsafe
+### Esercitare i Superpoteri Unsafe {#performing-unsafe-superpowers}
 
 Per passare all'unsafe Rust, usa la parola chiave `unsafe` e poi inizia un nuovo blocco che contiene il codice unsafe. Puoi compiere cinque azioni nell'unsafe Rust che non puoi fare nel Rust sicuro, che chiamiamo _superpoteri unsafe_. Questi superpoteri includono la capacità di:
 
@@ -30,7 +30,7 @@ Per isolare il codice unsafe il più possibile, è meglio racchiudere tale codic
 
 Diamo un'occhiata a ciascuno dei cinque superpoteri unsafe uno per uno. Esamineremo anche alcune astrazioni che forniscono un'interfaccia sicura al codice unsafe.
 
-### Dereferenziare un Puntatore Raw
+### Dereferenziare un Puntatore Raw {#dereferencing-a-raw-pointer}
 
 In ["Il Borrow Checker Trova Violazioni di Permesso"][permission-violations]<!-- ignore --> nel Capitolo 4, abbiamo descritto come il compilatore assicura che i riferimenti siano sempre validi. L'unsafe Rust ha due nuovi tipi chiamati _puntatori raw_ che sono simili ai riferimenti. Come per i riferimenti, i puntatori raw possono essere immutabili o mutabili e sono scritti rispettivamente come `*const T` e `*mut T`. L'asterisco non è l'operatore di dereferenziazione; è parte del nome del tipo. Nel contesto dei puntatori raw, _immutabile_ significa che il puntatore non può essere assegnato direttamente dopo essere stato dereferenziato.
 
@@ -83,7 +83,7 @@ Nota anche che nelle Liste 20-1 e 20-3, abbiamo creato puntatori raw `*const i32
 
 Con tutti questi pericoli, perché dovresti mai usare i puntatori raw? Un caso d'uso principale è quando ti interfacci con codice C, come vedrai nella prossima sezione. Un altro caso è quando costruisci astrazioni sicure che il borrow checker non comprende. Introdurremo le funzioni unsafe e poi guarderemo un esempio di un'astrazione sicura che usa codice unsafe.
 
-### Chiamare una Funzione o un Metodo Unsafe
+### Chiamare una Funzione o un Metodo Unsafe {#calling-an-unsafe-function-or-method}
 
 Il secondo tipo di operazione che puoi eseguire in un blocco unsafe è chiamare funzioni unsafe. Le funzioni e i metodi unsafe sembrano esattamente come le funzioni e i metodi regolari, ma hanno una `unsafe` extra prima del resto della definizione. La parola chiave `unsafe` in questo contesto indica che la funzione ha requisiti che dobbiamo rispettare quando chiamiamo questa funzione, perché Rust non può garantire che abbiamo soddisfatto questi requisiti. Chiamando una funzione unsafe all'interno di un blocco `unsafe`, stiamo dicendo che abbiamo letto la documentazione di questa funzione e ci assumiamo la responsabilità di rispettare i contratti della funzione.
 
@@ -103,7 +103,7 @@ Con il blocco `unsafe`, stiamo affermando a Rust che abbiamo letto la documentaz
 
 Per eseguire operazioni unsafe nel corpo di una funzione `unsafe`, devi comunque usare un blocco `unsafe`, proprio come all'interno di una funzione regolare, e il compilatore ti avviserà se te ne dimentichi. Questo ci aiuta a mantenere i blocchi `unsafe` il più piccoli possibile, poiché le operazioni unsafe potrebbero non essere necessarie in tutto il corpo della funzione.
 
-#### Creare un'Astrazione Sicura sopra Codice Unsafe
+#### Creare un'Astrazione Sicura sopra Codice Unsafe {#creating-a-safe-abstraction-over-unsafe-code}
 
 Il fatto che una funzione contenga codice unsafe non significa che dobbiamo marcare l'intera funzione come unsafe. In effetti, avvolgere il codice unsafe in una funzione sicura è un'astrazione comune. Come esempio, studiamo la funzione `split_at_mut` della libreria standard, che richiede un po' di codice unsafe. Esploreremo come potremmo implementarla. Questo metodo sicuro è definito su slice mutabili: prende una slice e la trasforma in due dividendo la slice all'indice dato come argomento. La Lista 20-4 mostra come usare `split_at_mut`.
 
@@ -167,7 +167,7 @@ Al contrario, l'uso di `slice::from_raw_parts_mut` nella Lista 20-7 probabilment
 
 Non possediamo la memoria a questa posizione arbitraria, e non c'è garanzia che la slice creata da questo codice contenga valori `i32` validi. Tentare di usare `values` come se fosse una slice valida risulta in un comportamento indefinito.
 
-#### Usare Funzioni `extern` per Chiamare Codice Esterno
+#### Usare Funzioni `extern` per Chiamare Codice Esterno {#using-extern-functions-to-call-external-code}
 
 A volte il tuo codice Rust potrebbe dover interagire con codice scritto in un altro linguaggio. Per questo, Rust ha la parola chiave `extern` che facilita la creazione e l'uso di una _Foreign Function Interface (FFI)_, che è un modo per un linguaggio di programmazione di definire funzioni e permettere a un diverso linguaggio di programmazione (straniero) di chiamare quelle funzioni.
 
@@ -195,7 +195,7 @@ Ogni elemento dichiarato all'interno di un blocco `unsafe extern` è implicitame
 
 Marcare una funzione come `safe` non la rende intrinsecamente sicura! Invece, è come una promessa che stai facendo a Rust che è sicura. È ancora tua responsabilità assicurarti che quella promessa venga mantenuta!
 
-#### Chiamare Funzioni Rust da Altri Linguaggi
+#### Chiamare Funzioni Rust da Altri Linguaggi {#calling-rust-functions-from-other-languages}
 
 Possiamo anche usare `extern` per creare un'interfaccia che permetta ad altri linguaggi di chiamare funzioni Rust. Invece di creare un intero blocco `extern`, aggiungiamo la parola chiave `extern` e specifichiamo l'ABI da usare appena prima della parola chiave `fn` per la funzione rilevante. Dobbiamo anche aggiungere un'annotazione `#[unsafe(no_mangle)]` per dire al compilatore Rust di non mangle il nome di questa funzione. Il _mangling_ è quando un compilatore cambia il nome che abbiamo dato a una funzione in un nome diverso che contiene più informazioni per altre parti del processo di compilazione da consumare, ma è meno leggibile per gli umani. Ogni compilatore di linguaggio di programmazione mangle i nomi leggermente diversamente, quindi affinché una funzione Rust sia nominabile da altri linguaggi, dobbiamo disabilitare il name mangling del compilatore Rust. Questo è unsafe perché potrebbero esserci collisioni di nomi tra librerie senza il mangling integrato, quindi è nostra responsabilità assicurarci che il nome che scegliamo sia sicuro da esportare senza mangling.
 
@@ -210,7 +210,7 @@ pub extern "C" fn call_from_c() {
 
 Questo uso di `extern` richiede `unsafe` solo nell'attributo, non sul blocco `extern`.
 
-### Accedere o Modificare una Variabile Statica Mutabile
+### Accedere o Modificare una Variabile Statica Mutabile {#accessing-or-modifying-a-mutable-static-variable}
 
 In questo libro, non abbiamo ancora parlato delle variabili globali, che Rust supporta ma che possono essere problematiche con le regole di ownership di Rust. Se due thread accedono alla stessa variabile globale mutabile, può causare una race condition sui dati.
 
@@ -244,7 +244,7 @@ Inoltre, il compilatore negherà per default qualsiasi tentativo di creare rifer
 
 Con dati mutabili accessibili globalmente, è difficile assicurarsi che non ci siano race conditions sui dati, ed è per questo che Rust considera le variabili statiche mutabili come unsafe. Dove possibile, è preferibile usare le tecniche di concorrenza e i puntatori smart thread-safe di cui abbiamo parlato nel Capitolo 16 così che il compilatore controlli che l'accesso ai dati da thread diversi sia fatto in modo sicuro.
 
-### Implementare un Trait Unsafe
+### Implementare un Trait Unsafe {#implementing-an-unsafe-trait}
 
 Possiamo usare `unsafe` per implementare un trait unsafe. Un trait è unsafe quando almeno uno dei suoi metodi ha qualche invariante che il compilatore non può verificare. Dichiariamo che un trait è `unsafe` aggiungendo la parola chiave `unsafe` prima di `trait` e marcando l'implementazione del trait come `unsafe` anch'essa, come mostrato nella Lista 20-12.
 
@@ -260,11 +260,11 @@ Usando `unsafe impl`, stiamo promettendo che rispetteremo gli invarianti che il 
 
 Come esempio, ricorda i trait marker `Send` e `Sync` di cui abbiamo parlato nella sezione ["Concurrency Estensibile con `Send` e `Sync`"][send-and-sync]<!-- ignore --> nel Capitolo 16: il compilatore implementa automaticamente questi trait se i nostri tipi sono composti interamente da altri tipi che implementano `Send` e `Sync`. Se implementiamo un tipo che contiene un tipo che non implementa `Send` o `Sync`, come i puntatori raw, e vogliamo marcare quel tipo come `Send` o `Sync`, dobbiamo usare `unsafe`. Rust non può verificare che il nostro tipo rispetti le garanzie che può essere inviato in sicurezza tra thread o accessibile da più thread; quindi, dobbiamo fare quei controlli manualmente e indicarlo con `unsafe`.
 
-### Accedere ai Campi di una Union
+### Accedere ai Campi di una Union {#accessing-fields-of-a-union}
 
 L'ultima azione che funziona solo con `unsafe` è accedere ai campi di una union. Una *union* è simile a una `struct`, ma solo un campo dichiarato è usato in una particolare istanza in un dato momento. Le union sono usate principalmente per interfacciarsi con le union nel codice C. Accedere ai campi di una union è unsafe perché Rust non può garantire il tipo dei dati attualmente memorizzati nell'istanza della union. Puoi imparare di più sulle union nella [Rust Reference][unions].
 
-### Usare Miri per Controllare il Codice Unsafe
+### Usare Miri per Controllare il Codice Unsafe {#using-miri-to-check-unsafe-code}
 
 Quando scrivi codice unsafe, potresti voler controllare che ciò che hai scritto sia effettivamente sicuro e corretto. Uno dei modi migliori per farlo è usare Miri, uno strumento ufficiale di Rust per rilevare il comportamento indefinito. Mentre il borrow checker è uno strumento _statico_ che funziona in fase di compilazione, Miri è uno strumento _dinamico_ che funziona a runtime. Controlla il tuo codice eseguendo il tuo programma, o la sua suite di test, e rilevando quando violi le regole che comprende su come Rust dovrebbe funzionare.
 
@@ -288,7 +288,7 @@ Puoi imparare di più su Miri nel [suo repository GitHub][miri].
 
 <a id="when-to-use-unsafe-code"></a>
 
-### Usare il Codice Unsafe Correttamente
+### Usare il Codice Unsafe Correttamente {#using-unsafe-code-correctly}
 
 Usare `unsafe` per usare uno dei cinque superpoteri appena discussi non è sbagliato o nemmeno malvisto, ma è più difficile ottenere il codice `unsafe` corretto perché il compilatore non può aiutare a mantenere la sicurezza della memoria. Quando hai una ragione per usare il codice `unsafe`, puoi farlo, e avere l'annotazione esplicita `unsafe` rende più facile rintracciare la fonte dei problemi quando si verificano. Ogni volta che scrivi codice unsafe, puoi usare Miri per aiutarti a essere più sicuro che il codice che hai scritto rispetti le regole di Rust.
 

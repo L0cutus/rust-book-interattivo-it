@@ -1,4 +1,4 @@
-# Concorrenza senza paura
+# Concorrenza senza paura {#fearless-concurrency}
 
 Gestire la programmazione concorrente in modo sicuro ed efficiente è un altro degli obiettivi principali di Rust. La _programmazione concorrente_, in cui diverse parti di un programma vengono eseguite in modo indipendente, e la _programmazione parallela_, in cui diverse parti di un programma vengono eseguite contemporaneamente, stanno diventando sempre più importanti man mano che un numero crescente di computer sfrutta i propri processori multipli. Storicamente, programmare in questi contesti è stato difficile e soggetto a errori. Rust spera di cambiare questa situazione.
 

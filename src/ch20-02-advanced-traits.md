@@ -1,4 +1,4 @@
-## Trait avanzati
+## Trait avanzati {#advanced-traits}
 
 Abbiamo trattato i trait per la prima volta nella sezione [“Definire comportamenti condivisi con i trait”][traits]<!-- ignore --> del Capitolo 10, ma non abbiamo discusso i dettagli più avanzati. Ora che sai di più su Rust, possiamo addentrarci nei dettagli più complessi.
 
@@ -7,7 +7,7 @@ Abbiamo trattato i trait per la prima volta nella sezione [“Definire comportam
 <a id="specifying-placeholder-types-in-trait-definitions-with-associated-types"></a>
 <a id="associated-types"></a>
 
-### Definire trait con tipi associati
+### Definire trait con tipi associati {#defining-traits-with-associated-types}
 
 I _tipi associati_ collegano un segnaposto di tipo a un trait in modo che le definizioni dei metodi del trait possano utilizzare questi segnaposto nelle loro firme. L'implementatore di un trait specificherà il tipo concreto da usare al posto del segnaposto per l'implementazione particolare. In questo modo, possiamo definire un trait che utilizza alcuni tipi senza dover sapere esattamente quali siano fino a quando il trait non viene implementato.
 
@@ -55,7 +55,7 @@ I tipi associati diventano anche parte del contratto del trait: gli implementato
 
 <a id="default-generic-type-parameters-and-operator-overloading"></a>
 
-### Usare parametri di tipo generico di default e sovraccarico degli operatori
+### Usare parametri di tipo generico di default e sovraccarico degli operatori {#using-default-generic-parameters-and-operator-overloading}
 
 Quando usiamo i parametri di tipo generico, possiamo specificare un tipo concreto di default per il tipo generico. Questo elimina la necessità per gli implementatori del trait di specificare un tipo concreto se il tipo di default funziona. Si specifica un tipo di default quando si dichiara un tipo generico con la sintassi `<PlaceholderType=ConcreteType>`.
 
@@ -113,7 +113,7 @@ Il primo scopo è simile al secondo ma al contrario: se vuoi aggiungere un param
 <a id="fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"></a>
 <a id="disambiguating-between-methods-with-the-same-name"></a>
 
-### Disambiguare tra metodi con lo stesso nome
+### Disambiguare tra metodi con lo stesso nome {#disambiguating-between-identically-named-methods}
 
 Niente in Rust impedisce a un trait di avere un metodo con lo stesso nome di un metodo di un altro trait, né Rust ti impedisce di implementare entrambi i trait su un tipo. È anche possibile implementare un metodo direttamente sul tipo con lo stesso nome dei metodi dei trait.
 
@@ -221,7 +221,7 @@ Per le funzioni associate che non sono metodi, non ci sarebbe un `receiver`: ci 
 
 <a id="using-supertraits-to-require-one-traits-functionality-within-another-trait"></a>
 
-### Usare i supertrait
+### Usare i supertrait {#using-supertraits}
 
 A volte potresti scrivere una definizione di trait che dipende da un altro trait: per far sì che un tipo implementi il primo trait, vuoi richiedere che quel tipo implementi anche il secondo trait. Lo faresti così che la tua definizione di trait possa fare uso degli elementi associati del secondo trait. Il trait su cui la tua definizione di trait si basa è chiamato _supertrait_ del tuo trait.
 
@@ -280,7 +280,7 @@ Poi, implementare il trait `OutlinePrint` su `Point` compilerà con successo, e 
 <a id="using-the-newtype-pattern-to-implement-external-traits-on-external-types"></a>
 <a id="using-the-newtype-pattern-to-implement-external-traits"></a>
 
-### Implementare trait esterni con il pattern Newtype
+### Implementare trait esterni con il pattern Newtype {#implementing-external-traits-with-the-newtype-pattern}
 
 Nella sezione [“Implementare un trait su un tipo”][implementing-a-trait-on-a-type]<!-- ignore --> del Capitolo 10, abbiamo menzionato la regola dell'orfano che afferma che ci è permesso implementare un trait su un tipo solo se il trait o il tipo, o entrambi, sono locali alla nostra crate. È possibile aggirare questa restrizione usando il pattern newtype, che comporta la creazione di un nuovo tipo in una tuple struct. (Abbiamo trattato le tuple struct nella sezione [“Creare tipi diversi con le tuple struct”][tuple-structs]<!-- ignore --> del Capitolo 5.) La tuple struct avrà un campo e sarà un sottile involucro attorno al tipo per cui vogliamo implementare un trait. Poi, il tipo involucro è locale alla nostra crate, e possiamo implementare il trait sull'involucro. _Newtype_ è un termine che ha origine dal linguaggio di programmazione Haskell. Non c'è penalità di prestazioni a runtime per l'uso di questo pattern, e il tipo involucro è eliso al momento della compilazione.
 

@@ -1,4 +1,4 @@
-# Funzionalità dei linguaggi funzionali: iteratori e closure
+# Funzionalità dei linguaggi funzionali: iteratori e closure {#functional-language-features-iterators-and-closures}
 
 Il design di Rust ha attinto ispirazione da molti linguaggi e tecniche esistenti, e una delle influenze più significative è la _programmazione funzionale_. La programmazione in stile funzionale prevede spesso l'uso delle funzioni come valori, passando le funzioni come argomenti, restituendole da altre funzioni, assegnandole a variabili per un'esecuzione successiva e così via.
 

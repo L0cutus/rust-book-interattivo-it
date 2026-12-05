@@ -1,4 +1,4 @@
-## Tipi di dati
+## Tipi di dati {#data-types}
 
 Ogni valore in Rust è di un certo _tipo di dati_, che indica a Rust quale tipo di dati viene specificato, in modo che sappia come lavorarci. Esamineremo due sottoinsiemi di tipi di dati: scalari e composti.
 
@@ -16,11 +16,11 @@ Se non aggiungiamo l'annotazione di tipo `: u32` mostrata nel codice precedente,
 
 Vedrai diverse annotazioni di tipo per altri tipi di dati.
 
-### Tipi scalari
+### Tipi scalari {#scalar-types}
 
 Un tipo _scalare_ rappresenta un singolo valore. Rust ha quattro tipi scalari primari: interi, numeri in virgola mobile, booleani e caratteri. Potresti riconoscerli da altri linguaggi di programmazione. Vediamo come funzionano in Rust.
 
-#### Tipi interi
+#### Tipi interi {#integer-types}
 
 Un _intero_ è un numero senza componente frazionaria. Abbiamo usato un tipo intero nel Capitolo 2, il tipo `u32`. Questa dichiarazione di tipo indica che il valore associato dovrebbe essere un intero senza segno (i tipi di interi con segno iniziano con `i` invece di `u`) che occupa 32 bit di spazio. La Tabella 3-1 mostra i tipi interi integrati in Rust. Possiamo usare una qualsiasi di queste varianti per dichiarare il tipo di un valore intero.
 
@@ -55,7 +55,7 @@ Puoi scrivere letterali interi in uno qualsiasi dei formati mostrati nella Tabel
 
 Quindi, come fai a sapere quale tipo di intero usare? Se non sei sicuro, i default di Rust sono generalmente un buon punto di partenza: i tipi interi sono impostati su `i32` per default. La situazione principale in cui useresti `isize` o `usize` è quando si indicizza una qualche raccolta.
 
-> ##### Overflow degli interi
+> ##### Overflow degli interi {#integer-overflow}
 >
 > Supponiamo di avere una variabile di tipo `u8` che può contenere valori tra 0 e 255. Se provi a cambiare la variabile in un valore al di fuori di quell'intervallo, come 256, si verificherà un _overflow degli interi_, che può portare a uno di due comportamenti. Quando compili in modalità debug, Rust include controlli per l'overflow degli interi che causano il _panic_ del tuo programma a runtime se questo comportamento si verifica. Rust usa il termine _panicking_ quando un programma esce con un errore; discuteremo i panic più approfonditamente nella sezione [“Errori irrecuperabili con `panic!`”][unrecoverable-errors-with-panic]<!-- ignore --> del Capitolo 9.
 >
@@ -68,7 +68,7 @@ Quindi, come fai a sapere quale tipo di intero usare? Se non sei sicuro, i defau
 > - Restituire il valore e un booleano che indica se c'è stato overflow con i metodi `overflowing_*`.
 > - Saturare al valore minimo o massimo con i metodi `saturating_*`.
 
-#### Tipi in virgola mobile
+#### Tipi in virgola mobile {#floating-point-types}
 
 Rust ha anche due tipi primitivi per i _numeri in virgola mobile_, che sono numeri con punti decimali. I tipi in virgola mobile di Rust sono `f32` e `f64`, che sono rispettivamente di 32 bit e 64 bit. Il tipo predefinito è `f64` perché sulle CPU moderne è approssimativamente veloce quanto `f32` ma è capace di maggiore precisione. Tutti i tipi in virgola mobile sono con segno.
 
@@ -82,7 +82,7 @@ Ecco un esempio che mostra i numeri in virgola mobile in azione:
 
 I numeri in virgola mobile sono rappresentati secondo lo standard IEEE-754.
 
-#### Operazioni numeriche
+#### Operazioni numeriche {#numeric-operations}
 
 Rust supporta le operazioni matematiche di base che ti aspetteresti per tutti i tipi numerici: addizione, sottrazione, moltiplicazione, divisione e resto. La divisione intera tronca verso zero all'intero più vicino. Il codice seguente mostra come useresti ogni operazione numerica in un'istruzione `let`:
 
@@ -94,7 +94,7 @@ Rust supporta le operazioni matematiche di base che ti aspetteresti per tutti i 
 
 Ogni espressione in queste istruzioni usa un operatore matematico e viene valutata in un singolo valore, che viene poi associato a una variabile. L'[Appendice B][appendix_b]<!-- ignore --> contiene un elenco di tutti gli operatori forniti da Rust.
 
-#### Il tipo Booleano
+#### Il tipo Booleano {#the-boolean-type}
 
 Come nella maggior parte degli altri linguaggi di programmazione, un tipo booleano in Rust ha due possibili valori: `true` e `false`. I booleani sono di un byte. Il tipo booleano in Rust è specificato usando `bool`. Per esempio:
 
@@ -106,7 +106,7 @@ Come nella maggior parte degli altri linguaggi di programmazione, un tipo boolea
 
 Il modo principale per usare i valori booleani è attraverso le condizioni, come un'espressione `if`. Tratteremo come funzionano le espressioni `if` in Rust nella sezione [“Flusso di controllo”][control-flow]<!-- ignore -->.
 
-#### Il tipo Carattere
+#### Il tipo Carattere {#the-character-type}
 
 Il tipo `char` di Rust è il tipo alfabetico più primitivo del linguaggio. Ecco alcuni esempi di dichiarazione di valori `char`:
 
@@ -120,11 +120,11 @@ Nota che specifichiamo i letterali `char` con apici singoli, a differenza dei le
 
 {{#quiz ../quizzes/ch03-02-data-types-sec1-scalar.toml}}
 
-### Tipi composti
+### Tipi composti {#compound-types}
 
 I _tipi composti_ possono raggruppare più valori in un unico tipo. Rust ha due tipi composti primitivi: tuple e array.
 
-#### Il tipo Tuple
+#### Il tipo Tuple {#the-tuple-type}
 
 Una _tuple_ è un modo generale per raggruppare un certo numero di valori di tipi diversi in un unico tipo composto. Le tuple hanno una lunghezza fissa: una volta dichiarate, non possono crescere o ridursi in dimensione.
 
@@ -172,7 +172,7 @@ fn main() {
 
 Questo programma imposta il primo elemento a zero e aggiunge cinque al secondo elemento. Il valore finale di `x` è `(0, 7)`.
 
-#### Il tipo Array
+#### Il tipo Array {#the-array-type}
 
 Un altro modo per avere una raccolta di più valori è con un _array_. A differenza di una tuple, ogni elemento di un array deve avere lo stesso tipo. A differenza degli array in alcuni altri linguaggi, gli array in Rust hanno una lunghezza fissa.
 
@@ -212,7 +212,7 @@ L'array chiamato `a` conterrà `5` elementi che saranno tutti impostati al valor
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <a id="accessing-array-elements"></a>
 
-#### Accesso agli elementi dell'array
+#### Accesso agli elementi dell'array {#array-element-access}
 
 Un array è un singolo blocco di memoria di dimensione nota e fissa che può essere allocato sullo stack. Puoi accedere agli elementi di un array usando l'indicizzazione, così:
 
@@ -224,9 +224,9 @@ Un array è un singolo blocco di memoria di dimensione nota e fissa che può ess
 
 In questo esempio, la variabile chiamata `first` otterrà il valore `1` perché questo è il valore all'indice `[0]` nell'array. La variabile chiamata `second` otterrà il valore `2` dall'indice `[1]` nell'array.
 
-#### Accesso non valido agli elementi dell'array
+#### Accesso non valido agli elementi dell'array {#invalid-array-element-access}
 
-Vediamo cosa succede se provi ad accedere a un elemento di un array che è oltre la fine dell'array. Supponiamo di eseguire questo codice, simile al gioco di indovinare nel Capitolo 2, per ottenere un indice dell'array dall'utente:
+Vediamo cosa succede se provi ad accedere a un elemento di un array che è oltre la fine dell'array. Supponiamo di eseguire questo codice, simile al gioco per indovinare il numero del Capitolo 2, per ottenere un indice dell'array dall'utente:
 
 <span class="filename">Nome file: src/main.rs</span>
 

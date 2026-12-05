@@ -2,7 +2,7 @@
 
 <a id="comparing-performance-loops-vs-iterators"></a>
 
-## Prestazioni: cicli vs iteratori
+## Prestazioni: cicli vs iteratori {#performance-in-loops-vs-iterators}
 
 Per decidere se usare i cicli o gli iteratori, devi sapere quale implementazione è più veloce: la versione della funzione `search` con un ciclo `for` esplicito o la versione che utilizza gli iteratori.
 
@@ -21,7 +21,7 @@ Per un benchmark più completo, dovresti verificare l'utilizzo di vari testi di 
 
 In molti casi, il codice Rust che utilizza gli iteratori viene compilato nello stesso assembly che scriveresti a mano. Ottimizzazioni come l'unrolling dei cicli e l'eliminazione dei controlli dei limiti nell'accesso agli array vengono applicate e rendono il codice risultante estremamente efficiente. Ora che lo sai, puoi usare iteratori e closure senza timore! Rendono il codice più simile a quello di alto livello, ma non impongono alcuna penalità di prestazioni in fase di esecuzione per farlo.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Le closure e gli iteratori sono funzionalità di Rust ispirate alle idee dei linguaggi di programmazione funzionali. Contribuiscono alla capacità di Rust di esprimere chiaramente idee di alto livello con prestazioni di basso livello. Le implementazioni delle closure e degli iteratori sono tali da non influire sulle prestazioni in fase di esecuzione. Questo fa parte dell'obiettivo di Rust di fornire astrazioni a costo zero.
 

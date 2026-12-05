@@ -1,4 +1,4 @@
-## Eseguire codice simultaneamente con i thread
+## Eseguire codice simultaneamente con i thread {#using-threads-to-run-code-simultaneously}
 
 Nella maggior parte dei sistemi operativi attuali, il codice di un programma eseguito viene eseguito in un _processo_, e il sistema operativo gestisce più processi contemporaneamente. All'interno di un programma, puoi anche avere parti indipendenti che vengono eseguite simultaneamente. Le funzionalità che eseguono queste parti indipendenti sono chiamate _thread_. Ad esempio, un server web potrebbe avere più thread in modo da poter rispondere a più di una richiesta contemporaneamente.
 
@@ -12,7 +12,7 @@ Rust cerca di mitigare gli effetti negativi dell'uso dei thread, ma la programma
 
 I linguaggi di programmazione implementano i thread in diversi modi e molti sistemi operativi forniscono un'API che il linguaggio di programmazione può chiamare per creare nuovi thread. La libreria standard di Rust utilizza un modello di implementazione dei thread _1:1_, in cui un programma utilizza un thread del sistema operativo per ogni thread del linguaggio. Esistono crate che implementano altri modelli di threading che fanno diverse scelte di compromesso rispetto al modello 1:1. (Il sistema async di Rust, che vedremo nel prossimo capitolo, fornisce un altro approccio alla concorrenza.)
 
-### Creare un nuovo thread con `spawn`
+### Creare un nuovo thread con `spawn` {#creating-a-new-thread-with-spawn}
 
 Per creare un nuovo thread, chiamiamo la funzione `thread::spawn` e le passiamo una closure (abbiamo parlato delle closure nel Capitolo 13) contenente il codice che vogliamo eseguire nel nuovo thread. L'esempio nella Lista 16-1 stampa del testo dal thread principale e altro testo da un nuovo thread.
 
@@ -50,7 +50,7 @@ Se esegui questo codice e vedi solo l'output dal thread principale, o non vedi a
 
 <a id="waiting-for-all-threads-to-finish-using-join-handles"></a>
 
-### Aspettare che tutti i thread finiscano
+### Aspettare che tutti i thread finiscano {#waiting-for-all-threads-to-finish}
 
 Il codice nella Lista 16-1 non solo ferma prematuramente il thread generato la maggior parte delle volte a causa della fine del thread principale, ma poiché non c'è garanzia sull'ordine in cui i thread vengono eseguiti, non possiamo nemmeno garantire che il thread generato venga eseguito affatto!
 
@@ -122,7 +122,7 @@ hi number 4 from the main thread!
 
 Piccoli dettagli, come dove viene chiamato `join`, possono influenzare se i tuoi thread vengono eseguiti o meno contemporaneamente.
 
-### Usare closure `move` con i thread
+### Usare closure `move` con i thread {#using-move-closures-with-threads}
 
 Useremo spesso la parola chiave `move` con le closure passate a `thread::spawn` perché la closure assumerà quindi l'ownership dei valori che usa dall'ambiente, trasferendo così l'ownership di quei valori da un thread a un altro. In ["Catturare riferimenti o spostare l'ownership"][capture]<!-- ignore --> nel Capitolo 13, abbiamo discusso `move` nel contesto delle closure. Ora ci concentreremo di più sull'interazione tra `move` e `thread::spawn`.
 

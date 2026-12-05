@@ -1,4 +1,4 @@
-## Ciao, Cargo!
+## Ciao, Cargo! {#hello-cargo}
 
 Cargo è il sistema di build e il gestore di pacchetti di Rust. La maggior parte dei Rustacean usa questo strumento per gestire i propri progetti Rust perché Cargo si occupa di molte attività al posto tuo, come compilare il tuo codice, scaricare le librerie da cui il tuo codice dipende e compilare quelle librerie. (Chiamiamo le librerie di cui il tuo codice ha bisogno _dipendenze_.)
 
@@ -12,7 +12,7 @@ $ cargo --version
 
 Se vedi un numero di versione, ce l'hai! Se vedi un errore, come `command not found`, consulta la documentazione del tuo metodo di installazione per determinare come installare Cargo separatamente.
 
-### Creare un progetto con Cargo
+### Creare un progetto con Cargo {#creating-a-project-with-cargo}
 
 Creiamo un nuovo progetto usando Cargo e vediamo come differisce dal nostro progetto “Hello, world!” originale. Torna alla tua directory _projects_ (o ovunque tu abbia deciso di archiviare il tuo codice). Poi, su qualsiasi sistema operativo, esegui il seguente comando:
 
@@ -68,7 +68,7 @@ Cargo si aspetta che i tuoi file sorgente risiedano all'interno della directory 
 
 Se hai iniziato un progetto che non usa Cargo, come abbiamo fatto con il progetto “Hello, world!”, puoi convertirlo in un progetto che usa Cargo. Sposta il codice del progetto nella directory _src_ e crea un file _Cargo.toml_ appropriato. Un modo semplice per ottenere quel file _Cargo.toml_ è eseguire `cargo init`, che lo creerà automaticamente per te.
 
-### Compilare ed eseguire un progetto Cargo
+### Compilare ed eseguire un progetto Cargo {#building-and-running-a-cargo-project}
 
 Ora vediamo cosa cambia quando compiliamo ed eseguiamo il programma “Hello, world!” con Cargo! Dalla tua directory _hello_cargo_, compila il tuo progetto inserendo il seguente comando:
 
@@ -128,14 +128,14 @@ Ricapitoliamo ciò che abbiamo imparato finora su Cargo:
 
 Un ulteriore vantaggio dell'uso di Cargo è che i comandi sono gli stessi indipendentemente dal sistema operativo su cui stai lavorando. Quindi, a questo punto, non forniremo più istruzioni specifiche per Linux e macOS rispetto a Windows.
 
-### Compilare per la release
+### Compilare per la release {#building-for-release}
 
 Quando il tuo progetto è finalmente pronto per la release, puoi usare `cargo build --release` per compilarlo con le ottimizzazioni. Questo comando creerà un eseguibile in _target/release_ invece che in _target/debug_. Le ottimizzazioni rendono il tuo codice Rust più veloce, ma attivarle allunga il tempo necessario per compilare il tuo programma. Questo è il motivo per cui ci sono due profili diversi: uno per lo sviluppo, quando vuoi ricompilare rapidamente e spesso, e un altro per costruire il programma finale che darai a un utente, che non verrà ricompilato ripetutamente e che funzionerà il più velocemente possibile. Se stai facendo benchmarking del tempo di esecuzione del tuo codice, assicurati di eseguire `cargo build --release` e fare il benchmark con l'eseguibile in _target/release_.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="cargo-as-convention"></a>
 
-### Sfruttare le convenzioni di Cargo
+### Sfruttare le convenzioni di Cargo {#leveraging-cargos-conventions}
 
 Con progetti semplici, Cargo non offre molto valore rispetto all'uso semplice di `rustc`, ma dimostrerà il suo valore man mano che i tuoi programmi diventano più intricati. Una volta che i programmi crescono fino a più file o hanno bisogno di una dipendenza, è molto più facile lasciare che Cargo coordini la build.
 
@@ -152,7 +152,7 @@ Per maggiori informazioni su Cargo, consulta la [sua documentazione][cargo].
 {{#quiz ../quizzes/ch01-03-hello-cargo.toml}}
 
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Sei già partito alla grande nel tuo viaggio con Rust! In questo capitolo, hai imparato come:
 
@@ -162,7 +162,7 @@ Sei già partito alla grande nel tuo viaggio con Rust! In questo capitolo, hai i
 - Scrivere ed eseguire un programma “Hello, world!” usando `rustc` direttamente.
 - Creare ed eseguire un nuovo progetto usando le convenzioni di Cargo.
 
-Questo è un ottimo momento per costruire un programma più sostanziale per abituarsi a leggere e scrivere codice Rust. Quindi, nel Capitolo 2, costruiremo un programma di gioco di indovinelli. Se preferisci iniziare imparando come funzionano i concetti di programmazione comuni in Rust, vedi il Capitolo 3 e poi torna al Capitolo 2.
+Questo è un ottimo momento per costruire un programma più sostanziale per abituarsi a leggere e scrivere codice Rust. Quindi, nel Capitolo 2, costruiremo un gioco per indovinare un numero. Se preferisci iniziare imparando come funzionano i concetti di programmazione comuni in Rust, vedi il Capitolo 3 e poi torna al Capitolo 2.
 
 [installation]: ch01-01-installation.html#installation
 [toml]: https://toml.io

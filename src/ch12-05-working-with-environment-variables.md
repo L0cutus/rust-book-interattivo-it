@@ -1,11 +1,11 @@
-## Lavorare con le variabili d'ambiente
+## Lavorare con le variabili d'ambiente {#working-with-environment-variables}
 
 Miglioreremo il binario `minigrep` aggiungendo una funzionalità extra: un'opzione per la ricerca senza distinzione tra maiuscole e minuscole che l'utente può attivare tramite una variabile d'ambiente. Potremmo rendere questa funzionalità un'opzione da riga di comando e richiedere agli utenti di inserirla ogni volta che desiderano applicarla, ma rendendola invece una variabile d'ambiente, permettiamo ai nostri utenti di impostare la variabile d'ambiente una sola volta e di avere tutte le loro ricerche senza distinzione tra maiuscole e minuscole in quella sessione del terminale.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-a-failing-test-for-the-case-insensitive-search-function"></a>
 
-### Scrivere un test fallimentare per la ricerca senza distinzione tra maiuscole e minuscole
+### Scrivere un test fallimentare per la ricerca senza distinzione tra maiuscole e minuscole {#writing-a-failing-test-for-case-insensitive-search}
 
 Per prima cosa aggiungiamo una nuova funzione `search_case_insensitive` alla libreria `minigrep` che verrà chiamata quando la variabile d'ambiente ha un valore. Continueremo a seguire il processo TDD, quindi il primo passo è ancora una volta scrivere un test fallimentare. Aggiungeremo un nuovo test per la nuova funzione `search_case_insensitive` e rinomineremo il nostro vecchio test da `one_result` a `case_sensitive` per chiarire le differenze tra i due test, come mostrato nella Lista 12-20.
 
@@ -21,7 +21,7 @@ Nota che abbiamo modificato anche il `contents` del vecchio test. Abbiamo aggiun
 
 Il nuovo test per la ricerca _insensibile_ alla distinzione tra maiuscole e minuscole usa `"rUsT"` come query. Nella funzione `search_case_insensitive` che stiamo per aggiungere, la query `"rUsT"` dovrebbe corrispondere alla riga contenente `"Rust:"` con una _R_ maiuscola e corrispondere alla riga `"Trust me."` anche se entrambe hanno una capitalizzazione diversa dalla query. Questo è il nostro test fallimentare, e fallirà la compilazione perché non abbiamo ancora definito la funzione `search_case_insensitive`. Sentiti libero di aggiungere un'implementazione scheletrica che restituisce sempre un vettore vuoto, simile a come abbiamo fatto per la funzione `search` nella Lista 12-16, per vedere il test compilare e fallire.
 
-### Implementare la funzione `search_case_insensitive`
+### Implementare la funzione `search_case_insensitive` {#implementing-the-search_case_insensitive-function}
 
 La funzione `search_case_insensitive`, mostrata nella Lista 12-21, sarà quasi identica alla funzione `search`. L'unica differenza è che trasformeremo in minuscolo la `query` e ogni `line` in modo che, indipendentemente dalla capitalizzazione degli argomenti di input, avranno la stessa capitalizzazione quando verificheremo se la riga contiene la query.
 

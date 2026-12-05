@@ -1,4 +1,4 @@
-## Concorrenza con stato condiviso
+## Concorrenza con stato condiviso {#shared-state-concurrency}
 
 Il passaggio di messaggi è un ottimo modo per gestire la concorrenza, ma non è l'unico. Un altro metodo consiste nel far accedere più thread agli stessi dati condivisi. Consideriamo di nuovo questa parte dello slogan della documentazione del linguaggio Go: "Non comunicare condividendo la memoria".
 
@@ -10,7 +10,7 @@ In un certo senso, i canali in qualsiasi linguaggio di programmazione sono simil
 
 <a id="using-mutexes-to-allow-access-to-data-from-one-thread-at-a-time"></a>
 
-### Controllare l'accesso con i Mutex
+### Controllare l'accesso con i Mutex {#controlling-access-with-mutexes}
 
 _Mutex_ è un'abbreviazione per _mutual exclusion_ (esclusione reciproca), nel senso che un mutex consente solo a un thread di accedere a certi dati in un dato momento. Per accedere ai dati in un mutex, un thread deve prima segnalare che desidera l'accesso chiedendo di acquisire il lock del mutex. Il _lock_ è una struttura dati che fa parte del mutex e tiene traccia di chi ha attualmente l'accesso esclusivo ai dati. Pertanto, si dice che il mutex _protegge_ i dati che contiene tramite il sistema di locking.
 
@@ -23,7 +23,7 @@ Per una metafora del mondo reale di un mutex, immagina un dibattito a una confer
 
 La gestione dei mutex può essere incredibilmente complicata da fare correttamente, ed è per questo che così tante persone sono entusiaste dei canali. Tuttavia, grazie al sistema di tipi di Rust e alle regole di ownership, non puoi sbagliare a bloccare e sbloccare.
 
-#### L'API di `Mutex<T>`
+#### L'API di `Mutex<T>` {#the-api-of-mutext}
 
 Come esempio di come usare un mutex, iniziamo usando un mutex in un contesto a thread singolo, come mostrato nella Lista 16-12.
 
@@ -49,7 +49,7 @@ Dopo aver rilasciato il lock, possiamo stampare il valore del mutex e vedere che
 
 <a id="sharing-a-mutext-between-multiple-threads"></a>
 
-#### Accesso condiviso a `Mutex<T>`
+#### Accesso condiviso a `Mutex<T>` {#shared-access-to-mutext}
 
 Ora proviamo a condividere un valore tra più thread usando `Mutex<T>`. Avvieremo 10 thread e faremo sì che ognuno incrementi un valore di contatore di 1, così il contatore passerà da 0 a 10. L'esempio nella Lista 16-13 avrà un errore del compilatore, e useremo quell'errore per imparare di più sull'uso di `Mutex<T>` e su come Rust ci aiuta a usarlo correttamente.
 
@@ -73,7 +73,7 @@ Abbiamo anticipato che questo esempio non sarebbe compilato. Ora scopriamo perch
 
 Il messaggio di errore afferma che il valore `counter` è stato spostato nell'iterazione precedente del ciclo. Rust ci sta dicendo che non possiamo spostare l'ownership del lock `counter` in più thread. Correggiamo l'errore del compilatore con il metodo di ownership multipla discusso nel Capitolo 15.
 
-#### Ownership multipla con più thread
+#### Ownership multipla con più thread {#multiple-ownership-with-multiple-threads}
 
 Nel Capitolo 15, abbiamo dato un valore a più proprietari usando il puntatore intelligente `Rc<T>` per creare un valore con conteggio dei riferimenti. Facciamo la stessa cosa qui e vediamo cosa succede. Avvolgeremo il `Mutex<T>` in un `Rc<T>` nella Lista 16-14 e cloneremo l'`Rc<T>` prima di spostare l'ownership nel thread.
 
@@ -95,7 +95,7 @@ Wow, quel messaggio di errore è molto prolisso! Ecco la parte importante su cui
 
 Sfortunatamente, `Rc<T>` non è sicuro da condividere tra thread. Quando `Rc<T>` gestisce il conteggio dei riferimenti, aggiunge al conteggio per ogni chiamata a `clone` e sottrae dal conteggio quando ogni clone viene rilasciato. Ma non usa alcun primitivo di concorrenza per assicurarsi che le modifiche al conteggio non possano essere interrotte da un altro thread. Questo potrebbe portare a conteggi errati—bug sottili che potrebbero a loro volta portare a perdite di memoria o a un valore che viene rilasciato prima che abbiamo finito di usarlo. Ciò di cui abbiamo bisogno è un tipo che sia esattamente come `Rc<T>`, ma che apporti modifiche al conteggio dei riferimenti in modo sicuro per i thread.
 
-#### Conteggio atomico dei riferimenti con `Arc<T>`
+#### Conteggio atomico dei riferimenti con `Arc<T>` {#atomic-reference-counting-with-arct}
 
 Fortunatamente, `Arc<T>` _è_ un tipo come `Rc<T>` che è sicuro da usare in situazioni concorrenti. La _a_ sta per _atomic_, il che significa che è un tipo con _conteggio atomico dei riferimenti_. Gli atomici sono un'ulteriore categoria di primitivi di concorrenza che non tratteremo in dettaglio qui: consulta la documentazione della libreria standard per [`std::sync::atomic`][atomic]<!-- ignore --> per maggiori dettagli. A questo punto, devi solo sapere che gli atomici funzionano come i tipi primitivi ma sono sicuri da condividere tra thread.
 
@@ -129,7 +129,7 @@ Nota che se stai facendo semplici operazioni numeriche, ci sono tipi più sempli
 
 <a id="similarities-between-refcelltrct-and-mutextarct"></a>
 
-### Confronto tra `RefCell<T>`/`Rc<T>` e `Mutex<T>`/`Arc<T>`
+### Confronto tra `RefCell<T>`/`Rc<T>` e `Mutex<T>`/`Arc<T>` {#comparing-refcelltrct-and-mutextarct}
 
 Potresti aver notato che `counter` è immutabile ma che potremmo ottenere un riferimento mutabile al valore al suo interno; questo significa che `Mutex<T>` fornisce mutabilità interna, come fa la famiglia `Cell`. Nello stesso modo in cui abbiamo usato `RefCell<T>` nel Capitolo 15 per permetterci di modificare i contenuti dentro un `Rc<T>`, usiamo `Mutex<T>` per modificare i contenuti dentro un `Arc<T>`.
 

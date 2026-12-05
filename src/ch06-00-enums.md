@@ -1,3 +1,3 @@
-# Enum e pattern matching
+# Enum e pattern matching {#enums-and-pattern-matching}
 
 In questo capitolo esamineremo le enumerazioni, note anche come _enum_. Le enum ti consentono di definire un tipo elencando le sue varianti possibili. Innanzitutto, definiremo e utilizzeremo un'enum per mostrare come un'enum possa codificare significato insieme ai dati. Successivamente, esploreremo un'enum particolarmente utile, chiamata `Option`, che esprime il fatto che un valore può essere qualcosa o niente. Poi, vedremo come il pattern matching nell'espressione `match` renda facile eseguire codice diverso per valori diversi di un'enum. Infine, tratteremo come la costruzione `if let` sia un altro modo comodo e conciso per gestire le enum nel tuo codice.

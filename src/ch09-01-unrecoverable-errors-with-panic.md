@@ -1,8 +1,8 @@
-## Errori irrecuperabili con `panic!`
+## Errori irrecuperabili con `panic!` {#unrecoverable-errors-with-panic}
 
 A volte le cose vanno storte nel tuo codice e non c'è nulla che tu possa fare al riguardo. In questi casi, Rust mette a disposizione la macro `panic!`. Ci sono due modi per causare un panic in pratica: eseguendo un'azione che provoca un panic nel nostro codice (come accedere a un array oltre il suo limite) oppure chiamando esplicitamente la macro `panic!`. In entrambi i casi, causiamo un panic nel nostro programma. Per impostazione predefinita, questi panic stampano un messaggio di errore, eseguono l'unwinding, puliscono lo stack e terminano. Tramite una variabile d'ambiente, puoi anche fare in modo che Rust visualizzi lo stack trace quando si verifica un panic, per rendere più facile rintracciare la fonte del panic.
 
-> ### Unwinding dello Stack o Abort in Risposta a un Panic
+> ### Unwinding dello Stack o Abort in Risposta a un Panic {#unwinding-the-stack-or-aborting-in-response-to-a-panic}
 >
 > Per impostazione predefinita, quando si verifica un panic, il programma inizia l'_unwinding_, il che significa che Rust risale lo stack e pulisce i dati da ogni funzione che incontra. Tuttavia, risalire e pulire è un lavoro oneroso. Rust quindi ti permette di scegliere l'alternativa dell'_abort_ immediato, che termina il programma senza pulizia.
 >

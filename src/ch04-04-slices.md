@@ -1,4 +1,4 @@
-## Il tipo Slice
+## Il tipo Slice {#the-slice-type}
 
 Gli *slice* ti permettono di fare riferimento a una sequenza contigua di elementi in una [raccolta](ch08-00-common-collections.md) anziché all'intera raccolta. Uno slice è una specie di riferimento, quindi è un puntatore non proprietario.
 
@@ -78,7 +78,7 @@ Ora stiamo tracciando un indice di *inizio* e uno di *fine*, e abbiamo ancora pi
 
 Fortunatamente, Rust ha una soluzione a questo problema: gli slice di stringa.
 
-### Slice di stringa
+### Slice di stringa {#string-slices}
 
 Uno *slice di stringa* è un riferimento a una parte di una `String`, e assomiglia a questo:
 
@@ -120,7 +120,7 @@ fn main() {
 }
 ```
 
-#### Sintassi degli intervalli
+#### Sintassi degli intervalli {#range-syntax}
 
 Con la sintassi degli intervalli `..` di Rust, se vuoi iniziare dall'indice zero, puoi omettere il valore prima dei due punti. In altre parole, questi sono uguali:
 
@@ -155,7 +155,7 @@ let slice = &s[..];
 
 > Nota: gli indici degli intervalli degli slice di stringa devono trovarsi su confini validi dei caratteri UTF-8. Se tenti di creare uno slice di stringa nel mezzo di un carattere multibyte, il tuo programma uscirà con un errore. Per gli scopi di introdurre gli slice di stringa, stiamo assumendo solo ASCII in questa sezione; una discussione più approfondita sulla gestione UTF-8 è nella sezione ["Memorizzare testo codificato UTF-8 con le Stringhe"][strings]<!-- ignore --> del Capitolo 8.
 
-#### Riscrivere `first_word` con gli slice di stringa
+#### Riscrivere `first_word` con gli slice di stringa {#rewriting-first_word-with-string-slices}
 
 Con tutte queste informazioni in mente, riscriviamo `first_word` per restituire uno slice. Il tipo che significa "slice di stringa" è scritto come `&str`:
 
@@ -207,7 +207,7 @@ Puoi vedere che chiamare `first_word` ora rimuove il permesso di scrittura da `s
 
 Ricorda dalle regole del prestito (borrowing) che se abbiamo un riferimento immutabile a qualcosa, non possiamo anche prendere un riferimento mutabile. Poiché `clear` deve troncare la `String`, ha bisogno di ottenere un riferimento mutabile. La `println!` dopo la chiamata a `clear` usa il riferimento in `word`, quindi il riferimento immutabile deve ancora essere attivo a quel punto. Rust non consente al riferimento mutabile in `clear` e al riferimento immutabile in `word` di esistere contemporaneamente, e la compilazione fallisce. Non solo Rust ha reso la nostra API più facile da usare, ma ha anche eliminato un'intera classe di errori al momento della compilazione!
 
-#### I letterali di stringa sono slice
+#### I letterali di stringa sono slice {#string-literals-are-slices}
 
 Ricorda che abbiamo parlato di come i letterali di stringa siano memorizzati all'interno del binario. Ora che sappiamo degli slice, possiamo capire correttamente i letterali di stringa:
 
@@ -217,7 +217,7 @@ let s = "Hello, world!";
 
 Il tipo di `s` qui è `&str`: è uno slice che punta a quel punto specifico del binario. Questo è anche il motivo per cui i letterali di stringa sono immutabili; `&str` è un riferimento immutabile.
 
-#### Gli slice di stringa come parametri
+#### Gli slice di stringa come parametri {#string-slices-as-parameters}
 
 Sapere che puoi prendere slice di letterali e valori `String` ci porta a un ulteriore miglioramento di `first_word`, e cioè la sua firma:
 
@@ -243,7 +243,7 @@ Definire una funzione che prenda uno slice di stringa invece di un riferimento a
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-09/src/main.rs:usage}}
 ```
 
-### Altri slice
+### Altri slice {#other-slices}
 
 Gli slice di stringa, come puoi immaginare, sono specifici per le stringhe. Ma c'è anche un tipo di slice più generale. Considera questo array:
 
@@ -265,7 +265,7 @@ Questo slice ha il tipo `&[i32]`. Funziona allo stesso modo degli slice di strin
 
 {{#quiz ../quizzes/ch04-04-slices.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Gli slice sono un tipo speciale di riferimento che si riferiscono a sotto-intervalli di una sequenza, come una stringa o un vettore. Al momento dell'esecuzione, uno slice è rappresentato come un "puntatore grasso" che contiene un puntatore all'inizio dell'intervallo e una lunghezza dell'intervallo. Un vantaggio degli slice rispetto agli intervalli basati su indici è che lo slice non può essere invalidato mentre viene utilizzato.
 

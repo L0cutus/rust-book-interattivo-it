@@ -1,4 +1,4 @@
-# Scrivere test automatizzati
+# Scrivere test automatizzati {#writing-automated-tests}
 
 Nel suo saggio del 1972 “The Humble Programmer”, Edsger W. Dijkstra affermava che “il testing dei programmi può essere un modo molto efficace per dimostrare la presenza di bug, ma è disperatamente inadeguato per dimostrarne l’assenza”. Questo non significa che non dovremmo provare a testare il più possibile!
 

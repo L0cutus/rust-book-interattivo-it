@@ -2,7 +2,7 @@
 
 <a id="using-trait-objects-that-allow-for-values-of-different-types"></a>
 
-## Utilizzare gli oggetti trait per astrarre il comportamento condiviso
+## Utilizzare gli oggetti trait per astrarre il comportamento condiviso {#using-trait-objects-to-abstract-over-shared-behavior}
 
 Nel Capitolo 8, abbiamo menzionato che una limitazione dei vettori è che possono memorizzare elementi di un solo tipo. Abbiamo creato una soluzione alternativa nella Lista 8-9, dove abbiamo definito un enum `SpreadsheetCell` con varianti per contenere interi, numeri in virgola mobile e testo. Questo significava che potevamo memorizzare diversi tipi di dati in ogni cella e avere comunque un vettore che rappresentava una riga di celle. Questa è una soluzione perfettamente valida quando gli elementi intercambiabili sono un insieme fisso di tipi che conosciamo al momento della compilazione del codice.
 
@@ -12,7 +12,7 @@ Al momento della scrittura della libreria, non possiamo conoscere e definire tut
 
 Per fare ciò in un linguaggio con ereditarietà, potremmo definire una classe chiamata `Component` che ha un metodo chiamato `draw`. Le altre classi, come `Button`, `Image` e `SelectBox`, erediterebbero da `Component` e quindi erediterebbero il metodo `draw`. Potrebbero ciascuna sovrascrivere il metodo `draw` per definire il proprio comportamento personalizzato, ma il framework potrebbe trattare tutti i tipi come se fossero istanze di `Component` e chiamare `draw` su di essi. Ma poiché Rust non ha l'ereditarietà, abbiamo bisogno di un altro modo per strutturare la libreria `gui` per consentire agli utenti di creare nuovi tipi compatibili con la libreria.
 
-### Definire un trait per il comportamento comune
+### Definire un trait per il comportamento comune {#defining-a-trait-for-common-behavior}
 
 Per implementare il comportamento che vogliamo che `gui` abbia, definiremo un trait chiamato `Draw` che avrà un metodo chiamato `draw`. Poi, possiamo definire un vettore che accetta un oggetto trait. Un _oggetto trait_ punta sia a un'istanza di un tipo che implementa il nostro trait specificato sia a una tabella utilizzata per cercare i metodi del trait su quel tipo a runtime. Creiamo un oggetto trait specificando una sorta di puntatore, come un riferimento o un puntatore intelligente `Box<T>`, poi la parola chiave `dyn`, e infine specificando il trait rilevante. (Parleremo del motivo per cui gli oggetti trait devono usare un puntatore in ["Tipi di dimensione dinamica e il trait `Sized`"][dynamically-sized]<!-- ignore --> nel Capitolo 20.) Possiamo usare gli oggetti trait al posto di un tipo generico o concreto. Ovunque usiamo un oggetto trait, il sistema di tipi di Rust garantirà in fase di compilazione che qualsiasi valore usato in quel contesto implementi il trait dell'oggetto trait. Di conseguenza, non abbiamo bisogno di conoscere tutti i possibili tipi in fase di compilazione.
 
@@ -62,7 +62,7 @@ Questo ci limita a un'istanza di `Screen` che ha un elenco di componenti tutti d
 
 D'altra parte, con il metodo che usa gli oggetti trait, un'istanza di `Screen` può contenere un `Vec<T>` che contiene un `Box<Button>` così come un `Box<TextField>`. Vediamo come funziona questo, e poi parleremo delle implicazioni sulle prestazioni a runtime.
 
-### Implementare il trait
+### Implementare il trait {#implementing-the-trait}
 
 Ora aggiungeremo alcuni tipi che implementano il trait `Draw`. Forniremo il tipo `Button`. Di nuovo, implementare effettivamente una libreria GUI va oltre l'ambito di questo libro, quindi il metodo `draw` non avrà un'implementazione utile nel suo corpo. Per immaginare come potrebbe essere l'implementazione, un struct `Button` potrebbe avere campi per `width`, `height` e `label`, come mostrato nella Lista 18-7.
 
@@ -86,7 +86,7 @@ Se qualcuno che usa la nostra libreria decide di implementare un struct `SelectB
 
 </Listing>
 
-### Usare il trait
+### Usare il trait {#using-the-trait}
 
 L'utente della nostra libreria può ora scrivere la sua funzione `main` per creare un'istanza di `Screen`. All'istanza di `Screen`, può aggiungere un `SelectBox` e un `Button` mettendoli ciascuno in un `Box<T>` per diventare un oggetto trait. Può quindi chiamare il metodo `run` sull'istanza di `Screen`, che chiamerà `draw` su ciascuno dei componenti. La Lista 18-9 mostra questa implementazione.
 
@@ -124,7 +124,7 @@ Questo errore ci fa sapere che o stiamo passando qualcosa a `Screen` che non int
 
 <!-- BEGIN INTERVENTION: cce62358-5291-4eb3-84d6-fbc570873ee3 -->
 
-### Oggetti trait e inferenza dei tipi
+### Oggetti trait e inferenza dei tipi {#trait-objects-and-type-inference}
 
 Uno svantaggio dell'uso degli oggetti trait è come interagiscono con l'inferenza dei tipi. Ad esempio, considera l'inferenza dei tipi per `Vec<T>`. Quando `T` non è un oggetto trait, a Rust basta conoscere il tipo di un singolo elemento nel vettore per inferire `T`. Quindi un vettore vuoto causa un errore di inferenza dei tipi:
 
@@ -203,7 +203,7 @@ In generale, è bene essere consapevoli che l'uso degli oggetti trait può causa
 
 <a id="trait-objects-perform-dynamic-dispatch"></a>
 
-### Eseguire il dispatch dinamico
+### Eseguire il dispatch dinamico {#performing-dynamic-dispatch}
 
 Ricorda in ["Prestazioni del codice che usa i generici"][performance-of-code-using-generics]<!-- ignore --> nel Capitolo 10 la nostra discussione sul processo di monomorfizzazione eseguito sui generici dal compilatore: il compilatore genera implementazioni non generiche di funzioni e metodi per ogni tipo concreto che usiamo al posto di un parametro di tipo generico. Il codice risultante dalla monomorfizzazione sta facendo _dispatch statico_, che è quando il compilatore sa quale metodo stai chiamando in fase di compilazione. Questo è in opposizione al _dispatch dinamico_, che è quando il compilatore non può dire in fase di compilazione quale metodo stai chiamando. Nei casi di dispatch dinamico, il compilatore emette codice che a runtime saprà quale metodo chiamare.
 

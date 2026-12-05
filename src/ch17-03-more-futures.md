@@ -2,7 +2,7 @@
 
 <a id="yielding"></a>
 
-### Cedere il controllo al runtime
+### Cedere il controllo al runtime {#yielding-control-to-the-runtime}
 
 Ricorda dalla sezione [“Il nostro primo programma async”][async-program]<!-- ignore --> che a ogni punto di await, Rust dà al runtime la possibilità di mettere in pausa il task e passare a un altro se il future atteso non è pronto. Il contrario è anche vero: Rust mette in pausa i blocchi async e restituisce il controllo al runtime _solo_ in corrispondenza di un punto di await. Tutto ciò che si trova tra i punti di await è sincrono.
 
@@ -101,7 +101,7 @@ Ciò significa che l'async può essere utile anche per i task legati al calcolo,
 
 Nel codice del mondo reale, ovviamente, non alternerai solitamente chiamate a funzioni con punti di await su ogni singola riga. Sebbene cedere il controllo in questo modo sia relativamente economico, non è gratuito. In molti casi, cercare di suddividere un task legato al calcolo potrebbe renderlo significativamente più lento, quindi a volte è meglio per le prestazioni _globali_ lasciare che un'operazione si blocchi brevemente. Misura sempre per vedere quali sono gli effettivi colli di bottiglia delle prestazioni del tuo codice. Tuttavia, è importante tenere a mente la dinamica sottostante, se _stai_ vedendo molto lavoro che avviene in serie quando ti aspettavi che avvenisse in parallelo!
 
-### Costruire le nostre astrazioni async
+### Costruire le nostre astrazioni async {#building-our-own-async-abstractions}
 
 Possiamo anche comporre future insieme per creare nuovi pattern. Ad esempio, possiamo costruire una funzione `timeout` con blocchi da costruzione async che abbiamo già. Una volta terminato, il risultato sarà un altro blocco da costruzione che potremmo usare per creare ancora più astrazioni async.
 

@@ -1,8 +1,8 @@
-## Tipi di dati generici
+## Tipi di dati generici {#generic-data-types}
 
 Usiamo i generici per creare definizioni per elementi come le firme delle funzioni o gli struct, che possiamo poi usare con molti diversi tipi di dati concreti. Diamo prima un'occhiata a come definire funzioni, struct, enum e metodi usando i generici. Poi, discuteremo come i generici influenzano le prestazioni del codice.
 
-### Nelle definizioni di funzioni
+### Nelle definizioni di funzioni {#in-function-definitions}
 
 Quando definiamo una funzione che usa i generici, inseriamo i generici nella firma della funzione dove di solito specifichiamo i tipi di dati dei parametri e del valore di ritorno. Facendo così, rendiamo il nostro codice più flessibile e forniamo più funzionalità a chi chiama la nostra funzione, evitando al contempo la duplicazione del codice.
 
@@ -52,7 +52,7 @@ In un linguaggio come C++ con i [template](https://en.cppreference.com/w/cpp/lan
 Inoltre, a differenza di linguaggi come Java dove tutti gli oggetti hanno un insieme di metodi core come [`Object.toString()`](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#toString()), non ci sono metodi core in Rust. Senza limitazioni, un tipo generico `T` non ha capacità: non può essere stampato, clonato o mutato (anche se può essere rilasciato).
 <!-- END INTERVENTION -->
 
-### Nelle definizioni di struct
+### Nelle definizioni di struct {#in-struct-definitions}
 
 Possiamo anche definire struct che usano un parametro di tipo generico in uno o più campi usando la sintassi `<>`. La Lista 10-6 definisce uno struct `Point<T>` per contenere i valori delle coordinate `x` e `y` di qualsiasi tipo.
 
@@ -94,7 +94,7 @@ Per definire uno struct `Point` dove `x` e `y` sono entrambi generici ma potrebb
 
 Ora tutte le istanze di `Point` mostrate sono consentite! Puoi usare quanti parametri di tipo generico vuoi in una definizione, ma usarne più di pochi rende il tuo codice difficile da leggere. Se ti accorgi di aver bisogno di molti tipi generici nel tuo codice, potrebbe indicare che il tuo codice ha bisogno di essere ristrutturato in parti più piccole.
 
-### Nelle definizioni di enum
+### Nelle definizioni di enum {#in-enum-definitions}
 
 Come abbiamo fatto con gli struct, possiamo definire enum per contenere tipi di dati generici nelle loro varianti. Diamo un'altra occhiata all'enum `Option<T>` che la libreria standard fornisce, che abbiamo usato nel Capitolo 6:
 
@@ -120,7 +120,7 @@ L'enum `Result` è generico rispetto a due tipi, `T` e `E`, e ha due varianti: `
 
 Quando riconosci situazioni nel tuo codice con multiple definizioni di struct o enum che differiscono solo nei tipi dei valori che contengono, puoi evitare la duplicazione usando tipi generici invece.
 
-### Nelle definizioni di metodi
+### Nelle definizioni di metodi {#in-method-definitions}
 
 Possiamo implementare metodi su struct ed enum (come abbiamo fatto nel Capitolo 5) e usare tipi generici nelle loro definizioni anche. La Lista 10-9 mostra lo struct `Point<T>` che abbiamo definito nella Lista 10-6 con un metodo chiamato `x` implementato su di esso.
 
@@ -166,7 +166,7 @@ In `main`, abbiamo definito un `Point` che ha un `i32` per `x` (con valore `5`) 
 
 Lo scopo di questo esempio è dimostrare una situazione in cui alcuni parametri generici sono dichiarati con `impl` e alcuni sono dichiarati con la definizione del metodo. Qui, i parametri generici `X1` e `Y1` sono dichiarati dopo `impl` perché appartengono alla definizione dello struct. I parametri generici `X2` e `Y2` sono dichiarati dopo `fn mixup` perché sono rilevanti solo per il metodo.
 
-### Prestazioni del codice che usa i generici
+### Prestazioni del codice che usa i generici {#performance-of-code-using-generics}
 
 Potresti chiederti se c'è un costo in fase di esecuzione quando si usano parametri di tipo generico. La buona notizia è che l'uso dei tipi generici non renderà il tuo programma più lento di quanto sarebbe con tipi concreti.
 

@@ -1,4 +1,4 @@
-# Pattern e matching
+# Pattern e matching {#patterns-and-matching}
 
 I pattern sono una sintassi speciale di Rust per confrontare la struttura dei tipi, sia complessi che semplici. L'uso dei pattern in combinazione con le espressioni `match` e altre costruzioni ti offre un maggiore controllo sul flusso di controllo del programma. Un pattern è composto da una combinazione dei seguenti elementi:
 

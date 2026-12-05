@@ -1,8 +1,8 @@
-## Caratteristiche dei linguaggi orientati agli oggetti
+## Caratteristiche dei linguaggi orientati agli oggetti {#characteristics-of-object-oriented-languages}
 
 Nella comunità della programmazione non esiste un consenso su quali funzionalità un linguaggio debba avere per essere considerato orientato agli oggetti. Rust è influenzato da molti paradigmi di programmazione, tra cui l'OOP; ad esempio, nel Capitolo 13 abbiamo esplorato le funzionalità derivate dalla programmazione funzionale. Si può sostenere che i linguaggi OOP condividano alcune caratteristiche comuni, ovvero oggetti, incapsulamento ed ereditarietà. Vediamo cosa significa ciascuna di queste caratteristiche e se Rust le supporta.
 
-### Gli oggetti contengono dati e comportamento
+### Gli oggetti contengono dati e comportamento {#objects-contain-data-and-behavior}
 
 Il libro _Design Patterns: Elements of Reusable Object-Oriented Software_ di Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides (Addison-Wesley, 1994), comunemente noto come il libro dei _Gang of Four_, è un catalogo di pattern di progettazione orientati agli oggetti. Esso definisce l'OOP in questo modo:
 
@@ -10,7 +10,7 @@ Il libro _Design Patterns: Elements of Reusable Object-Oriented Software_ di Eri
 
 Utilizzando questa definizione, Rust è orientato agli oggetti: gli struct e gli enum hanno dati, e i blocchi `impl` forniscono metodi sugli struct e sugli enum. Sebbene gli struct e gli enum con metodi non vengano _chiamati_ oggetti, forniscono la stessa funzionalità, secondo la definizione di oggetto dei Gang of Four.
 
-### Incapsulamento che nasconde i dettagli di implementazione
+### Incapsulamento che nasconde i dettagli di implementazione {#encapsulation-that-hides-implementation-details}
 
 Un altro aspetto comunemente associato all'OOP è l'idea di _incapsulamento_, che significa che i dettagli di implementazione di un oggetto non sono accessibili al codice che utilizza quell'oggetto. Pertanto, l'unico modo per interagire con un oggetto è attraverso la sua API pubblica; il codice che utilizza l'oggetto non dovrebbe essere in grado di accedere agli interni dell'oggetto e modificare direttamente i dati o il comportamento. Ciò consente al programmatore di modificare e refactorizzare gli interni di un oggetto senza dover modificare il codice che utilizza l'oggetto.
 
@@ -42,7 +42,7 @@ Poiché abbiamo incapsulato i dettagli di implementazione dello struct `Averaged
 
 Se l'incapsulamento è un aspetto richiesto affinché un linguaggio sia considerato orientato agli oggetti, allora Rust soddisfa questo requisito. L'opzione di usare o meno `pub` per diverse parti del codice consente l'incapsulamento dei dettagli di implementazione.
 
-### Ereditarietà come sistema di tipi e come condivisione del codice
+### Ereditarietà come sistema di tipi e come condivisione del codice {#inheritance-as-a-type-system-and-as-code-sharing}
 
 L'_ereditarietà_ è un meccanismo mediante il quale un oggetto può ereditare elementi dalla definizione di un altro oggetto, acquisendo così i dati e il comportamento dell'oggetto genitore senza che tu debba definirli di nuovo.
 
@@ -54,7 +54,7 @@ Sceglieresti l'ereditarietà per due motivi principali. Uno è per il riutilizzo
 
 L'altro motivo per usare l'ereditarietà riguarda il sistema di tipi: per consentire a un tipo figlio di essere usato negli stessi posti del tipo genitore. Questo è anche chiamato _polimorfismo_, che significa che puoi sostituire più oggetti l'uno con l'altro a runtime se condividono certe caratteristiche.
 
-> ### Polimorfismo
+> ### Polimorfismo {#polymorphism}
 >
 > Per molte persone, il polimorfismo è sinonimo di ereditarietà. Ma è in realtà un concetto più generale che si riferisce al codice che può funzionare con dati di più tipi. Per l'ereditarietà, quei tipi sono generalmente sottoclassi.
 >

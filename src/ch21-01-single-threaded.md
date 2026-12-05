@@ -1,4 +1,4 @@
-## Creare un server web a thread singolo
+## Creare un server web a thread singolo {#building-a-single-threaded-web-server}
 
 Inizieremo facendo funzionare un server web a thread singolo. Prima di iniziare, diamo un’occhiata a una rapida panoramica dei protocolli coinvolti nella creazione di server web. I dettagli di questi protocolli sono oltre l’ambito (scope) di questo libro, ma una breve panoramica ti fornirà le informazioni necessarie.
 
@@ -6,7 +6,7 @@ I due protocolli principali coinvolti nei server web sono l'_Hypertext Transfer 
 
 TCP è il protocollo di livello inferiore che descrive i dettagli di come le informazioni passano da un server a un altro, ma non specifica quali siano tali informazioni. HTTP si basa su TCP definendo i contenuti delle richieste e delle risposte. È tecnicamente possibile usare HTTP con altri protocolli, ma nella stragrande maggioranza dei casi, HTTP invia i suoi dati tramite TCP. Lavoreremo con i byte grezzi delle richieste e risposte TCP e HTTP.
 
-### Ascoltare la connessione TCP
+### Ascoltare la connessione TCP {#listening-to-the-tcp-connection}
 
 Il nostro server web deve ascoltare una connessione TCP, quindi questa è la prima parte su cui lavoreremo. La libreria standard offre un modulo `std::net` che ci permette di farlo. Creiamo un nuovo progetto nel modo usuale:
 
@@ -55,7 +55,7 @@ Il fattore importante è che abbiamo ottenuto con successo un handle per una con
 
 Ricorda di fermare il programma premendo <kbd>ctrl</kbd>-<kbd>C</kbd> quando hai finito di eseguire una particolare versione del codice. Poi, riavvia il programma invocando il comando `cargo run` dopo aver apportato ogni serie di modifiche al codice per assicurarti di eseguire il codice più recente.
 
-### Leggere la richiesta
+### Leggere la richiesta {#reading-the-request}
 
 Implementiamo la funzionalità per leggere la richiesta dal browser! Per separare le preoccupazioni di ottenere prima una connessione e poi intraprendere un’azione con la connessione, avvieremo una nuova funzione per elaborare le connessioni. In questa nuova funzione `handle_connection`, leggeremo i dati dal flusso TCP e li stamperemo in modo da poter vedere i dati inviati dal browser. Modifica il codice per farlo assomigliare alla Lista 21-2.
 
@@ -119,7 +119,7 @@ Analizziamo questi dati della richiesta per capire cosa sta chiedendo il browser
 <a id="a-closer-look-at-an-http-request"></a>
 <a id="looking-closer-at-an-http-request"></a>
 
-### Guardare più da vicino una richiesta HTTP
+### Guardare più da vicino una richiesta HTTP {#looking-more-closely-at-an-http-request}
 
 HTTP è un protocollo basato su testo e una richiesta ha questo formato:
 
@@ -143,7 +143,7 @@ Prova a fare una richiesta da un browser diverso o richiedi un indirizzo diverso
 
 Ora che sappiamo cosa sta chiedendo il browser, inviamo alcuni dati!
 
-### Scrivere una risposta
+### Scrivere una risposta {#writing-a-response}
 
 Implementeremo l’invio di dati in risposta a una richiesta del client. Le risposte hanno il seguente formato:
 
@@ -175,7 +175,7 @@ La prima nuova riga definisce la variabile `response` che contiene i dati del me
 
 Con queste modifiche, eseguiamo il nostro codice e facciamo una richiesta. Non stiamo più stampando alcun dato sul terminale, quindi non vedremo alcun output oltre a quello di Cargo. Quando carichi _127.0.0.1:7878_ in un browser web, dovresti ottenere una pagina vuota invece di un errore. Hai appena codificato a mano la ricezione di una richiesta HTTP e l’invio di una risposta!
 
-### Restituire HTML reale
+### Restituire HTML reale {#returning-real-html}
 
 Implementiamo la funzionalità per restituire più di una pagina vuota. Crea il nuovo file _hello.html_ nella radice della directory del tuo progetto, non nella directory _src_. Puoi inserire qualsiasi HTML tu voglia; la Lista 21-4 mostra una possibilità.
 
@@ -205,7 +205,7 @@ Esegui questo codice con `cargo run` e carica _127.0.0.1:7878_ nel tuo browser; 
 
 Attualmente, stiamo ignorando i dati della richiesta in `http_request` e stiamo semplicemente restituendo il contenuto del file HTML incondizionatamente. Ciò significa che se provi a richiedere _127.0.0.1:7878/something-else_ nel tuo browser, otterrai comunque questa stessa risposta HTML. Al momento, il nostro server è molto limitato e non fa ciò che fanno la maggior parte dei server web. Vogliamo personalizzare le nostre risposte in base alla richiesta e inviare indietro il file HTML solo per una richiesta ben formata a _/.
 
-### Validare la richiesta e rispondere selettivamente
+### Validare la richiesta e rispondere selettivamente {#validating-the-request-and-selectively-responding}
 
 Attualmente, il nostro server web restituirà l’HTML nel file indipendentemente da ciò che il client ha richiesto. Aggiungiamo la funzionalità per verificare che il browser stia richiedendo _/ prima di restituire il file HTML e per restituire un errore se il browser richiede qualcos’altro. Per questo dobbiamo modificare `handle_connection`, come mostrato nella Lista 21-6. Questo nuovo codice controlla il contenuto della richiesta ricevuta rispetto a come sappiamo che appare una richiesta per _/ e aggiunge blocchi `if` e `else` per trattare le richieste in modo diverso.
 
@@ -251,7 +251,7 @@ Con queste modifiche, esegui di nuovo il tuo server. Richiedere _127.0.0.1:7878_
 
 <a id="a-touch-of-refactoring"></a>
 
-### Refactoring
+### Refactoring {#refactoring}
 
 Al momento, i blocchi `if` e `else` hanno molta ripetizione: stanno entrambi leggendo file e scrivendo il contenuto dei file sul flusso. Le uniche differenze sono la riga di stato e il nome del file. Rendiamo il codice più conciso estraendo quelle differenze in righe `if` e `else` separate che assegneranno i valori della riga di stato e del nome del file a variabili; possiamo poi usare quelle variabili incondizionatamente nel codice per leggere il file e scrivere la risposta. La Lista 21-9 mostra il codice risultante dopo aver sostituito i grandi blocchi `if` e `else`.
 

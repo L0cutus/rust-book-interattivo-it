@@ -1,4 +1,4 @@
-## Appendice F: Traduzioni del libro
+## Appendice F: Traduzioni del libro {#appendix-f-translations-of-the-book}
 
 Per risorse in lingue diverse dall'inglese. La maggior parte è ancora in corso; consulta [l'etichetta Translations][label] per contribuire o per segnalarci una nuova traduzione!
 

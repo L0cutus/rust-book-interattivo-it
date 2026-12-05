@@ -1,4 +1,4 @@
-## Riferimenti e Prestito (Borrowing)
+## Riferimenti e Prestito (Borrowing) {#references-and-borrowing}
 
 L'ownership, le box e gli spostamenti (move) forniscono le basi per programmare in modo sicuro con l'heap. Tuttavia, le API basate esclusivamente sugli spostamenti possono risultare scomode da usare. Ad esempio, supponiamo di voler leggere alcune stringhe due volte:
 
@@ -41,7 +41,7 @@ fn greet(g1: String, g2: String) -> (String, String) {
 
 Tuttavia, questo stile di programmazione è piuttosto verboso. Rust fornisce uno stile conciso per leggere e scrivere senza spostamenti, tramite i riferimenti.
 
-### I Riferimenti sono Puntatori Non Proprietari
+### I Riferimenti sono Puntatori Non Proprietari {#references-are-non-owning-pointers}
 
 Un **riferimento** è una specie di puntatore. Ecco un esempio di riferimento che riscrive il nostro programma `greet` in modo più conveniente:
 
@@ -70,7 +70,7 @@ Mentre `m1` possiede i dati sull'heap "Hello", `g1` _non_ possiede né `m1` né 
 
 I riferimenti sono **puntatori non proprietari**, perché non possiedono i dati a cui puntano.
 
-### Dereferenziare un Puntatore Accede ai Suoi Dati
+### Dereferenziare un Puntatore Accede ai Suoi Dati {#dereferencing-a-pointer-accesses-its-data}
 
 Gli esempi precedenti che utilizzavano box e stringhe non hanno mostrato come Rust "segua" un puntatore fino ai suoi dati. Ad esempio, la macro `println!` ha funzionato misteriosamente sia per le stringhe possedute di tipo `String`, sia per i riferimenti a stringhe di tipo `&String`. Il meccanismo sottostante è l'operatore di **derefenziazione**, scritto con un asterisco (`*`). Ecco un programma che usa le dereferenziazioni in diversi modi:
 
@@ -123,7 +123,7 @@ Parleremo più a fondo delle chiamate ai metodi e delle conversioni implicite ne
 
 {{#quiz ../quizzes/ch04-02-references-sec1-basics.toml}}
 
-### Rust Evita l'Aliasing e la Mutazione Simultanei
+### Rust Evita l'Aliasing e la Mutazione Simultanei {#rust-avoids-simultaneous-aliasing-and-mutation}
 
 I puntatori sono una caratteristica potente e pericolosa perché abilitano l'**aliasing**. L'aliasing consiste nell'accedere agli stessi dati attraverso variabili diverse. Di per sé, l'aliasing è innocuo. Ma combinato con la **mutazione**, abbiamo una ricetta per il disastro. Una variabile può "tirare il tappeto" da sotto un'altra variabile in molti modi, ad esempio:
 
@@ -175,7 +175,7 @@ I dati possono essere in alias. I dati possono essere mutati. Ma i dati non poss
 
 Tuttavia, poiché i riferimenti sono puntatori non proprietari, hanno bisogno di regole diverse rispetto alle box per garantire il *Principio di Sicurezza dei Puntatori*. Per progettazione, i riferimenti sono destinati a creare alias temporanei. Nel resto di questa sezione, spiegheremo le basi di come Rust garantisce la sicurezza dei riferimenti attraverso il **borrow checker**.
 
-### I Riferimenti Cambiano i Permessi sui Posti
+### I Riferimenti Cambiano i Permessi sui Posti {#references-change-permissions-on-places}
 
 L'idea centrale dietro il borrow checker è che le variabili hanno tre tipi di **permessi** sui loro dati:
 
@@ -245,7 +245,7 @@ v.push(4);
 È un problema solo se tenti di usare `num` di nuovo *dopo* aver mutato `v`. Vediamo questo in dettaglio.
 
 
-### Il Borrow Checker Trova Violazioni dei Permessi
+### Il Borrow Checker Trova Violazioni dei Permessi {#the-borrow-checker-finds-permission-violations}
 
 Ricorda il *Principio di Sicurezza dei Puntatori*: i dati non devono essere in alias e mutati. L'obiettivo di questi permessi è garantire che i dati non possano essere mutati se sono in alias. Creare un riferimento ai dati ("prestarli") fa sì che quei dati diventino temporaneamente di sola lettura fino a quando il riferimento non è più in uso.
 
@@ -281,7 +281,7 @@ error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immuta
 Il messaggio di errore spiega che `v` non può essere mutato mentre il riferimento `num` è in uso. Questa è la ragione superficiale — il problema sottostante è che `num` potrebbe essere invalidato da `push`. Rust intercetta quella potenziale violazione della sicurezza della memoria.
 
 
-### I Riferimenti Mutabili Forniscono Accesso Unico e Non Proprietario ai Dati
+### I Riferimenti Mutabili Forniscono Accesso Unico e Non Proprietario ai Dati {#mutable-references-provide-unique-and-non-owning-access-to-data}
 
 I riferimenti che abbiamo visto finora sono **riferimenti immutabili** di sola lettura (chiamati anche **riferimenti condivisi**). I riferimenti immutabili consentono l'aliasing ma non la mutazione. Tuttavia, è anche utile fornire temporaneamente accesso mutabile ai dati senza spostarli.
 
@@ -324,7 +324,7 @@ println!("{} {}", *num, *num2);
 In questo programma, il prestito `&*num` rimuove il permesso @Perm{write} da `*num` ma _non_ il permesso @Perm{read}, quindi `println!(..)` può leggere sia `*num` che `*num2`.
 
 
-### I Permessi Vengono Restituiti Alla Fine del Lifetime di un Riferimento
+### I Permessi Vengono Restituiti Alla Fine del Lifetime di un Riferimento {#permissions-are-returned-at-the-end-of-a-references-lifetime}
 
 Abbiamo detto sopra che un riferimento cambia i permessi mentre è "in uso". La frase "in uso" descrive il **lifetime** di un riferimento, ovvero l'intervallo di codice che va dalla sua nascita (dove il riferimento viene creato) alla sua morte (l'ultima volta o le ultime volte in cui il riferimento viene usato).
 
@@ -362,7 +362,7 @@ Tuttavia, nel blocco else, `c` non è usato. `*v` recupera immediatamente il per
 {{#quiz ../quizzes/ch04-02-references-sec2-perms.toml}}
 
 
-### I Dati Devono Sopravvivere a Tutti i Loro Riferimenti
+### I Dati Devono Sopravvivere a Tutti i Loro Riferimenti {#data-must-outlive-all-of-its-references}
 
 Come parte del *Principio di Sicurezza dei Puntatori*, il borrow checker impone che **i dati devono sopravvivere a qualsiasi riferimento ad essi.** Rust impone questa proprietà in due modi. Il primo modo riguarda i riferimenti che sono creati e eliminati all'interno dell'ambito (scope) di una singola funzione. Ad esempio, supponiamo di aver provato a eliminare una stringa mentre si teneva un riferimento ad essa:
 
@@ -444,7 +444,7 @@ Questo programma non è sicuro perché il riferimento `&s` sarà invalidato quan
 {{#quiz ../quizzes/ch04-02-references-sec3-safety.toml}}
 
 
-### Riepilogo
+### Riepilogo {#summary}
 
 I riferimenti forniscono la capacità di leggere e scrivere dati senza consumarne l'ownership. I riferimenti sono creati con i prestiti (`&` e `&mut`) e usati con le dereferenziazioni (`*`), spesso implicitamente.
 

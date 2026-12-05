@@ -1,4 +1,4 @@
-## Memorizzare chiavi con valori associati nelle mappe hash
+## Memorizzare chiavi con valori associati nelle mappe hash {#storing-keys-with-associated-values-in-hash-maps}
 
 L'ultima delle nostre collezioni comuni è la mappa hash. Il tipo `HashMap<K, V>` memorizza una mappatura di chiavi di tipo `K` a valori di tipo `V` utilizzando una _funzione di hashing_, che determina come disporre queste chiavi e valori in memoria. Molti linguaggi di programmazione supportano questo tipo di struttura dati, ma spesso usano un nome diverso, come _hash_, _map_, _object_, _hash table_, _dictionary_ o _associative array_, solo per citarne alcuni.
 
@@ -6,7 +6,7 @@ Le mappe hash sono utili quando si desidera cercare dati non utilizzando un indi
 
 In questa sezione esamineremo l'API di base delle mappe hash, ma molte altre funzionalità sono nascoste nelle funzioni definite su `HashMap<K, V>` dalla libreria standard. Come sempre, consulta la documentazione della libreria standard per ulteriori informazioni.
 
-### Creare una nuova mappa hash
+### Creare una nuova mappa hash {#creating-a-new-hash-map}
 
 Un modo per creare una mappa hash vuota è usare `new` e aggiungere elementi con `insert`. Nell'Elenco 8-20, stiamo tenendo traccia dei punteggi di due squadre i cui nomi sono _Blue_ e _Yellow_. La squadra Blue inizia con 10 punti, e la squadra Yellow inizia con 50.
 
@@ -22,7 +22,7 @@ Nota che dobbiamo prima usare `use` per importare `HashMap` dalla parte collecti
 
 Proprio come i vettori, le mappe hash memorizzano i loro dati sull'heap. Questa `HashMap` ha chiavi di tipo `String` e valori di tipo `i32`. Come i vettori, le mappe hash sono omogenee: tutte le chiavi devono avere lo stesso tipo e tutti i valori devono avere lo stesso tipo.
 
-### Accedere ai valori in una mappa hash
+### Accedere ai valori in una mappa hash {#accessing-values-in-a-hash-map}
 
 Possiamo ottenere un valore dalla mappa hash fornendo la sua chiave al metodo `get`, come mostrato nell'Elenco 8-21.
 
@@ -53,7 +53,7 @@ Blue: 10
 
 <a id="hash-maps-and-ownership"></a>
 
-### Gestire l'ownership nelle mappe hash
+### Gestire l'ownership nelle mappe hash {#managing-ownership-in-hash-maps}
 
 Per i tipi che implementano il trait `Copy`, come `i32`, i valori vengono copiati nella mappa hash. Per i valori posseduti come `String`, i valori verranno spostati e la mappa hash sarà il proprietario di quei valori, come dimostrato nell'Elenco 8-22.
 
@@ -69,13 +69,13 @@ Non siamo in grado di usare le variabili `field_name` e `field_value` dopo che s
 
 Se inseriamo riferimenti ai valori nella mappa hash, i valori non verranno spostati nella mappa hash. I valori a cui i riferimenti puntano devono essere validi per almeno tanto tempo quanto la mappa hash è valida. Parleremo più estesamente di questi problemi in ["Validare i riferimenti con i lifetime"][validating-references-with-lifetimes]<!-- ignore --> nel Capitolo 10.
 
-### Aggiornare una mappa hash
+### Aggiornare una mappa hash {#updating-a-hash-map}
 
 Sebbene il numero di coppie chiave-valore sia espandibile, ogni chiave unica può avere solo un valore associato alla volta (ma non viceversa: ad esempio, sia la squadra Blue che la squadra Yellow potrebbero avere il valore `10` memorizzato nella mappa hash `scores`).
 
 Quando si desidera modificare i dati in una mappa hash, bisogna decidere come gestire il caso in cui una chiave ha già un valore assegnato. Potresti sostituire il vecchio valore con il nuovo valore, ignorando completamente il vecchio valore. Potresti mantenere il vecchio valore e ignorare il nuovo valore, aggiungendo il nuovo valore solo se la chiave _non_ ha già un valore. Oppure potresti combinare il vecchio valore e il nuovo valore. Vediamo come fare ciascuno di questi!
 
-#### Sovrascrivere un valore
+#### Sovrascrivere un valore {#overwriting-a-value}
 
 Se inseriamo una chiave e un valore in una mappa hash e poi inseriamo la stessa chiave con un valore diverso, il valore associato a quella chiave verrà sostituito. Anche se il codice nell'Elenco 8-23 chiama `insert` due volte, la mappa hash conterrà solo una coppia chiave-valore perché stiamo inserendo il valore per la chiave della squadra Blue entrambe le volte.
 
@@ -93,7 +93,7 @@ Questo codice stamperà `{"Blue": 25}`. Il valore originale di `10` è stato sov
 
 <a id="only-inserting-a-value-if-the-key-has-no-value"></a>
 
-#### Aggiungere una chiave e un valore solo se la chiave non è presente
+#### Aggiungere una chiave e un valore solo se la chiave non è presente {#adding-a-key-and-value-only-if-a-key-isnt-present}
 
 È comune controllare se una particolare chiave esiste già nella mappa hash con un valore e poi intraprendere le seguenti azioni: se la chiave esiste nella mappa hash, il valore esistente dovrebbe rimanere così com'è; se la chiave non esiste, inserirla e un valore per essa.
 
@@ -111,7 +111,7 @@ Il metodo `or_insert` su `Entry` è definito per restituire un riferimento mutab
 
 Eseguire il codice nell'Elenco 8-24 stamperà `{"Yellow": 50, "Blue": 10}`. La prima chiamata a `entry` inserirà la chiave per la squadra Yellow con il valore `50` perché la squadra Yellow non ha già un valore. La seconda chiamata a `entry` non cambierà la mappa hash, perché la squadra Blue ha già il valore `10`.
 
-#### Aggiornare un valore in base al vecchio valore
+#### Aggiornare un valore in base al vecchio valore {#updating-a-value-based-on-the-old-value}
 
 Un altro caso d'uso comune per le mappe hash è cercare il valore di una chiave e poi aggiornarlo in base al vecchio valore. Ad esempio, l'Elenco 8-25 mostra codice che conta quante volte ogni parola appare in un certo testo. Usiamo una mappa hash con le parole come chiavi e incrementiamo il valore per tenere traccia di quante volte abbiamo visto quella parola. Se è la prima volta che vediamo una parola, inseriremo prima il valore `0`.
 
@@ -127,7 +127,7 @@ Questo codice stamperà `{"world": 2, "hello": 1, "wonderful": 1}`. Potresti ved
 
 Il metodo `split_whitespace` restituisce un iteratore su subslice, separate da spazi, del valore in `text`. Il metodo `or_insert` restituisce un riferimento mutabile (`&mut V`) al valore per la chiave specificata. Qui, memorizziamo quel riferimento mutabile nella variabile `count`, quindi per assegnare a quel valore, dobbiamo prima dereferenziare `count` usando l'asterisco (`*`). Il riferimento mutabile esce dall'ambito (scope) alla fine del ciclo `for`, quindi tutte queste modifiche sono sicure e consentite dalle regole del prestito (borrowing).
 
-### Funzioni di hashing
+### Funzioni di hashing {#hashing-functions}
 
 Per impostazione predefinita, `HashMap` usa una funzione di hashing chiamata _SipHash_ che può fornire resistenza agli attacchi di negazione del servizio (DoS) che coinvolgono le tabelle hash[^siphash]<!-- ignore -->. Questo non è l'algoritmo di hashing più veloce disponibile, ma il compromesso per una maggiore sicurezza che deriva dalla perdita di prestazioni ne vale la pena. Se profili il tuo codice e scopri che la funzione di hashing predefinita è troppo lenta per i tuoi scopi, puoi passare a un'altra funzione specificando un hasher diverso. Un _hasher_ è un tipo che implementa il trait `BuildHasher`. Parleremo dei trait e di come implementarli nel [Capitolo 10][traits]<!-- ignore -->. Non è necessariamente necessario implementare il proprio hasher da zero; [crates.io](https://crates.io/)<!-- ignore --> ha librerie condivise da altri utenti Rust che forniscono hasher che implementano molti algoritmi di hashing comuni.
 
@@ -135,7 +135,7 @@ Per impostazione predefinita, `HashMap` usa una funzione di hashing chiamata _Si
 
 {{#quiz ../quizzes/ch08-03-hashmap.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 I vettori, le stringhe e le mappe hash forniranno una grande quantità di funzionalità necessaria nei programmi quando devi memorizzare, accedere e modificare i dati. Ecco alcuni esercizi che ora dovresti essere in grado di risolvere:
 

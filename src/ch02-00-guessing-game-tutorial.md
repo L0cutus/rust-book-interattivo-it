@@ -1,12 +1,12 @@
-# Programmare un gioco a indovinare
+# Programmare un gioco per indovinare un numero {#programming-a-guessing-game}
 
 Tuffiamoci in Rust lavorando insieme su un progetto pratico! Questo capitolo ti introduce ad alcuni concetti comuni di Rust mostrandoti come usarli in un programma reale. Imparerai a conoscere `let`, `match`, metodi, funzioni associate, crate esterne e altro ancora! Nei capitoli successivi, esploreremo queste idee in modo più dettagliato. In questo capitolo, ti eserciterai solo sulle basi.
 
-Implementeremo un classico problema di programmazione per principianti: un gioco a indovinare. Ecco come funziona: il programma genererà un intero casuale tra 1 e 100. Quindi chiederà al giocatore di inserire un tentativo. Dopo l'inserimento di un tentativo, il programma indicherà se il tentativo è troppo basso o troppo alto. Se il tentativo è corretto, il gioco stamperà un messaggio di congratulazioni e uscirà.
+Implementeremo un classico problema di programmazione per principianti: un gioco per indovinare un numero. Ecco come funziona: il programma genererà un intero casuale tra 1 e 100. Quindi chiederà al giocatore di inserire un tentativo. Dopo l'inserimento di un tentativo, il programma indicherà se il tentativo è troppo basso o troppo alto. Se il tentativo è corretto, il gioco stamperà un messaggio di congratulazioni e uscirà.
 
 > **Nota:** non ci sono quiz in questo capitolo, poiché è destinato solo a darti un'idea del linguaggio.
 
-## Configurare un nuovo progetto
+## Configurare un nuovo progetto {#setting-up-a-new-project}
 
 Per configurare un nuovo progetto, vai nella directory _projects_ che hai creato nel Capitolo 1 e crea un nuovo progetto usando Cargo, così:
 
@@ -52,9 +52,9 @@ Il comando `run` è utile quando devi iterare rapidamente su un progetto, come f
 
 Riapri il file _src/main.rs_. Scriverai tutto il codice in questo file.
 
-## Elaborare un tentativo
+## Elaborare un tentativo {#processing-a-guess}
 
-La prima parte del programma del gioco a indovinare richiederà l'input dell'utente, elaborerà quell'input e verificherà che l'input sia nella forma prevista. Per iniziare, consentiremo al giocatore di inserire un tentativo. Inserisci il codice nell'Elenco 2-1 in _src/main.rs_.
+La prima parte del programma del gioco per indovinare il numero richiederà l'input dell'utente, elaborerà quell'input e verificherà che l'input sia nella forma prevista. Per iniziare, consentiremo al giocatore di inserire un tentativo. Inserisci il codice nell'Elenco 2-1 in _src/main.rs_.
 
 <Listing number="2-1" file-name="src/main.rs" caption="Codice che ottiene un tentativo dall'utente e lo stampa">
 
@@ -90,7 +90,7 @@ Come hai anche imparato nel Capitolo 1, `println!` è una macro che stampa una s
 
 Questo codice sta stampando un prompt che indica qual è il gioco e richiede l'input dell'utente.
 
-### Memorizzare valori con le variabili
+### Memorizzare valori con le variabili {#storing-values-with-variables}
 
 Successivamente, creeremo una _variabile_ per memorizzare l'input dell'utente, così:
 
@@ -113,13 +113,13 @@ let mut bananas = 5; // mutable
 
 > Nota: La sintassi `//` inizia un commento che continua fino alla fine della riga. Rust ignora tutto ciò che è nei commenti. Discuteremo i commenti in modo più dettagliato nel [Capitolo 3][comments]<!-- ignore -->.
 
-Tornando al programma del gioco a indovinare, ora sai che `let mut guess` introdurrà una variabile mutabile chiamata `guess`. Il segno di uguale (`=`) dice a Rust che vogliamo associare qualcosa alla variabile ora. Alla destra del segno di uguale c'è il valore a cui `guess` è associato, che è il risultato della chiamata a `String::new`, una funzione che restituisce una nuova istanza di una `String`. [`String`][string]<!-- ignore --> è un tipo di stringa fornito dalla libreria standard che è un testo UTF-8 codificabile e espandibile.
+Tornando al programma del gioco per indovinare il numero, ora sai che `let mut guess` introdurrà una variabile mutabile chiamata `guess`. Il segno di uguale (`=`) dice a Rust che vogliamo associare qualcosa alla variabile ora. Alla destra del segno di uguale c'è il valore a cui `guess` è associato, che è il risultato della chiamata a `String::new`, una funzione che restituisce una nuova istanza di una `String`. [`String`][string]<!-- ignore --> è un tipo di stringa fornito dalla libreria standard che è un testo UTF-8 codificabile e espandibile.
 
 La sintassi `::` nella riga `::new` indica che `new` è una funzione associata del tipo `String`. Una _funzione associata_ è una funzione implementata su un tipo, in questo caso `String`. Questa funzione `new` crea una nuova stringa vuota. Troverai una funzione `new` su molti tipi perché è un nome comune per una funzione che crea un nuovo valore di qualche tipo.
 
 Nel complesso, la riga `let mut guess = String::new();` ha creato una variabile mutabile che è attualmente associata a una nuova istanza vuota di una `String`. Uff!
 
-### Ricevere l'input dell'utente
+### Ricevere l'input dell'utente {#receiving-user-input}
 
 Ricorda che abbiamo incluso la funzionalità di input/output dalla libreria standard con `use std::io;` nella prima riga del programma. Ora chiameremo la funzione `stdin` dal modulo `io`, che ci permetterà di gestire l'input dell'utente:
 
@@ -137,7 +137,7 @@ Il `&` indica che questo argomento è un _riferimento_, che ti dà un modo per f
 
 <a id="handling-potential-failure-with-the-result-type"></a>
 
-### Gestire i potenziali fallimenti con `Result`
+### Gestire i potenziali fallimenti con `Result` {#handling-potential-failure-with-result}
 
 Stiamo ancora lavorando su questa riga di codice. Stiamo ora discutendo una terza riga di testo, ma nota che fa ancora parte di una singola riga logica di codice. La parte successiva è questo metodo:
 
@@ -171,7 +171,7 @@ Rust avverte che non hai usato il valore `Result` restituito da `read_line`, ind
 
 Il modo giusto per sopprimere l'avvertimento è scrivere effettivamente codice di gestione degli errori, ma nel nostro caso vogliamo solo far crashare questo programma quando si verifica un problema, quindi possiamo usare `expect`. Imparerai a recuperare dagli errori nel [Capitolo 9][recover]<!-- ignore -->.
 
-### Stampare valori con i segnaposto di `println!`
+### Stampare valori con i segnaposto di `println!` {#printing-values-with-println-placeholders}
 
 A parte la graffa di chiusura, c'è solo un'altra riga da discutere nel codice finora:
 
@@ -190,9 +190,9 @@ println!("x = {x} and y + 2 = {}", y + 2);
 
 Questo codice stamperebbe `x = 5 and y + 2 = 12`.
 
-### Testare la prima parte
+### Testare la prima parte {#testing-the-first-part}
 
-Testiamo la prima parte del gioco a indovinare. Eseguiamolo usando `cargo run`:
+Testiamo la prima parte del gioco per indovinare il numero. Eseguiamolo usando `cargo run`:
 
 <!-- manual-regeneration
 cd listings/ch02-guessing-game-tutorial/listing-02-01/
@@ -213,14 +213,14 @@ You guessed: 6
 
 A questo punto, la prima parte del gioco è fatta: stiamo ottenendo l'input dalla tastiera e poi lo stampiamo.
 
-## Generare un numero segreto
+## Generare un numero segreto {#generating-a-secret-number}
 
 Successivamente, dobbiamo generare un numero segreto che l'utente cercherà di indovinare. Il numero segreto dovrebbe essere diverso ogni volta in modo che il gioco sia divertente da giocare più di una volta. Useremo un numero casuale tra 1 e 100 in modo che il gioco non sia troppo difficile. Rust non include ancora la funzionalità di numeri casuali nella sua libreria standard. Tuttavia, il team di Rust fornisce una [`rand` crate][randcrate] con tale funzionalità.
 
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <a id="using-a-crate-to-get-more-functionality"></a>
 
-### Aumentare la funzionalità con una crate
+### Aumentare la funzionalità con una crate {#increasing-functionality-with-a-crate}
 
 Ricorda che una crate è una raccolta di file di codice sorgente Rust. Il progetto che stiamo costruendo è una crate binaria, che è un eseguibile. La crate `rand` è una crate libreria, che contiene codice destinato a essere usato in altri programmi e non può essere eseguito da solo.
 
@@ -303,13 +303,13 @@ Queste righe mostrano che Cargo aggiorna la build solo con la tua piccola modifi
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <a id="ensuring-reproducible-builds-with-the-cargo-lock-file"></a>
 
-#### Assicurare build riproducibili
+#### Assicurare build riproducibili {#ensuring-reproducible-builds}
 
 Cargo ha un meccanismo che assicura che tu possa ricostruire lo stesso artefatto ogni volta che tu o chiunque altro compila il tuo codice: Cargo userà solo le versioni delle dipendenze che hai specificato finché non indichi altrimenti. Ad esempio, diciamo che la prossima settimana esce la versione 0.8.6 della crate `rand`, e che quella versione contiene un importante bug fix, ma contiene anche una regressione che romperà il tuo codice. Per gestire questo, Rust crea il file _Cargo.lock_ la prima volta che esegui `cargo build`, quindi ora lo abbiamo nella directory _guessing_game_.
 
 Quando compili un progetto per la prima volta, Cargo individua tutte le versioni delle dipendenze che soddisfano i criteri e poi le scrive nel file _Cargo.lock_. Quando compili il tuo progetto in futuro, Cargo vedrà che il file _Cargo.lock_ esiste e userà le versioni specificate lì invece di fare tutto il lavoro di individuare di nuovo le versioni. Questo ti permette di avere una build riproducibile automaticamente. In altre parole, il tuo progetto rimarrà alla 0.8.5 finché non eseguirai esplicitamente un upgrade, grazie al file _Cargo.lock_. Poiché il file _Cargo.lock_ è importante per le build riproducibili, viene spesso controllato nel controllo di versione insieme al resto del codice nel tuo progetto.
 
-#### Aggiornare una crate per ottenere una nuova versione
+#### Aggiornare una crate per ottenere una nuova versione {#updating-a-crate-to-get-a-new-version}
 
 Quando _vuoi_ aggiornare una crate, Cargo fornisce il comando `update`, che ignorerà il file _Cargo.lock_ e individuerà tutte le ultime versioni che soddisfano le tue specifiche in _Cargo.toml_. Cargo scriverà poi quelle versioni nel file _Cargo.lock_. Altrimenti, per impostazione predefinita, Cargo cercherà solo versioni maggiori di 0.8.5 e inferiori a 0.9.0. Se la crate `rand` ha rilasciato le due nuove versioni 0.8.6 e 0.999.0, vedresti quanto segue se eseguissi `cargo update`:
 
@@ -337,7 +337,7 @@ La prossima volta che esegui `cargo build`, Cargo aggiornerà il registry delle 
 
 C'è molto altro da dire su [Cargo][doccargo]<!-- ignore --> e [il suo ecosistema][doccratesio]<!-- ignore -->, che discuteremo nel Capitolo 14, ma per ora, è tutto ciò che devi sapere. Cargo rende molto facile riutilizzare le librerie, quindi i Rustacean sono in grado di scrivere progetti più piccoli assemblati da un numero di pacchetti.
 
-### Generare un numero casuale
+### Generare un numero casuale {#generating-a-random-number}
 
 Iniziamo a usare `rand` per generare un numero da indovinare. Il passo successivo è aggiornare _src/main.rs_, come mostrato nell'Elenco 2-3.
 
@@ -390,7 +390,7 @@ You guessed: 5
 
 Dovresti ottenere numeri casuali diversi, e dovrebbero tutti essere numeri tra 1 e 100. Ottimo lavoro!
 
-## Confrontare il tentativo con il numero segreto
+## Confrontare il tentativo con il numero segreto {#comparing-the-guess-to-the-secret-number}
 
 Ora che abbiamo l'input dell'utente e un numero casuale, possiamo confrontarli. Quel passo è mostrato nell'Elenco 2-4. Nota che questo codice non compilerà ancora, come spiegheremo.
 
@@ -475,7 +475,7 @@ Bene! Anche se sono stati aggiunti spazi prima del tentativo, il programma ha co
 
 Abbiamo la maggior parte del gioco funzionante ora, ma l'utente può fare solo un tentativo. Cambiamo questo aggiungendo un ciclo!
 
-## Consentire tentativi multipli con il ciclo
+## Consentire tentativi multipli con il ciclo {#allowing-multiple-guesses-with-looping}
 
 La parola chiave `loop` crea un ciclo infinito. Aggiungeremo un ciclo per dare agli utenti più possibilità di indovinare il numero:
 
@@ -528,7 +528,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 Digitare `quit` farà uscire dal gioco, ma come noterai, lo farà anche inserire qualsiasi altro input non-numerico. Questo è subottimale, per usare un eufemismo; vogliamo che il gioco si fermi anche quando il numero corretto viene indovinato.
 
-### Uscire dopo un tentativo corretto
+### Uscire dopo un tentativo corretto {#quitting-after-a-correct-guess}
 
 Programmiamo il gioco per uscire quando l'utente vince aggiungendo un'istruzione `break`:
 
@@ -540,7 +540,7 @@ Programmiamo il gioco per uscire quando l'utente vince aggiungendo un'istruzione
 
 Aggiungere la riga `break` dopo `You win!` fa uscire il programma dal ciclo quando l'utente indovina correttamente il numero segreto. Uscire dal ciclo significa anche uscire dal programma, perché il ciclo è l'ultima parte di `main`.
 
-### Gestire l'input non valido
+### Gestire l'input non valido {#handling-invalid-input}
 
 Per raffinare ulteriormente il comportamento del gioco, invece di far crashare il programma quando l'utente inserisce un non-numero, rendiamo il gioco ignorare un non-numero in modo che l'utente possa continuare a indovinare. Possiamo farlo alterando la riga dove `guess` viene convertito da una `String` a un `u32`, come mostrato nell'Elenco 2-5.
 
@@ -592,9 +592,9 @@ You guessed: 61
 You win!
 ```
 
-Fantastico! Con un piccolo ritocco finale, finiremo il gioco a indovinare. Ricorda che il programma sta ancora stampando il numero segreto. Ha funzionato bene per i test, ma rovina il gioco. Cancelliamo la `println!` che stampa il numero segreto. L'Elenco 2-6 mostra il codice finale.
+Fantastico! Con un piccolo ritocco finale, finiremo il gioco per indovinare il numero. Ricorda che il programma sta ancora stampando il numero segreto. Ha funzionato bene per i test, ma rovina il gioco. Cancelliamo la `println!` che stampa il numero segreto. L'Elenco 2-6 mostra il codice finale.
 
-<Listing number="2-6" file-name="src/main.rs" caption="Codice completo del gioco a indovinare">
+<Listing number="2-6" file-name="src/main.rs" caption="Codice completo del gioco per indovinare il numero">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-06/src/main.rs}}
@@ -602,9 +602,9 @@ Fantastico! Con un piccolo ritocco finale, finiremo il gioco a indovinare. Ricor
 
 </Listing>
 
-A questo punto, hai costruito con successo il gioco a indovinare. Congratulazioni!
+A questo punto, hai costruito con successo il gioco per indovinare il numero. Congratulazioni!
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Questo progetto è stato un modo pratico per introdurti a molti nuovi concetti di Rust: `let`, `match`, funzioni, l'uso di crate esterne e altro ancora. Nei prossimi capitoli, imparerai questi concetti in modo più dettagliato. Il Capitolo 3 copre concetti che la maggior parte dei linguaggi di programmazione hanno, come variabili, tipi di dati e funzioni, e mostra come usarli in Rust. Il Capitolo 4 esplora l'ownership, una funzionalità che rende Rust diverso da altri linguaggi. Il Capitolo 5 discute gli struct e la sintassi dei metodi, e il Capitolo 6 spiega come funzionano le enum.
 

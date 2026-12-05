@@ -1,8 +1,8 @@
-## Migliorare il nostro progetto I/O
+## Migliorare il nostro progetto I/O {#improving-our-io-project}
 
 Con questa nuova conoscenza sugli iteratori, possiamo migliorare il progetto I/O del Capitolo 12 utilizzando gli iteratori per rendere il codice più chiaro e conciso. Vediamo come gli iteratori possono migliorare la nostra implementazione della funzione `Config::build` e della funzione `search`.
 
-### Rimuovere una `clone` usando un iteratore
+### Rimuovere una `clone` usando un iteratore {#removing-a-clone-using-an-iterator}
 
 Nella Lista 12-6, abbiamo aggiunto codice che prendeva una slice di valori `String` e creava un'istanza della struct `Config` indicizzando la slice e clonando i valori, permettendo alla struct `Config` di possedere quei valori. Nella Lista 13-17, abbiamo riprodotto l'implementazione della funzione `Config::build` così com'era nella Lista 12-23.
 
@@ -22,7 +22,7 @@ Con la nostra nuova conoscenza sugli iteratori, possiamo modificare la funzione 
 
 Una volta che `Config::build` accetta l'ownership dell'iteratore e smette di usare operazioni di indicizzazione che prendono in prestito, possiamo spostare i valori `String` dall'iteratore in `Config` invece di chiamare `clone` e creare una nuova allocazione.
 
-#### Usare direttamente l'iteratore restituito
+#### Usare direttamente l'iteratore restituito {#using-the-returned-iterator-directly}
 
 Apri il file _src/main.rs_ del tuo progetto I/O, che dovrebbe essere simile a questo:
 
@@ -65,7 +65,7 @@ Poiché prendiamo l'ownership di `args` e modificheremo `args` iterando su di es
 
 <a id="using-iterator-trait-methods-instead-of-indexing"></a>
 
-#### Usare i metodi del trait `Iterator`
+#### Usare i metodi del trait `Iterator` {#using-iterator-trait-methods}
 
 Successivamente, correggeremo il corpo di `Config::build`. Poiché `args` implementa il trait `Iterator`, sappiamo di poter chiamare il metodo `next` su di esso! La Lista 13-20 aggiorna il codice dalla Lista 12-23 per usare il metodo `next`.
 
@@ -83,7 +83,7 @@ Ricorda che il primo valore nel valore restituito di `env::args` è il nome del 
 
 <a id="making-code-clearer-with-iterator-adapters"></a>
 
-### Chiarire il codice con gli adattatori di iteratore
+### Chiarire il codice con gli adattatori di iteratore {#clarifying-code-with-iterator-adapters}
 
 Possiamo anche sfruttare gli iteratori nella funzione `search` del nostro progetto I/O, che è riprodotta qui nella Lista 13-21 così com'era nella Lista 12-19.
 
@@ -113,7 +113,7 @@ Per un ulteriore miglioramento, restituisci un iteratore dalla funzione `search`
 
 <a id="choosing-between-loops-or-iterators"></a>
 
-### Scegliere tra cicli e iteratori
+### Scegliere tra cicli e iteratori {#choosing-between-loops-and-iterators}
 
 La prossima domanda logica è quale stile dovresti scegliere nel tuo codice e perché: l'implementazione originale nella Lista 13-21 o la versione che usa gli iteratori nella Lista 13-22 (assumendo che stiamo raccogliendo tutti i risultati prima di restituirli invece di restituire l'iteratore). La maggior parte dei programmatori Rust preferisce usare lo stile degli iteratori. È un po' più difficile da padroneggiare all'inizio, ma una volta che prendi confidenza con i vari adattatori di iteratore e cosa fanno, gli iteratori possono essere più facili da capire. Invece di armeggiare con i vari aspetti dei cicli e la costruzione di nuovi vettori, il codice si concentra sull'obiettivo di alto livello del ciclo. Questo astrae via parte del codice comune, rendendo più facile vedere i concetti che sono unici per questo codice, come la condizione di filtro che ogni elemento nell'iteratore deve superare.
 

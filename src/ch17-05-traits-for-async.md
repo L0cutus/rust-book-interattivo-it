@@ -2,7 +2,7 @@
 
 <a id="digging-into-the-traits-for-async"></a>
 
-## Un'analisi più approfondita dei trait per l'async
+## Un'analisi più approfondita dei trait per l'async {#a-closer-look-at-the-traits-for-async}
 
 Nel corso del capitolo, abbiamo utilizzato i trait `Future`, `Stream` e `StreamExt` in vari modi. Finora, tuttavia, abbiamo evitato di addentrarci troppo nei dettagli su come funzionano o su come si integrano tra loro, il che va bene per la maggior parte del lavoro quotidiano in Rust. A volte, però, ti capiteranno situazioni in cui dovrai comprendere alcuni dettagli aggiuntivi di questi trait, insieme al tipo `Pin` e al trait `Unpin`. In questa sezione, approfondiremo quanto basta per aiutarti in quegli scenari, lasciando l'analisi _davvero_ approfondita ad altra documentazione.
 
@@ -10,7 +10,7 @@ Nel corso del capitolo, abbiamo utilizzato i trait `Future`, `Stream` e `StreamE
 
 <a id="future"></a>
 
-### Il trait `Future`
+### Il trait `Future` {#the-future-trait}
 
 Iniziamo dando un'occhiata più attenta a come funziona il trait `Future`. Ecco come Rust lo definisce:
 
@@ -82,7 +82,7 @@ I dettagli esatti di come un runtime fa questo sono oltre l'ambito di questo lib
 <a id="pinning-and-the-pin-and-unpin-traits"></a>
 <a id="the-pin-and-unpin-traits"></a>
 
-### Il tipo `Pin` e il trait `Unpin`
+### Il tipo `Pin` e il trait `Unpin` {#the-pin-type-and-the-unpin-trait}
 
 Nella Lista 17-13, abbiamo usato la macro `trpl::join!` per attendere tre future. Tuttavia, è comune avere una collezione, come un vettore, contenente un certo numero di future che non saranno noti fino al runtime. Modifichiamo la Lista 17-13 nel codice della Lista 17-23 che mette i tre future in un vettore e chiama la funzione `trpl::join_all` invece, che non compila ancora.
 
@@ -257,7 +257,7 @@ Questo esempio ora compila ed esegue, e potremmo aggiungere o rimuovere future d
 >
 > Se vuoi capire come funzionano le cose sotto il cofano in ancora più dettaglio, vedi i Capitoli [2][under-the-hood]<!-- ignore --> e [4][pinning]<!-- ignore --> di [_Asynchronous Programming in Rust_][async-book].
 
-### Il trait `Stream`
+### Il trait `Stream` {#the-stream-trait}
 
 Ora che hai una comprensione più profonda dei trait `Future`, `Pin` e `Unpin`, possiamo rivolgere la nostra attenzione al trait `Stream`. Come hai imparato prima nel capitolo, gli stream sono simili agli iteratori asincroni. A differenza di `Iterator` e `Future`, tuttavia, `Stream` non ha una definizione nella libreria standard al momento della stesura, ma _c'è_ una definizione molto comune dal crate `futures` usata in tutto l'ecosistema.
 

@@ -1,4 +1,4 @@
-## Variabili e mutabilità
+## Variabili e mutabilità {#variables-and-mutability}
 
 Come menzionato nella sezione [“Memorizzare valori con le variabili”][storing-values-with-variables]<!-- ignore -->, per impostazione predefinita le variabili sono immutabili. Questo è uno dei tanti segnali che Rust ti dà per scrivere il tuo codice in modo da sfruttare la sicurezza e la facile concorrenza offerte da Rust. Tuttavia, hai comunque la possibilità di rendere le tue variabili mutabili. Esploriamo come e perché Rust ti incoraggia a preferire l'immutabilità e perché a volte potresti voler optare per il contrario.
 
@@ -47,7 +47,7 @@ Ci è permesso cambiare il valore associato a `x` da `5` a `6` quando viene usat
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <a id="constants"></a>
 
-### Dichiarare costanti
+### Dichiarare costanti {#declaring-constants}
 
 Come le variabili immutabili, le _costanti_ sono valori associati a un nome a cui non è permesso cambiare, ma ci sono alcune differenze tra costanti e variabili.
 
@@ -71,9 +71,9 @@ Dare nomi alle valori hardcoded usati in tutto il tuo programma come costanti è
 
 {{#quiz ../quizzes/ch03-01-variables-and-mutability-sec2-constants.toml}}
 
-### Shadowing
+### Shadowing {#shadowing}
 
-Come hai visto nel tutorial del gioco di indovinamento nel [Capitolo 2][comparing-the-guess-to-the-secret-number]<!-- ignore -->, puoi dichiarare una nuova variabile con lo stesso nome di una variabile precedente. I Rustacean dicono che la prima variabile è _oscurata_ (shadowed) dalla seconda, il che significa che la seconda variabile è quella che il compilatore vedrà quando usi il nome della variabile. In effetti, la seconda variabile oscura la prima, prendendo a sé qualsiasi uso del nome della variabile finché non viene essa stessa oscurata o l'ambito non termina. Possiamo oscurare una variabile usando lo stesso nome della variabile e ripetendo l'uso della parola chiave `let` come segue:
+Come hai visto nel tutorial del gioco per indovinare il numero nel [Capitolo 2][comparing-the-guess-to-the-secret-number]<!-- ignore -->, puoi dichiarare una nuova variabile con lo stesso nome di una variabile precedente. I Rustacean dicono che la prima variabile è _oscurata_ (shadowed) dalla seconda, il che significa che la seconda variabile è quella che il compilatore vedrà quando usi il nome della variabile. In effetti, la seconda variabile oscura la prima, prendendo a sé qualsiasi uso del nome della variabile finché non viene essa stessa oscurata o l'ambito non termina. Possiamo oscurare una variabile usando lo stesso nome della variabile e ripetendo l'uso della parola chiave `let` come segue:
 
 <span class="filename">Nome file: src/main.rs</span>
 

@@ -1,4 +1,4 @@
-## Controllare come vengono eseguiti i test
+## Controllare come vengono eseguiti i test {#controlling-how-tests-are-run}
 
 Proprio come `cargo run` compila il tuo codice e poi esegue il binario risultante, `cargo test` compila il tuo codice in modalità test ed esegue il binario di test risultante. Il comportamento predefinito del binario prodotto da `cargo test` è eseguire tutti i test in parallelo e catturare l'output generato durante l'esecuzione dei test, impedendo che l'output venga visualizzato e rendendo più facile leggere l'output relativo ai risultati dei test. Tuttavia, puoi specificare opzioni da riga di comando per modificare questo comportamento predefinito.
 
@@ -6,7 +6,7 @@ Alcune opzioni da riga di comando vengono passate a `cargo test`, mentre altre v
 
 [tests]: https://doc.rust-lang.org/rustc/tests/index.html
 
-### Eseguire i test in parallelo o consecutivamente
+### Eseguire i test in parallelo o consecutivamente {#running-tests-in-parallel-or-consecutively}
 
 Quando esegui più test, per impostazione predefinita vengono eseguiti in parallelo utilizzando i thread, il che significa che terminano più rapidamente e ottieni un feedback prima. Poiché i test vengono eseguiti contemporaneamente, devi assicurarti che i tuoi test non dipendano l'uno dall'altro o da uno stato condiviso, incluso un ambiente condiviso, come la directory di lavoro corrente o le variabili d'ambiente.
 
@@ -20,7 +20,7 @@ $ cargo test -- --test-threads=1
 
 Abbiamo impostato il numero di thread di test a `1`, indicando al programma di non usare alcun parallelismo. Eseguire i test usando un solo thread richiederà più tempo rispetto all'esecuzione in parallelo, ma i test non interferiranno tra loro se condividono lo stato.
 
-### Mostrare l'output delle funzioni
+### Mostrare l'output delle funzioni {#showing-function-output}
 
 Per impostazione predefinita, se un test passa, la libreria di test di Rust cattura tutto ciò che viene stampato sull'output standard. Ad esempio, se chiamiamo `println!` in un test e il test passa, non vedremo l'output di `println!` nel terminale; vedremo solo la riga che indica che il test è passato. Se un test fallisce, vedremo tutto ciò che è stato stampato sull'output standard insieme al resto del messaggio di errore.
 
@@ -54,7 +54,7 @@ Quando eseguiamo di nuovo i test nella Lista 11-10 con il flag `--show-output`, 
 {{#include ../listings/ch11-writing-automated-tests/output-only-01-show-output/output.txt}}
 ```
 
-### Eseguire un sottoinsieme di test per nome
+### Eseguire un sottoinsieme di test per nome {#running-a-subset-of-tests-by-name}
 
 A volte l'esecuzione di una suite di test completa può richiedere molto tempo. Se stai lavorando su codice in un'area specifica, potresti voler eseguire solo i test relativi a quel codice. Puoi scegliere quali test eseguire passando a `cargo test` il nome o i nomi dei test che vuoi eseguire come argomento.
 
@@ -74,7 +74,7 @@ Se eseguiamo i test senza passare alcun argomento, come abbiamo visto in precede
 {{#include ../listings/ch11-writing-automated-tests/listing-11-11/output.txt}}
 ```
 
-#### Eseguire singoli test
+#### Eseguire singoli test {#running-single-tests}
 
 Possiamo passare il nome di qualsiasi funzione di test a `cargo test` per eseguire solo quel test:
 
@@ -86,7 +86,7 @@ Possiamo passare il nome di qualsiasi funzione di test a `cargo test` per esegui
 
 Non possiamo specificare i nomi di più test in questo modo; verrà utilizzato solo il primo valore dato a `cargo test`. Ma c'è un modo per eseguire più test.
 
-#### Filtrare per eseguire più test
+#### Filtrare per eseguire più test {#filtering-to-run-multiple-tests}
 
 Possiamo specificare una parte del nome di un test, e qualsiasi test il cui nome corrisponda a quel valore verrà eseguito. Ad esempio, poiché due dei nomi dei nostri test contengono `add`, possiamo eseguire quei due test eseguendo `cargo test add`:
 
@@ -100,7 +100,7 @@ Questo comando ha eseguito tutti i test con `add` nel nome e ha filtrato il test
 
 <a id="ignoring-some-tests-unless-specifically-requested"></a>
 
-### Ignorare i test a meno che non siano specificamente richiesti
+### Ignorare i test a meno che non siano specificamente richiesti {#ignoring-tests-unless-specifically-requested}
 
 A volte alcuni test specifici possono richiedere molto tempo per essere eseguiti, quindi potresti volerli escludere durante la maggior parte delle esecuzioni di `cargo test`. Invece di elencare come argomento tutti i test che vuoi eseguire, puoi annotare i test che richiedono molto tempo usando l'attributo `ignore` per escluderli, come mostrato qui:
 

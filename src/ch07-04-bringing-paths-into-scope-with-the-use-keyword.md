@@ -1,4 +1,4 @@
-## Portare i percorsi nell'ambito (scope) con la parola chiave `use`
+## Portare i percorsi nell'ambito (scope) con la parola chiave `use` {#bringing-paths-into-scope-with-the-use-keyword}
 
 Scrivere per esteso i percorsi per chiamare le funzioni può risultare scomodo e ripetitivo. Nella Lista 7-7, indipendentemente dal fatto che avessimo scelto il percorso assoluto o relativo alla funzione `add_to_waitlist`, ogni volta che volevamo chiamare `add_to_waitlist` dovevamo specificare anche `front_of_house` e `hosting`. Fortunatamente, esiste un modo per semplificare questo processo: possiamo creare un'abbreviazione per un percorso con la parola chiave `use` una sola volta e poi usare il nome più breve ovunque nell'ambito.
 
@@ -32,7 +32,7 @@ L'errore del compilatore mostra che l'abbreviazione non è più valida all'inter
 
 Nota che c'è anche un avvertimento che indica che l'istruzione `use` non è più utilizzata nel suo ambito! Per risolvere questo problema, sposta l'istruzione `use` anche all'interno del modulo `customer`, oppure fai riferimento all'abbreviazione nel modulo genitore usando `super::hosting` all'interno del modulo figlio `customer`.
 
-### Creare percorsi `use` idiomatici
+### Creare percorsi `use` idiomatici {#creating-idiomatic-use-paths}
 
 Nella Lista 7-11, potresti esserti chiesto perché abbiamo specificato `use crate::front_of_house::hosting` e poi chiamato `hosting::add_to_waitlist` in `eat_at_restaurant`, invece di specificare il percorso `use` fino alla funzione `add_to_waitlist` per ottenere lo stesso risultato, come nella Lista 7-13.
 
@@ -70,7 +70,7 @@ L'eccezione a questa idiomia è se stiamo portando in ambito due elementi con lo
 
 Come puoi vedere, usare i moduli genitori distingue i due tipi `Result`. Se invece avessimo specificato `use std::fmt::Result` e `use std::io::Result`, avremmo due tipi `Result` nello stesso ambito, e Rust non saprebbe a quale dei due ci riferiamo quando usiamo `Result`.
 
-### Fornire nuovi nomi con la parola chiave `as`
+### Fornire nuovi nomi con la parola chiave `as` {#providing-new-names-with-the-as-keyword}
 
 C'è un'altra soluzione al problema di portare in ambito due tipi con lo stesso nome con `use`: dopo il percorso, possiamo specificare `as` e un nuovo nome locale, o _alias_, per il tipo. La Lista 7-16 mostra un altro modo per scrivere il codice della Lista 7-15 rinominando uno dei due tipi `Result` usando `as`.
 
@@ -84,7 +84,7 @@ C'è un'altra soluzione al problema di portare in ambito due tipi con lo stesso 
 
 Nella seconda istruzione `use`, abbiamo scelto il nuovo nome `IoResult` per il tipo `std::io::Result`, che non entrerà in conflitto con il `Result` di `std::fmt` che abbiamo anche portato in ambito. La Lista 7-15 e la Lista 7-16 sono considerate idiomatiche, quindi la scelta spetta a te!
 
-### Riesportare nomi con `pub use`
+### Riesportare nomi con `pub use` {#re-exporting-names-with-pub-use}
 
 Quando portiamo un nome in ambito con la parola chiave `use`, il nome è privato per l'ambito in cui l'abbiamo importato. Per consentire al codice esterno a quell'ambito di riferirsi a quel nome come se fosse stato definito in quell'ambito, possiamo combinare `pub` e `use`. Questa tecnica è chiamata _riesportazione_ perché portiamo un elemento in ambito ma rendiamo anche quell'elemento disponibile affinché altri possano portarlo nei loro ambiti.
 
@@ -102,9 +102,9 @@ Prima di questa modifica, il codice esterno avrebbe dovuto chiamare la funzione 
 
 La riesportazione è utile quando la struttura interna del tuo codice è diversa da come i programmatori che chiamano il tuo codice penserebbero al dominio. Ad esempio, in questa metafora del ristorante, le persone che gestiscono il ristorante pensano in termini di "sala" e "cucina". Ma i clienti che visitano un ristorante probabilmente non penseranno alle parti del ristorante in questi termini. Con `pub use`, possiamo scrivere il nostro codice con una struttura ma esporne una diversa. Facendo ciò, rendiamo la nostra libreria ben organizzata sia per i programmatori che lavorano sulla libreria sia per i programmatori che la chiamano. Esamineremo un altro esempio di `pub use` e di come influisce sulla documentazione della tua crate in ["Esportare un'API pubblica conveniente"][ch14-pub-use]<!-- ignore --> nel Capitolo 14.
 
-### Utilizzare pacchetti esterni
+### Utilizzare pacchetti esterni {#using-external-packages}
 
-Nel Capitolo 2, abbiamo programmato un progetto di gioco a indovinare che usava un pacchetto esterno chiamato `rand` per ottenere numeri casuali. Per usare `rand` nel nostro progetto, abbiamo aggiunto questa riga a _Cargo.toml_:
+Nel Capitolo 2, abbiamo programmato il gioco per indovinare il numero che usava un pacchetto esterno chiamato `rand` per ottenere numeri casuali. Per usare `rand` nel nostro progetto, abbiamo aggiunto questa riga a _Cargo.toml_:
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -142,9 +142,9 @@ Questo è un percorso assoluto che inizia con `std`, il nome della crate della l
 
 <a id="using-nested-paths-to-clean-up-large-use-lists"></a>
 
-### Utilizzare percorsi annidati per ripulire le liste `use`
+### Utilizzare percorsi annidati per ripulire le liste `use` {#using-nested-paths-to-clean-up-use-lists}
 
-Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni `use` che avevamo nel gioco a indovinare nella Lista 2-4 portano elementi da `std` in ambito:
+Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni `use` che avevamo nel gioco per indovinare il numero nella Lista 2-4 portano elementi da `std` in ambito:
 
 <Listing file-name="src/main.rs">
 
@@ -192,7 +192,7 @@ Questa riga porta `std::io` e `std::io::Write` in ambito.
 
 <a id="the-glob-operator"></a>
 
-### Importare elementi con l'operatore glob
+### Importare elementi con l'operatore glob {#importing-items-with-the-glob-operator}
 
 Se vogliamo portare in ambito _tutti_ gli elementi pubblici definiti in un percorso, possiamo specificare quel percorso seguito dall'operatore glob `*`:
 

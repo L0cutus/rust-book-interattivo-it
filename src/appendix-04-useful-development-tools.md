@@ -1,8 +1,8 @@
-## Appendice D: Strumenti di sviluppo utili
+## Appendice D: Strumenti di sviluppo utili {#appendix-d-useful-development-tools}
 
 In questo appendice parleremo di alcuni utili strumenti di sviluppo forniti dal progetto Rust. Esamineremo la formattazione automatica, i modi rapidi per applicare le correzioni degli avvisi, un linter e l'integrazione con gli IDE.
 
-### Formattazione automatica con `rustfmt`
+### Formattazione automatica con `rustfmt` {#automatic-formatting-with-rustfmt}
 
 Lo strumento `rustfmt` riformatta il tuo codice secondo lo stile di codice della community. Molti progetti collaborativi utilizzano `rustfmt` per evitare discussioni sullo stile da usare quando si scrive in Rust: tutti formattano il proprio codice utilizzando questo strumento.
 
@@ -14,7 +14,7 @@ $ cargo fmt
 
 L'esecuzione di questo comando riformatta tutto il codice Rust nel crate corrente. Dovrebbe cambiare solo lo stile del codice, non la sua semantica. Per maggiori informazioni su `rustfmt`, consulta la [sua documentazione][rustfmt].
 
-### Correggi il tuo codice con `rustfix`
+### Correggi il tuo codice con `rustfix` {#fix-your-code-with-rustfix}
 
 Lo strumento `rustfix` è incluso nelle installazioni di Rust e può correggere automaticamente gli avvisi del compilatore che hanno un modo chiaro per risolvere il problema, che è probabilmente quello che vuoi. Probabilmente hai già visto avvisi del compilatore in passato. Ad esempio, considera questo codice:
 
@@ -67,7 +67,7 @@ La variabile `x` è ora immutabile e l'avviso non appare più.
 
 Puoi anche usare il comando `cargo fix` per transizionare il tuo codice tra diverse edizioni di Rust. Le edizioni sono trattate nell'[Appendice E][editions]<!-- ignore -->.
 
-### Ulteriori lint con Clippy
+### Ulteriori lint con Clippy {#more-lints-with-clippy}
 
 Lo strumento Clippy è una raccolta di lint per analizzare il tuo codice in modo da poter individuare errori comuni e migliorare il tuo codice Rust. Clippy è incluso nelle installazioni standard di Rust.
 
@@ -123,7 +123,7 @@ fn main() {
 
 Per maggiori informazioni su Clippy, consulta la [sua documentazione][clippy].
 
-### Integrazione IDE utilizzando `rust-analyzer`
+### Integrazione IDE utilizzando `rust-analyzer` {#ide-integration-using-rust-analyzer}
 
 Per facilitare l'integrazione con gli IDE, la community di Rust raccomanda l'uso di [`rust-analyzer`][rust-analyzer]<!-- ignore -->. Questo strumento è un insieme di utility incentrate sul compilatore che parlano il [Language Server Protocol][lsp]<!-- ignore -->, che è una specifica per gli IDE e i linguaggi di programmazione per comunicare tra loro. Diversi client possono usare `rust-analyzer`, come ad esempio [il plug-in Rust analyzer per Visual Studio Code][vscode].
 

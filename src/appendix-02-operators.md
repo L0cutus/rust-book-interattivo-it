@@ -1,8 +1,8 @@
-## Appendice B: Operatori e simboli
+## Appendice B: Operatori e simboli {#appendix-b-operators-and-symbols}
 
 Questo appendice contiene un glossario della sintassi di Rust, inclusi gli operatori e gli altri simboli che appaiono da soli o nel contesto di percorsi, generici, vincoli di trait, macro, attributi, commenti, tuple e parentesi.
 
-### Operatori
+### Operatori {#operators}
 
 La Tabella B-1 contiene gli operatori di Rust, un esempio di come l'operatore apparirebbe in un contesto, una breve spiegazione e se quell'operatore è sovraccaricabile. Se un operatore è sovraccaricabile, viene elencato il trait rilevante da usare per sovraccaricare quell'operatore.
 
@@ -67,7 +67,7 @@ La Tabella B-1 contiene gli operatori di Rust, un esempio di come l'operatore ap
 | <code>&vert;&vert;</code> | <code>expr &vert;&vert; expr</code>                     | OR logico con valutazione a corto circuito                            |                |
 | `?`                       | `expr?`                                                 | Propagazione dell'errore                                              |                |
 
-### Simboli non operatori
+### Simboli non operatori {#non-operator-symbols}
 
 Le seguenti tabelle contengono tutti i simboli che non funzionano come operatori; cioè, non si comportano come una chiamata di funzione o metodo.
 

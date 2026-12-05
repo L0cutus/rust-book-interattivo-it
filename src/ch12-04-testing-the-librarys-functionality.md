@@ -1,7 +1,7 @@
 <!-- Old headings. Do not remove or links may break. -->
 <a id="developing-the-librarys-functionality-with-test-driven-development"></a>
 
-## Aggiungere funzionalità con lo sviluppo guidato dai test
+## Aggiungere funzionalità con lo sviluppo guidato dai test {#adding-functionality-with-test-driven-development}
 
 Ora che abbiamo la logica di ricerca in _src/lib.rs_ separata dalla funzione
 `main`, è molto più facile scrivere test per la funzionalità principale del
@@ -30,7 +30,7 @@ la ricerca della stringa di query nel contenuto del file e produrrà un elenco
 di righe che corrispondono alla query. Aggiungeremo questa funzionalità in una
 funzione chiamata `search`.
 
-### Scrivere un test che fallisce
+### Scrivere un test che fallisce {#writing-a-failing-test}
 
 In _src/lib.rs_, aggiungeremo un modulo `tests` con una funzione di test, come
 abbiamo fatto nel [Capitolo 11][ch11-anatomy]<!-- ignore -->. La funzione di
@@ -106,7 +106,7 @@ Potresti voler confrontare questo esempio con gli esempi nella sezione
 ["Validare i riferimenti con i lifetime"][validating-references-with-lifetimes]<!-- ignore -->
 nel Capitolo 10.
 
-### Scrivere codice per far passare il test
+### Scrivere codice per far passare il test {#writing-code-to-pass-the-test}
 
 Attualmente, il nostro test fallisce perché restituiamo sempre un vettore vuoto.
 Per correggere questo e implementare `search`, il nostro programma deve seguire
@@ -120,7 +120,7 @@ questi passaggi:
 
 Affrontiamo ogni passaggio, iniziando con l'iterazione attraverso le righe.
 
-#### Iterare attraverso le righe con il metodo `lines`
+#### Iterare attraverso le righe con il metodo `lines` {#iterating-through-lines-with-the-lines-method}
 
 Rust ha un metodo utile per gestire l'iterazione riga per riga delle stringhe,
 chiamato convenientemente `lines`, che funziona come mostrato nella Lista 12-17.
@@ -140,7 +140,7 @@ visto questo modo di usare un iteratore nella [Lista 3-5][ch3-iter]<!-- ignore -
 dove abbiamo usato un ciclo `for` con un iteratore per eseguire del codice su
 ogni elemento in una collezione.
 
-#### Cercare la query in ogni riga
+#### Cercare la query in ogni riga {#searching-each-line-for-the-query}
 
 Successivamente, controlleremo se la riga corrente contiene la nostra stringa
 di query. Fortunatamente, le stringhe hanno un metodo utile chiamato `contains`
@@ -160,7 +160,7 @@ Al momento, stiamo costruendo la funzionalità. Per far compilare il codice,
 dobbiamo restituire un valore dal corpo come abbiamo indicato nella firma della
 funzione.
 
-#### Memorizzare le righe corrispondenti
+#### Memorizzare le righe corrispondenti {#storing-matching-lines}
 
 Per finire questa funzione, abbiamo bisogno di un modo per memorizzare le righe
 corrispondenti che vogliamo restituire. Per questo, possiamo creare un vettore

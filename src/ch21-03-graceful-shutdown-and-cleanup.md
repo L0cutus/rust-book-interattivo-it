@@ -1,4 +1,4 @@
-## Spegnimento controllato e pulizia
+## Spegnimento controllato e pulizia {#graceful-shutdown-and-cleanup}
 
 Il codice nella Listing 21-20 risponde alle richieste in modo asincrono tramite l'uso di un thread pool, come avevamo intenzione di fare. Riceviamo alcuni avvisi sui campi `workers`, `id` e `thread` che non stiamo usando in modo diretto, il che ci ricorda che non stiamo effettuando alcuna pulizia. Quando usiamo il metodo meno elegante <kbd>ctrl</kbd>-<kbd>C</kbd> per fermare il thread principale, anche tutti gli altri thread vengono fermati immediatamente, anche se sono nel bel mezzo del servizio di una richiesta.
 
@@ -6,7 +6,7 @@ Successivamente, implementeremo il trait `Drop` per chiamare `join` su ciascuno 
 
 Una cosa da notare mentre procediamo: nulla di tutto ciò influisce sulle parti del codice che gestiscono l'esecuzione delle closure, quindi tutto qui sarebbe lo stesso se stessimo usando un thread pool per un runtime asincrono.
 
-### Implementazione del trait `Drop` su `ThreadPool`
+### Implementazione del trait `Drop` su `ThreadPool` {#implementing-the-drop-trait-on-threadpool}
 
 Iniziamo implementando `Drop` sul nostro thread pool. Quando il pool viene eliminato, i nostri thread dovrebbero tutti unirsi (join) per assicurarsi di aver completato il loro lavoro. La Listing 21-22 mostra un primo tentativo di implementazione di `Drop`; questo codice non funzionerà ancora del tutto.
 
@@ -44,7 +44,7 @@ Quindi, dobbiamo aggiornare l'implementazione di `drop` di `ThreadPool` in quest
 
 Questo risolve l'errore del compilatore e non richiede altre modifiche al nostro codice. Nota che, poiché `drop` può essere chiamato durante un panic, l'`unwrap` potrebbe anche andare in panic e causare un doppio panic, che fa crashare immediatamente il programma e termina qualsiasi pulizia in corso. Questo va bene per un programma di esempio, ma non è raccomandato per il codice di produzione.
 
-### Segnalare ai thread di smettere di ascoltare i lavori
+### Segnalare ai thread di smettere di ascoltare i lavori {#signaling-to-the-threads-to-stop-listening-for-jobs}
 
 Con tutte le modifiche apportate, il nostro codice compila senza alcun avviso. Tuttavia, la cattiva notizia è che questo codice non funziona ancora come vorremmo. La chiave è la logica nelle closure eseguite dai thread delle istanze di `Worker`: al momento, chiamiamo `join`, ma questo non spegnerà i thread, perché fanno `loop` all'infinito cercando lavori. Se proviamo a eliminare il nostro `ThreadPool` con la nostra attuale implementazione di `drop`, il thread principale si bloccherà per sempre, aspettando che il primo thread finisca.
 
@@ -147,6 +147,6 @@ Potremmo fare di più qui! Se vuoi continuare a migliorare questo progetto, ecco
 - Usa `ThreadPool` per eseguire un compito diverso dal servire richieste web.
 - Trova un crate di thread pool su [crates.io](https://crates.io/) e implementa un server web simile usando quel crate invece. Poi, confronta la sua API e la sua robustezza con il thread pool che abbiamo implementato.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Ben fatto! Sei arrivato alla fine del libro! Vogliamo ringraziarti per averci accompagnato in questo tour di Rust. Ora sei pronto per implementare i tuoi progetti Rust e aiutare con i progetti di altre persone. Tieni presente che c'è una comunità accogliente di altri Rustacean che sarebbero felici di aiutarti con qualsiasi sfida che incontri nel tuo viaggio con Rust.

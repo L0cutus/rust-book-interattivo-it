@@ -1,8 +1,8 @@
-## Sintassi dei pattern
+## Sintassi dei pattern {#pattern-syntax}
 
 In questa sezione, raccogliamo tutta la sintassi valida nei pattern e discutiamo perché e quando potresti voler usare ciascuno di essi.
 
-### Corrispondenza con i letterali
+### Corrispondenza con i letterali {#matching-literals}
 
 Come hai visto nel Capitolo 6, puoi confrontare i pattern direttamente con i letterali. Il seguente codice fornisce alcuni esempi:
 
@@ -12,7 +12,7 @@ Come hai visto nel Capitolo 6, puoi confrontare i pattern direttamente con i let
 
 Questo codice stampa `one` perché il valore in `x` è `1`. Questa sintassi è utile quando vuoi che il tuo codice esegua un'azione se riceve un particolare valore concreto.
 
-### Corrispondenza con variabili nominate
+### Corrispondenza con variabili nominate {#matching-named-variables}
 
 Le variabili nominate sono pattern irrefutabili che corrispondono a qualsiasi valore, e le abbiamo usate molte volte in questo libro. Tuttavia, c'è una complicazione quando si usano variabili nominate nelle espressioni `match`, `if let` o `while let`. Poiché ciascuno di questi tipi di espressioni inizia un nuovo ambito (scope), le variabili dichiarate come parte di un pattern all'interno di queste espressioni oscureranno (shadowing) quelle con lo stesso nome all'esterno delle costruzioni, come accade con tutte le variabili. Nella Lista 19-11, dichiariamo una variabile chiamata `x` con il valore `Some(5)` e una variabile `y` con il valore `10`. Creiamo quindi un'espressione `match` sul valore `x`. Guarda i pattern nei rami del match e la `println!` alla fine, e cerca di capire cosa stamperà il codice prima di eseguirlo o di leggere oltre.
 
@@ -37,7 +37,7 @@ Per creare un'espressione `match` che confronti i valori della `x` e della `y` e
 <!-- Old headings. Do not remove or links may break. -->
 <a id="multiple-patterns"></a>
 
-### Corrispondenza con più pattern
+### Corrispondenza con più pattern {#matching-multiple-patterns}
 
 Nelle espressioni `match`, puoi confrontare più pattern usando la sintassi `|`, che è l'operatore _or_ dei pattern. Ad esempio, nel seguente codice, confrontiamo il valore di `x` con i rami del match, il primo dei quali ha un'opzione _or_, il che significa che se il valore di `x` corrisponde a uno dei valori in quel ramo, il codice di quel ramo verrà eseguito:
 
@@ -48,7 +48,7 @@ Nelle espressioni `match`, puoi confrontare più pattern usando la sintassi `|`,
 
 Questo codice stampa `one or two`.
 
-### Corrispondenza con intervalli di valori con `..=`
+### Corrispondenza con intervalli di valori con `..=` {#matching-ranges-of-values-with-}
 
 La sintassi `..=` ci permette di corrispondere a un intervallo inclusivo di valori. Nel seguente codice, quando un pattern corrisponde a uno qualsiasi dei valori all'interno dell'intervallo dato, quel ramo verrà eseguito:
 
@@ -68,7 +68,7 @@ Ecco un esempio che utilizza intervalli di valori `char`:
 
 Rust può stabilire che `'c'` è all'interno dell'intervallo del primo pattern e stampa `early ASCII letter`.
 
-### Destrutturazione per scomporre i valori
+### Destrutturazione per scomporre i valori {#destructuring-to-break-apart-values}
 
 Possiamo anche usare i pattern per destrutturare struct, enum e tuple per usare diverse parti di questi valori. Analizziamo ogni valore.
 
@@ -76,7 +76,7 @@ Possiamo anche usare i pattern per destrutturare struct, enum e tuple per usare 
 
 <a id="destructuring-structs"></a>
 
-#### Struct
+#### Struct {#structs}
 
 La Lista 19-12 mostra una struct `Point` con due campi, `x` e `y`, che possiamo scomporre usando un pattern con un'istruzione `let`.
 
@@ -124,7 +124,7 @@ Ricorda che un'espressione `match` smette di controllare i rami una volta trovat
 
 <a id="destructuring-enums"></a>
 
-#### Enum
+#### Enum {#enums}
 
 Abbiamo destrutturato gli enum in questo libro (ad esempio, la Lista 6-5 nel Capitolo 6), ma non abbiamo ancora discusso esplicitamente che il pattern per destrutturare un enum corrisponde al modo in cui i dati memorizzati all'interno dell'enum sono definiti. Come esempio, nella Lista 19-15, usiamo l'enum `Message` dalla Lista 6-2 e scriviamo un `match` con pattern che destruttureranno ogni valore interno.
 
@@ -148,7 +148,7 @@ Per le varianti di enum simili a tuple, come `Message::Write` che contiene una t
 
 <a id="destructuring-nested-structs-and-enums"></a>
 
-#### Struct ed enum annidati
+#### Struct ed enum annidati {#nested-structs-and-enums}
 
 Finora, i nostri esempi hanno tutti corrisposto a struct o enum di un livello di profondità, ma la corrispondenza può funzionare anche su elementi annidati! Ad esempio, possiamo rifattorizzare il codice nella Lista 19-15 per supportare i colori RGB e HSV nel messaggio `ChangeColor`, come mostrato nella Lista 19-16.
 
@@ -166,7 +166,7 @@ Il pattern del primo ramo nell'espressione `match` corrisponde a una variante di
 
 <a id="destructuring-structs-and-tuples"></a>
 
-#### Struct e tuple
+#### Struct e tuple {#structs-and-tuples}
 
 Possiamo mescolare, confrontare e annidare i pattern di destrutturazione in modi ancora più complessi. Il seguente esempio mostra una destrutturazione complicata in cui annidiamo struct e tuple dentro una tupla e destrutturiamo tutti i valori primitivi:
 
@@ -178,7 +178,7 @@ Questo codice ci permette di scomporre tipi complessi nelle loro parti component
 
 La destrutturazione con i pattern è un modo comodo per usare pezzi di valori, come il valore da ogni campo in una struct, separatamente l'uno dall'altro.
 
-### Ignorare i valori in un pattern
+### Ignorare i valori in un pattern {#ignoring-values-in-a-pattern}
 
 Hai visto che a volte è utile ignorare i valori in un pattern, come nell'ultimo ramo di un `match`, per ottenere un catch-all che non fa effettivamente nulla ma tiene conto di tutti i valori rimanenti possibili. Ci sono alcuni modi per ignorare interi valori o parti di valori in un pattern: usando il pattern `_` (che hai visto), usando il pattern `_` all'interno di un altro pattern, usando un nome che inizia con un trattino basso, o usando `..` per ignorare le parti rimanenti di un valore. Esploriamo come e perché usare ciascuno di questi pattern.
 
@@ -186,7 +186,7 @@ Hai visto che a volte è utile ignorare i valori in un pattern, come nell'ultimo
 
 <a id="ignoring-an-entire-value-with-_"></a>
 
-#### Un intero valore con `_`
+#### Un intero valore con `_` {#an-entire-value-with-_}
 
 Abbiamo usato il trattino basso come pattern jolly che corrisponderà a qualsiasi valore ma non si legherà al valore. Questo è particolarmente utile come ultimo ramo in un'espressione `match`, ma possiamo anche usarlo in qualsiasi pattern, inclusi i parametri della funzione, come mostrato nella Lista 19-17.
 
@@ -206,7 +206,7 @@ Nella maggior parte dei casi, quando non hai più bisogno di un particolare para
 
 <a id="ignoring-parts-of-a-value-with-a-nested-_"></a>
 
-#### Parti di un valore con un `_` annidato
+#### Parti di un valore con un `_` annidato {#parts-of-a-value-with-a-nested-_}
 
 Possiamo anche usare `_` all'interno di un altro pattern per ignorare solo una parte di un valore, ad esempio, quando vogliamo testare solo una parte di un valore ma non abbiamo uso per le altre parti nel codice corrispondente che vogliamo eseguire. La Lista 19-18 mostra il codice responsabile della gestione del valore di un'impostazione. I requisiti aziendali sono che l'utente non dovrebbe essere autorizzato a sovrascrivere una personalizzazione esistente di un'impostazione, ma può annullare l'impostazione e darle un valore se è attualmente annullata.
 
@@ -238,7 +238,7 @@ Questo codice stamperà `Some numbers: 2, 8, 32`, e i valori `4` e `16` verranno
 
 <a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a>
 
-#### Una variabile inutilizzata iniziando il suo nome con `_`
+#### Una variabile inutilizzata iniziando il suo nome con `_` {#an-unused-variable-by-starting-its-name-with-_}
 
 Se crei una variabile ma non la usi da nessuna parte, Rust di solito emetterà un avvertimento perché una variabile inutilizzata potrebbe essere un bug. Tuttavia, a volte è utile poter creare una variabile che non userai ancora, ad esempio quando stai facendo un prototipo o stai appena iniziando un progetto. In questa situazione, puoi dire a Rust di non avvisarti sulla variabile inutilizzata iniziando il nome della variabile con un trattino basso. Nella Lista 19-20, creiamo due variabili inutilizzate, ma quando compiliamo questo codice, dovremmo ottenere un avvertimento solo su una di esse.
 
@@ -276,7 +276,7 @@ Questo codice funziona perfettamente perché non leghiamo mai `s` a nulla; non v
 
 <a id="ignoring-remaining-parts-of-a-value-with-"></a>
 
-#### Parti rimanenti di un valore con `..`
+#### Parti rimanenti di un valore con `..` {#remaining-parts-of-a-value-with-}
 
 Con valori che hanno molte parti, possiamo usare la sintassi `..` per usare parti specifiche e ignorare il resto, evitando la necessità di elencare trattini bassi per ogni valore ignorato. Il pattern `..` ignora qualsiasi parte di un valore che non abbiamo esplicitamente corrisposto nel resto del pattern. Nella Lista 19-23, abbiamo una struct `Point` che contiene una coordinata nello spazio tridimensionale. Nell'espressione `match`, vogliamo operare solo sulla coordinata `x` e ignorare i valori nei campi `y` e `z`.
 
@@ -324,7 +324,7 @@ Quando compiliamo questo esempio, otteniamo questo errore:
 
 <a id="extra-conditionals-with-match-guards"></a>
 
-### Aggiungere condizioni con le guardie del match
+### Aggiungere condizioni con le guardie del match {#adding-conditionals-with-match-guards}
 
 Una _guardia del match_ (match guard) è una condizione `if` aggiuntiva, specificata dopo il pattern in un ramo `match`, che deve anche corrispondere affinché quel ramo venga scelto. Le guardie del match sono utili per esprimere idee più complesse di quanto un pattern da solo permetta. Nota, tuttavia, che sono disponibili solo nelle espressioni `match`, non nelle espressioni `if let` o `while let`.
 
@@ -386,7 +386,7 @@ Dopo aver eseguito il codice, il comportamento della precedenza è evidente: se 
 
 <a id="-bindings"></a>
 
-### Usare i binding `@`
+### Usare i binding `@` {#using--bindings}
 
 L'operatore _at_ `@` ci permette di creare una variabile che contiene un valore nello stesso momento in cui testiamo quel valore per una corrispondenza di pattern. Nella Lista 19-29, vogliamo testare che un campo `id` di `Message::Hello` sia nell'intervallo `3..=7`. Vogliamo anche legare il valore alla variabile `id` in modo da poterlo usare nel codice associato al ramo.
 
@@ -408,7 +408,7 @@ Usare `@` ci permette di testare un valore e salvarlo in una variabile all'inter
 
 {{#quiz ../quizzes/ch18-03-pattern-syntax.toml}}
 
-## Riepilogo
+## Riepilogo {#summary}
 
 I pattern di Rust sono molto utili nel distinguere tra diversi tipi di dati. Quando usati nelle espressioni `match`, Rust assicura che i tuoi pattern coprano ogni possibile valore, altrimenti il tuo programma non compilerà. I pattern nelle istruzioni `let` e nei parametri della funzione rendono quelle costruzioni più utili, permettendo la destrutturazione dei valori in parti più piccole e l'assegnazione di quelle parti alle variabili. Possiamo creare pattern semplici o complessi per adattarsi alle nostre esigenze.
 

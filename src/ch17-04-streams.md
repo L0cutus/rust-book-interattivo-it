@@ -2,7 +2,7 @@
 
 <a id="streams"></a>
 
-## Stream: Futures in sequenza
+## Stream: Futures in sequenza {#streams-futures-in-sequence}
 
 Ricorda come abbiamo usato il ricevitore per il nostro canale async all'inizio di questo capitolo nella sezione [“Passaggio di messaggi”][17-02-messages]<!-- ignore -->. Il metodo async `recv` produce una sequenza di elementi nel tempo. Questo è un esempio di un pattern molto più generale noto come _stream_. Molti concetti sono rappresentati naturalmente come stream: elementi che diventano disponibili in una coda, blocchi di dati estratti incrementalmente dal filesystem quando l'insieme completo dei dati è troppo grande per la memoria del computer, o dati che arrivano sulla rete nel tempo. Poiché gli stream sono futures, possiamo usarli con qualsiasi altro tipo di future e combinarli in modi interessanti. Ad esempio, possiamo raggruppare gli eventi per evitare di attivare troppe chiamate di rete, impostare timeout su sequenze di operazioni a lunga esecuzione o limitare la frequenza degli eventi dell'interfaccia utente per evitare di eseguire lavori inutili.
 

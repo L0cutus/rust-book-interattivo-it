@@ -1,4 +1,4 @@
-## Commenti
+## Commenti {#comments}
 
 Tutti i programmatori si impegnano per rendere il proprio codice facile da capire, ma a volte è necessaria una spiegazione aggiuntiva. In questi casi, i programmatori lasciano dei _commenti_ nel codice sorgente che il compilatore ignorerà, ma che potrebbero risultare utili alle persone che leggono il codice.
 

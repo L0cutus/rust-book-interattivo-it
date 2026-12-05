@@ -3,7 +3,7 @@
 <a id="turning-our-single-threaded-server-into-a-multithreaded-server"></a>
 <a id="from-single-threaded-to-multithreaded-server"></a>
 
-## Da un server a thread singolo a un server multithread
+## Da un server a thread singolo a un server multithread {#from-a-single-threaded-to-a-multithreaded-server}
 
 Al momento, il server elabora ogni richiesta a turno, il che significa che non elaborerà una seconda connessione finché la prima non avrà finito di essere elaborata. Se il server ricevesse sempre più richieste, questa esecuzione seriale sarebbe sempre meno ottimale. Se il server riceve una richiesta che richiede molto tempo per essere elaborata, le richieste successive dovranno attendere fino al completamento della richiesta lunga, anche se le nuove richieste potrebbero essere elaborate rapidamente. Dobbiamo risolvere questo problema, ma prima lo osserveremo in azione.
 
@@ -11,7 +11,7 @@ Al momento, il server elabora ogni richiesta a turno, il che significa che non e
 
 <a id="simulating-a-slow-request-in-the-current-server-implementation"></a>
 
-### Simulare una richiesta lenta
+### Simulare una richiesta lenta {#simulating-a-slow-request}
 
 Esamineremo come una richiesta elaborata lentamente possa influenzare altre richieste fatte alla nostra attuale implementazione del server. La Listing 21-10 implementa la gestione di una richiesta a _/sleep_ con una risposta simulata lenta che farà dormire il server per cinque secondi prima di rispondere.
 
@@ -33,7 +33,7 @@ Avvia il server usando `cargo run`. Poi, apri due finestre del browser: una per 
 
 Ci sono diverse tecniche che potremmo usare per evitare che le richieste si accumulino dietro una richiesta lenta, incluso l'uso di async come abbiamo fatto nel Capitolo 17; quella che implementeremo è un thread pool.
 
-### Migliorare la throughput con un thread pool
+### Migliorare la throughput con un thread pool {#improving-throughput-with-a-thread-pool}
 
 Un _thread pool_ è un gruppo di thread generati che sono pronti e in attesa di gestire un'attività. Quando il programma riceve una nuova attività, assegna uno dei thread nel pool all'attività, e quel thread elaborerà l'attività. I thread rimanenti nel pool sono disponibili per gestire qualsiasi altra attività che arriva mentre il primo thread sta elaborando. Quando il primo thread ha finito di elaborare la sua attività, viene restituito al pool di thread inattivi, pronto a gestire una nuova attività. Un thread pool ti permette di elaborare le connessioni in modo concorrente, aumentando la throughput del tuo server.
 
@@ -51,7 +51,7 @@ Simile a come abbiamo usato lo sviluppo guidato dai test nel progetto nel Capito
 
 <a id="code-structure-if-we-could-spawn-a-thread-for-each-request"></a>
 
-#### Generare un thread per ogni richiesta
+#### Generare un thread per ogni richiesta {#spawning-a-thread-for-each-request}
 
 Prima, esploriamo come potrebbe apparire il nostro codice se creasse un nuovo thread per ogni connessione. Come menzionato in precedenza, questo non è il nostro piano finale a causa dei problemi con il potenziale generare un numero illimitato di thread, ma è un punto di partenza per ottenere prima un server multithread funzionante. Poi, aggiungeremo il thread pool come miglioramento, e il confronto tra le due soluzioni sarà più facile.
 
@@ -73,7 +73,7 @@ Potresti anche ricordare dal Capitolo 17 che questa è esattamente la situazione
 
 <a id="creating-a-similar-interface-for-a-finite-number-of-threads"></a>
 
-#### Creare un numero finito di thread
+#### Creare un numero finito di thread {#creating-a-finite-number-of-threads}
 
 Vogliamo che il nostro thread pool funzioni in modo simile e familiare, così che passare dai thread a un thread pool non richieda grandi modifiche al codice che usa la nostra API. La Listing 21-12 mostra l'interfaccia ipotetica per una struct `ThreadPool` che vogliamo usare invece di `thread::spawn`.
 
@@ -91,7 +91,7 @@ Usiamo `ThreadPool::new` per creare un nuovo thread pool con un numero configura
 
 <a id="building-the-threadpool-struct-using-compiler-driven-development"></a>
 
-#### Costruire la struct `ThreadPool` usando lo sviluppo guidato dal compilatore
+#### Costruire la struct `ThreadPool` usando lo sviluppo guidato dal compilatore {#building-threadpool-using-compiler-driven-development}
 
 Apporta le modifiche nella Listing 21-12 a _src/main.rs_, e poi usiamo gli errori del compilatore da `cargo check` per guidare il nostro sviluppo. Ecco il primo errore che otteniamo:
 
@@ -184,7 +184,7 @@ Compila! Ma nota che se provi `cargo run` e fai una richiesta nel browser, vedra
 
 Considera: cosa sarebbe diverso qui se dovessimo eseguire un future invece di una closure?
 
-#### Validare il numero di thread in `new`
+#### Validare il numero di thread in `new` {#validating-the-number-of-threads-in-new}
 
 Non stiamo facendo nulla con i parametri di `new` e `execute`. Implementiamo i corpi di queste funzioni con il comportamento che vogliamo. Per iniziare, pensiamo a `new`. Prima abbiamo scelto un tipo unsigned per il parametro `size` perché un pool con un numero negativo di thread non ha senso. Tuttavia, un pool con zero thread non ha senso, eppure zero è un `usize` perfettamente valido. Aggiungeremo codice per verificare che `size` sia maggiore di zero prima di restituire un'istanza di `ThreadPool`, e faremo andare in panic il programma se riceve uno zero usando la macro `assert!`, come mostrato nella Listing 21-13.
 
@@ -204,7 +204,7 @@ Invece di aggiungere la macro `assert!` come abbiamo fatto qui, potremmo cambiar
 pub fn build(size: usize) -> Result<ThreadPool, PoolCreationError> {
 ```
 
-#### Creare spazio per memorizzare i thread
+#### Creare spazio per memorizzare i thread {#creating-space-to-store-the-threads}
 
 Ora che abbiamo un modo per sapere che abbiamo un numero valido di thread da memorizzare nel pool, possiamo creare quei thread e memorizzarli nella struct `ThreadPool` prima di restituire la struct. Ma come "memorizziamo" un thread? Diamo un'altra occhiata alla firma di `thread::spawn`:
 
@@ -237,7 +237,7 @@ Quando esegui di nuovo `cargo check`, dovrebbe avere successo.
 <!-- Old headings. Do not remove or links may break. -->
 <a id ="a-worker-struct-responsible-for-sending-code-from-the-threadpool-to-a-thread"></a>
 
-#### Inviare codice dal `ThreadPool` a un thread
+#### Inviare codice dal `ThreadPool` a un thread {#sending-code-from-the-threadpool-to-a-thread}
 
 Abbiamo lasciato un commento nel ciclo `for` nella Listing 21-14 riguardo alla creazione dei thread. Qui, esamineremo come creiamo effettivamente i thread. La libreria standard fornisce `thread::spawn` come modo per creare thread, e `thread::spawn` si aspetta di ottenere del codice che il thread dovrebbe eseguire non appena il thread è creato. Tuttavia, nel nostro caso, vogliamo creare i thread e farli _aspettare_ per il codice che invieremo in seguito. L'implementazione dei thread della libreria standard non include alcun modo per farlo; dobbiamo implementarlo manualmente.
 
@@ -274,7 +274,7 @@ Il codice esterno (come il nostro server in _src/main.rs_) non ha bisogno di con
 
 Questo codice compilerà e memorizzerà il numero di istanze `Worker` che abbiamo specificato come argomento per `ThreadPool::new`. Ma _ancora_ non stiamo elaborando la closure che otteniamo in `execute`. Vediamo come farlo dopo.
 
-#### Inviare richieste ai thread tramite canali
+#### Inviare richieste ai thread tramite canali {#sending-requests-to-threads-via-channels}
 
 Il prossimo problema che affronteremo è che le closure date a `thread::spawn` non fanno assolutamente nulla. Attualmente, otteniamo la closure che vogliamo eseguire nel metodo `execute`. Ma dobbiamo dare a `thread::spawn` una closure da eseguire quando creiamo ogni `Worker` durante la creazione del `ThreadPool`.
 
@@ -336,7 +336,7 @@ In `ThreadPool::new`, mettiamo il ricevitore in un `Arc` e un `Mutex`. Per ogni 
 
 Con queste modifiche, il codice compila! Ci stiamo arrivando!
 
-#### Implementare il metodo `execute`
+#### Implementare il metodo `execute` {#implementing-the-execute-method}
 
 Implementiamo finalmente il metodo `execute` su `ThreadPool`. Cambieremo anche `Job` da una struct a un alias di tipo per un trait object che contiene il tipo di closure che `execute` riceve. Come discusso nella sezione ["Sinonimi di tipo e alias di tipo"][type-aliases]<!-- ignore --> nel Capitolo 20, gli alias di tipo ci permettono di rendere i tipi lunghi più corti per facilità d'uso. Guarda la Listing 21-19.
 

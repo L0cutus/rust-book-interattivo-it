@@ -1,4 +1,4 @@
-## Esecuzione del codice alla pulizia con il trait `Drop`
+## Esecuzione del codice alla pulizia con il trait `Drop` {#running-code-on-cleanup-with-the-drop-trait}
 
 Il secondo trait importante per il pattern dei puntatori smart è `Drop`, che consente di personalizzare cosa accade quando un valore sta per uscire dall'ambito (scope). Puoi fornire un'implementazione del trait `Drop` per qualsiasi tipo e quel codice può essere utilizzato per rilasciare risorse come file o connessioni di rete.
 

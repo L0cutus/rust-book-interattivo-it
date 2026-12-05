@@ -3,7 +3,7 @@
 <a id="extensible-concurrency-with-the-sync-and-send-traits"></a>
 <a id="extensible-concurrency-with-the-send-and-sync-traits"></a>
 
-## Concorrenza estendibile con `Send` e `Sync`
+## Concorrenza estendibile con `Send` e `Sync` {#extensible-concurrency-with-send-and-sync}
 
 È interessante notare che quasi tutte le funzionalità di concorrenza di cui abbiamo parlato finora in questo capitolo fanno parte della libreria standard, non del linguaggio. Le tue opzioni per gestire la concorrenza non sono limitate al linguaggio o alla libreria standard; puoi scrivere le tue funzionalità di concorrenza o usare quelle scritte da altri.
 
@@ -13,7 +13,7 @@ Tuttavia, tra i concetti chiave di concorrenza incorporati nel linguaggio piutto
 
 <a id="allowing-transference-of-ownership-between-threads-with-send"></a>
 
-### Trasferire l'ownership tra thread
+### Trasferire l'ownership tra thread {#transferring-ownership-between-threads}
 
 Il trait marker `Send` indica che l'ownership dei valori del tipo che implementa `Send` può essere trasferita tra thread. Quasi tutti i tipi Rust implementano `Send`, ma ci sono alcune eccezioni, tra cui `Rc<T>`: questo non può implementare `Send` perché se clonassi un valore `Rc<T>` e tentassi di trasferire l'ownership del clone a un altro thread, entrambi i thread potrebbero aggiornare il conteggio dei riferimenti contemporaneamente. Per questo motivo, `Rc<T>` è implementato per essere utilizzato in situazioni single-threaded dove non si vuole pagare la penalità di prestazioni per la sicurezza dei thread.
 
@@ -25,7 +25,7 @@ Qualsiasi tipo composto interamente da tipi `Send` viene automaticamente contras
 
 <a id="allowing-access-from-multiple-threads-with-sync"></a>
 
-### Accesso da più thread
+### Accesso da più thread {#accessing-from-multiple-threads}
 
 Il trait marker `Sync` indica che è sicuro che il tipo che implementa `Sync` venga referenziato da più thread. In altre parole, qualsiasi tipo `T` implementa `Sync` se `&T` (un riferimento immutabile a `T`) implementa `Send`, il che significa che il riferimento può essere inviato in modo sicuro a un altro thread. Similmente a `Send`, tutti i tipi primitivi implementano `Sync`, e i tipi composti interamente da tipi che implementano `Sync` implementano anch'essi `Sync`.
 
@@ -41,13 +41,13 @@ Il trait marker `Sync` indica che è sicuro che il tipo che implementa `Sync` ve
 
 
 
-### Implementare manualmente `Send` e `Sync` è non sicuro
+### Implementare manualmente `Send` e `Sync` è non sicuro {#implementing-send-and-sync-manually-is-unsafe}
 
 Poiché i tipi composti interamente da altri tipi che implementano i trait `Send` e `Sync` implementano automaticamente anche `Send` e `Sync`, non dobbiamo implementare manualmente questi trait. Essendo trait marker, non hanno nemmeno metodi da implementare. Sono semplicemente utili per imporre invarianti relativi alla concorrenza.
 
 L'implementazione manuale di questi trait implica l'uso di codice Rust non sicuro (unsafe). Parleremo dell'uso del codice Rust non sicuro nel Capitolo 20; per ora, l'informazione importante è che la costruzione di nuovi tipi concorrenti non composti da parti `Send` e `Sync` richiede un'attenta riflessione per mantenere le garanzie di sicurezza. [“The Rustonomicon”][nomicon] ha maggiori informazioni su queste garanzie e su come mantenerle.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Non è l'ultima volta che vedrai la concorrenza in questo libro: il prossimo capitolo si concentra sulla programmazione asincrona, e il progetto nel Capitolo 21 utilizzerà i concetti di questo capitolo in una situazione più realistica rispetto ai piccoli esempi discussi qui.
 

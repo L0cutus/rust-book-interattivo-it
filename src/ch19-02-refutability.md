@@ -1,4 +1,4 @@
-## Refutabilità: se un pattern potrebbe non corrispondere
+## Refutabilità: se un pattern potrebbe non corrispondere {#refutability-whether-a-pattern-might-fail-to-match}
 
 I pattern si dividono in due forme: refutabili e irrefutabili. I pattern che corrispondono a qualsiasi valore possibile sono _irrefutabili_. Un esempio è `x` nell'istruzione `let x = 5;`, perché `x` corrisponde a qualsiasi cosa e quindi non può fallire la corrispondenza. I pattern che possono fallire la corrispondenza per alcuni valori possibili sono _refutabili_. Ecco alcuni esempi:
 

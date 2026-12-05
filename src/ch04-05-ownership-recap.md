@@ -1,9 +1,9 @@
-## Riepilogo dell'ownership
+## Riepilogo dell'ownership {#ownership-recap}
 
 Questo capitolo ha introdotto molti nuovi concetti come l'ownership, il prestito (borrowing) e gli slice.
 Se non hai familiarità con la programmazione di sistema, questo capitolo ha anche introdotto concetti nuovi come l'allocazione di memoria, lo stack rispetto all'heap, i puntatori e il comportamento indefinito. Prima di procedere con il resto di Rust, facciamo una pausa e prendiamo un respiro. Rivedremo e faremo pratica con i concetti chiave di questo capitolo.
 
-### Ownership rispetto alla Garbage Collection
+### Ownership rispetto alla Garbage Collection {#ownership-versus-garbage-collection}
 
 Per contestualizzare l'ownership, dovremmo parlare della **garbage collection**.
 La maggior parte dei linguaggi di programmazione utilizza un garbage collector per gestire la memoria, come in Python, JavaScript, Java e Go. Un garbage collector funziona a runtime accanto a un programma in esecuzione (almeno nel caso di un collector di tipo tracing). Il collector scansiona la memoria per trovare i dati che non sono più utilizzati &mdash; cioè, il programma in esecuzione non può più raggiungere quei dati da una variabile locale alla funzione. Quindi il collector dealloca la memoria inutilizzata per un uso successivo.
@@ -90,11 +90,11 @@ fn main() {
 
 Lo scopo di questo esempio è dire: se Rust non è il tuo primo linguaggio, hai già esperienza nel lavorare con la memoria e i puntatori! Rust rende semplicemente espliciti quei concetti. Questo ha il doppio vantaggio di (1) migliorare le prestazioni a runtime evitando la garbage collection e (2) migliorare la prevedibilità impedendo "perdite" accidentali di dati.
 
-### I Concetti dell'Ownership
+### I Concetti dell'Ownership {#the-concepts-of-ownership}
 
 Successivamente, rivediamo i concetti dell'ownership. Questa revisione sarà rapida &mdash; l'obiettivo è ricordarti i concetti rilevanti. Se ti rendi conto di aver dimenticato o non aver capito un concetto, ti linkeremo ai capitoli rilevanti che puoi rivedere.
 
-#### Ownership a Runtime
+#### Ownership a Runtime {#ownership-at-runtime}
 
 Inizieremo rivedendo come Rust usa la memoria a runtime:
 * Rust alloca le variabili locali negli stack frame, che sono allocati quando una funzione viene chiamata e deallocati quando la chiamata termina.
@@ -140,7 +140,7 @@ fn main() {
 Se vuoi rivedere gli slice, rileggi il [Capitolo 4.4][ch04-04].
 
 
-#### Ownership a Compile-time
+#### Ownership a Compile-time {#ownership-at-compile-time}
 
 Rust traccia le permessi @Perm{read} (lettura), @Perm{write} (scrittura) e @Perm{own} (possesso) su ogni variabile. Rust richiede che una variabile abbia le permessi appropriate per eseguire una determinata operazione. Come esempio di base, se una variabile non è dichiarata come `let mut`, le manca la permesso @Perm{write} e non può essere modificata:
 
@@ -235,7 +235,7 @@ s_ref.push_str(" world");
 
 Se vuoi rivedere le permessi e i riferimenti, rileggi il [Capitolo 4.2][ch04-02].
 
-#### Collegare l'Ownership tra Compile-time e Runtime
+#### Collegare l'Ownership tra Compile-time e Runtime {#connecting-ownership-between-compile-time-and-runtime}
 
 Le permessi di Rust sono progettate per prevenire il comportamento indefinito. Ad esempio, un tipo di comportamento indefinito è un **use-after-free** dove la memoria deallocata viene letta o scritta. I prestiti immutabili rimuovono la permesso @Perm{write} per evitare use-after-free, come in questo caso:
 
@@ -263,7 +263,7 @@ drop(v);`[]`
 Se vuoi rivedere il comportamento indefinito, rileggi il [Capitolo 4.1][ch04-01] e il [Capitolo 4.3][ch04-03].
 
 
-### Il Resto dell'Ownership
+### Il Resto dell'Ownership {#the-rest-of-ownership}
 
 Mentre introduciamo funzionalità aggiuntive come struct, enum e trait, quelle funzionalità avranno interazioni specifiche con l'ownership. Questo capitolo fornisce la base essenziale per comprendere quelle interazioni &mdash; i concetti di memoria, puntatori, comportamento indefinito e permessi ci aiuteranno a parlare delle parti più avanzate di Rust nei capitoli futuri.
 

@@ -1,4 +1,4 @@
-## Pacchetti e crate
+## Pacchetti e crate {#packages-and-crates}
 
 Le prime parti del sistema dei moduli che tratteremo sono i pacchetti e le crate.
 

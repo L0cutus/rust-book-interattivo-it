@@ -1,4 +1,4 @@
-# Prefazione
+# Prefazione {#foreword}
 
 Il linguaggio di programmazione Rust ha fatto molta strada in pochi anni, dalla sua creazione e incubazione da parte di una piccola e nascente comunità di appassionati, fino a diventare uno dei linguaggi di programmazione più amati e richiesti al mondo. Guardando indietro, era inevitabile che la potenza e le promesse di Rust attirassero l'attenzione e guadagnassero un punto d'appoggio nella programmazione di sistemi. Ciò che non era inevitabile era la crescita globale dell'interesse e dell'innovazione che ha permeato le comunità open source e ha catalizzato l'adozione su larga scala in diversi settori industriali.
 

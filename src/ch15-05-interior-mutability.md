@@ -1,4 +1,4 @@
-## `RefCell<T>` e il pattern di mutabilità interna
+## `RefCell<T>` e il pattern di mutabilità interna {#refcellt-and-the-interior-mutability-pattern}
 
 La _mutabilità interna_ è un pattern di progettazione in Rust che consente di modificare i dati anche quando esistono riferimenti immutabili a quei dati; normalmente, questa azione è vietata dalle regole del prestito (borrowing). Per modificare i dati, il pattern utilizza codice `unsafe` all'interno di una struttura dati per aggirare le solite regole di Rust che governano la mutabilità e il prestito. Il codice unsafe indica al compilatore che stiamo controllando manualmente le regole invece di affidarci al compilatore affinché le controlli per noi; discuteremo il codice unsafe più approfonditamente nel Capitolo 20.
 
@@ -10,7 +10,7 @@ Esploriamo questo concetto esaminando il tipo `RefCell<T>` che segue il pattern 
 
 <a id="enforcing-borrowing-rules-at-runtime-with-refcellt"></a>
 
-### Applicare le regole del prestito a runtime
+### Applicare le regole del prestito a runtime {#enforcing-borrowing-rules-at-runtime}
 
 A differenza di `Rc<T>`, il tipo `RefCell<T>` rappresenta un'unica ownership sui dati che contiene. Quindi, cosa rende `RefCell<T>` diverso da un tipo come `Box<T>`? Ricorda le regole del prestito che hai imparato nel Capitolo 4:
 
@@ -39,7 +39,7 @@ Modificare il valore all'interno di un valore immutabile è il pattern di mutabi
 
 <a id="interior-mutability-a-mutable-borrow-to-an-immutable-value"></a>
 
-### Utilizzare la mutabilità interna
+### Utilizzare la mutabilità interna {#using-interior-mutability}
 
 Una conseguenza delle regole del prestito è che quando hai un valore immutabile, non puoi prestarlo in modo mutabile. Ad esempio, questo codice non verrà compilato:
 
@@ -61,7 +61,7 @@ Lavoriamo attraverso un esempio pratico in cui possiamo usare `RefCell<T>` per m
 
 <a id="a-use-case-for-interior-mutability-mock-objects"></a>
 
-#### Testare con oggetti mock
+#### Testare con oggetti mock {#testing-with-mock-objects}
 
 A volte durante i test, un programmatore utilizzerà un tipo al posto di un altro tipo, per osservare un comportamento particolare e affermare che è implementato correttamente. Questo tipo segnaposto è chiamato _test double_. Pensalo nel senso di una controfigura nel cinema, dove una persona sostituisce un attore per eseguire una scena particolarmente difficile. I test double sostituiscono altri tipi quando eseguiamo i test. Gli _oggetti mock_ sono tipi specifici di test double che registrano cosa succede durante un test in modo da poter affermare che le azioni corrette sono state eseguite.
 
@@ -125,7 +125,7 @@ Ora che hai visto come usare `RefCell<T>`, approfondiamo come funziona!
 
 <a id="keeping-track-of-borrows-at-runtime-with-refcellt"></a>
 
-#### Tenere traccia dei prestiti a runtime
+#### Tenere traccia dei prestiti a runtime {#tracking-borrows-at-runtime}
 
 Quando creiamo riferimenti immutabili e mutabili, usiamo rispettivamente la sintassi `&` e `&mut`. Con `RefCell<T>`, usiamo i metodi `borrow` e `borrow_mut`, che fanno parte dell'API sicura che appartiene a `RefCell<T>`. Il metodo `borrow` restituisce il tipo di smart pointer `Ref<T>`, e `borrow_mut` restituisce il tipo di smart pointer `RefMut<T>`. Entrambi i tipi implementano `Deref`, quindi possiamo trattarli come riferimenti regolari.
 
@@ -156,7 +156,7 @@ Scegliere di catturare gli errori di prestito a runtime piuttosto che a tempo di
 <a id="having-multiple-owners-of-mutable-data-by-combining-rc-t-and-ref-cell-t"></a>
 <a id="allowing-multiple-owners-of-mutable-data-with-rct-and-refcellt"></a>
 
-### Consentire più proprietari di dati mutabili
+### Consentire più proprietari di dati mutabili {#allowing-multiple-owners-of-mutable-data}
 
 Un modo comune di usare `RefCell<T>` è in combinazione con `Rc<T>`. Ricorda che `Rc<T>` ti consente di avere più proprietari di alcuni dati, ma fornisce solo accesso immutabile a quei dati. Se hai un `Rc<T>` che contiene un `RefCell<T>`, puoi ottenere un valore che può avere più proprietari _e_ che puoi modificare!
 

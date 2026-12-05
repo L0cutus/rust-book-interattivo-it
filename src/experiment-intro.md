@@ -1,4 +1,4 @@
-# Cosa c'è di diverso in questo libro?
+# Cosa c'è di diverso in questo libro? {#whats-different-about-this-book}
 
 <div style="display: flex; gap: 2em"> 
 
@@ -11,7 +11,7 @@ Questo libro è un fork sperimentale di [*The Rust Programming Language*](http:/
 </div>
 
 
-## Meccaniche interattive
+## Meccaniche interattive {#interactive-mechanics}
 
 Questo libro introduce delle meccaniche per coinvolgerti attivamente con Rust mentre impari. Per prima cosa, vedrai dei quiz come quello qui sotto. Prova a usarlo cliccando su "Start".
 
@@ -25,7 +25,7 @@ In secondo luogo, puoi anche annotare qualsiasi pezzo di testo per registrare i 
 
 > **Nota:** le tue evidenziazioni spariranno se modifichiamo il contenuto che hai evidenziato. Inoltre, le tue evidenziazioni sono salvate come cookie. Se blocchi i cookie o cambi browser, non vedrai le tue evidenziazioni precedenti.
 
-## Modifiche ai contenuti
+## Modifiche ai contenuti {#content-changes}
 
 I contenuti di questo libro sono per lo più simili a quelli di TRPL e sincronizziamo i libri ogni pochi mesi. La differenza più grande è il capitolo su [Capire l'ownership][understanding-ownership]. Questo libro spiega l'ownership usando idee e visualizzazioni che, secondo la nostra ricerca, possono migliorare meglio la tua comprensione di Rust rispetto al libro originale. Vedrai molti diagrammi come quelli qui sotto, che visualizzano il comportamento di Rust in fase di compilazione e di esecuzione usando [Aquascope][aquascope]:
 
@@ -43,7 +43,7 @@ Oltre all'ownership, abbiamo apportato una serie di piccole modifiche al libro p
 _Interessato a partecipare ad altri esperimenti per rendere Rust più facile da imparare e usare? Iscriviti qui:_ <https://forms.gle/U3jEUkb2fGXykp1DA>
 
 
-## Pubblicazioni
+## Pubblicazioni {#publications}
 
 Finora, questo esperimento ha portato a due pubblicazioni ad accesso aperto. Dai un'occhiata se sei interessato a vedere la ricerca accademica alla base di questo libro:
 
@@ -53,7 +53,7 @@ Finora, questo esperimento ha portato a due pubblicazioni ad accesso aperto. Dai
 * ["A Grounded Conceptual Model for Ownership Types in Rust"](https://dl.acm.org/doi/10.1145/3622841) <br />
   [Will Crichton][will], [Gavin Gray][gavin] e [Shriram Krishnamurthi][shriram]. OOPSLA 2023. (SIGPLAN Research Highlight e Communications of the ACM Research Highlight.)
 
-## Ringraziamenti
+## Ringraziamenti {#acknowledgments}
 
 Questo lavoro è stato parzialmente supportato dalla DARPA nell'ambito dell'Accordo No. HR00112420354, parzialmente supportato dalla NSF nell'ambito del Premio No. CCF-2227863 e parzialmente supportato da Amazon Web Services. Le opinioni, i risultati e le conclusioni o raccomandazioni espresse in questo materiale sono quelle degli autori e non riflettono le opinioni dei nostri finanziatori. Siamo grati a Carol Nichols e alla Rust Foundation per aver aiutato a pubblicizzare l'esperimento. TRPL è il frutto del duro lavoro di molte persone prima che iniziassimo questo esperimento.
 

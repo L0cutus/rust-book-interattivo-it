@@ -1,4 +1,4 @@
-## Accettare gli argomenti della riga di comando
+## Accettare gli argomenti della riga di comando {#accepting-command-line-arguments}
 
 Creiamo un nuovo progetto con, come sempre, `cargo new`. Chiameremo il nostro progetto `minigrep` per distinguerlo dal tool `grep` che potresti già avere sul tuo sistema:
 
@@ -16,7 +16,7 @@ $ cargo run -- searchstring example-filename.txt
 
 Al momento, il programma generato da `cargo new` non può elaborare gli argomenti che gli forniamo. Alcune librerie esistenti su [crates.io](https://crates.io/) possono aiutare a scrivere un programma che accetta argomenti della riga di comando, ma poiché stai appena imparando questo concetto, implementiamo questa funzionalità noi stessi.
 
-### Leggere i valori degli argomenti
+### Leggere i valori degli argomenti {#reading-the-argument-values}
 
 Per consentire a `minigrep` di leggere i valori degli argomenti della riga di comando che gli passiamo, avremo bisogno della funzione `std::env::args` fornita dalla libreria standard di Rust. Questa funzione restituisce un iteratore degli argomenti della riga di comando passati a `minigrep`. Tratteremo gli iteratori in dettaglio nel [Capitolo 13][ch13]<!-- ignore -->. Per ora, devi conoscere solo due dettagli sugli iteratori: gli iteratori producono una serie di valori e possiamo chiamare il metodo `collect` su un iteratore per trasformarlo in una collezione, come un vettore, che contiene tutti gli elementi prodotti dall'iteratore.
 
@@ -32,7 +32,7 @@ Il codice nella Lista 12-1 consente al tuo programma `minigrep` di leggere quals
 
 Per prima cosa, portiamo il modulo `std::env` nell'ambito (scope) con un'istruzione `use` in modo da poter usare la sua funzione `args`. Nota che la funzione `std::env::args` è annidata in due livelli di moduli. Come discusso nel [Capitolo 7][ch7-idiomatic-use]<!-- ignore -->, nei casi in cui la funzione desiderata è annidata in più di un modulo, abbiamo scelto di portare nell'ambito il modulo genitore piuttosto che la funzione. Facendo così, possiamo facilmente usare altre funzioni da `std::env`. È anche meno ambiguo rispetto all'aggiunta di `use std::env::args` e poi chiamare la funzione solo con `args`, perché `args` potrebbe facilmente essere scambiata per una funzione definita nel modulo corrente.
 
-> ### La funzione `args` e Unicode non valido
+> ### La funzione `args` e Unicode non valido {#the-args-function-and-invalid-unicode}
 >
 > Nota che `std::env::args` andrà in panic se qualsiasi argomento contiene Unicode non valido. Se il tuo programma deve accettare argomenti contenenti Unicode non valido, usa invece `std::env::args_os`. Quella funzione restituisce un iteratore che produce valori `OsString` invece di valori `String`. Abbiamo scelto di usare `std::env::args` qui per semplicità perché i valori `OsString` differiscono per piattaforma e sono più complessi da gestire rispetto ai valori `String`.
 
@@ -50,7 +50,7 @@ Infine, stampiamo il vettore usando la macro di debug. Proviamo prima a eseguire
 
 Nota che il primo valore nel vettore è `"target/debug/minigrep"`, che è il nome del nostro binario. Questo corrisponde al comportamento della lista degli argomenti in C, consentendo ai programmi di usare il nome con cui sono stati invocati durante la loro esecuzione. Spesso è comodo avere accesso al nome del programma nel caso tu voglia stamparlo nei messaggi o cambiare il comportamento del programma in base all'alias della riga di comando usato per invocare il programma. Ma ai fini di questo capitolo, lo ignoreremo e salveremo solo i due argomenti di cui abbiamo bisogno.
 
-### Salvare i valori degli argomenti in variabili
+### Salvare i valori degli argomenti in variabili {#saving-the-argument-values-in-variables}
 
 Il programma è attualmente in grado di accedere ai valori specificati come argomenti della riga di comando. Ora dobbiamo salvare i valori dei due argomenti in variabili in modo da poter usare i valori nel resto del programma. Lo facciamo nella Lista 12-2.
 

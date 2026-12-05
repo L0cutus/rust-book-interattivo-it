@@ -1,4 +1,4 @@
-# Funzionalità avanzate
+# Funzionalità avanzate {#advanced-features}
 
 A questo punto, hai imparato le parti più comunemente usate del linguaggio di programmazione Rust. Prima di realizzare un altro progetto, nel Capitolo 21, esamineremo alcuni aspetti del linguaggio che potresti incontrare ogni tanto, ma che probabilmente non userai ogni giorno. Puoi usare questo capitolo come riferimento quando ti imbatti in qualcosa di sconosciuto. Le funzionalità trattate qui sono utili in situazioni molto specifiche. Anche se potresti non farvi ricorso spesso, vogliamo assicurarci che tu abbia una comprensione completa di tutte le funzionalità offerte da Rust.
 

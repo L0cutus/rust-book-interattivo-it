@@ -1,4 +1,4 @@
-# Utilizzare le struct per strutturare dati correlati
+# Utilizzare le struct per strutturare dati correlati {#using-structs-to-structure-related-data}
 
 Una _struct_, o _struttura_, è un tipo di dati personalizzato che consente di raggruppare e denominare più valori correlati che costituiscono un insieme significativo. Se hai familiarità con un linguaggio orientato agli oggetti, una struct è simile agli attributi di dati di un oggetto. In questo capitolo, confronteremo tuple e struct per costruire su ciò che già sai e dimostrare quando le struct sono un modo migliore per raggruppare i dati.
 

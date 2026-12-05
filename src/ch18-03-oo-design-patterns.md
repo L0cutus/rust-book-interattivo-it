@@ -1,4 +1,4 @@
-## Implementare un pattern di progettazione orientato agli oggetti
+## Implementare un pattern di progettazione orientato agli oggetti {#implementing-an-object-oriented-design-pattern}
 
 Il _pattern state_ è un pattern di progettazione orientato agli oggetti. Il fulcro del pattern consiste nel definire un insieme di stati che un valore può avere internamente. Gli stati sono rappresentati da un insieme di _oggetti stato_, e il comportamento del valore cambia in base al suo stato. Lavoreremo su un esempio di una struct `blog post` che ha un campo per contenere il suo stato, che sarà un oggetto stato dall'insieme "draft", "review" o "published".
 
@@ -21,7 +21,7 @@ Qualsiasi altra modifica tentata su un post non dovrebbe avere alcun effetto. Ad
 
 <a id="a-traditional-object-oriented-attempt"></a>
 
-### Tentativo in stile orientato agli oggetti tradizionale
+### Tentativo in stile orientato agli oggetti tradizionale {#attempting-traditional-object-oriented-style}
 
 Ci sono infiniti modi per strutturare il codice per risolvere lo stesso problema, ognuno con diversi compromessi. L'implementazione di questa sezione è più in stile orientato agli oggetti tradizionale, che è possibile scrivere in Rust, ma non sfrutta alcuni dei punti di forza di Rust. Più tardi, dimostreremo una soluzione diversa che utilizza ancora il pattern di progettazione orientato agli oggetti ma è strutturata in un modo che potrebbe sembrare meno familiare ai programmatori con esperienza orientata agli oggetti. Confronteremo le due soluzioni per sperimentare i compromessi nel progettare codice Rust diversamente dal codice in altri linguaggi.
 
@@ -45,7 +45,7 @@ Nota che l'unico tipo con cui interagiamo dalla crate è il tipo `Post`. Questo 
 
 <a id="defining-post-and-creating-a-new-instance-in-the-draft-state"></a>
 
-#### Definire `Post` e creare una nuova istanza
+#### Definire `Post` e creare una nuova istanza {#defining-post-and-creating-a-new-instance}
 
 Iniziamo l'implementazione della libreria! Sappiamo di aver bisogno di una struct pubblica `Post` che contenga del contenuto, quindi inizieremo con la definizione della struct e una funzione pubblica associata `new` per creare un'istanza di `Post`, come mostrato nella Listing 18-12. Creeremo anche un trait privato `State` che definirà il comportamento che tutti gli oggetti stato per un `Post` devono avere.
 
@@ -63,7 +63,7 @@ Il trait `State` definisce il comportamento condiviso da diversi stati del post.
 
 Quando creiamo un nuovo `Post`, impostiamo il suo campo `state` su un valore `Some` che contiene un `Box`. Questo `Box` punta a una nuova istanza della struct `Draft`. Questo assicura che ogni volta che creiamo una nuova istanza di `Post`, inizierà come una bozza. Poiché il campo `state` di `Post` è privato, non c'è modo di creare un `Post` in qualsiasi altro stato! Nella funzione `Post::new`, impostiamo il campo `content` su un nuovo `String` vuoto.
 
-#### Memorizzare il testo del contenuto del post
+#### Memorizzare il testo del contenuto del post {#storing-the-text-of-the-post-content}
 
 Abbiamo visto nella Listing 18-11 che vogliamo poter chiamare un metodo chiamato `add_text` e passargli un `&str` che viene poi aggiunto come contenuto testuale del post del blog. Implementiamo questo come un metodo, piuttosto che esporre il campo `content` come `pub`, così che più tardi possiamo implementare un metodo che controllerà come i dati del campo `content` vengono letti. Il metodo `add_text` è piuttosto semplice, quindi aggiungiamo l'implementazione nella Listing 18-13 al blocco `impl Post`.
 
@@ -81,7 +81,7 @@ Il metodo `add_text` prende un riferimento mutabile a `self` perché stiamo modi
 
 <a id="ensuring-the-content-of-a-draft-post-is-empty"></a>
 
-#### Assicurarsi che il contenuto di un post in bozza sia vuoto
+#### Assicurarsi che il contenuto di un post in bozza sia vuoto {#ensuring-that-the-content-of-a-draft-post-is-empty}
 
 Anche dopo aver chiamato `add_text` e aggiunto del contenuto al nostro post, vogliamo ancora che il metodo `content` restituisca una slice di stringa vuota perché il post è ancora nello stato di bozza, come mostrato dal primo `assert_eq!` nella Listing 18-11. Per ora, implementiamo il metodo `content` con la cosa più semplice che soddisferà questo requisito: restituire sempre una slice di stringa vuota. Cambieremo questo più tardi quando implementeremo la capacità di cambiare lo stato di un post in modo che possa essere pubblicato. Finora, i post possono essere solo nello stato di bozza, quindi il contenuto del post dovrebbe sempre essere vuoto. La Listing 18-14 mostra questa implementazione segnaposto.
 
@@ -100,7 +100,7 @@ Con questo metodo `content` aggiunto, tutto nella Listing 18-11 fino al primo `a
 <a id="requesting-a-review-of-the-post-changes-its-state"></a>
 <a id="requesting-a-review-changes-the-posts-state"></a>
 
-#### Richiedere una revisione, che cambia lo stato del post
+#### Richiedere una revisione, che cambia lo stato del post {#requesting-a-review-which-changes-the-posts-state}
 
 Successivamente, dobbiamo aggiungere funzionalità per richiedere una revisione di un post, che dovrebbe cambiare il suo stato da `Draft` a `PendingReview`. La Listing 18-15 mostra questo codice.
 
@@ -131,7 +131,7 @@ Lasciamo il metodo `content` su `Post` così com'è, restituendo una slice di st
 <a id="adding-the-approve-method-that-changes-the-behavior-of-content"></a>
 <a id="adding-approve-to-change-the-behavior-of-content"></a>
 
-#### Aggiungere `approve` per cambiare il comportamento di `content`
+#### Aggiungere `approve` per cambiare il comportamento di `content` {#adding-approve-to-change-contents-behavior}
 
 Il metodo `approve` sarà simile al metodo `request_review`: imposterà `state` al valore che lo stato attuale dice che dovrebbe avere quando quello stato è approvato, come mostrato nella Listing 18-16.
 
@@ -180,7 +180,7 @@ Nota che abbiamo bisogno di annotazioni di lifetime su questo metodo, come discu
 
 E abbiamo finito—tutta la Listing 18-11 ora funziona! Abbiamo implementato il pattern state con le regole del flusso di lavoro del post del blog. La logica relativa alle regole risiede negli oggetti stato piuttosto che essere sparsa in tutto `Post`.
 
-> ### Perché non un Enum?
+> ### Perché non un Enum? {#why-not-an-enum}
 >
 > Potresti esserti chiesto perché non abbiamo usato un enum con i diversi possibili stati del post come varianti. Questa è certamente una soluzione possibile; provaci e confronta i risultati finali per vedere quale preferisci! Uno svantaggio dell'uso di un enum è che ogni posto che controlla il valore dell'enum avrà bisogno di un'espressione `match` o simile per gestire ogni possibile variante. Questo potrebbe diventare più ripetitivo di questa soluzione con trait object.
 
@@ -188,7 +188,7 @@ E abbiamo finito—tutta la Listing 18-11 ora funziona! Abbiamo implementato il 
 
 <a id="trade-offs-of-the-state-pattern"></a>
 
-#### Valutare il pattern state
+#### Valutare il pattern state {#evaluating-the-state-pattern}
 
 Abbiamo mostrato che Rust è in grado di implementare il pattern state orientato agli oggetti per incapsulare i diversi tipi di comportamento che un post dovrebbe avere in ogni stato. I metodi su `Post` non sanno nulla dei vari comportamenti. A causa del modo in cui abbiamo organizzato il codice, dobbiamo guardare in un solo posto per conoscere i diversi modi in cui un post pubblicato può comportarsi: l'implementazione del trait `State` sulla struct `Published`.
 
@@ -210,7 +210,7 @@ Altra duplicazione include le implementazioni simili dei metodi `request_review`
 
 Implementando il pattern state esattamente come è definito per i linguaggi orientati agli oggetti, non sfruttiamo appieno i punti di forza di Rust come potremmo. Diamo un'occhiata ad alcuni cambiamenti che possiamo apportare alla crate `blog` che possono rendere gli stati e le transizioni non validi errori in fase di compilazione.
 
-### Codificare stati e comportamento come tipi
+### Codificare stati e comportamento come tipi {#encoding-states-and-behavior-as-types}
 
 Ti mostreremo come ripensare il pattern state per ottenere un diverso insieme di compromessi. Piuttosto che incapsulare completamente gli stati e le transizioni in modo che il codice esterno non ne abbia conoscenza, codificheremo gli stati in tipi diversi. Di conseguenza, il sistema di controllo dei tipi di Rust impedirà i tentativi di usare post in bozza dove sono consentiti solo post pubblicati emettendo un errore del compilatore.
 
@@ -272,7 +272,7 @@ Prova i compiti suggeriti all'inizio di questa sezione sulla crate `blog` così 
 
 Abbiamo visto che anche se Rust è in grado di implementare pattern di progettazione orientati agli oggetti, altri pattern, come codificare lo stato nel sistema dei tipi, sono anche disponibili in Rust. Questi pattern hanno diversi compromessi. Anche se potresti essere molto familiare con i pattern orientati agli oggetti, ripensare il problema per sfruttare le caratteristiche di Rust può fornire benefici, come prevenire alcuni bug in fase di compilazione. I pattern orientati agli oggetti non saranno sempre la migliore soluzione in Rust a causa di certe caratteristiche, come l'ownership, che i linguaggi orientati agli oggetti non hanno.
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Indipendentemente dal fatto che tu pensi che Rust sia un linguaggio orientato agli oggetti dopo aver letto questo capitolo, ora sai che puoi usare i trait object per ottenere alcune caratteristiche orientate agli oggetti in Rust. Il dispatch dinamico può dare al tuo codice una certa flessibilità in cambio di un po' di prestazioni runtime. Puoi usare questa flessibilità per implementare pattern orientati agli oggetti che possono aiutare la manutenibilità del tuo codice. Rust ha anche altre caratteristiche, come l'ownership, che i linguaggi orientati agli oggetti non hanno. Un pattern orientato agli oggetti non sarà sempre il modo migliore per sfruttare i punti di forza di Rust, ma è un'opzione disponibile.
 

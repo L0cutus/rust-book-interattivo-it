@@ -2,7 +2,7 @@
 
 <a id="concurrency-with-async"></a>
 
-## Applicare la concorrenza con Async
+## Applicare la concorrenza con Async {#applying-concurrency-with-async}
 
 In questa sezione, applicheremo `async` ad alcune delle stesse sfide di concorrenza che abbiamo affrontato con i thread nel Capitolo 16. Poiché abbiamo già discusso molte delle idee chiave in quel capitolo, qui ci concentreremo su ciò che differenzia i thread dai future.
 
@@ -12,7 +12,7 @@ In molti casi, le API per lavorare con la concorrenza usando `async` sono molto 
 
 <a id="counting"></a>
 
-### Creare un nuovo task con `spawn_task`
+### Creare un nuovo task con `spawn_task` {#creating-a-new-task-with-spawn_task}
 
 La prima operazione che abbiamo affrontato nella sezione ["Creare un nuovo thread con `spawn`"][thread-spawn]<!-- ignore --> del Capitolo 16 era contare fino a due su due thread separati. Facciamo la stessa cosa usando `async`. La crate `trpl` fornisce una funzione `spawn_task` che sembra molto simile all'API `thread::spawn`, e una funzione `sleep` che è una versione `async` dell'API `thread::sleep`. Possiamo usarle insieme per implementare l'esempio di conteggio, come mostrato nella Lista 17-6.
 
@@ -131,7 +131,7 @@ Per una sfida extra, prova a capire quale sarà l'output in ciascun caso _prima_
 <a id="message-passing"></a>
 <a id="counting-up-on-two-tasks-using-message-passing"></a>
 
-### Inviare dati tra due task usando il passaggio di messaggi
+### Inviare dati tra due task usando il passaggio di messaggi {#sending-data-between-two-tasks-using-message-passing}
 
 Condividere dati tra future sarà anche familiare: useremo di nuovo il passaggio di messaggi, ma questa volta con versioni `async` dei tipi e delle funzioni. Percorreremo un sentiero leggermente diverso rispetto a quello che abbiamo fatto nella sezione ["Trasferire dati tra thread con il passaggio di messaggi"][message-passing-threads]<!-- ignore --> del Capitolo 16 per illustrare alcune delle differenze chiave tra la concorrenza basata sui thread e quella basata sui future. Nella Lista 17-9, inizieremo con un solo blocco `async`, _non_ generando un task separato come abbiamo fatto generando un thread separato.
 
@@ -173,7 +173,7 @@ Il ciclo `while let` mette insieme tutto questo. Se il risultato della chiamata 
 
 Il codice ora invia e riceve con successo tutti i messaggi. Sfortunatamente, ci sono ancora un paio di problemi. Per prima cosa, i messaggi non arrivano a intervalli di mezzo secondo. Arrivano tutti in una volta, 2 secondi (2.000 millisecondi) dopo aver avviato il programma. Per un'altra cosa, questo programma non esce mai! Invece, aspetta per sempre nuovi messaggi. Dovrai spegnerlo usando <kbd>ctrl</kbd>-<kbd>C</kbd>.
 
-#### Il codice all'interno di un blocco async viene eseguito linearmente
+#### Il codice all'interno di un blocco async viene eseguito linearmente {#code-within-one-async-block-executes-linearly}
 
 Iniziamo esaminando perché i messaggi arrivano tutti in una volta dopo l'intero ritardo, piuttosto che arrivare con ritardi tra uno e l'altro. All'interno di un dato blocco `async`, l'ordine in cui le parole chiave `await` appaiono nel codice è anche l'ordine in cui vengono eseguite quando il programma viene eseguito.
 
@@ -193,7 +193,7 @@ Per ottenere il comportamento che vogliamo, dove il ritardo del sonno accade tra
 
 Con il codice aggiornato nella Lista 17-11, i messaggi vengono stampati a intervalli di 500 millisecondi, piuttosto che tutti in fretta dopo 2 secondi.
 
-#### Spostare l'ownership in un blocco async
+#### Spostare l'ownership in un blocco async {#moving-ownership-into-an-async-block}
 
 Il programma comunque non esce mai, a causa del modo in cui il ciclo `while let` interagisce con `trpl::join`:
 
@@ -220,7 +220,7 @@ Nella Lista 17-12, cambiamo il blocco usato per inviare i messaggi da `async` a 
 
 Quando eseguiamo _questa_ versione del codice, si spegne elegantemente dopo che l'ultimo messaggio è stato inviato e ricevuto. Successivamente, vediamo cosa dovrebbe cambiare per inviare dati da più di un future.
 
-#### Unire un numero di future con la macro `join!`
+#### Unire un numero di future con la macro `join!` {#joining-a-number-of-futures-with-the-join-macro}
 
 Questo canale `async` è anche un canale multi-produttore, quindi possiamo chiamare `clone` su `tx` se vogliamo inviare messaggi da più future, come mostrato nella Lista 17-13.
 

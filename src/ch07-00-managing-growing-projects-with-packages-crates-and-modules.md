@@ -2,7 +2,7 @@
 
 <a id="managing-growing-projects-with-packages-crates-and-modules"></a>
 
-# Package, Crate e Moduli
+# Package, Crate e Moduli {#packages-crates-and-modules}
 
 Man mano che scrivi programmi di grandi dimensioni, organizzare il tuo codice diventerà sempre più importante. Raggruppando funzionalità correlate e separando il codice con caratteristiche distinte, chiarirai dove trovare il codice che implementa una particolare funzionalità e dove andare per modificare il modo in cui una funzionalità funziona.
 

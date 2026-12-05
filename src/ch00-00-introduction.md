@@ -1,4 +1,4 @@
-# Introduzione
+# Introduzione {#introduction}
 
 > Nota: Questa edizione del libro è la stessa di [The Rust Programming
 > Language][nsprust] disponibile in formato cartaceo ed ebook da [No Starch
@@ -16,12 +16,12 @@ grande esperienza per lo sviluppatore, Rust ti offre la possibilità di
 controllare i dettagli di basso livello (come l'uso della memoria) senza tutti
 i grattacapi tradizionalmente associati a tale controllo.
 
-## A chi è destinato Rust
+## A chi è destinato Rust {#who-rust-is-for}
 
 Rust è ideale per molte persone per una varietà di motivi. Diamo un'occhiata ad
 alcuni dei gruppi più importanti.
 
-### Team di sviluppatori
+### Team di sviluppatori {#teams-of-developers}
 
 Rust si sta rivelando uno strumento produttivo per la collaborazione tra grandi
 team di sviluppatori con diversi livelli di conoscenza della programmazione di
@@ -48,7 +48,7 @@ programmazione di sistemi:
 Utilizzando questi e altri strumenti nell'ecosistema Rust, gli sviluppatori
 possono essere produttivi mentre scrivono codice a livello di sistema.
 
-### Studenti
+### Studenti {#students}
 
 Rust è per gli studenti e per coloro che sono interessati a imparare i
 concetti dei sistemi. Usando Rust, molte persone hanno imparato argomenti come
@@ -57,7 +57,7 @@ rispondere alle domande degli studenti. Attraverso sforzi come questo libro, i
 team di Rust vogliono rendere i concetti dei sistemi più accessibili a più
 persone, specialmente a quelle nuove alla programmazione.
 
-### Aziende
+### Aziende {#companies}
 
 Centinaia di aziende, grandi e piccole, usano Rust in produzione per una
 varietà di compiti, inclusi strumenti da riga di comando, servizi web,
@@ -65,13 +65,13 @@ strumenti DevOps, dispositivi embedded, analisi e transcodifica audio e video,
 criptovalute, bioinformatica, motori di ricerca, applicazioni Internet of
 Things, machine learning e persino parti importanti del browser web Firefox.
 
-### Sviluppatori Open Source
+### Sviluppatori Open Source {#open-source-developers}
 
 Rust è per le persone che vogliono costruire il linguaggio di programmazione
 Rust, la comunità, gli strumenti di sviluppo e le librerie. Ci piacerebbe
 averti come contributore al linguaggio Rust.
 
-### Persone che apprezzano la velocità e la stabilità
+### Persone che apprezzano la velocità e la stabilità {#people-who-value-speed-and-stability}
 
 Rust è per le persone che bramano velocità e stabilità in un linguaggio. Per
 velocità, intendiamo sia la rapidità con cui il codice Rust può essere
@@ -90,7 +90,7 @@ ambizione di Rust è eliminare i compromessi che i programmatori hanno accettato
 per decenni fornendo sicurezza _e_ produttività, velocità _e_ ergonomia. Prova
 Rust e vedi se le sue scelte funzionano per te.
 
-## A chi è destinato questo libro
+## A chi è destinato questo libro {#who-this-book-is-for}
 
 Questo libro presuppone che tu abbia scritto codice in un altro linguaggio di
 programmazione, ma non fa alcuna assunzione su quale. Abbiamo cercato di
@@ -100,7 +100,7 @@ cosa _è_ la programmazione o di come pensarla. Se sei completamente nuovo alla
 programmazione, sarebbe meglio leggere un libro che fornisca specificamente
 un'introduzione alla programmazione.
 
-## Come usare questo libro
+## Come usare questo libro {#how-to-use-this-book}
 
 In generale, questo libro presuppone che tu lo legga in sequenza dall'inizio
 alla fine. I capitoli successivi si basano sui concetti dei capitoli
@@ -116,7 +116,7 @@ capitoli sul progetto; gli altri sono capitoli sui concetti.
 **Il Capitolo 1** spiega come installare Rust, come scrivere un programma
 "Hello, world!" e come usare Cargo, il gestore di pacchetti e lo strumento di
 build di Rust. **Il Capitolo 2** è un'introduzione pratica alla scrittura di un
-programma in Rust, facendoti costruire un gioco di indovinamento di numeri.
+programma in Rust, facendoti costruire un gioco in cui bisogna indovinare un numero.
 Qui, trattiamo i concetti ad alto livello e i capitoli successivi forniranno
 ulteriori dettagli. Se vuoi sporcarti le mani subito, il Capitolo 2 è il posto
 giusto. Se sei un apprendista particolarmente meticoloso che preferisce
@@ -204,7 +204,7 @@ funzionare:
 Nella maggior parte delle situazioni, ti condurremo alla versione corretta di
 qualsiasi codice che non compila.
 
-## Codice sorgente
+## Codice sorgente {#source-code}
 
 I file sorgente da cui è generato questo libro si trovano su
 [GitHub][book].

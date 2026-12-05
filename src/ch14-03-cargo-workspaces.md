@@ -1,8 +1,8 @@
-## Workspaces di Cargo
+## Workspaces di Cargo {#cargo-workspaces}
 
 Nel Capitolo 12, abbiamo creato un pacchetto che includeva un crate binario e un crate libreria. Man mano che il tuo progetto si sviluppa, potresti scoprire che il crate libreria continua a crescere e vorresti dividere ulteriormente il tuo pacchetto in più crate libreria. Cargo offre una funzionalità chiamata _workspaces_ che può aiutare a gestire più pacchetti correlati che vengono sviluppati in parallelo.
 
-### Creare un Workspace
+### Creare un Workspace {#creating-a-workspace}
 
 Un _workspace_ è un insieme di pacchetti che condividono lo stesso _Cargo.lock_ e la stessa directory di output. Creiamo un progetto utilizzando un workspace: useremo codice banale per poterci concentrare sulla struttura del workspace. Ci sono diversi modi per strutturare un workspace, quindi ne mostreremo solo uno comune. Avremo un workspace contenente un binario e due librerie. Il binario, che fornirà la funzionalità principale, dipenderà dalle due librerie. Una libreria fornirà una funzione `add_one` e l'altra libreria una funzione `add_two`. Questi tre crate faranno parte dello stesso workspace. Iniziamo creando una nuova directory per il workspace:
 
@@ -55,7 +55,7 @@ A questo punto, possiamo costruire il workspace eseguendo `cargo build`. I file 
 
 Il workspace ha una sola directory _target_ al livello superiore in cui verranno posizionati gli artefatti compilati; il pacchetto `adder` non ha una propria directory _target_. Anche se eseguissimo `cargo build` dall'interno della directory _adder_, gli artefatti compilati finirebbero comunque in _add/target_ anziché in _add/adder/target_. Cargo struttura la directory _target_ in un workspace in questo modo perché i crate in un workspace sono destinati a dipendere l'uno dall'altro. Se ogni crate avesse la propria directory _target_, ogni crate dovrebbe ricompilare ciascuno degli altri crate nel workspace per posizionare gli artefatti nella propria directory _target_. Condividendo una sola directory _target_, i crate possono evitare ricompilazioni non necessarie.
 
-### Creare il Secondo Pacchetto nel Workspace
+### Creare il Secondo Pacchetto nel Workspace {#creating-the-second-package-in-the-workspace}
 
 Successivamente, creiamo un altro pacchetto membro nel workspace e chiamiamolo `add_one`. Genera un nuovo crate libreria chiamato `add_one`:
 
@@ -161,7 +161,7 @@ Questo esegue il codice in _adder/src/main.rs_, che dipende dal crate `add_one`.
 
 <a id="depending-on-an-external-package-in-a-workspace"></a>
 
-### Dipendere da un Pacchetto Esterno
+### Dipendere da un Pacchetto Esterno {#depending-on-an-external-package}
 
 Nota che il workspace ha un solo file _Cargo.lock_ al livello superiore, piuttosto che avere un _Cargo.lock_ nella directory di ogni crate. Questo assicura che tutti i crate utilizzino la stessa versione di tutte le dipendenze. Se aggiungiamo il pacchetto `rand` ai file _adder/Cargo.toml_ e _add_one/Cargo.toml_, Cargo risolverà entrambi a una sola versione di `rand` e la registrerà nell'unico _Cargo.lock_. Far sì che tutti i crate nel workspace utilizzino le stesse dipendenze significa che i crate saranno sempre compatibili tra loro. Aggiungiamo il crate `rand` alla sezione `[dependencies]` nel file _add_one/Cargo.toml_ in modo da poter usare il crate `rand` nel crate `add_one`:
 
@@ -230,7 +230,7 @@ Se i crate nel workspace specificano versioni incompatibili della stessa dipende
 
 Nota che Cargo assicura la compatibilità solo all'interno delle regole della [Versionamento Semantico]. Ad esempio, supponiamo che un workspace abbia un crate che dipende da `rand` 0.8.0, e un altro crate che dipende da `rand` 0.8.1. Le regole semver dicono che 0.8.1 è compatibile con 0.8.0, quindi entrambi i crate dipenderanno da 0.8.1 (o potenzialmente da una patch più recente, come 0.8.2). Ma se un crate dipende da `rand` 0.7.0 e un altro da `rand` 0.8.0, quelle versioni sono incompatibili secondo il versionamento semantico. Pertanto, Cargo utilizzerà una versione diversa di `rand` per ogni crate.
 
-### Aggiungere un Test a un Workspace
+### Aggiungere un Test a un Workspace {#adding-a-test-to-a-workspace}
 
 Per un ulteriore miglioramento, aggiungiamo un test della funzione `add_one::add_one` all'interno del crate `add_one`:
 

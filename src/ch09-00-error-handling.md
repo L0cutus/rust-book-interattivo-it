@@ -1,4 +1,4 @@
-# Gestione degli errori
+# Gestione degli errori {#error-handling}
 
 Gli errori sono una realtà inevitabile nello sviluppo software, quindi Rust offre diverse funzionalità per gestire le situazioni in cui qualcosa va storto. In molti casi, Rust ti richiede di riconoscere la possibilità di un errore e di intraprendere un'azione prima che il tuo codice possa essere compilato. Questo requisito rende il tuo programma più robusto, assicurandoti di individuare gli errori e di gestirli in modo appropriato prima di distribuire il codice in produzione!
 

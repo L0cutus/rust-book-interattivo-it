@@ -1,4 +1,4 @@
-## Metodi
+## Metodi {#methods}
 
 I metodi sono simili alle funzioni: li dichiariamo con la parola chiave `fn` e un nome, possono avere parametri e un valore di ritorno, e contengono del codice che viene eseguito quando il metodo viene chiamato da un altro punto del programma. A differenza delle funzioni, i metodi sono definiti nel contesto di una struct (o di un enum o di un trait object, che tratteremo rispettivamente nel [Capitolo 6][enums]<!-- ignore --> e nel [Capitolo 18][trait-objects]<!-- ignore -->), e il loro primo parametro è sempre `self`, che rappresenta l'istanza della struct su cui il metodo viene chiamato.
 
@@ -6,7 +6,7 @@ I metodi sono simili alle funzioni: li dichiariamo con la parola chiave `fn` e u
 
 <a id="defining-methods"></a>
 
-### Sintassi dei Metodi
+### Sintassi dei Metodi {#method-syntax}
 
 Modifichiamo la funzione `area` che ha un'istanza di `Rectangle` come parametro e invece creiamo un metodo `area` definito sulla struct `Rectangle`, come mostrato nella Lista 5-13.
 
@@ -40,7 +40,7 @@ Qui, scegliamo di far restituire al metodo `width` `true` se il valore nel campo
 
 Spesso, ma non sempre, quando diamo a un metodo lo stesso nome di un campo, vogliamo che restituisca solo il valore nel campo e non faccia nient'altro. Metodi come questi sono chiamati _getter_, e Rust non li implementa automaticamente per i campi delle struct come fanno alcuni altri linguaggi. I getter sono utili perché puoi rendere il campo privato ma il metodo pubblico e così abilitare l'accesso in sola lettura a quel campo come parte dell'API pubblica del tipo. Discuteremo cosa sono pubblico e privato e come designare un campo o un metodo come pubblico o privato nel [Capitolo 7][public]<!-- ignore -->.
 
-### Metodi con Più Parametri
+### Metodi con Più Parametri {#methods-with-more-parameters}
 
 Facciamo pratica con i metodi implementando un secondo metodo sulla struct `Rectangle`. Questa volta vogliamo che un'istanza di `Rectangle` prenda un'altra istanza di `Rectangle` e restituisca `true` se la seconda `Rectangle` può stare completamente dentro `self` (la prima `Rectangle`); altrimenti, dovrebbe restituire `false`. Cioè, una volta definito il metodo `can_hold`, vogliamo poter scrivere il programma mostrato nella Lista 5-14.
 
@@ -72,7 +72,7 @@ Sappiamo di voler definire un metodo, quindi sarà all'interno del blocco `impl 
 Quando eseguiamo questo codice con la funzione `main` nella Lista 5-14, otterremo l'output desiderato. I metodi possono prendere più parametri che aggiungiamo alla firma dopo il parametro `self`, e quei parametri funzionano proprio come i parametri nelle funzioni.
 
 
-### Funzioni Associate
+### Funzioni Associate {#associated-functions}
 
 Tutte le funzioni definite all'interno di un blocco `impl` sono chiamate _funzioni associate_ perché sono associate al tipo nominato dopo l'`impl`. Possiamo definire funzioni associate come funzioni che non hanno `self` come loro primo parametro (e quindi non sono metodi) perché non hanno bisogno di un'istanza del tipo con cui lavorare. Abbiamo già usato una funzione come questa: la funzione `String::from` che è definita sul tipo `String`.
 
@@ -88,7 +88,7 @@ Le parole chiave `Self` nel tipo di ritorno e nel corpo della funzione sono alia
 
 Per chiamare questa funzione associata, usiamo la sintassi `::` con il nome della struct; `let sq = Rectangle::square(3);` è un esempio. Questa funzione è nello spazio dei nomi della struct: la sintassi `::` è usata sia per le funzioni associate che per gli spazi dei nomi creati dai moduli. Discuteremo i moduli nel [Capitolo 7][modules]<!-- ignore -->.
 
-### Blocchi `impl` Multipli
+### Blocchi `impl` Multipli {#multiple-impl-blocks}
 
 Ogni struct è autorizzata ad avere più blocchi `impl`. Per esempio, la Lista 5-15 è equivalente al codice mostrato nella Lista 5-16, che ha ogni metodo nel proprio blocco `impl`.
 
@@ -102,7 +102,7 @@ Ogni struct è autorizzata ad avere più blocchi `impl`. Per esempio, la Lista 5
 
 Non c'è motivo di separare questi metodi in più blocchi `impl` qui, ma questa è una sintassi valida. Vedremo un caso in cui più blocchi `impl` sono utili nel Capitolo 10, dove discutiamo di tipi generici e trait.
 
-### Le Chiamate ai Metodi sono Zucchero Sintattico per le Chiamate alle Funzioni
+### Le Chiamate ai Metodi sono Zucchero Sintattico per le Chiamate alle Funzioni {#method-calls-are-syntactic-sugar-for-function-calls}
 
 Usando i concetti che abbiamo discusso finora, possiamo ora vedere come le chiamate ai metodi siano zucchero sintattico per le chiamate alle funzioni. Per esempio, supponiamo di avere una struct rectangle con un metodo `area` e un metodo `set_width`:
 
@@ -194,7 +194,7 @@ Rust aggiungerà due dereferenze (una per il riferimento mutabile, una per il bo
 {{#quiz ../quizzes/ch05-03-method-syntax-sec1.toml}}
 
 
-### Metodi e Ownership
+### Metodi e Ownership {#methods-and-ownership}
 
 Come discusso nel Capitolo 4.2 ["Referenze e Prestiti (Borrowing)"](ch04-02-references-and-borrowing.html), i metodi devono essere chiamati su struct che hanno le permessi necessari. Come esempio ricorrente, useremo questi tre metodi che prendono `&self`, `&mut self`, e `self`, rispettivamente.
 
@@ -217,7 +217,7 @@ impl Rectangle {
 }
 ```
 
-#### Letture e Scritture con `&self` e `&mut self`
+#### Letture e Scritture con `&self` e `&mut self` {#reads-and-writes-with-self-and-mut-self}
 
 Se creiamo un rectangle posseduto con `let rect = Rectangle { ... }`, allora `rect` ha permessi di @Perm{read} e @Perm{own}. Con quei permessi, è lecito chiamare i metodi `area` e `max`:
 
@@ -341,7 +341,7 @@ rect_ref.set_width(2);`{}` // but this is still not ok
 #}
 ```
 
-#### Spostamenti (Moves) con `self`
+#### Spostamenti (Moves) con `self` {#moves-with-self}
 
 Chiamare un metodo che si aspetta `self` sposterà la struct di input (a meno che la struct non implementi `Copy`). Per esempio, non possiamo usare un `Rectangle` dopo averlo passato a `max`:
 
@@ -443,7 +443,7 @@ error[E0507]: cannot move out of `*self` which is behind a mutable reference
 
 Questo è lo stesso tipo di errore che abbiamo discusso nel Capitolo 4.3 ["Copiare vs. Spostare Fuori da una Collezione"](ch04-03-fixing-ownership-errors.html#fixing-an-unsafe-program-copying-vs-moving-out-of-a-collection).
 
-#### Spostamenti Buoni e Cattivi
+#### Spostamenti Buoni e Cattivi {#good-moves-and-bad-moves}
 
 Potresti chiederti: perché importa se spostiamo fuori da `*self`? In effetti, per il caso di `Rectangle`, è effettivamente sicuro spostare fuori da `*self`, anche se Rust non te lo permette. Per esempio, se simuliamo un programma che chiama il rifiutato `set_to_max`, puoi vedere come non accada nulla di non sicuro:
 
@@ -552,7 +552,7 @@ Quindi quando facciamo `*self = max`, incontriamo un comportamento indefinito. Q
 Quindi ricorda: quando vedi un errore come "cannot move out of `*self`", di solito è perché stai cercando di chiamare un metodo `self` su un riferimento come `&self` o `&mut self`. Rust ti sta proteggendo da una doppia liberazione.
 
 
-## Riepilogo
+## Riepilogo {#summary}
 
 Le struct ti permettono di creare tipi personalizzati che sono significativi per il tuo dominio. Usando le struct, puoi mantenere i pezzi di dati associati collegati tra loro e nominare ogni pezzo per rendere il tuo codice chiaro. Nei blocchi `impl`, puoi definire funzioni che sono associate al tuo tipo, e i metodi sono un tipo di funzione associata che ti permette di specificare il comportamento che le istanze delle tue struct hanno.
 

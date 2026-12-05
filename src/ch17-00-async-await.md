@@ -1,4 +1,4 @@
-# Fondamenti della programmazione asincrona: Async, Await, Futures e Streams
+# Fondamenti della programmazione asincrona: Async, Await, Futures e Streams {#fundamentals-of-asynchronous-programming-async-await-futures-and-streams}
 
 Molte operazioni che chiediamo al computer di eseguire possono richiedere tempo per completarsi. Sarebbe utile poter fare qualcos'altro mentre aspettiamo che questi processi a lunga esecuzione terminino. I computer moderni offrono due tecniche per lavorare su più operazioni contemporaneamente: il parallelismo e la concorrenza. La logica dei nostri programmi, tuttavia, è scritta in modo prevalentemente lineare. Vorremmo poter specificare le operazioni che un programma deve eseguire e i punti in cui una funzione potrebbe mettersi in pausa e un'altra parte del programma potrebbe essere eseguita al suo posto, senza dover specificare in anticipo esattamente l'ordine e il modo in cui ogni pezzo di codice dovrebbe essere eseguito. La _programmazione asincrona_ è un'astrazione che ci permette di esprimere il nostro codice in termini di potenziali punti di pausa e risultati finali, occupandosi dei dettagli del coordinamento per noi.
 
@@ -26,7 +26,7 @@ Potremmo evitare di bloccare il thread principale generando un thread dedicato p
 
 Prima di vedere come funziona l'async in pratica, però, dobbiamo fare una breve deviazione per discutere le differenze tra parallelismo e concorrenza.
 
-## Parallelismo e Concorrenza
+## Parallelismo e Concorrenza {#parallelism-and-concurrency}
 
 Finora abbiamo trattato parallelismo e concorrenza come termini intercambiabili. Ora dobbiamo distinguerli più precisamente, perché le differenze emergeranno quando inizieremo a lavorare.
 

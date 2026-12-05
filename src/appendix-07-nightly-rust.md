@@ -1,14 +1,14 @@
-## Appendice G - Come viene creato Rust e “Nightly Rust”
+## Appendice G - Come viene creato Rust e “Nightly Rust” {#appendix-g---how-rust-is-made-and-nightly-rust}
 
 Questo appendice riguarda il modo in cui Rust viene creato e come ciò influisce su di te come sviluppatore Rust.
 
-### Stabilità senza stagnazione
+### Stabilità senza stagnazione {#stability-without-stagnation}
 
 Come linguaggio, Rust tiene molto alla stabilità del tuo codice. Vogliamo che Rust sia una base solida su cui costruire, e se le cose cambiassero costantemente, ciò sarebbe impossibile. Allo stesso tempo, se non potessimo sperimentare con nuove funzionalità, potremmo non scoprire difetti importanti fino al loro rilascio, quando non possiamo più apportare modifiche.
 
 La nostra soluzione a questo problema è ciò che chiamiamo “stabilità senza stagnazione”, e il nostro principio guida è questo: non dovresti mai temere di aggiornare a una nuova versione di Rust stabile. Ogni aggiornamento dovrebbe essere indolore, ma dovrebbe anche portarti nuove funzionalità, meno bug e tempi di compilazione più rapidi.
 
-### Choo, Choo! Canali di rilascio e salire sui treni
+### Choo, Choo! Canali di rilascio e salire sui treni {#choo-choo-release-channels-and-riding-the-trains}
 
 Lo sviluppo di Rust opera secondo un _orario dei treni_. Cioè, tutto lo sviluppo viene effettuato nel ramo principale del repository di Rust. I rilasci seguono un modello di treno di rilascio software, utilizzato da Cisco IOS e da altri progetti software. Esistono tre _canali di rilascio_ per Rust:
 
@@ -74,11 +74,11 @@ Rust viene rilasciato ogni sei settimane, come un orologio. Se conosci la data d
 
 Grazie a questo processo, puoi sempre controllare la prossima build di Rust e verificare tu stesso che è facile aggiornare: se un rilascio beta non funziona come previsto, puoi segnalarlo al team e farlo correggere prima che avvenga il prossimo rilascio stable! Le rotture in un rilascio beta sono relativamente rare, ma `rustc` è ancora un software, e i bug esistono.
 
-### Tempo di manutenzione
+### Tempo di manutenzione {#maintenance-time}
 
 Il progetto Rust supporta la versione stable più recente. Quando viene rilasciata una nuova versione stable, la vecchia versione raggiunge la fine del suo ciclo di vita (EOL). Ciò significa che ogni versione è supportata per sei settimane.
 
-### Funzionalità instabili
+### Funzionalità instabili {#unstable-features}
 
 C’è un’altra insidia con questo modello di rilascio: le funzionalità instabili. Rust usa una tecnica chiamata “feature flag” per determinare quali funzionalità sono abilitate in un dato rilascio. Se una nuova funzionalità è in fase di sviluppo attivo, arriva nel ramo principale e quindi in nightly, ma dietro un _feature flag_. Se tu, come utente, desideri provare la funzionalità in corso d’opera, puoi farlo, ma devi usare una release nightly di Rust e annotare il tuo codice sorgente con il flag appropriato per optare.
 
@@ -86,7 +86,7 @@ Se stai usando una release beta o stable di Rust, non puoi usare alcun feature f
 
 Questo libro contiene solo informazioni sulle funzionalità stable, poiché le funzionalità in corso d’opera stanno ancora cambiando, e sicuramente saranno diverse tra quando questo libro è stato scritto e quando verranno abilitate nelle build stable. Puoi trovare la documentazione per le funzionalità solo-nightly online.
 
-### Rustup e il ruolo di Rust Nightly
+### Rustup e il ruolo di Rust Nightly {#rustup-and-the-role-of-rust-nightly}
 
 Rustup rende facile passare tra i diversi canali di rilascio di Rust, a livello globale o per progetto. Per impostazione predefinita, avrai Rust stable installato. Per installare nightly, ad esempio:
 
@@ -112,7 +112,7 @@ $ rustup override set nightly
 
 Ora, ogni volta che chiami `rustc` o `cargo` dentro _~/projects/needs-nightly_, `rustup` si assicurerà che stai usando Rust nightly, piuttosto che il tuo default di Rust stable. Questo torna utile quando hai molti progetti Rust!
 
-### Il processo RFC e i team
+### Il processo RFC e i team {#the-rfc-process-and-teams}
 
 Come fai a venire a conoscenza di queste nuove funzionalità? Il modello di sviluppo di Rust segue un _processo Request For Comments (RFC)_. Se desideri un miglioramento in Rust, puoi scrivere una proposta, chiamata RFC.
 
