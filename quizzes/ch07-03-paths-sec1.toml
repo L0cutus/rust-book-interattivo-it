@@ -1,10 +1,10 @@
 [[questions]]
 id = "4e18f340-e336-43c5-9a95-79dec1f49945"
 type = "ShortAnswer"
-prompt.prompt = "What is the keyword you use at the start of an absolute path to an item in the current crate?"
+prompt.prompt = "Qual è la parola chiave che usi all'inizio di un percorso assoluto verso un elemento nel crate corrente?"
 answer.answer = "crate"
 context = """
-For example, an absolute path to item `b` in module `a` would be `crate::a::b`.
+Ad esempio, un percorso assoluto verso l'elemento `b` nel modulo `a` sarebbe `crate::a::b`.
 """
 
 [[questions]]
@@ -25,7 +25,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 9
 context = """
-`b` is not accessible to `main` because the module `bar` is not marked as `pub`.
+`b` non è accessibile a `main` perché il modulo `bar` non è marcato come `pub`.
 """
 
 [[questions]]
@@ -46,5 +46,5 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "b"
 context = """
-It is valid within `foo` to use a relative path to refer to items within `bar`.
+All'interno di `foo` è valido usare un percorso relativo per riferirsi agli elementi all'interno di `bar`.
 """

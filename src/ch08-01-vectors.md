@@ -1,17 +1,17 @@
-## Storing Lists of Values with Vectors
+## Memorizzare liste di valori con i vettori
 
-The first collection type we’ll look at is `Vec<T>`, also known as a vector.
-Vectors allow you to store more than one value in a single data structure that
-puts all the values next to each other in memory. Vectors can only store values
-of the same type. They are useful when you have a list of items, such as the
-lines of text in a file or the prices of items in a shopping cart.
+La prima raccolta che esamineremo è `Vec<T>`, nota anche come vettore.
+I vettori ti permettono di memorizzare più di un valore in una singola struttura dati
+che posiziona tutti i valori uno accanto all'altro in memoria. I vettori possono memorizzare solo valori
+dello stesso tipo. Sono utili quando hai una lista di elementi, come le
+righe di testo in un file o i prezzi degli articoli in un carrello della spesa.
 
-### Creating a New Vector
+### Creare un nuovo vettore
 
-To create a new, empty vector, we call the `Vec::new` function, as shown in
-Listing 8-1.
+Per creare un nuovo vettore vuoto, chiamiamo la funzione `Vec::new`, come mostrato
+nella Lista 8-1.
 
-<Listing number="8-1" caption="Creating a new, empty vector to hold values of type `i32`">
+<Listing number="8-1" caption="Creare un nuovo vettore vuoto per memorizzare valori di tipo `i32`">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-01/src/main.rs:here}}
@@ -19,24 +19,24 @@ Listing 8-1.
 
 </Listing>
 
-Note that we added a type annotation here. Because we aren’t inserting any
-values into this vector, Rust doesn’t know what kind of elements we intend to
-store. This is an important point. Vectors are implemented using generics;
-we’ll cover how to use generics with your own types in Chapter 10. For now,
-know that the `Vec<T>` type provided by the standard library can hold any type.
-When we create a vector to hold a specific type, we can specify the type within
-angle brackets. In Listing 8-1, we’ve told Rust that the `Vec<T>` in `v` will
-hold elements of the `i32` type.
+Nota che abbiamo aggiunto un'annotazione di tipo qui. Poiché non stiamo inserendo alcun
+valore in questo vettore, Rust non sa che tipo di elementi intendiamo
+memorizzare. Questo è un punto importante. I vettori sono implementati usando i generici;
+tratteremo come usare i generici con i tuoi tipi nel Capitolo 10. Per ora,
+sappi che il tipo `Vec<T>` fornito dalla libreria standard può contenere qualsiasi tipo.
+Quando creiamo un vettore per memorizzare un tipo specifico, possiamo specificare il tipo
+tra parentesi angolari. Nella Lista 8-1, abbiamo detto a Rust che il `Vec<T>` in `v`
+conterrà elementi di tipo `i32`.
 
-More often, you’ll create a `Vec<T>` with initial values, and Rust will infer
-the type of value you want to store, so you rarely need to do this type
-annotation. Rust conveniently provides the `vec!` macro, which will create a
-new vector that holds the values you give it. Listing 8-2 creates a new
-`Vec<i32>` that holds the values `1`, `2`, and `3`. The integer type is `i32`
-because that’s the default integer type, as we discussed in the [“Data
-Types”][data-types]<!-- ignore --> section of Chapter 3.
+Più spesso, creerai un `Vec<T>` con valori iniziali, e Rust dedurrà
+il tipo di valore che vuoi memorizzare, quindi raramente avrai bisogno di fare questa
+annotazione di tipo. Rust fornisce comodamente la macro `vec!`, che creerà un
+nuovo vettore contenente i valori che gli fornisci. La Lista 8-2 crea un nuovo
+`Vec<i32>` che contiene i valori `1`, `2` e `3`. Il tipo intero è `i32`
+perché è il tipo intero predefinito, come discusso nella sezione ["Tipi di
+dati"][data-types]<!-- ignore --> del Capitolo 3.
 
-<Listing number="8-2" caption="Creating a new vector containing values">
+<Listing number="8-2" caption="Creare un nuovo vettore contenente valori">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-02/src/main.rs:here}}
@@ -44,16 +44,16 @@ Types”][data-types]<!-- ignore --> section of Chapter 3.
 
 </Listing>
 
-Because we’ve given initial `i32` values, Rust can infer that the type of `v`
-is `Vec<i32>`, and the type annotation isn’t necessary. Next, we’ll look at how
-to modify a vector.
+Poiché abbiamo fornito valori `i32` iniziali, Rust può dedurre che il tipo di `v`
+è `Vec<i32>`, e l'annotazione di tipo non è necessaria. Successivamente, vedremo come
+modificare un vettore.
 
-### Updating a Vector
+### Aggiornare un vettore
 
-To create a vector and then add elements to it, we can use the `push` method,
-as shown in Listing 8-3.
+Per creare un vettore e poi aggiungere elementi ad esso, possiamo usare il metodo `push`,
+come mostrato nella Lista 8-3.
 
-<Listing number="8-3" caption="Using the `push` method to add values to a vector">
+<Listing number="8-3" caption="Usare il metodo `push` per aggiungere valori a un vettore">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-03/src/main.rs:here}}
@@ -61,21 +61,21 @@ as shown in Listing 8-3.
 
 </Listing>
 
-As with any variable, if we want to be able to change its value, we need to
-make it mutable using the `mut` keyword, as discussed in Chapter 3. The numbers
-we place inside are all of type `i32`, and Rust infers this from the data, so
-we don’t need the `Vec<i32>` annotation.
+Come per qualsiasi variabile, se vogliamo poter cambiare il suo valore, dobbiamo
+renderla mutabile usando la parola chiave `mut`, come discusso nel Capitolo 3. I numeri
+che inseriamo sono tutti di tipo `i32`, e Rust lo deduce dai dati, quindi
+non abbiamo bisogno dell'annotazione `Vec<i32>`.
 
-### Reading Elements of Vectors
+### Leggere gli elementi di un vettore
 
-There are two ways to reference a value stored in a vector: via indexing or by
-using the `get` method. In the following examples, we’ve annotated the types of
-the values that are returned from these functions for extra clarity.
+Ci sono due modi per fare riferimento a un valore memorizzato in un vettore: tramite l'indicizzazione o
+usando il metodo `get`. Negli esempi seguenti, abbiamo annotato i tipi dei
+valori restituiti da queste funzioni per maggiore chiarezza.
 
-Listing 8-4 shows both methods of accessing a value in a vector, with indexing
-syntax and the `get` method.
+La Lista 8-4 mostra entrambi i metodi per accedere a un valore in un vettore, con la
+sintassi di indicizzazione e il metodo `get`.
 
-<Listing number="8-4" caption="Using indexing syntax and using the `get` method to access an item in a vector">
+<Listing number="8-4" caption="Usare la sintassi di indicizzazione e il metodo `get` per accedere a un elemento in un vettore">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-04/src/main.rs:here}}
@@ -83,19 +83,19 @@ syntax and the `get` method.
 
 </Listing>
 
-Note a few details here. We use the index value of `2` to get the third element
-because vectors are indexed by number, starting at zero. Using `&` and `[]`
-gives us a reference to the element at the index value. When we use the `get`
-method with the index passed as an argument, we get an `Option<&T>` that we can
-use with `match`.
+Nota alcuni dettagli qui. Usiamo il valore di indice `2` per ottenere il terzo elemento
+perché i vettori sono indicizzati per numero, partendo da zero. Usare `&` e `[]`
+ci dà un riferimento all'elemento al valore di indice. Quando usiamo il metodo `get`
+con l'indice passato come argomento, otteniamo un `Option<&T>` che possiamo
+usare con `match`.
 
-Rust provides these two ways to reference an element so that you can choose how
-the program behaves when you try to use an index value outside the range of
-existing elements. As an example, let’s see what happens when we have a vector
-of five elements and then we try to access an element at index 100 with each
-technique, as shown in Listing 8-5.
+Rust fornisce questi due modi per fare riferimento a un elemento in modo che tu possa scegliere come
+il programma si comporta quando provi a usare un valore di indice al di fuori dell'intervallo
+degli elementi esistenti. Come esempio, vediamo cosa succede quando abbiamo un vettore
+di cinque elementi e poi proviamo ad accedere a un elemento all'indice 100 con ciascuna
+tecnica, come mostrato nella Lista 8-5.
 
-<Listing number="8-5" caption="Attempting to access the element at index 100 in a vector containing five elements">
+<Listing number="8-5" caption="Tentare di accedere all'elemento all'indice 100 in un vettore contenente cinque elementi">
 
 ```rust,should_panic,panics
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-05/src/main.rs:here}}
@@ -103,32 +103,32 @@ technique, as shown in Listing 8-5.
 
 </Listing>
 
-When we run this code, the first `[]` method will cause the program to panic
-because it references a nonexistent element. This method is best used when you
-want your program to crash if there’s an attempt to access an element past the
-end of the vector.
+Quando eseguiamo questo codice, il primo metodo `[]` causerà un panic del programma
+perché fa riferimento a un elemento inesistente. Questo metodo è migliore da usare quando
+vuoi che il tuo programma vada in crash se c'è un tentativo di accedere a un elemento oltre la
+fine del vettore.
 
-When the `get` method is passed an index that is outside the vector, it returns
-`None` without panicking. You would use this method if accessing an element
-beyond the range of the vector may happen occasionally under normal
-circumstances. Your code will then have logic to handle having either
-`Some(&element)` or `None`, as discussed in Chapter 6. For example, the index
-could be coming from a person entering a number. If they accidentally enter a
-number that’s too large and the program gets a `None` value, you could tell the
-user how many items are in the current vector and give them another chance to
-enter a valid value. That would be more user-friendly than crashing the program
-due to a typo!
+Quando il metodo `get` riceve un indice che è al di fuori del vettore, restituisce
+`None` senza andare in panic. Useresti questo metodo se l'accesso a un elemento
+oltre l'intervallo del vettore potesse accadere occasionalmente in circostanze
+normali. Il tuo codice avrà quindi una logica per gestire sia
+`Some(&element)` che `None`, come discusso nel Capitolo 6. Ad esempio, l'indice
+potrebbe provenire da una persona che inserisce un numero. Se inseriscono accidentalmente un
+numero troppo grande e il programma ottiene un valore `None`, potresti dire all'utente
+quanti elementi ci sono nel vettore attuale e dare loro un'altra possibilità di
+inserire un valore valido. Sarebbe più user-friendly che far crashare il programma
+a causa di un errore di battitura!
 
-When the program has a valid reference, the borrow checker enforces the
-ownership and borrowing rules (covered in Chapter 4) to ensure that this
-reference and any other references to the contents of the vector remain valid.
-Recall the rule that states you can’t have mutable and immutable references in
-the same scope. That rule applies in Listing 8-6, where we hold an immutable
-reference to the first element in a vector and try to add an element to the
-end. This program won’t work if we also try to refer to that element later in
-the function.
+Quando il programma ha un riferimento valido, il borrow checker applica le
+regole di ownership e prestito (trattate nel Capitolo 4) per garantire che questo
+riferimento e qualsiasi altro riferimento ai contenuti del vettore rimangano validi.
+Ricorda la regola che afferma che non puoi avere riferimenti mutabili e immutabili nello stesso
+ambito (scope). Quella regola si applica nella Lista 8-6, dove manteniamo un riferimento
+immutabile al primo elemento di un vettore e proviamo ad aggiungere un elemento alla
+fine. Questo programma non funzionerà se proviamo anche a fare riferimento a quell'elemento più tardi
+nella funzione.
 
-<Listing number="8-6" caption="Attempting to add an element to a vector while holding a reference to an item">
+<Listing number="8-6" caption="Tentare di aggiungere un elemento a un vettore mantenendo un riferimento a un elemento">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-06/src/main.rs:here}}
@@ -136,33 +136,33 @@ the function.
 
 </Listing>
 
-Compiling this code will result in this error:
+Compilare questo codice risulterà in questo errore:
 
 ```console
 {{#include ../listings/ch08-common-collections/listing-08-06/output.txt}}
 ```
 
-The code in Listing 8-6 might look like it should work: Why should a reference
-to the first element care about changes at the end of the vector? This error is
-due to the way vectors work: Because vectors put the values next to each other
-in memory, adding a new element onto the end of the vector might require
-allocating new memory and copying the old elements to the new space, if there
-isn’t enough room to put all the elements next to each other where the vector
-is currently stored. In that case, the reference to the first element would be
-pointing to deallocated memory. The borrowing rules prevent programs from
-ending up in that situation.
+Il codice nella Lista 8-6 potrebbe sembrare che dovrebbe funzionare: Perché un riferimento
+al primo elemento dovrebbe preoccuparsi dei cambiamenti alla fine del vettore? Questo errore è
+dovuto al modo in cui funzionano i vettori: poiché i vettori mettono i valori uno accanto all'altro
+in memoria, aggiungere un nuovo elemento alla fine del vettore potrebbe richiedere
+allocare nuova memoria e copiare i vecchi elementi nel nuovo spazio, se non c'è
+abbastanza spazio per mettere tutti gli elementi uno accanto all'altro dove il vettore
+è attualmente memorizzato. In quel caso, il riferimento al primo elemento punterebbe
+a memoria deallocata. Le regole del prestito impediscono ai programmi di
+finire in quella situazione.
 
-> Note: For more on the implementation details of the `Vec<T>` type, see [“The
-> Rustonomicon”][nomicon].
+> Nota: Per maggiori dettagli sull'implementazione del tipo `Vec<T>`, vedi ["The
+> Rustonomicon"][nomicon].
 
-### Iterating Over the Values in a Vector
+### Iterare sui valori in un vettore
 
-To access each element in a vector in turn, we would iterate through all of the
-elements rather than use indices to access one at a time. Listing 8-7 shows how
-to use a `for` loop to get immutable references to each element in a vector of
-`i32` values and print them.
+Per accedere a ogni elemento in un vettore a turno, itereremmo attraverso tutti gli
+elementi piuttosto che usare gli indici per accedervi uno alla volta. La Lista 8-7 mostra come
+usare un ciclo `for` per ottenere riferimenti immutabili a ogni elemento in un vettore di
+valori `i32` e stamparli.
 
-<Listing number="8-7" caption="Printing each element in a vector by iterating over the elements using a `for` loop">
+<Listing number="8-7" caption="Stampare ogni elemento in un vettore iterando sugli elementi usando un ciclo `for`">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-07/src/main.rs:here}}
@@ -170,13 +170,13 @@ to use a `for` loop to get immutable references to each element in a vector of
 
 </Listing>
 
-To read the number that `i` refers to, we have to use the `*` dereference operator to get to the value in `i` before we can add 1 to it, as covered in ["Dereferencing a Pointer Accesses Its Data"][deref].
+Per leggere il numero a cui `i` fa riferimento, dobbiamo usare l'operatore di dereferenziazione `*` per accedere al valore in `i` prima di poter aggiungere 1, come trattato in ["Dereferenziare un puntatore accede ai suoi dati"][deref].
 
-We can also iterate over mutable references to each element in a mutable vector
-in order to make changes to all the elements. The `for` loop in Listing 8-8
-will add `50` to each element.
+Possiamo anche iterare sui riferimenti mutabili a ogni elemento in un vettore mutabile
+per apportare modifiche a tutti gli elementi. Il ciclo `for` nella Lista 8-8
+aggiungerà `50` a ogni elemento.
 
-<Listing number="8-8" caption="Iterating over mutable references to elements in a vector">
+<Listing number="8-8" caption="Iterare sui riferimenti mutabili agli elementi in un vettore">
 
 ```rust
 {{#rustdoc_include ../listings/ch08-common-collections/listing-08-08/src/main.rs:here}}
@@ -184,15 +184,15 @@ will add `50` to each element.
 
 </Listing>
 
-To change the value that the mutable reference refers to, we again use the `*` dereference operator to get to the value in `i` before we can use the `+=` operator. 
+Per cambiare il valore a cui il riferimento mutabile fa riferimento, usiamo di nuovo l'operatore di dereferenziazione `*` per accedere al valore in `i` prima di poter usare l'operatore `+=`. 
 
 {{#quiz ../quizzes/ch08-01-vec-sec1.toml}}
 
-### Safely Using Iterators
+### Usare gli iteratori in modo sicuro
 
-We will discuss more about how iterators work in Chapter 13.2 ["Processing a Series of Items with Iterators"](ch13-02-iterators.html).
-For now, one important detail is that iterators contain a pointer to data within the vector. We can see how
-iterators work by desugaring a for-loop into the corresponding method calls of [`Vec::iter`] and [`Iterator::next`]:
+Discuteremo più dettagliatamente su come funzionano gli iteratori nel Capitolo 13.2 ["Elaborare una serie di elementi con gli iteratori"](ch13-02-iterators.html).
+Per ora, un dettaglio importante è che gli iteratori contengono un puntatore ai dati all'interno del vettore. Possiamo vedere come
+funzionano gli iteratori desuggerendo un ciclo for nelle chiamate ai metodi corrispondenti [`Vec::iter`] e [`Iterator::next`]:
 
 ```aquascope,interpreter,horizontal
 #fn main() {
@@ -205,11 +205,11 @@ let end: Option<&i32>       = iter.next();`[]`
 #}
 ```
 
-Observe that the iterator `iter` is a pointer that moves through each element of the vector. The `next` method advances
-the iterator and returns an optional reference to the previous element, either `Some` (which we unwrap) or `None` at the end of the vector.
+Osserva che l'iteratore `iter` è un puntatore che si muove attraverso ogni elemento del vettore. Il metodo `next` avanza
+l'iteratore e restituisce un riferimento opzionale all'elemento precedente, sia `Some` (che spacchettiamo) o `None` alla fine del vettore.
 
-This detail is relevant to safely using vectors. For example, say we wanted to duplicate a vector in-place, such as `[1, 2]` becoming `[1, 2, 1, 2]`.
-A naive implementation might look like this, annotated with the permissions inferred by the compiler:
+Questo dettaglio è rilevante per l'uso sicuro dei vettori. Ad esempio, supponiamo di voler duplicare un vettore in-place, ad esempio `[1, 2]` che diventa `[1, 2, 1, 2]`.
+Un'implementazione ingenua potrebbe sembrare questa, annotata con i permessi dedotti dal compilatore:
 
 ```aquascope,permissions,stepper,boundaries,shouldFail
 fn dup_in_place(v: &mut Vec<i32>) {
@@ -219,7 +219,7 @@ fn dup_in_place(v: &mut Vec<i32>) {
 }
 ```
 
-Notice that `v.iter()` removes the @Perm{write} permission from `*v`. Therefore the `v.push(..)` operation is missing the expected @Perm{write} permission. The Rust compiler will reject this program with a corresponding error message:
+Nota che `v.iter()` rimuove il permesso @Perm{write} da `*v`. Pertanto, l'operazione `v.push(..)` manca del permesso @Perm{write} previsto. Il compilatore Rust rifiuterà questo programma con un messaggio di errore corrispondente:
 
 ```text
 error[E0502]: cannot borrow `*v` as mutable because it is also borrowed as immutable
@@ -234,7 +234,7 @@ error[E0502]: cannot borrow `*v` as mutable because it is also borrowed as immut
   |         ^^^^^^^^^^^^^^ mutable borrow occurs here
 ```
 
-As we discussed in Chapter 4, the safety issue beneath this error is reading deallocated memory. As soon as `v.push(1)` happens, the vector will reallocate its contents and invalidate the iterator's pointer. So to use iterators safely, Rust does not allow you to add or remove elements from the vector during iteration.
+Come discusso nel Capitolo 4, il problema di sicurezza sottostante a questo errore è la lettura di memoria deallocata. Non appena `v.push(1)` avviene, il vettore riallocherà i suoi contenuti e invaliderà il puntatore dell'iteratore. Quindi, per usare gli iteratori in modo sicuro, Rust non ti permette di aggiungere o rimuovere elementi dal vettore durante l'iterazione.
 
 <!-- TODO: add loop support and make this diagram look reasonable -->
 <!-- ```aquascope,interpreter,shouldFail,horizontal
@@ -314,12 +314,12 @@ annotated in Listing 8-10.
 
 </Listing>
 
-When the vector gets dropped, all of its contents are also dropped, meaning the
-integers it holds will be cleaned up. The borrow checker ensures that any
-references to contents of a vector are only used while the vector itself is
-valid.
+Quando il vettore viene scartato, anche tutti i suoi contenuti vengono scartati, il che significa che
+gli interi che contiene verranno ripuliti. Il borrow checker garantisce che qualsiasi
+riferimento ai contenuti di un vettore venga utilizzato solo mentre il vettore stesso è
+valido.
 
-Let’s move on to the next collection type: `String`!
+Passiamo al prossimo tipo di raccolta: `String`!
 
 {{#quiz ../quizzes/ch08-01-vec-sec2.toml}}
 

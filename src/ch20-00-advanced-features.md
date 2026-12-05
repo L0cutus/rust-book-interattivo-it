@@ -1,22 +1,13 @@
-# Advanced Features
+# Funzionalità avanzate
 
-By now, you’ve learned the most commonly used parts of the Rust programming
-language. Before we do one more project, in Chapter 21, we’ll look at a few
-aspects of the language you might run into every once in a while but may not
-use every day. You can use this chapter as a reference for when you encounter
-any unknowns. The features covered here are useful in very specific situations.
-Although you might not reach for them often, we want to make sure you have a
-grasp of all the features Rust has to offer.
+A questo punto, hai imparato le parti più comunemente usate del linguaggio di programmazione Rust. Prima di realizzare un altro progetto, nel Capitolo 21, esamineremo alcuni aspetti del linguaggio che potresti incontrare ogni tanto, ma che probabilmente non userai ogni giorno. Puoi usare questo capitolo come riferimento quando ti imbatti in qualcosa di sconosciuto. Le funzionalità trattate qui sono utili in situazioni molto specifiche. Anche se potresti non farvi ricorso spesso, vogliamo assicurarci che tu abbia una comprensione completa di tutte le funzionalità offerte da Rust.
 
-In this chapter, we’ll cover:
+In questo capitolo tratteremo:
 
-- Unsafe Rust: How to opt out of some of Rust’s guarantees and take
-  responsibility for manually upholding those guarantees
-- Advanced traits: Associated types, default type parameters, fully qualified
-  syntax, supertraits, and the newtype pattern in relation to traits
-- Advanced types: More about the newtype pattern, type aliases, the never type,
-  and dynamically sized types
-- Advanced functions and closures: Function pointers and returning closures
-- Macros: Ways to define code that defines more code at compile time
+- Unsafe Rust: come disattivare alcune delle garanzie di Rust e assumersi la responsabilità di mantenerle manualmente
+- Trait avanzati: tipi associati, parametri di tipo predefiniti, sintassi completamente qualificata, supertrait e il pattern newtype in relazione ai trait
+- Tipi avanzati: ulteriori dettagli sul pattern newtype, alias di tipo, il tipo `never` e i tipi a dimensione dinamica
+- Funzioni e closure avanzate: puntatori a funzione e restituzione di closure
+- Macro: modi per definire codice che genera altro codice in fase di compilazione
 
-It’s a panoply of Rust features with something for everyone! Let’s dive in!
+È un ventaglio di funzionalità Rust con qualcosa per tutti! Immergiamoci!

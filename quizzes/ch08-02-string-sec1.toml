@@ -1,22 +1,22 @@
 [[questions]]
 id = "79942534-f414-41e6-944f-96d57905632c"
 type = "MultipleChoice"
-prompt.prompt = "What is the difference between using `a + b` and `a.push_str(b)` to concatenate two strings?"
-answer.answer = "`+` consumes ownership of `a`, while `push_str` does not"
+prompt.prompt = "Qual è la differenza tra l'uso di `a + b` e `a.push_str(b)` per concatenare due stringhe?"
+answer.answer = "`+` consuma l'ownership di `a`, mentre `push_str` no"
 prompt.distractors = [
-  "`push_str` is more efficient at runtime than `+`",
-  "`push_str` consumes ownership of `b`, while `+` does not",
-  "There is no difference, they are aliases for the same function"
+  "`push_str` è più efficiente a runtime rispetto a `+`",
+  "`push_str` consuma l'ownership di `b`, mentre `+` no",
+  "Non c'è differenza, sono alias della stessa funzione"
 ]
 context = """
-`push_str` takes `&mut self` while `+` takes `self`, so `+` consumes ownership and `push_str` does not.
+`push_str` accetta `&mut self` mentre `+` accetta `self`, quindi `+` consuma l'ownership e `push_str` no.
 """
 
 [[questions]]
 id = "f1ab2171-96f0-4380-b16d-9055a9a00415"
 type = "ShortAnswer"
 prompt.prompt = """
-What is the maximum number of times a heap allocation could occur in this program? Write your answer in digits, e.g. 0 or 1.
+Qual è il numero massimo di volte in cui potrebbe verificarsi un'allocazione sull'heap in questo programma? Scrivi la risposta in cifre, ad es. 0 o 1.
 
 ```
 let s1 = String::from("tic");
@@ -28,5 +28,5 @@ let s = s1 + "-" + &s2 + "-" + &s3;
 """
 answer.answer = "7"
 context = """
-One allocation for each call to `String::from`, and one allocation for every time `+` is called.
+Un'allocazione per ogni chiamata a `String::from`, e un'allocazione ogni volta che viene chiamato `+`.
 """

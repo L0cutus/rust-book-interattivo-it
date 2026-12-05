@@ -1,13 +1,13 @@
 [[questions]]
 id = "8f9e0e79-f4a7-4056-b35e-f7ae65b78888"
 type = "MultipleChoice"
-prompt.prompt = "Which of these statements best describes why `File::open` returns a `Result` and not an `Option`?"
-answer.answer = "Because `Result` can represent why an operation failed, and file opening can fail for many reasons"
+prompt.prompt = "Quale di queste affermazioni descrive meglio il motivo per cui `File::open` restituisce un `Result` e non un `Option`?"
+answer.answer = "Perché `Result` può rappresentare il motivo per cui un'operazione è fallita, e l'apertura di un file può fallire per molte ragioni"
 prompt.distractors = [
-  "Because `Result` represents the possibility of failure, while `Option` cannot represent failures",
-  "Because `Result` uses fewer bytes at runtime than `Option` to represent failures",
-  "Because `Result` represents errors the same way as the underlying system calls"
+  "Perché `Result` rappresenta la possibilità di fallimento, mentre `Option` non può rappresentare i fallimenti",
+  "Perché `Result` utilizza meno byte in fase di esecuzione rispetto a `Option` per rappresentare i fallimenti",
+  "Perché `Result` rappresenta gli errori nello stesso modo delle chiamate di sistema sottostanti"
 ]
 context = """
-`Option` can just represent *that* an operation has failed, but `Result` can explain *why* the operation has failed.
+`Option` può rappresentare solo *che* un'operazione è fallita, ma `Result` può spiegare *perché* l'operazione è fallita.
 """

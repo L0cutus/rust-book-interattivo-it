@@ -2,8 +2,8 @@
 id = "e2df0a8a-7bdd-40a3-9918-e4a856978cbb"
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are publishing a library, and you want to write documentation about the entire library at the top of the `lib.rs` file.
-The documentation should be prefixed with the following comment syntax:
+Supponiamo che tu stia pubblicando una libreria e voglia scrivere la documentazione dell'intera libreria all'inizio del file `lib.rs`.
+La documentazione deve essere preceduta dalla seguente sintassi di commento:
 """
 answer.answer = "`//!`"
 prompt.distractors = [
@@ -11,14 +11,14 @@ prompt.distractors = [
     "`//`",    
 ]
 context = """
-`//!` is appropriate for module-level documentation, while `///` is for documenting individual items like functions.
+`//!` è appropriato per la documentazione a livello di modulo, mentre `///` serve per documentare singoli elementi come le funzioni.
 """
 
 [[questions]]
 id = "cfb65011-0578-4032-8aaa-b346b091602b"
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are creating a library `worldly` with the following function `lib.rs`:
+Supponiamo che tu stia creando una libreria `worldly` con la seguente funzione in `lib.rs`:
 
     /// Adds the string "world" to `s`.
     ///
@@ -39,12 +39,12 @@ Say you are creating a library `worldly` with the following function `lib.rs`:
         assert_eq!(s, "world");
     }
 
-If you run `cargo test`, will any test fail?
+Se esegui `cargo test`, qualche test fallirà?
 """
-answer.answer = "Yes"
+answer.answer = "Sì"
 prompt.distractors = [
     "No",    
 ]
 context = """
-The incorrect example will be run as a doc-test, and cause `cargo test` to fail.
+L'esempio errato verrà eseguito come doc-test e causerà il fallimento di `cargo test`.
 """

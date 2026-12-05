@@ -1,7 +1,7 @@
 [[questions]]
 id = "8e2d2cd0-48d4-4901-a8c5-c994fb318014"
 type = "ShortAnswer"
-prompt.prompt = "The keyword for declaring a new function in Rust is:"
+prompt.prompt = "La parola chiave per dichiarare una nuova funzione in Rust è:"
 answer.answer = "fn"
 
 [[questions]]
@@ -19,5 +19,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 1
 context = """
-A function must declare the types of its parameters.
+Una funzione deve dichiarare i tipi dei suoi parametri.
 """

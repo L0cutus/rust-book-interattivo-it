@@ -15,8 +15,7 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "6"
 context = """ 
-This example provides a valid use of `while let` matching and `let` matching. Note that you
-could combine them, e.g.
+Questo esempio mostra un uso valido del match `while let` e del match `let`. Potresti combinarli, ad esempio:
 
 ```
 while let Some((_, n)) = v.next() {

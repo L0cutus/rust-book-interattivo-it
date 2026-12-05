@@ -26,8 +26,8 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "c2"
 context = """
-`entry` uses the path `super::b::c::f`. `entry` is within the module `a`, so `super` refers to the parent module of `a`, which is the root crate. 
-Then the child `b` of the root is the outermost module `b`, whose child `c` contains a function `f` that prints `"c2"`.
+`entry` usa il percorso `super::b::c::f`. `entry` si trova nel modulo `a`, quindi `super` si riferisce al modulo padre di `a`, che è la crate radice.
+Il figlio `b` della radice è quindi il modulo `b` più esterno, il cui figlio `c` contiene una funzione `f` che stampa `"c2"`.
 """
 
 [[questions]]
@@ -52,6 +52,6 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 12
 context = """
-While the `Point` structure and the `origin` static method are both public, the field `i32` is not marked as pub. Therefore directly accessing `p.0` outside of
-the `point` module is not allowed. This program would compile if line 3 were changed to `pub struct Point(pub i32, pub i32)`.
+Sebbene la struct `Point` e il metodo statico `origin` siano entrambi pubblici, il campo `i32` non è marcato come pub. Pertanto, l'accesso diretto a `p.0` al di fuori del
+modulo `point` non è consentito. Questo programma verrebbe compilato se la riga 3 fosse modificata in `pub struct Point(pub i32, pub i32)`.
 """

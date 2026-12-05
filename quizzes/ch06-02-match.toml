@@ -21,7 +21,7 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "5"
 context = """ 
-Each match is tried from top to bottom. Both the second and third pattern are applicable, so the second one is used.
+Ogni match viene valutato dall'alto verso il basso. Sia il secondo che il terzo pattern sono applicabili, quindi viene usato il secondo.
 """
 
 
@@ -29,7 +29,7 @@ Each match is tried from top to bottom. Both the second and third pattern are ap
 id = "f7c361e0-733a-4d48-9809-736e3c1e2b67"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider this method implemented for the `Option` type:
+Considera questo metodo implementato per il tipo `Option`:
 
 ```
 impl<T> Option<T> {
@@ -42,17 +42,17 @@ impl<T> Option<T> {
 }
 ```
 
-Which sentence best describes the behavior of this function?
+Quale frase descrive meglio il comportamento di questa funzione?
 """
-answer.answer = "Returns the object inside `self` if it exists, and `other` otherwise"
+answer.answer = "Restituisce l'oggetto contenuto in `self` se esiste, altrimenti restituisce `other`"
 prompt.distractors = [
-  "Returns a new option containing the object inside `self` if it exists, and `other` otherwise",
-  "Inserts `other` into `self` if `self` does not already contain a value",
-  "Returns a reference to the object inside `self` if it exists, and `other` otherwise"
+  "Restituisce un nuovo option contenente l'oggetto dentro `self` se esiste, altrimenti `other`",
+  "Inserisce `other` in `self` se `self` non contiene già un valore",
+  "Restituisce un riferimento all'oggetto dentro `self` se esiste, altrimenti `other`"
 ]
 context = """
-This function "unwraps" the option by consuming ownership of it and retrieving the value inside, but if no value exists then it falls back by returning `other`.
-This is a real function in the standard library!
+Questa funzione "scarta" (unwraps) l'option consumandone l'ownership e recuperando il valore al suo interno, ma se non esiste alcun valore, ripiega restituendo `other`.
+Questa è una funzione reale della libreria standard!
 """
 
 
@@ -78,7 +78,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 13
 context = """
-The match arm `Either::Right(s)` moves the field `s`, so `x` cannot be used in the `println`.
+Il ramo del match `Either::Right(s)` sposta il campo `s`, quindi `x` non può essere usato nella `println`.
 """
 
 
@@ -86,7 +86,7 @@ The match arm `Either::Right(s)` moves the field `s`, so `x` cannot be used in t
 id = "6e012d34-5c59-443e-85d9-385f0d7dee13"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider these two implementations of a function to decrement an unsigned number twice.
+Considera queste due implementazioni di una funzione per decrementare due volte un numero senza segno.
 
 ```
 fn decr_twice_v1(n: u32) -> Option<u32> {
@@ -108,10 +108,10 @@ fn decr_twice_v2(n: u32) -> Option<u32> {
 }
 ```
 
-The functions have the same behavior for:
+Le funzioni hanno lo stesso comportamento per:
 """
-answer.answer = "All inputs"
-prompt.distractors = [ "No inputs", "Some, but not all inputs" ]
+answer.answer = "Tutti gli input"
+prompt.distractors = [ "Nessun input", "Alcuni, ma non tutti gli input" ]
 context = """
-The `match` and `if` perform the same function here. A match is like a specialized `if` that checks for equality of the matched object.
+Il `match` e l'`if` svolgono la stessa funzione qui. Un match è come un `if` specializzato che verifica l'uguaglianza dell'oggetto su cui si fa il match.
 """

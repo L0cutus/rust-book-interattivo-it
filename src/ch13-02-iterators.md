@@ -1,17 +1,10 @@
-## Processing a Series of Items with Iterators
+## Elaborare una serie di elementi con gli iteratori
 
-The iterator pattern allows you to perform some task on a sequence of items in
-turn. An iterator is responsible for the logic of iterating over each item and
-determining when the sequence has finished. When you use iterators, you don’t
-have to reimplement that logic yourself.
+Il pattern dell'iteratore ti consente di eseguire un'operazione su una sequenza di elementi, uno alla volta. L'iteratore è responsabile della logica per iterare su ogni elemento e determinare quando la sequenza è terminata. Quando usi gli iteratori, non devi reimplementare tu stesso quella logica.
 
-In Rust, iterators are _lazy_, meaning they have no effect until you call
-methods that consume the iterator to use it up. For example, the code in
-Listing 13-10 creates an iterator over the items in the vector `v1` by calling
-the `iter` method defined on `Vec<T>`. This code by itself doesn’t do anything
-useful.
+In Rust, gli iteratori sono _pigri_ (lazy), il che significa che non hanno alcun effetto finché non chiami i metodi che consumano l'iteratore per esaurirlo. Ad esempio, il codice nella Lista 13-10 crea un iteratore sugli elementi del vettore `v1` chiamando il metodo `iter` definito su `Vec<T>`. Questo codice da solo non fa nulla di utile.
 
-<Listing number="13-10" file-name="src/main.rs" caption="Creating an iterator">
+<Listing number="13-10" file-name="src/main.rs" caption="Creare un iteratore">
 
 ```rust
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-10/src/main.rs:here}}
@@ -19,18 +12,11 @@ useful.
 
 </Listing>
 
-The iterator is stored in the `v1_iter` variable. Once we’ve created an
-iterator, we can use it in a variety of ways. In Listing 3-5, we iterated over
-an array using a `for` loop to execute some code on each of its items. Under
-the hood, this implicitly created and then consumed an iterator, but we glossed
-over how exactly that works until now.
+L'iteratore è memorizzato nella variabile `v1_iter`. Una volta creato un iteratore, possiamo usarlo in vari modi. Nella Lista 3-5, abbiamo iterato su un array usando un ciclo `for` per eseguire del codice su ciascuno dei suoi elementi. Sotto il cofano, questo ha creato implicitamente e poi consumato un iteratore, ma abbiamo sorvolato su come funziona esattamente fino ad ora.
 
-In the example in Listing 13-11, we separate the creation of the iterator from
-the use of the iterator in the `for` loop. When the `for` loop is called using
-the iterator in `v1_iter`, each element in the iterator is used in one
-iteration of the loop, which prints out each value.
+Nell'esempio della Lista 13-11, separiamo la creazione dell'iteratore dall'uso dell'iteratore nel ciclo `for`. Quando il ciclo `for` viene chiamato usando l'iteratore in `v1_iter`, ogni elemento dell'iteratore viene usato in una singola iterazione del ciclo, che stampa ogni valore.
 
-<Listing number="13-11" file-name="src/main.rs" caption="Using an iterator in a `for` loop">
+<Listing number="13-11" file-name="src/main.rs" caption="Usare un iteratore in un ciclo `for`">
 
 ```rust
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-11/src/main.rs:here}}
@@ -38,21 +24,13 @@ iteration of the loop, which prints out each value.
 
 </Listing>
 
-In languages that don’t have iterators provided by their standard libraries,
-you would likely write this same functionality by starting a variable at index
-0, using that variable to index into the vector to get a value, and
-incrementing the variable value in a loop until it reached the total number of
-items in the vector.
+Nei linguaggi che non forniscono iteratori nella loro libreria standard, probabilmente scriveresti la stessa funzionalità iniziando una variabile all'indice 0, usando quella variabile per indicizzare il vettore per ottenere un valore e incrementando il valore della variabile in un ciclo fino a raggiungere il numero totale di elementi nel vettore.
 
-Iterators handle all of that logic for you, cutting down on repetitive code you
-could potentially mess up. Iterators give you more flexibility to use the same
-logic with many different kinds of sequences, not just data structures you can
-index into, like vectors. Let’s examine how iterators do that.
+Gli iteratori gestiscono tutta quella logica per te, riducendo il codice ripetitivo che potresti potenzialmente sbagliare. Gli iteratori ti danno più flessibilità per usare la stessa logica con molti tipi diversi di sequenze, non solo strutture dati indicizzabili, come i vettori. Esaminiamo come gli iteratori fanno questo.
 
-### The `Iterator` Trait and the `next` Method
+### Il trait `Iterator` e il metodo `next`
 
-All iterators implement a trait named `Iterator` that is defined in the
-standard library. The definition of the trait looks like this:
+Tutti gli iteratori implementano un trait chiamato `Iterator` che è definito nella libreria standard. La definizione del trait è simile a questa:
 
 ```rust
 pub trait Iterator {
@@ -64,23 +42,13 @@ pub trait Iterator {
 }
 ```
 
-Notice that this definition uses some new syntax: `type Item` and `Self::Item`,
-which are defining an associated type with this trait. We’ll talk about
-associated types in depth in Chapter 20. For now, all you need to know is that
-this code says implementing the `Iterator` trait requires that you also define
-an `Item` type, and this `Item` type is used in the return type of the `next`
-method. In other words, the `Item` type will be the type returned from the
-iterator.
+Nota che questa definizione usa una nuova sintassi: `type Item` e `Self::Item`, che definiscono un tipo associato con questo trait. Parleremo dei tipi associati in dettaglio nel Capitolo 20. Per ora, tutto ciò che devi sapere è che questo codice dice che implementare il trait `Iterator` richiede anche di definire un tipo `Item`, e questo tipo `Item` è usato nel tipo di ritorno del metodo `next`. In altre parole, il tipo `Item` sarà il tipo restituito dall'iteratore.
 
-The `Iterator` trait only requires implementors to define one method: the
-`next` method, which returns one item of the iterator at a time, wrapped in
-`Some`, and, when iteration is over, returns `None`.
+Il trait `Iterator` richiede agli implementatori di definire solo un metodo: il metodo `next`, che restituisce un elemento dell'iteratore alla volta, racchiuso in `Some`, e, quando l'iterazione è finita, restituisce `None`.
 
-We can call the `next` method on iterators directly; Listing 13-12 demonstrates
-what values are returned from repeated calls to `next` on the iterator created
-from the vector.
+Possiamo chiamare il metodo `next` direttamente sugli iteratori; la Lista 13-12 dimostra quali valori vengono restituiti dalle chiamate ripetute a `next` sull'iteratore creato dal vettore.
 
-<Listing number="13-12" file-name="src/lib.rs" caption="Calling the `next` method on an iterator">
+<Listing number="13-12" file-name="src/lib.rs" caption="Chiamare il metodo `next` su un iteratore">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-12/src/lib.rs:here}}
@@ -88,37 +56,17 @@ from the vector.
 
 </Listing>
 
-Note that we needed to make `v1_iter` mutable: Calling the `next` method on an
-iterator changes internal state that the iterator uses to keep track of where
-it is in the sequence. In other words, this code _consumes_, or uses up, the
-iterator. Each call to `next` eats up an item from the iterator. We didn’t need
-to make `v1_iter` mutable when we used a `for` loop, because the loop took
-ownership of `v1_iter` and made it mutable behind the scenes.
+Nota che abbiamo dovuto rendere `v1_iter` mutabile: chiamare il metodo `next` su un iteratore cambia lo stato interno che l'iteratore usa per tenere traccia di dove si trova nella sequenza. In altre parole, questo codice _consuma_, o esaurisce, l'iteratore. Ogni chiamata a `next` consuma un elemento dall'iteratore. Non abbiamo dovuto rendere `v1_iter` mutabile quando abbiamo usato un ciclo `for`, perché il ciclo ha preso l'ownership di `v1_iter` e lo ha reso mutabile dietro le quinte.
 
-Also note that the values we get from the calls to `next` are immutable
-references to the values in the vector. The `iter` method produces an iterator
-over immutable references. If we want to create an iterator that takes
-ownership of `v1` and returns owned values, we can call `into_iter` instead of
-`iter`. Similarly, if we want to iterate over mutable references, we can call
-`iter_mut` instead of `iter`.
+Nota anche che i valori che otteniamo dalle chiamate a `next` sono riferimenti immutabili ai valori nel vettore. Il metodo `iter` produce un iteratore su riferimenti immutabili. Se vogliamo creare un iteratore che prende l'ownership di `v1` e restituisce valori posseduti, possiamo chiamare `into_iter` invece di `iter`. Allo stesso modo, se vogliamo iterare su riferimenti mutabili, possiamo chiamare `iter_mut` invece di `iter`.
 
-### Methods That Consume the Iterator
+### Metodi che consumano l'iteratore
 
-The `Iterator` trait has a number of different methods with default
-implementations provided by the standard library; you can find out about these
-methods by looking in the standard library API documentation for the `Iterator`
-trait. Some of these methods call the `next` method in their definition, which
-is why you’re required to implement the `next` method when implementing the
-`Iterator` trait.
+Il trait `Iterator` ha un certo numero di metodi diversi con implementazioni predefinite fornite dalla libreria standard; puoi scoprire di questi metodi cercando nella documentazione API della libreria standard per il trait `Iterator`. Alcuni di questi metodi chiamano il metodo `next` nella loro definizione, ed è per questo che sei tenuto a implementare il metodo `next` quando implementi il trait `Iterator`.
 
-Methods that call `next` are called _consuming adapters_ because calling them
-uses up the iterator. One example is the `sum` method, which takes ownership of
-the iterator and iterates through the items by repeatedly calling `next`, thus
-consuming the iterator. As it iterates through, it adds each item to a running
-total and returns the total when iteration is complete. Listing 13-13 has a
-test illustrating a use of the `sum` method.
+I metodi che chiamano `next` sono chiamati _adattatori consumatori_ (consuming adapters) perché chiamarli esaurisce l'iteratore. Un esempio è il metodo `sum`, che prende l'ownership dell'iteratore e itera sugli elementi chiamando ripetutamente `next`, consumando così l'iteratore. Mentre itera, aggiunge ogni elemento a un totale corrente e restituisce il totale quando l'iterazione è completa. La Lista 13-13 ha un test che illustra un uso del metodo `sum`.
 
-<Listing number="13-13" file-name="src/lib.rs" caption="Calling the `sum` method to get the total of all items in the iterator">
+<Listing number="13-13" file-name="src/lib.rs" caption="Chiamare il metodo `sum` per ottenere il totale di tutti gli elementi nell'iteratore">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-13/src/lib.rs:here}}
@@ -126,22 +74,15 @@ test illustrating a use of the `sum` method.
 
 </Listing>
 
-We aren’t allowed to use `v1_iter` after the call to `sum`, because `sum` takes
-ownership of the iterator we call it on.
+Non ci è permesso usare `v1_iter` dopo la chiamata a `sum`, perché `sum` prende l'ownership dell'iteratore su cui viene chiamato.
 
-### Methods That Produce Other Iterators
+### Metodi che producono altri iteratori
 
-_Iterator adapters_ are methods defined on the `Iterator` trait that don’t
-consume the iterator. Instead, they produce different iterators by changing
-some aspect of the original iterator.
+Gli _adattatori di iteratori_ (iterator adapters) sono metodi definiti sul trait `Iterator` che non consumano l'iteratore. Invece, producono iteratori diversi modificando qualche aspetto dell'iteratore originale.
 
-Listing 13-14 shows an example of calling the iterator adapter method `map`,
-which takes a closure to call on each item as the items are iterated through.
-The `map` method returns a new iterator that produces the modified items. The
-closure here creates a new iterator in which each item from the vector will be
-incremented by 1.
+La Lista 13-14 mostra un esempio di chiamata al metodo adattatore di iteratore `map`, che accetta una closure da chiamare su ogni elemento mentre gli elementi vengono iterati. Il metodo `map` restituisce un nuovo iteratore che produce gli elementi modificati. La closure qui crea un nuovo iteratore in cui ogni elemento dal vettore sarà incrementato di 1.
 
-<Listing number="13-14" file-name="src/main.rs" caption="Calling the iterator adapter `map` to create a new iterator">
+<Listing number="13-14" file-name="src/main.rs" caption="Chiamare l'adattatore di iteratore `map` per creare un nuovo iteratore">
 
 ```rust,not_desired_behavior
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-14/src/main.rs:here}}
@@ -149,25 +90,19 @@ incremented by 1.
 
 </Listing>
 
-However, this code produces a warning:
+Tuttavia, questo codice produce un avvertimento:
 
 ```console
 {{#include ../listings/ch13-functional-features/listing-13-14/output.txt}}
 ```
 
-The code in Listing 13-14 doesn’t do anything; the closure we’ve specified
-never gets called. The warning reminds us why: Iterator adapters are lazy, and
-we need to consume the iterator here.
+Il codice nella Lista 13-14 non fa nulla; la closure che abbiamo specificato non viene mai chiamata. L'avvertimento ci ricorda perché: gli adattatori di iteratori sono pigri, e dobbiamo consumare l'iteratore qui.
 
-To fix this warning and consume the iterator, we’ll use the `collect` method,
-which we used with `env::args` in Listing 12-1. This method consumes the
-iterator and collects the resultant values into a collection data type.
+Per correggere questo avvertimento e consumare l'iteratore, useremo il metodo `collect`, che abbiamo usato con `env::args` nella Lista 12-1. Questo metodo consuma l'iteratore e raccoglie i valori risultanti in un tipo di dati di raccolta.
 
-In Listing 13-15, we collect the results of iterating over the iterator that’s
-returned from the call to `map` into a vector. This vector will end up
-containing each item from the original vector, incremented by 1.
+Nella Lista 13-15, raccogliamo i risultati dell'iterazione sull'iteratore restituito dalla chiamata a `map` in un vettore. Questo vettore finirà per contenere ogni elemento dal vettore originale, incrementato di 1.
 
-<Listing number="13-15" file-name="src/main.rs" caption="Calling the `map` method to create a new iterator, and then calling the `collect` method to consume the new iterator and create a vector">
+<Listing number="13-15" file-name="src/main.rs" caption="Chiamare il metodo `map` per creare un nuovo iteratore, e poi chiamare il metodo `collect` per consumare il nuovo iteratore e creare un vettore">
 
 ```rust
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-15/src/main.rs:here}}
@@ -175,35 +110,23 @@ containing each item from the original vector, incremented by 1.
 
 </Listing>
 
-Because `map` takes a closure, we can specify any operation we want to perform
-on each item. This is a great example of how closures let you customize some
-behavior while reusing the iteration behavior that the `Iterator` trait
-provides.
+Poiché `map` accetta una closure, possiamo specificare qualsiasi operazione vogliamo eseguire su ogni elemento. Questo è un ottimo esempio di come le closure ti permettono di personalizzare un certo comportamento mentre riutilizzi il comportamento di iterazione fornito dal trait `Iterator`.
 
-You can chain multiple calls to iterator adapters to perform complex actions in
-a readable way. But because all iterators are lazy, you have to call one of the
-consuming adapter methods to get results from calls to iterator adapters.
+Puoi concatenare più chiamate agli adattatori di iteratori per eseguire azioni complesse in modo leggibile. Ma poiché tutti gli iteratori sono pigri, devi chiamare uno dei metodi adattatori consumatori per ottenere risultati dalle chiamate agli adattatori di iteratori.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-closures-that-capture-their-environment"></a>
 
-### Closures That Capture Their Environment
+### Closure che catturano il loro ambiente
 
-Many iterator adapters take closures as arguments, and commonly the closures
-we’ll specify as arguments to iterator adapters will be closures that capture
-their environment.
+Molti adattatori di iteratori accettano closure come argomenti, e comunemente le closure che specificheremo come argomenti agli adattatori di iteratori saranno closure che catturano il loro ambiente.
 
-For this example, we’ll use the `filter` method that takes a closure. The
-closure gets an item from the iterator and returns a `bool`. If the closure
-returns `true`, the value will be included in the iteration produced by
-`filter`. If the closure returns `false`, the value won’t be included.
+Per questo esempio, useremo il metodo `filter` che accetta una closure. La closure ottiene un elemento dall'iteratore e restituisce un `bool`. Se la closure restituisce `true`, il valore sarà incluso nell'iterazione prodotta da `filter`. Se la closure restituisce `false`, il valore non sarà incluso.
 
-In Listing 13-16, we use `filter` with a closure that captures the `shoe_size`
-variable from its environment to iterate over a collection of `Shoe` struct
-instances. It will return only shoes that are the specified size.
+Nella Lista 13-16, usiamo `filter` con una closure che cattura la variabile `shoe_size` dal suo ambiente per iterare su una raccolta di istanze della struct `Shoe`. Restituirà solo le scarpe della dimensione specificata.
 
-<Listing number="13-16" file-name="src/lib.rs" caption="Using the `filter` method with a closure that captures `shoe_size`">
+<Listing number="13-16" file-name="src/lib.rs" caption="Usare il metodo `filter` con una closure che cattura `shoe_size`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch13-functional-features/listing-13-16/src/lib.rs}}
@@ -211,21 +134,12 @@ instances. It will return only shoes that are the specified size.
 
 </Listing>
 
-The `shoes_in_size` function takes ownership of a vector of shoes and a shoe
-size as parameters. It returns a vector containing only shoes of the specified
-size.
+La funzione `shoes_in_size` prende l'ownership di un vettore di scarpe e una dimensione della scarpa come parametri. Restituisce un vettore contenente solo le scarpe della dimensione specificata.
 
-In the body of `shoes_in_size`, we call `into_iter` to create an iterator that
-takes ownership of the vector. Then, we call `filter` to adapt that iterator
-into a new iterator that only contains elements for which the closure returns
-`true`.
+Nel corpo di `shoes_in_size`, chiamiamo `into_iter` per creare un iteratore che prende l'ownership del vettore. Poi, chiamiamo `filter` per adattare quell'iteratore in un nuovo iteratore che contiene solo gli elementi per i quali la closure restituisce `true`.
 
-The closure captures the `shoe_size` parameter from the environment and
-compares the value with each shoe’s size, keeping only shoes of the size
-specified. Finally, calling `collect` gathers the values returned by the
-adapted iterator into a vector that’s returned by the function.
+La closure cattura il parametro `shoe_size` dall'ambiente e confronta il valore con la dimensione di ogni scarpa, mantenendo solo le scarpe della dimensione specificata. Infine, chiamare `collect` raccoglie i valori restituiti dall'iteratore adattato in un vettore che viene restituito dalla funzione.
 
-The test shows that when we call `shoes_in_size`, we get back only shoes that
-have the same size as the value we specified.
+Il test mostra che quando chiamiamo `shoes_in_size`, otteniamo indietro solo le scarpe che hanno la stessa dimensione del valore che abbiamo specificato.
 
 {{#quiz ../quizzes/ch13-02-iterators.toml}}

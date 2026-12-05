@@ -36,8 +36,8 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "1"
 context = """
-This is an example of how to use enums to send different kinds of messages over a channel.
-Here, the client increments a number, retrieves the number, then exits the server.
+Questo è un esempio di come usare gli enum per inviare diversi tipi di messaggi tramite un canale.
+Qui, il client incrementa un numero, recupera il numero, quindi esce dal server.
 """
 
 [[questions]]
@@ -61,7 +61,6 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 8
 context = """
-Channels can only send values of a single type, so `tx.send(s.len())` is a type error.
-If you want to send values of multiple types, you can use either an enum or the 
-[`Any`](https://doc.rust-lang.org/std/any/trait.Any.html) trait.
+I canali possono inviare solo valori di un singolo tipo, quindi `tx.send(s.len())` è un errore di tipo.
+Se vuoi inviare valori di tipi multipli, puoi usare un enum o il trait [`Any`](https://doc.rust-lang.org/std/any/trait.Any.html).
 """

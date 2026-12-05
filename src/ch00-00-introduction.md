@@ -1,201 +1,212 @@
-# Introduction
+# Introduzione
 
-> Note: This edition of the book is the same as [The Rust Programming
-> Language][nsprust] available in print and ebook format from [No Starch
+> Nota: Questa edizione del libro è la stessa di [The Rust Programming
+> Language][nsprust] disponibile in formato cartaceo ed ebook da [No Starch
 > Press][nsp].
 
 [nsprust]: https://nostarch.com/rust-programming-language-3rd-edition
 [nsp]: https://nostarch.com/
 
-Welcome to _The Rust Programming Language_, an introductory book about Rust.
-The Rust programming language helps you write faster, more reliable software.
-High-level ergonomics and low-level control are often at odds in programming
-language design; Rust challenges that conflict. Through balancing powerful
-technical capacity and a great developer experience, Rust gives you the option
-to control low-level details (such as memory usage) without all the hassle
-traditionally associated with such control.
+Benvenuto in _The Rust Programming Language_, un libro introduttivo su Rust.
+Il linguaggio di programmazione Rust ti aiuta a scrivere software più veloce e
+più affidabile. L'ergonomia di alto livello e il controllo di basso livello
+sono spesso in conflitto nella progettazione dei linguaggi di programmazione;
+Rust sfida questo conflitto. Bilanciando una potente capacità tecnica e una
+grande esperienza per lo sviluppatore, Rust ti offre la possibilità di
+controllare i dettagli di basso livello (come l'uso della memoria) senza tutti
+i grattacapi tradizionalmente associati a tale controllo.
 
-## Who Rust Is For
+## A chi è destinato Rust
 
-Rust is ideal for many people for a variety of reasons. Let’s look at a few of
-the most important groups.
+Rust è ideale per molte persone per una varietà di motivi. Diamo un'occhiata ad
+alcuni dei gruppi più importanti.
 
-### Teams of Developers
+### Team di sviluppatori
 
-Rust is proving to be a productive tool for collaborating among large teams of
-developers with varying levels of systems programming knowledge. Low-level code
-is prone to various subtle bugs, which in most other languages can only be
-caught through extensive testing and careful code review by experienced
-developers. In Rust, the compiler plays a gatekeeper role by refusing to
-compile code with these elusive bugs, including concurrency bugs. By working
-alongside the compiler, the team can spend its time focusing on the program’s
-logic rather than chasing down bugs.
+Rust si sta rivelando uno strumento produttivo per la collaborazione tra grandi
+team di sviluppatori con diversi livelli di conoscenza della programmazione di
+sistemi. Il codice di basso livello è soggetto a vari bug sottili, che nella
+maggior parte degli altri linguaggi possono essere individuati solo tramite
+test estesi e un'attenta revisione del codice da parte di sviluppatori
+esperti. In Rust, il compilatore gioca un ruolo di guardiano rifiutandosi di
+compilare codice con questi bug sfuggenti, inclusi i bug di concorrenza.
+Lavorando a fianco del compilatore, il team può dedicare il suo tempo a
+concentrarsi sulla logica del programma piuttosto che a inseguire i bug.
 
-Rust also brings contemporary developer tools to the systems programming world:
+Rust porta anche strumenti di sviluppo contemporanei nel mondo della
+programmazione di sistemi:
 
-- Cargo, the included dependency manager and build tool, makes adding,
-  compiling, and managing dependencies painless and consistent across the Rust
-  ecosystem.
-- The `rustfmt` formatting tool ensures a consistent coding style across
-  developers.
-- The Rust Language Server powers integrated development environment (IDE)
-  integration for code completion and inline error messages.
+- Cargo, il gestore delle dipendenze e lo strumento di build incluso, rende
+  l'aggiunta, la compilazione e la gestione delle dipendenze indolore e
+  coerente in tutto l'ecosistema Rust.
+- Lo strumento di formattazione `rustfmt` garantisce uno stile di codice
+  coerente tra gli sviluppatori.
+- Il Rust Language Server alimenta l'integrazione nell'ambiente di sviluppo
+  integrato (IDE) per il completamento del codice e i messaggi di errore
+  inline.
 
-By using these and other tools in the Rust ecosystem, developers can be
-productive while writing systems-level code.
+Utilizzando questi e altri strumenti nell'ecosistema Rust, gli sviluppatori
+possono essere produttivi mentre scrivono codice a livello di sistema.
 
-### Students
+### Studenti
 
-Rust is for students and those who are interested in learning about systems
-concepts. Using Rust, many people have learned about topics like operating
-systems development. The community is very welcoming and happy to answer
-students’ questions. Through efforts such as this book, the Rust teams want to
-make systems concepts more accessible to more people, especially those new to
-programming.
+Rust è per gli studenti e per coloro che sono interessati a imparare i
+concetti dei sistemi. Usando Rust, molte persone hanno imparato argomenti come
+lo sviluppo di sistemi operativi. La comunità è molto accogliente e felice di
+rispondere alle domande degli studenti. Attraverso sforzi come questo libro, i
+team di Rust vogliono rendere i concetti dei sistemi più accessibili a più
+persone, specialmente a quelle nuove alla programmazione.
 
-### Companies
+### Aziende
 
-Hundreds of companies, large and small, use Rust in production for a variety of
-tasks, including command line tools, web services, DevOps tooling, embedded
-devices, audio and video analysis and transcoding, cryptocurrencies,
-bioinformatics, search engines, Internet of Things applications, machine
-learning, and even major parts of the Firefox web browser.
+Centinaia di aziende, grandi e piccole, usano Rust in produzione per una
+varietà di compiti, inclusi strumenti da riga di comando, servizi web,
+strumenti DevOps, dispositivi embedded, analisi e transcodifica audio e video,
+criptovalute, bioinformatica, motori di ricerca, applicazioni Internet of
+Things, machine learning e persino parti importanti del browser web Firefox.
 
-### Open Source Developers
+### Sviluppatori Open Source
 
-Rust is for people who want to build the Rust programming language, community,
-developer tools, and libraries. We’d love to have you contribute to the Rust
-language.
+Rust è per le persone che vogliono costruire il linguaggio di programmazione
+Rust, la comunità, gli strumenti di sviluppo e le librerie. Ci piacerebbe
+averti come contributore al linguaggio Rust.
 
-### People Who Value Speed and Stability
+### Persone che apprezzano la velocità e la stabilità
 
-Rust is for people who crave speed and stability in a language. By speed, we
-mean both how quickly Rust code can run and the speed at which Rust lets you
-write programs. The Rust compiler’s checks ensure stability through feature
-additions and refactoring. This is in contrast to the brittle legacy code in
-languages without these checks, which developers are often afraid to modify. By
-striving for zero-cost abstractions—higher-level features that compile to
-lower-level code as fast as code written manually—Rust endeavors to make safe
-code be fast code as well.
+Rust è per le persone che bramano velocità e stabilità in un linguaggio. Per
+velocità, intendiamo sia la rapidità con cui il codice Rust può essere
+eseguito sia la velocità con cui Rust ti permette di scrivere programmi. I
+controlli del compilatore Rust garantiscono la stabilità attraverso l'aggiunta
+di funzionalità e il refactoring. Questo è in contrasto con il codice legacy
+fragile nei linguaggi senza questi controlli, che gli sviluppatori spesso hanno
+paura di modificare. Aspirando ad astrazioni a costo zero—funzionalità di
+livello superiore che compilano in codice di livello inferiore veloce quanto il
+codice scritto manualmente—Rust si impegna a rendere il codice sicuro anche
+veloce.
 
-The Rust language hopes to support many other users as well; those mentioned
-here are merely some of the biggest stakeholders. Overall, Rust’s greatest
-ambition is to eliminate the trade-offs that programmers have accepted for
-decades by providing safety _and_ productivity, speed _and_ ergonomics. Give
-Rust a try, and see if its choices work for you.
+Il linguaggio Rust spera di supportare molti altri utenti; quelli menzionati
+qui sono solo alcuni dei principali stakeholder. Nel complesso, la più grande
+ambizione di Rust è eliminare i compromessi che i programmatori hanno accettato
+per decenni fornendo sicurezza _e_ produttività, velocità _e_ ergonomia. Prova
+Rust e vedi se le sue scelte funzionano per te.
 
-## Who This Book Is For
+## A chi è destinato questo libro
 
-This book assumes that you’ve written code in another programming language, but
-it doesn’t make any assumptions about which one. We’ve tried to make the
-material broadly accessible to those from a wide variety of programming
-backgrounds. We don’t spend a lot of time talking about what programming _is_
-or how to think about it. If you’re entirely new to programming, you would be
-better served by reading a book that specifically provides an introduction to
-programming.
+Questo libro presuppone che tu abbia scritto codice in un altro linguaggio di
+programmazione, ma non fa alcuna assunzione su quale. Abbiamo cercato di
+rendere il materiale ampiamente accessibile a persone provenienti da una vasta
+gamma di background di programmazione. Non spendiamo molto tempo a parlare di
+cosa _è_ la programmazione o di come pensarla. Se sei completamente nuovo alla
+programmazione, sarebbe meglio leggere un libro che fornisca specificamente
+un'introduzione alla programmazione.
 
-## How to Use This Book
+## Come usare questo libro
 
-In general, this book assumes that you’re reading it in sequence from front to
-back. Later chapters build on concepts in earlier chapters, and earlier
-chapters might not delve into details on a particular topic but will revisit
-the topic in a later chapter.
+In generale, questo libro presuppone che tu lo legga in sequenza dall'inizio
+alla fine. I capitoli successivi si basano sui concetti dei capitoli
+precedenti, e i capitoli precedenti potrebbero non approfondire i dettagli su
+un argomento particolare ma torneranno sull'argomento in un capitolo successivo.
 
-You’ll find two kinds of chapters in this book: concept chapters and project
-chapters. In concept chapters, you’ll learn about an aspect of Rust. In project
-chapters, we’ll build small programs together, applying what you’ve learned so
-far. Chapter 2, Chapter 12, and Chapter 21 are project chapters; the rest are
-concept chapters.
+Troverai due tipi di capitoli in questo libro: capitoli sui concetti e capitoli
+sul progetto. Nei capitoli sui concetti, imparerai un aspetto di Rust. Nei
+capitoli sul progetto, costruiremo insieme piccoli programmi, applicando ciò
+che hai imparato finora. Il Capitolo 2, il Capitolo 12 e il Capitolo 21 sono
+capitoli sul progetto; gli altri sono capitoli sui concetti.
 
-**Chapter 1** explains how to install Rust, how to write a “Hello, world!”
-program, and how to use Cargo, Rust’s package manager and build tool. **Chapter
-2** is a hands-on introduction to writing a program in Rust, having you build
-up a number-guessing game. Here, we cover concepts at a high level, and later
-chapters will provide additional detail. If you want to get your hands dirty
-right away, Chapter 2 is the place for that. If you’re a particularly
-meticulous learner who prefers to learn every detail before moving on to the
-next, you might want to skip Chapter 2 and go straight to **Chapter 3**, which
-covers Rust features that are similar to those of other programming languages;
-then, you can return to Chapter 2 when you’d like to work on a project applying
-the details you’ve learned.
+**Il Capitolo 1** spiega come installare Rust, come scrivere un programma
+"Hello, world!" e come usare Cargo, il gestore di pacchetti e lo strumento di
+build di Rust. **Il Capitolo 2** è un'introduzione pratica alla scrittura di un
+programma in Rust, facendoti costruire un gioco di indovinamento di numeri.
+Qui, trattiamo i concetti ad alto livello e i capitoli successivi forniranno
+ulteriori dettagli. Se vuoi sporcarti le mani subito, il Capitolo 2 è il posto
+giusto. Se sei un apprendista particolarmente meticoloso che preferisce
+imparare ogni dettaglio prima di passare al successivo, potresti voler saltare
+il Capitolo 2 e andare direttamente al **Capitolo 3**, che copre le
+caratteristiche di Rust simili a quelle di altri linguaggi di programmazione;
+poi, puoi tornare al Capitolo 2 quando vuoi lavorare su un progetto applicando
+i dettagli che hai imparato.
 
-In **Chapter 4**, you’ll learn about Rust’s ownership system. **Chapter 5**
-discusses structs and methods. **Chapter 6** covers enums, `match` expressions,
-and the `if let` and `let...else` control flow constructs. You’ll use structs
-and enums to make custom types.
+Nel **Capitolo 4**, imparerai il sistema di ownership di Rust. **Il Capitolo
+5** discute gli struct e i metodi. **Il Capitolo 6** copre gli enum, le
+espressioni `match` e le costruzioni di flusso di controllo `if let` e
+`let...else`. Userai gli struct e gli enum per creare tipi personalizzati.
 
-In **Chapter 7**, you’ll learn about Rust’s module system and about privacy
-rules for organizing your code and its public application programming interface
-(API). **Chapter 8** discusses some common collection data structures that the
-standard library provides: vectors, strings, and hash maps. **Chapter 9**
-explores Rust’s error-handling philosophy and techniques.
+Nel **Capitolo 7**, imparerai il sistema di moduli di Rust e le regole di
+privacy per organizzare il tuo codice e la sua interfaccia di programmazione
+delle applicazioni (API) pubblica. **Il Capitolo 8** discute alcune strutture
+di dati di raccolta comuni fornite dalla libreria standard: vettori, stringhe
+e mappe hash. **Il Capitolo 9** esplora la filosofia e le tecniche di gestione
+degli errori di Rust.
 
-**Chapter 10** digs into generics, traits, and lifetimes, which give you the
-power to define code that applies to multiple types. **Chapter 11** is all
-about testing, which even with Rust’s safety guarantees is necessary to ensure
-that your program’s logic is correct. In **Chapter 12**, we’ll build our own
-implementation of a subset of functionality from the `grep` command line tool
-that searches for text within files. For this, we’ll use many of the concepts
-we discussed in the previous chapters.
+**Il Capitolo 10** approfondisce i generici, i trait e i lifetime, che ti danno
+il potere di definire codice che si applica a più tipi. **Il Capitolo 11** è
+tutto incentrato sui test, che anche con le garanzie di sicurezza di Rust sono
+necessari per garantire che la logica del tuo programma sia corretta. Nel
+**Capitolo 12**, costruiremo la nostra implementazione di un sottoinsieme di
+funzionalità dello strumento da riga di comando `grep` che cerca testo nei
+file. Per questo, useremo molti dei concetti discussi nei capitoli precedenti.
 
-**Chapter 13** explores closures and iterators: features of Rust that come from
-functional programming languages. In **Chapter 14**, we’ll examine Cargo in
-more depth and talk about best practices for sharing your libraries with
-others. **Chapter 15** discusses smart pointers that the standard library
-provides and the traits that enable their functionality.
+**Il Capitolo 13** esplora le closure e gli iteratori: funzionalità di Rust
+provenienti dai linguaggi di programmazione funzionali. Nel **Capitolo 14**,
+esamineremo Cargo più in profondità e parleremo delle migliori pratiche per
+condividere le tue librerie con altri. **Il Capitolo 15** discute i puntatori
+intelligenti forniti dalla libreria standard e i trait che abilitano la loro
+funzionalità.
 
-In **Chapter 16**, we’ll walk through different models of concurrent
-programming and talk about how Rust helps you program in multiple threads
-fearlessly. In **Chapter 17**, we build on that by exploring Rust’s async and
-await syntax, along with tasks, futures, and streams, and the lightweight
-concurrency model they enable.
+Nel **Capitolo 16**, esamineremo diversi modelli di programmazione concorrente
+e parleremo di come Rust ti aiuta a programmare in più thread senza paura. Nel
+**Capitolo 17**, costruiamo su questo esplorando la sintassi async e await di
+Rust, insieme a task, future e stream, e il modello di concorrenza leggero che
+abilitano.
 
-**Chapter 18** looks at how Rust idioms compare to object-oriented programming
-principles you might be familiar with. **Chapter 19** is a reference on
-patterns and pattern matching, which are powerful ways of expressing ideas
-throughout Rust programs. **Chapter 20** contains a smorgasbord of advanced
-topics of interest, including unsafe Rust, macros, and more about lifetimes,
-traits, types, functions, and closures.
+**Il Capitolo 18** esamina come gli idiomi Rust si confrontano con i principi
+della programmazione orientata agli oggetti che potresti conoscere. **Il
+Capitolo 19** è un riferimento sui pattern e sul pattern matching, che sono
+modi potenti per esprimere idee nei programmi Rust. **Il Capitolo 20**
+contiene un assortimento di argomenti avanzati di interesse, inclusi Rust
+unsafe, macro e altro sui lifetime, i trait, i tipi, le funzioni e le closure.
 
-In **Chapter 21**, we’ll complete a project in which we’ll implement a
-low-level multithreaded web server!
+Nel **Capitolo 21**, completeremo un progetto in cui implementeremo un server
+web multithreaded di basso livello!
 
-Finally, some appendixes contain useful information about the language in a
-more reference-like format. **Appendix A** covers Rust’s keywords, **Appendix
-B** covers Rust’s operators and symbols, **Appendix C** covers derivable traits
-provided by the standard library, **Appendix D** covers some useful development
-tools, and **Appendix E** explains Rust editions. In **Appendix F**, you can
-find translations of the book, and in **Appendix G** we’ll cover how Rust is
-made and what nightly Rust is.
+Infine, alcune appendici contengono informazioni utili sul linguaggio in un
+formato più simile a un riferimento. **L'Appendice A** copre le parole chiave
+di Rust, **l'Appendice B** copre gli operatori e i simboli di Rust,
+**l'Appendice C** copre i trait derivabili forniti dalla libreria standard,
+**l'Appendice D** copre alcuni utili strumenti di sviluppo e **l'Appendice E**
+spiega le edizioni di Rust. Nell'**Appendice F**, puoi trovare traduzioni del
+libro, e nell'**Appendice G** tratteremo come viene realizzato Rust e cosa è
+Rust nightly.
 
-There is no wrong way to read this book: If you want to skip ahead, go for it!
-You might have to jump back to earlier chapters if you experience any
-confusion. But do whatever works for you.
+Non c'è un modo sbagliato di leggere questo libro: se vuoi saltare avanti,
+fallo! Potresti dover tornare ai capitoli precedenti se incontri confusione.
+Ma fai ciò che funziona per te.
 
 <span id="ferris"></span>
 
-An important part of the process of learning Rust is learning how to read the
-error messages the compiler displays: These will guide you toward working code.
-As such, we’ll provide many examples that don’t compile along with the error
-message the compiler will show you in each situation. Know that if you enter
-and run a random example, it may not compile! Make sure you read the
-surrounding text to see whether the example you’re trying to run is meant to
-error. In most situations, we’ll lead you to the correct version of any code
-that doesn’t compile. Ferris will also help you distinguish code that isn’t
-meant to work:
+Una parte importante del processo di apprendimento di Rust è imparare a leggere
+i messaggi di errore visualizzati dal compilatore: questi ti guideranno verso
+codice funzionante. Pertanto, forniremo molti esempi che non compilano insieme
+al messaggio di errore che il compilatore ti mostrerà in ogni situazione. Sappi
+che se inserisci ed esegui un esempio casuale, potrebbe non compilare! Assicurati
+di leggere il testo circostante per vedere se l'esempio che stai cercando di
+eseguire è destinato a generare un errore. Nella maggior parte delle
+situazioni, ti condurremo alla versione corretta di qualsiasi codice che non
+compila. Ferris ti aiuterà anche a distinguere il codice che non è destinato a
+funzionare:
 
-| Ferris                                                                                                           | Meaning                                          |
+| Ferris                                                                                                           | Significato                                      |
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| <img src="img/ferris/does_not_compile.svg" class="ferris-explain" alt="Ferris with a question mark"/>            | This code does not compile!                      |
-| <img src="img/ferris/panics.svg" class="ferris-explain" alt="Ferris throwing up their hands"/>                   | This code panics!                                |
-| <img src="img/ferris/not_desired_behavior.svg" class="ferris-explain" alt="Ferris with one claw up, shrugging"/> | This code does not produce the desired behavior. |
+| <img src="img/ferris/does_not_compile.svg" class="ferris-explain" alt="Ferris con un punto interrogativo"/>     | Questo codice non compila!                       |
+| <img src="img/ferris/panics.svg" class="ferris-explain" alt="Ferris che alza le mani"/>                         | Questo codice va in panic!                       |
+| <img src="img/ferris/not_desired_behavior.svg" class="ferris-explain" alt="Ferris con un artiglio alzato, che scrolla le spalle"/> | Questo codice non produce il comportamento desiderato. |
 
-In most situations, we’ll lead you to the correct version of any code that
-doesn’t compile.
+Nella maggior parte delle situazioni, ti condurremo alla versione corretta di
+qualsiasi codice che non compila.
 
-## Source Code
+## Codice sorgente
 
-The source files from which this book is generated can be found on
+I file sorgente da cui è generato questo libro si trovano su
 [GitHub][book].
 
 [book]: https://github.com/rust-lang/book/tree/main/src

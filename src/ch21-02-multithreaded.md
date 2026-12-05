@@ -3,28 +3,19 @@
 <a id="turning-our-single-threaded-server-into-a-multithreaded-server"></a>
 <a id="from-single-threaded-to-multithreaded-server"></a>
 
-## From a Single-Threaded to a Multithreaded Server
+## Da un server a thread singolo a un server multithread
 
-Right now, the server will process each request in turn, meaning it won’t
-process a second connection until the first connection is finished processing.
-If the server received more and more requests, this serial execution would be
-less and less optimal. If the server receives a request that takes a long time
-to process, subsequent requests will have to wait until the long request is
-finished, even if the new requests can be processed quickly. We’ll need to fix
-this, but first we’ll look at the problem in action.
+Al momento, il server elabora ogni richiesta a turno, il che significa che non elaborerà una seconda connessione finché la prima non avrà finito di essere elaborata. Se il server ricevesse sempre più richieste, questa esecuzione seriale sarebbe sempre meno ottimale. Se il server riceve una richiesta che richiede molto tempo per essere elaborata, le richieste successive dovranno attendere fino al completamento della richiesta lunga, anche se le nuove richieste potrebbero essere elaborate rapidamente. Dobbiamo risolvere questo problema, ma prima lo osserveremo in azione.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="simulating-a-slow-request-in-the-current-server-implementation"></a>
 
-### Simulating a Slow Request
+### Simulare una richiesta lenta
 
-We’ll look at how a slowly processing request can affect other requests made to
-our current server implementation. Listing 21-10 implements handling a request
-to _/sleep_ with a simulated slow response that will cause the server to sleep
-for five seconds before responding.
+Esamineremo come una richiesta elaborata lentamente possa influenzare altre richieste fatte alla nostra attuale implementazione del server. La Listing 21-10 implementa la gestione di una richiesta a _/sleep_ con una risposta simulata lenta che farà dormire il server per cinque secondi prima di rispondere.
 
-<Listing number="21-10" file-name="src/main.rs" caption="Simulating a slow request by sleeping for five seconds">
+<Listing number="21-10" file-name="src/main.rs" caption="Simulare una richiesta lenta dormendo per cinque secondi">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-10/src/main.rs:here}}
@@ -32,92 +23,41 @@ for five seconds before responding.
 
 </Listing>
 
-We switched from `if` to `match` now that we have three cases. We need to
-explicitly match on a slice of `request_line` to pattern-match against the
-string literal values; `match` doesn’t do automatic referencing and
-dereferencing, like the equality method does.
+Siamo passati da `if` a `match` ora che abbiamo tre casi. Dobbiamo fare il match esplicitamente su una slice di `request_line` per fare il pattern-match contro i valori letterali di stringa; `match` non esegue il riferimento e il dereferenziamento automatici, come fa il metodo di uguaglianza.
 
-The first arm is the same as the `if` block from Listing 21-9. The second arm
-matches a request to _/sleep_. When that request is received, the server will
-sleep for five seconds before rendering the successful HTML page. The third arm
-is the same as the `else` block from Listing 21-9.
+Il primo ramo è lo stesso del blocco `if` della Listing 21-9. Il secondo ramo corrisponde a una richiesta a _/sleep_. Quando quella richiesta viene ricevuta, il server dormirà per cinque secondi prima di renderizzare la pagina HTML di successo. Il terzo ramo è lo stesso del blocco `else` della Listing 21-9.
 
-You can see how primitive our server is: Real libraries would handle the
-recognition of multiple requests in a much less verbose way!
+Puoi vedere quanto è primitivo il nostro server: le librerie reali gestirebbero il riconoscimento di più richieste in un modo molto meno verboso!
 
-Start the server using `cargo run`. Then, open two browser windows: one for
-_http://127.0.0.1:7878_ and the other for _http://127.0.0.1:7878/sleep_. If you
-enter the _/_ URI a few times, as before, you’ll see it respond quickly. But if
-you enter _/sleep_ and then load _/_, you’ll see that _/_ waits until `sleep`
-has slept for its full five seconds before loading.
+Avvia il server usando `cargo run`. Poi, apri due finestre del browser: una per _http://127.0.0.1:7878_ e l'altra per _http://127.0.0.1:7878/sleep_. Se inserisci l'URI _/_ alcune volte, come prima, vedrai che risponde rapidamente. Ma se inserisci _/sleep_ e poi carichi _/_, vedrai che _/_ aspetta finché `sleep` non ha dormito per tutti i suoi cinque secondi prima di caricarsi.
 
-There are multiple techniques we could use to avoid requests backing up behind
-a slow request, including using async as we did Chapter 17; the one we’ll
-implement is a thread pool.
+Ci sono diverse tecniche che potremmo usare per evitare che le richieste si accumulino dietro una richiesta lenta, incluso l'uso di async come abbiamo fatto nel Capitolo 17; quella che implementeremo è un thread pool.
 
-### Improving Throughput with a Thread Pool
+### Migliorare la throughput con un thread pool
 
-A _thread pool_ is a group of spawned threads that are ready and waiting to
-handle a task. When the program receives a new task, it assigns one of the
-threads in the pool to the task, and that thread will process the task. The
-remaining threads in the pool are available to handle any other tasks that come
-in while the first thread is processing. When the first thread is done
-processing its task, it’s returned to the pool of idle threads, ready to handle
-a new task. A thread pool allows you to process connections concurrently,
-increasing the throughput of your server.
+Un _thread pool_ è un gruppo di thread generati che sono pronti e in attesa di gestire un'attività. Quando il programma riceve una nuova attività, assegna uno dei thread nel pool all'attività, e quel thread elaborerà l'attività. I thread rimanenti nel pool sono disponibili per gestire qualsiasi altra attività che arriva mentre il primo thread sta elaborando. Quando il primo thread ha finito di elaborare la sua attività, viene restituito al pool di thread inattivi, pronto a gestire una nuova attività. Un thread pool ti permette di elaborare le connessioni in modo concorrente, aumentando la throughput del tuo server.
 
-We’ll limit the number of threads in the pool to a small number to protect us
-from DoS attacks; if we had our program create a new thread for each request as
-it came in, someone making 10 million requests to our server could wreak havoc
-by using up all our server’s resources and grinding the processing of requests
-to a halt.
+Limitiamo il numero di thread nel pool a un numero piccolo per proteggerci dagli attacchi DoS; se avessimo fatto creare al nostro programma un nuovo thread per ogni richiesta che arriva, qualcuno che fa 10 milioni di richieste al nostro server potrebbe causare il caos esaurendo tutte le risorse del nostro server e fermando l'elaborazione delle richieste.
 
-Rather than spawning unlimited threads, then, we’ll have a fixed number of
-threads waiting in the pool. Requests that come in are sent to the pool for
-processing. The pool will maintain a queue of incoming requests. Each of the
-threads in the pool will pop off a request from this queue, handle the request,
-and then ask the queue for another request. With this design, we can process up
-to _`N`_ requests concurrently, where _`N`_ is the number of threads. If each
-thread is responding to a long-running request, subsequent requests can still
-back up in the queue, but we’ve increased the number of long-running requests
-we can handle before reaching that point.
+Quindi, invece di generare un numero illimitato di thread, avremo un numero fisso di thread in attesa nel pool. Le richieste che arrivano vengono inviate al pool per l'elaborazione. Il pool manterrà una coda di richieste in entrata. Ognuno dei thread nel pool preleverà una richiesta da questa coda, gestirà la richiesta e poi chiederà un'altra richiesta alla coda. Con questo design, possiamo elaborare fino a _`N`_ richieste in modo concorrente, dove _`N`_ è il numero di thread. Se ogni thread sta rispondendo a una richiesta di lunga durata, le richieste successive possono ancora accumularsi nella coda, ma abbiamo aumentato il numero di richieste di lunga durata che possiamo gestire prima di raggiungere quel punto.
 
-This technique is just one of many ways to improve the throughput of a web
-server. Other options you might explore are the fork/join model, the
-single-threaded async I/O model, and the multithreaded async I/O model. If
-you’re interested in this topic, you can read more about other solutions and
-try to implement them; with a low-level language like Rust, all of these
-options are possible.
+Questa tecnica è solo uno dei molti modi per migliorare la throughput di un web server. Altre opzioni che potresti esplorare sono il modello fork/join, il modello async I/O a thread singolo e il modello async I/O multithread. Se sei interessato a questo argomento, puoi leggere di più su altre soluzioni e provare a implementarle; con un linguaggio di basso livello come Rust, tutte queste opzioni sono possibili.
 
-Before we begin implementing a thread pool, let’s talk about what using the
-pool should look like. When you’re trying to design code, writing the client
-interface first can help guide your design. Write the API of the code so that
-it’s structured in the way you want to call it; then, implement the
-functionality within that structure rather than implementing the functionality
-and then designing the public API.
+Prima di iniziare a implementare un thread pool, parliamo di come dovrebbe apparire l'uso del pool. Quando stai cercando di progettare il codice, scrivere prima l'interfaccia client può aiutarti a guidare il tuo design. Scrivi l'API del codice in modo che sia strutturata nel modo in cui vuoi chiamarla; poi, implementa la funzionalità all'interno di quella struttura invece di implementare la funzionalità e poi progettare l'API pubblica.
 
-Similar to how we used test-driven development in the project in Chapter 12,
-we’ll use compiler-driven development here. We’ll write the code that calls the
-functions we want, and then we’ll look at errors from the compiler to determine
-what we should change next to get the code to work. Before we do that, however,
-we’ll explore the technique we’re not going to use as a starting point.
+Simile a come abbiamo usato lo sviluppo guidato dai test nel progetto nel Capitolo 12, useremo qui lo sviluppo guidato dal compilatore. Scriveremo il codice che chiama le funzioni che vogliamo, e poi guarderemo gli errori del compilatore per determinare cosa dovremmo cambiare dopo per far funzionare il codice. Prima di farlo, però, esploreremo la tecnica che non useremo come punto di partenza.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="code-structure-if-we-could-spawn-a-thread-for-each-request"></a>
 
-#### Spawning a Thread for Each Request
+#### Generare un thread per ogni richiesta
 
-First, let’s explore how our code might look if it did create a new thread for
-every connection. As mentioned earlier, this isn’t our final plan due to the
-problems with potentially spawning an unlimited number of threads, but it is a
-starting point to get a working multithreaded server first. Then, we’ll add the
-thread pool as an improvement, and contrasting the two solutions will be easier.
+Prima, esploriamo come potrebbe apparire il nostro codice se creasse un nuovo thread per ogni connessione. Come menzionato in precedenza, questo non è il nostro piano finale a causa dei problemi con il potenziale generare un numero illimitato di thread, ma è un punto di partenza per ottenere prima un server multithread funzionante. Poi, aggiungeremo il thread pool come miglioramento, e il confronto tra le due soluzioni sarà più facile.
 
-Listing 21-11 shows the changes to make to `main` to spawn a new thread to
-handle each stream within the `for` loop.
+La Listing 21-11 mostra le modifiche da apportare a `main` per generare un nuovo thread per gestire ogni stream all'interno del ciclo `for`.
 
-<Listing number="21-11" file-name="src/main.rs" caption="Spawning a new thread for each stream">
+<Listing number="21-11" file-name="src/main.rs" caption="Generare un nuovo thread per ogni stream">
 
 ```rust,no_run
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-11/src/main.rs:here}}
@@ -125,29 +65,19 @@ handle each stream within the `for` loop.
 
 </Listing>
 
-As you learned in Chapter 16, `thread::spawn` will create a new thread and then
-run the code in the closure in the new thread. If you run this code and load
-_/sleep_ in your browser, then _/_ in two more browser tabs, you’ll indeed see
-that the requests to _/_ don’t have to wait for _/sleep_ to finish. However, as
-we mentioned, this will eventually overwhelm the system because you’d be making
-new threads without any limit.
+Come hai imparato nel Capitolo 16, `thread::spawn` creerà un nuovo thread e poi eseguirà il codice nella closure nel nuovo thread. Se esegui questo codice e carichi _/sleep_ nel tuo browser, poi _/_ in altre due schede del browser, vedrai effettivamente che le richieste a _/_ non devono aspettare che _/sleep_ finisca. Tuttavia, come abbiamo menzionato, questo alla fine sovraccaricherà il sistema perché staresti creando nuovi thread senza alcun limite.
 
-You may also recall from Chapter 17 that this is exactly the kind of situation
-where async and await really shine! Keep that in mind as we build the thread
-pool and think about how things would look different or the same with async.
+Potresti anche ricordare dal Capitolo 17 che questa è esattamente la situazione in cui async e await brillano davvero! Tienilo a mente mentre costruiamo il thread pool e pensa a come le cose apparirebbero diverse o le stesse con async.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="creating-a-similar-interface-for-a-finite-number-of-threads"></a>
 
-#### Creating a Finite Number of Threads
+#### Creare un numero finito di thread
 
-We want our thread pool to work in a similar, familiar way so that switching
-from threads to a thread pool doesn’t require large changes to the code that
-uses our API. Listing 21-12 shows the hypothetical interface for a `ThreadPool`
-struct we want to use instead of `thread::spawn`.
+Vogliamo che il nostro thread pool funzioni in modo simile e familiare, così che passare dai thread a un thread pool non richieda grandi modifiche al codice che usa la nostra API. La Listing 21-12 mostra l'interfaccia ipotetica per una struct `ThreadPool` che vogliamo usare invece di `thread::spawn`.
 
-<Listing number="21-12" file-name="src/main.rs" caption="Our ideal `ThreadPool` interface">
+<Listing number="21-12" file-name="src/main.rs" caption="La nostra interfaccia ideale per `ThreadPool`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-12/src/main.rs:here}}
@@ -155,37 +85,23 @@ struct we want to use instead of `thread::spawn`.
 
 </Listing>
 
-We use `ThreadPool::new` to create a new thread pool with a configurable number
-of threads, in this case four. Then, in the `for` loop, `pool.execute` has a
-similar interface as `thread::spawn` in that it takes a closure that the pool
-should run for each stream. We need to implement `pool.execute` so that it
-takes the closure and gives it to a thread in the pool to run. This code won’t
-yet compile, but we’ll try so that the compiler can guide us in how to fix it.
+Usiamo `ThreadPool::new` per creare un nuovo thread pool con un numero configurabile di thread, in questo caso quattro. Poi, nel ciclo `for`, `pool.execute` ha un'interfaccia simile a `thread::spawn` in quanto accetta una closure che il pool dovrebbe eseguire per ogni stream. Dobbiamo implementare `pool.execute` in modo che accetti la closure e la dia a un thread nel pool da eseguire. Questo codice non compilerà ancora, ma proveremo così che il compilatore possa guidarci su come correggerlo.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="building-the-threadpool-struct-using-compiler-driven-development"></a>
 
-#### Building `ThreadPool` Using Compiler-Driven Development
+#### Costruire la struct `ThreadPool` usando lo sviluppo guidato dal compilatore
 
-Make the changes in Listing 21-12 to _src/main.rs_, and then let’s use the
-compiler errors from `cargo check` to drive our development. Here is the first
-error we get:
+Apporta le modifiche nella Listing 21-12 a _src/main.rs_, e poi usiamo gli errori del compilatore da `cargo check` per guidare il nostro sviluppo. Ecco il primo errore che otteniamo:
 
 ```console
 {{#include ../listings/ch21-web-server/listing-21-12/output.txt}}
 ```
 
-Great! This error tells us we need a `ThreadPool` type or module, so we’ll
-build one now. Our `ThreadPool` implementation will be independent of the kind
-of work our web server is doing. So, let’s switch the `hello` crate from a
-binary crate to a library crate to hold our `ThreadPool` implementation. After
-we change to a library crate, we could also use the separate thread pool
-library for any work we want to do using a thread pool, not just for serving
-web requests.
+Fantastico! Questo errore ci dice che abbiamo bisogno di un tipo o modulo `ThreadPool`, quindi ne costruiremo uno ora. La nostra implementazione di `ThreadPool` sarà indipendente dal tipo di lavoro che il nostro web server sta facendo. Quindi, cambiamo la crate `hello` da una crate binaria a una crate libreria per contenere la nostra implementazione di `ThreadPool`. Dopo aver cambiato in una crate libreria, potremmo anche usare la libreria del thread pool separata per qualsiasi lavoro che vogliamo fare usando un thread pool, non solo per servire richieste web.
 
-Create a _src/lib.rs_ file that contains the following, which is the simplest
-definition of a `ThreadPool` struct that we can have for now:
+Crea un file _src/lib.rs_ che contiene il seguente, che è la definizione più semplice di una struct `ThreadPool` che possiamo avere per ora:
 
 <Listing file-name="src/lib.rs">
 
@@ -196,8 +112,7 @@ definition of a `ThreadPool` struct that we can have for now:
 </Listing>
 
 
-Then, edit the _main.rs_ file to bring `ThreadPool` into scope from the library
-crate by adding the following code to the top of _src/main.rs_:
+Poi, modifica il file _main.rs_ per portare `ThreadPool` nell'ambito (scope) dalla crate libreria aggiungendo il seguente codice all'inizio di _src/main.rs_:
 
 <Listing file-name="src/main.rs">
 
@@ -207,18 +122,13 @@ crate by adding the following code to the top of _src/main.rs_:
 
 </Listing>
 
-This code still won’t work, but let’s check it again to get the next error that
-we need to address:
+Questo codice ancora non funzionerà, ma controlliamolo di nuovo per ottenere il prossimo errore che dobbiamo affrontare:
 
 ```console
 {{#include ../listings/ch21-web-server/no-listing-01-define-threadpool-struct/output.txt}}
 ```
 
-This error indicates that next we need to create an associated function named
-`new` for `ThreadPool`. We also know that `new` needs to have one parameter
-that can accept `4` as an argument and should return a `ThreadPool` instance.
-Let’s implement the simplest `new` function that will have those
-characteristics:
+Questo errore indica che il prossimo passo è creare una funzione associata chiamata `new` per `ThreadPool`. Sappiamo anche che `new` deve avere un parametro che può accettare `4` come argomento e dovrebbe restituire un'istanza di `ThreadPool`. Implementiamo la funzione `new` più semplice che avrà quelle caratteristiche:
 
 <Listing file-name="src/lib.rs">
 
@@ -228,33 +138,17 @@ characteristics:
 
 </Listing>
 
-We chose `usize` as the type of the `size` parameter because we know that a
-negative number of threads doesn’t make any sense. We also know we’ll use this
-`4` as the number of elements in a collection of threads, which is what the
-`usize` type is for, as discussed in the [“Integer Types”][integer-types]<!--
-ignore --> section in Chapter 3.
+Abbiamo scelto `usize` come tipo del parametro `size` perché sappiamo che un numero negativo di thread non ha senso. Sappiamo anche che useremo questo `4` come numero di elementi in una collezione di thread, che è ciò per cui è pensato il tipo `usize`, come discusso nella sezione ["Tipi Integeri"][integer-types]<!-- ignore --> nel Capitolo 3.
 
-Let’s check the code again:
+Controlliamo di nuovo il codice:
 
 ```console
 {{#include ../listings/ch21-web-server/no-listing-02-impl-threadpool-new/output.txt}}
 ```
 
-Now the error occurs because we don’t have an `execute` method on `ThreadPool`.
-Recall from the [“Creating a Finite Number of
-Threads”](#creating-a-finite-number-of-threads)<!-- ignore --> section that we
-decided our thread pool should have an interface similar to `thread::spawn`. In
-addition, we’ll implement the `execute` function so that it takes the closure
-it’s given and gives it to an idle thread in the pool to run.
+Ora l'errore si verifica perché non abbiamo un metodo `execute` su `ThreadPool`. Ricorda dalla sezione ["Creare un numero finito di thread"](#creating-a-finite-number-of-threads)<!-- ignore --> che abbiamo deciso che il nostro thread pool dovrebbe avere un'interfaccia simile a `thread::spawn`. Inoltre, implementeremo la funzione `execute` in modo che accetti la closure che le viene data e la dia a un thread inattivo nel pool da eseguire.
 
-We’ll define the `execute` method on `ThreadPool` to take a closure as a
-parameter. Recall from the [“Moving Captured Values Out of
-Closures”][moving-out-of-closures]<!-- ignore --> in Chapter 13 that we can
-take closures as parameters with three different traits: `Fn`, `FnMut`, and
-`FnOnce`. We need to decide which kind of closure to use here. We know we’ll
-end up doing something similar to the standard library `thread::spawn`
-implementation, so we can look at what bounds the signature of `thread::spawn`
-has on its parameter. The documentation shows us the following:
+Definiremo il metodo `execute` su `ThreadPool` per accettare una closure come parametro. Ricorda dalla sezione ["Spostare i valori catturati fuori dalle closure"][moving-out-of-closures]<!-- ignore --> nel Capitolo 13 che possiamo accettare closure come parametri con tre diversi trait: `Fn`, `FnMut` e `FnOnce`. Dobbiamo decidere quale tipo di closure usare qui. Sappiamo che alla fine faremo qualcosa di simile all'implementazione di `thread::spawn` della libreria standard, quindi possiamo guardare quali vincoli ha la firma di `thread::spawn` sul suo parametro. La documentazione ci mostra il seguente:
 
 ```rust,ignore
 pub fn spawn<F, T>(f: F) -> JoinHandle<T>
@@ -264,19 +158,9 @@ pub fn spawn<F, T>(f: F) -> JoinHandle<T>
         T: Send + 'static,
 ```
 
-The `F` type parameter is the one we’re concerned with here; the `T` type
-parameter is related to the return value, and we’re not concerned with that. We
-can see that `spawn` uses `FnOnce` as the trait bound on `F`. This is probably
-what we want as well, because we’ll eventually pass the argument we get in
-`execute` to `spawn`. We can be further confident that `FnOnce` is the trait we
-want to use because the thread for running a request will only execute that
-request’s closure one time, which matches the `Once` in `FnOnce`.
+Il parametro di tipo `F` è quello che ci interessa qui; il parametro di tipo `T` è correlato al valore di ritorno, e non ci interessa. Possiamo vedere che `spawn` usa `FnOnce` come vincolo di trait su `F`. Questo è probabilmente ciò che vogliamo anche noi, perché alla fine passeremo l'argomento che otteniamo in `execute` a `spawn`. Possiamo essere ulteriormente sicuri che `FnOnce` è il trait che vogliamo usare perché il thread per eseguire una richiesta eseguirà solo la closure di quella richiesta una volta, il che corrisponde a `Once` in `FnOnce`.
 
-The `F` type parameter also has the trait bound `Send` and the lifetime bound
-`'static`, which are useful in our situation: We need `Send` to transfer the
-closure from one thread to another and `'static` because we don’t know how long
-the thread will take to execute. Let’s create an `execute` method on
-`ThreadPool` that will take a generic parameter of type `F` with these bounds:
+Il parametro di tipo `F` ha anche il vincolo di trait `Send` e il vincolo di lifetime `'static`, che sono utili nella nostra situazione: abbiamo bisogno di `Send` per trasferire la closure da un thread a un altro e di `'static` perché non sappiamo quanto tempo impiegherà il thread per eseguire. Creiamo un metodo `execute` su `ThreadPool` che accetterà un parametro generico di tipo `F` con questi vincoli:
 
 <Listing file-name="src/lib.rs">
 
@@ -286,45 +170,25 @@ the thread will take to execute. Let’s create an `execute` method on
 
 </Listing>
 
-We still use the `()` after `FnOnce` because this `FnOnce` represents a closure
-that takes no parameters and returns the unit type `()`. Just like function
-definitions, the return type can be omitted from the signature, but even if we
-have no parameters, we still need the parentheses.
+Usiamo ancora `()` dopo `FnOnce` perché questo `FnOnce` rappresenta una closure che non accetta parametri e restituisce il tipo unit `()`. Proprio come le definizioni di funzione, il tipo di ritorno può essere omesso dalla firma, ma anche se non abbiamo parametri, abbiamo ancora bisogno delle parentesi.
 
-Again, this is the simplest implementation of the `execute` method: It does
-nothing, but we’re only trying to make our code compile. Let’s check it again:
+Ancora una volta, questa è l'implementazione più semplice del metodo `execute`: non fa nulla, ma stiamo solo cercando di far compilare il nostro codice. Controlliamolo di nuovo:
 
 ```console
 {{#include ../listings/ch21-web-server/no-listing-03-define-execute/output.txt}}
 ```
 
-It compiles! But note that if you try `cargo run` and make a request in the
-browser, you’ll see the errors in the browser that we saw at the beginning of
-the chapter. Our library isn’t actually calling the closure passed to `execute`
-yet!
+Compila! Ma nota che se provi `cargo run` e fai una richiesta nel browser, vedrai gli errori nel browser che abbiamo visto all'inizio del capitolo. La nostra libreria non sta effettivamente chiamando la closure passata a `execute`!
 
-> Note: A saying you might hear about languages with strict compilers, such as
-> Haskell and Rust, is “If the code compiles, it works.” But this saying is not
-> universally true. Our project compiles, but it does absolutely nothing! If we
-> were building a real, complete project, this would be a good time to start
-> writing unit tests to check that the code compiles _and_ has the behavior we
-> want.
+> Nota: Un detto che potresti sentire sui linguaggi con compilatori rigorosi, come Haskell e Rust, è "Se il codice compila, funziona". Ma questo detto non è universalmente vero. Il nostro progetto compila, ma non fa assolutamente nulla! Se stessimo costruendo un progetto reale e completo, questo sarebbe un buon momento per iniziare a scrivere test unitari per verificare che il codice compili _e_ abbia il comportamento che vogliamo.
 
-Consider: What would be different here if we were going to execute a future
-instead of a closure?
+Considera: cosa sarebbe diverso qui se dovessimo eseguire un future invece di una closure?
 
-#### Validating the Number of Threads in `new`
+#### Validare il numero di thread in `new`
 
-We aren’t doing anything with the parameters to `new` and `execute`. Let’s
-implement the bodies of these functions with the behavior we want. To start,
-let’s think about `new`. Earlier we chose an unsigned type for the `size`
-parameter because a pool with a negative number of threads makes no sense.
-However, a pool with zero threads also makes no sense, yet zero is a perfectly
-valid `usize`. We’ll add code to check that `size` is greater than zero before
-we return a `ThreadPool` instance, and we’ll have the program panic if it
-receives a zero by using the `assert!` macro, as shown in Listing 21-13.
+Non stiamo facendo nulla con i parametri di `new` e `execute`. Implementiamo i corpi di queste funzioni con il comportamento che vogliamo. Per iniziare, pensiamo a `new`. Prima abbiamo scelto un tipo unsigned per il parametro `size` perché un pool con un numero negativo di thread non ha senso. Tuttavia, un pool con zero thread non ha senso, eppure zero è un `usize` perfettamente valido. Aggiungeremo codice per verificare che `size` sia maggiore di zero prima di restituire un'istanza di `ThreadPool`, e faremo andare in panic il programma se riceve uno zero usando la macro `assert!`, come mostrato nella Listing 21-13.
 
-<Listing number="21-13" file-name="src/lib.rs" caption="Implementing `ThreadPool::new` to panic if `size` is zero">
+<Listing number="21-13" file-name="src/lib.rs" caption="Implementare `ThreadPool::new` per andare in panic se `size` è zero">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-13/src/lib.rs:here}}
@@ -332,29 +196,17 @@ receives a zero by using the `assert!` macro, as shown in Listing 21-13.
 
 </Listing>
 
-We’ve also added some documentation for our `ThreadPool` with doc comments.
-Note that we followed good documentation practices by adding a section that
-calls out the situations in which our function can panic, as discussed in
-Chapter 14. Try running `cargo doc --open` and clicking the `ThreadPool` struct
-to see what the generated docs for `new` look like!
+Abbiamo anche aggiunto una documentazione per la nostra `ThreadPool` con commenti doc. Nota che abbiamo seguito buone pratiche di documentazione aggiungendo una sezione che evidenzia le situazioni in cui la nostra funzione può andare in panic, come discusso nel Capitolo 14. Prova a eseguire `cargo doc --open` e clicca sulla struct `ThreadPool` per vedere come appare la documentazione generata per `new`!
 
-Instead of adding the `assert!` macro as we’ve done here, we could change `new`
-into `build` and return a `Result` like we did with `Config::build` in the I/O
-project in Listing 12-9. But we’ve decided in this case that trying to create a
-thread pool without any threads should be an unrecoverable error. If you’re
-feeling ambitious, try to write a function named `build` with the following
-signature to compare with the `new` function:
+Invece di aggiungere la macro `assert!` come abbiamo fatto qui, potremmo cambiare `new` in `build` e restituire un `Result` come abbiamo fatto con `Config::build` nel progetto I/O nella Listing 12-9. Ma abbiamo deciso in questo caso che provare a creare un thread pool senza thread dovrebbe essere un errore irrecuperabile. Se ti senti ambizioso, prova a scrivere una funzione chiamata `build` con la seguente firma per confrontarla con la funzione `new`:
 
 ```rust,ignore
 pub fn build(size: usize) -> Result<ThreadPool, PoolCreationError> {
 ```
 
-#### Creating Space to Store the Threads
+#### Creare spazio per memorizzare i thread
 
-Now that we have a way to know we have a valid number of threads to store in
-the pool, we can create those threads and store them in the `ThreadPool` struct
-before returning the struct. But how do we “store” a thread? Let’s take another
-look at the `thread::spawn` signature:
+Ora che abbiamo un modo per sapere che abbiamo un numero valido di thread da memorizzare nel pool, possiamo creare quei thread e memorizzarli nella struct `ThreadPool` prima di restituire la struct. Ma come "memorizziamo" un thread? Diamo un'altra occhiata alla firma di `thread::spawn`:
 
 ```rust,ignore
 pub fn spawn<F, T>(f: F) -> JoinHandle<T>
@@ -364,18 +216,11 @@ pub fn spawn<F, T>(f: F) -> JoinHandle<T>
         T: Send + 'static,
 ```
 
-The `spawn` function returns a `JoinHandle<T>`, where `T` is the type that the
-closure returns. Let’s try using `JoinHandle` too and see what happens. In our
-case, the closures we’re passing to the thread pool will handle the connection
-and not return anything, so `T` will be the unit type `()`.
+La funzione `spawn` restituisce un `JoinHandle<T>`, dove `T` è il tipo che la closure restituisce. Proviamo a usare `JoinHandle` anche noi e vediamo cosa succede. Nel nostro caso, le closure che passiamo al thread pool gestiranno la connessione e non restituiranno nulla, quindi `T` sarà il tipo unit `()`.
 
-The code in Listing 21-14 will compile, but it doesn’t create any threads yet.
-We’ve changed the definition of `ThreadPool` to hold a vector of
-`thread::JoinHandle<()>` instances, initialized the vector with a capacity of
-`size`, set up a `for` loop that will run some code to create the threads, and
-returned a `ThreadPool` instance containing them.
+Il codice nella Listing 21-14 compilerà, ma non crea ancora alcun thread. Abbiamo cambiato la definizione di `ThreadPool` per contenere un vettore di istanze `thread::JoinHandle<()>`, inizializzato il vettore con una capacità di `size`, impostato un ciclo `for` che eseguirà del codice per creare i thread, e restituito un'istanza di `ThreadPool` contenente questi.
 
-<Listing number="21-14" file-name="src/lib.rs" caption="Creating a vector for `ThreadPool` to hold the threads">
+<Listing number="21-14" file-name="src/lib.rs" caption="Creare un vettore per `ThreadPool` per contenere i thread">
 
 ```rust,ignore,not_desired_behavior
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-14/src/lib.rs:here}}
@@ -383,69 +228,37 @@ returned a `ThreadPool` instance containing them.
 
 </Listing>
 
-We’ve brought `std::thread` into scope in the library crate because we’re
-using `thread::JoinHandle` as the type of the items in the vector in
-`ThreadPool`.
+Abbiamo portato `std::thread` nell'ambito (scope) nella crate libreria perché stiamo usando `thread::JoinHandle` come tipo degli elementi nel vettore in `ThreadPool`.
 
-Once a valid size is received, our `ThreadPool` creates a new vector that can
-hold `size` items. The `with_capacity` function performs the same task as
-`Vec::new` but with an important difference: It pre-allocates space in the
-vector. Because we know we need to store `size` elements in the vector, doing
-this allocation up front is slightly more efficient than using `Vec::new`,
-which resizes itself as elements are inserted.
+Una volta ricevuto un size valido, il nostro `ThreadPool` crea un nuovo vettore che può contenere `size` elementi. La funzione `with_capacity` esegue lo stesso compito di `Vec::new` ma con una differenza importante: pre-alloca spazio nel vettore. Perché sappiamo di dover memorizzare `size` elementi nel vettore, fare questa allocazione in anticipo è leggermente più efficiente che usare `Vec::new`, che si ridimensiona man mano che gli elementi vengono inseriti.
 
-When you run `cargo check` again, it should succeed.
+Quando esegui di nuovo `cargo check`, dovrebbe avere successo.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id ="a-worker-struct-responsible-for-sending-code-from-the-threadpool-to-a-thread"></a>
 
-#### Sending Code from the `ThreadPool` to a Thread
+#### Inviare codice dal `ThreadPool` a un thread
 
-We left a comment in the `for` loop in Listing 21-14 regarding the creation of
-threads. Here, we’ll look at how we actually create threads. The standard
-library provides `thread::spawn` as a way to create threads, and
-`thread::spawn` expects to get some code the thread should run as soon as the
-thread is created. However, in our case, we want to create the threads and have
-them _wait_ for code that we’ll send later. The standard library’s
-implementation of threads doesn’t include any way to do that; we have to
-implement it manually.
+Abbiamo lasciato un commento nel ciclo `for` nella Listing 21-14 riguardo alla creazione dei thread. Qui, esamineremo come creiamo effettivamente i thread. La libreria standard fornisce `thread::spawn` come modo per creare thread, e `thread::spawn` si aspetta di ottenere del codice che il thread dovrebbe eseguire non appena il thread è creato. Tuttavia, nel nostro caso, vogliamo creare i thread e farli _aspettare_ per il codice che invieremo in seguito. L'implementazione dei thread della libreria standard non include alcun modo per farlo; dobbiamo implementarlo manualmente.
 
-We’ll implement this behavior by introducing a new data structure between the
-`ThreadPool` and the threads that will manage this new behavior. We’ll call
-this data structure _Worker_, which is a common term in pooling
-implementations. The `Worker` picks up code that needs to be run and runs the
-code in its thread.
+Implementeremo questo comportamento introducendo una nuova struttura dati tra il `ThreadPool` e i thread che gestirà questo nuovo comportamento. Chiameremo questa struttura dati _Worker_, che è un termine comune nelle implementazioni di pooling. Il `Worker` preleva il codice che deve essere eseguito e lo esegue nel suo thread.
 
-Think of people working in the kitchen at a restaurant: The workers wait until
-orders come in from customers, and then they’re responsible for taking those
-orders and filling them.
+Pensa alle persone che lavorano in cucina in un ristorante: i lavoratori aspettano finché gli ordini non arrivano dai clienti, e poi sono responsabili di prendere quegli ordini e di evaderli.
 
-Instead of storing a vector of `JoinHandle<()>` instances in the thread pool,
-we’ll store instances of the `Worker` struct. Each `Worker` will store a single
-`JoinHandle<()>` instance. Then, we’ll implement a method on `Worker` that will
-take a closure of code to run and send it to the already running thread for
-execution. We’ll also give each `Worker` an `id` so that we can distinguish
-between the different instances of `Worker` in the pool when logging or
-debugging.
+Invece di memorizzare un vettore di istanze `JoinHandle<()>` nel thread pool, memorizzeremo istanze della struct `Worker`. Ogni `Worker` memorizzerà una singola istanza `JoinHandle<()>`. Poi, implementeremo un metodo su `Worker` che accetterà una closure di codice da eseguire e la invierà al thread già in esecuzione per l'esecuzione. Daremo anche a ogni `Worker` un `id` così che possiamo distinguere tra le diverse istanze di `Worker` nel pool quando facciamo logging o debugging.
 
-Here is the new process that will happen when we create a `ThreadPool`. We’ll
-implement the code that sends the closure to the thread after we have `Worker`
-set up in this way:
+Ecco il nuovo processo che avverrà quando creeremo un `ThreadPool`. Implementeremo il codice che invia la closure al thread dopo aver configurato `Worker` in questo modo:
 
-1. Define a `Worker` struct that holds an `id` and a `JoinHandle<()>`.
-2. Change `ThreadPool` to hold a vector of `Worker` instances.
-3. Define a `Worker::new` function that takes an `id` number and returns a
-   `Worker` instance that holds the `id` and a thread spawned with an empty
-   closure.
-4. In `ThreadPool::new`, use the `for` loop counter to generate an `id`, create
-   a new `Worker` with that `id`, and store the `Worker` in the vector.
+1. Definire una struct `Worker` che contiene un `id` e un `JoinHandle<()>`.
+2. Cambiare `ThreadPool` per contenere un vettore di istanze `Worker`.
+3. Definire una funzione `Worker::new` che accetta un numero `id` e restituisce un'istanza `Worker` che contiene l'`id` e un thread generato con una closure vuota.
+4. In `ThreadPool::new`, usare il contatore del ciclo `for` per generare un `id`, creare un nuovo `Worker` con quell'`id`, e memorizzare il `Worker` nel vettore.
 
-If you’re up for a challenge, try implementing these changes on your own before
-looking at the code in Listing 21-15.
+Se ti senti all'altezza della sfida, prova a implementare queste modifiche da solo prima di guardare il codice nella Listing 21-15.
 
-Ready? Here is Listing 21-15 with one way to make the preceding modifications.
+Pronto? Ecco la Listing 21-15 con un modo per apportare le modifiche precedenti.
 
-<Listing number="21-15" file-name="src/lib.rs" caption="Modifying `ThreadPool` to hold `Worker` instances instead of holding threads directly">
+<Listing number="21-15" file-name="src/lib.rs" caption="Modificare `ThreadPool` per contenere istanze `Worker` invece di contenere direttamente i thread">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-15/src/lib.rs:here}}
@@ -453,59 +266,31 @@ Ready? Here is Listing 21-15 with one way to make the preceding modifications.
 
 </Listing>
 
-We’ve changed the name of the field on `ThreadPool` from `threads` to `workers`
-because it’s now holding `Worker` instances instead of `JoinHandle<()>`
-instances. We use the counter in the `for` loop as an argument to
-`Worker::new`, and we store each new `Worker` in the vector named `workers`.
+Abbiamo cambiato il nome del campo su `ThreadPool` da `threads` a `workers` perché ora contiene istanze `Worker` invece di istanze `JoinHandle<()>`. Usiamo il contatore nel ciclo `for` come argomento per `Worker::new`, e memorizziamo ogni nuovo `Worker` nel vettore chiamato `workers`.
 
-External code (like our server in _src/main.rs_) doesn’t need to know the
-implementation details regarding using a `Worker` struct within `ThreadPool`,
-so we make the `Worker` struct and its `new` function private. The
-`Worker::new` function uses the `id` we give it and stores a `JoinHandle<()>`
-instance that is created by spawning a new thread using an empty closure.
+Il codice esterno (come il nostro server in _src/main.rs_) non ha bisogno di conoscere i dettagli dell'implementazione riguardo all'uso di una struct `Worker` all'interno di `ThreadPool`, quindi rendiamo la struct `Worker` e la sua funzione `new` private. La funzione `Worker::new` usa l'`id` che le diamo e memorizza un'istanza `JoinHandle<()>` creata generando un nuovo thread usando una closure vuota.
 
-> Note: If the operating system can’t create a thread because there aren’t
-> enough system resources, `thread::spawn` will panic. That will cause our
-> whole server to panic, even though the creation of some threads might
-> succeed. For simplicity’s sake, this behavior is fine, but in a production
-> thread pool implementation, you’d likely want to use
-> [`std::thread::Builder`][builder]<!-- ignore --> and its
-> [`spawn`][builder-spawn]<!-- ignore --> method that returns `Result` instead.
+> Nota: Se il sistema operativo non può creare un thread perché non ci sono abbastanza risorse di sistema, `thread::spawn` andrà in panic. Questo causerà il panic dell'intero server, anche se la creazione di alcuni thread potrebbe avere successo. Per semplicità, questo comportamento va bene, ma in un'implementazione di thread pool di produzione, probabilmente vorresti usare [`std::thread::Builder`][builder]<!-- ignore --> e il suo metodo [`spawn`][builder-spawn]<!-- ignore --> che restituisce un `Result` invece.
 
-This code will compile and will store the number of `Worker` instances we
-specified as an argument to `ThreadPool::new`. But we’re _still_ not processing
-the closure that we get in `execute`. Let’s look at how to do that next.
+Questo codice compilerà e memorizzerà il numero di istanze `Worker` che abbiamo specificato come argomento per `ThreadPool::new`. Ma _ancora_ non stiamo elaborando la closure che otteniamo in `execute`. Vediamo come farlo dopo.
 
-#### Sending Requests to Threads via Channels
+#### Inviare richieste ai thread tramite canali
 
-The next problem we’ll tackle is that the closures given to `thread::spawn` do
-absolutely nothing. Currently, we get the closure we want to execute in the
-`execute` method. But we need to give `thread::spawn` a closure to run when we
-create each `Worker` during the creation of the `ThreadPool`.
+Il prossimo problema che affronteremo è che le closure date a `thread::spawn` non fanno assolutamente nulla. Attualmente, otteniamo la closure che vogliamo eseguire nel metodo `execute`. Ma dobbiamo dare a `thread::spawn` una closure da eseguire quando creiamo ogni `Worker` durante la creazione del `ThreadPool`.
 
-We want the `Worker` structs that we just created to fetch the code to run from
-a queue held in the `ThreadPool` and send that code to its thread to run.
+Vogliamo che le struct `Worker` che abbiamo appena creato prelevino il codice da eseguire da una coda mantenuta nel `ThreadPool` e invino quel codice al suo thread da eseguire.
 
-The channels we learned about in Chapter 16—a simple way to communicate between
-two threads—would be perfect for this use case. We’ll use a channel to function
-as the queue of jobs, and `execute` will send a job from the `ThreadPool` to
-the `Worker` instances, which will send the job to its thread. Here is the plan:
+I canali di cui abbiamo parlato nel Capitolo 16—un modo semplice per comunicare tra due thread—sarebbero perfetti per questo caso d'uso. Useremo un canale per funzionare come la coda di lavori, e `execute` invierà un lavoro dal `ThreadPool` alle istanze `Worker`, che invieranno il lavoro al loro thread. Ecco il piano:
 
-1. The `ThreadPool` will create a channel and hold on to the sender.
-2. Each `Worker` will hold on to the receiver.
-3. We’ll create a new `Job` struct that will hold the closures we want to send
-   down the channel.
-4. The `execute` method will send the job it wants to execute through the
-   sender.
-5. In its thread, the `Worker` will loop over its receiver and execute the
-   closures of any jobs it receives.
+1. Il `ThreadPool` creerà un canale e manterrà il mittente.
+2. Ogni `Worker` manterrà il ricevitore.
+3. Creeremo una nuova struct `Job` che conterrà le closure che vogliamo inviare giù per il canale.
+4. Il metodo `execute` invierà il lavoro che vuole eseguire attraverso il mittente.
+5. Nel suo thread, il `Worker` farà un loop sul suo ricevitore ed eseguirà le closure di qualsiasi lavoro che riceve.
 
-Let’s start by creating a channel in `ThreadPool::new` and holding the sender
-in the `ThreadPool` instance, as shown in Listing 21-16. The `Job` struct
-doesn’t hold anything for now but will be the type of item we’re sending down
-the channel.
+Iniziamo creando un canale in `ThreadPool::new` e mantenendo il mittente nell'istanza `ThreadPool`, come mostrato nella Listing 21-16. La struct `Job` non contiene nulla per ora ma sarà il tipo di elemento che inviamo giù per il canale.
 
-<Listing number="21-16" file-name="src/lib.rs" caption="Modifying `ThreadPool` to store the sender of a channel that transmits `Job` instances">
+<Listing number="21-16" file-name="src/lib.rs" caption="Modificare `ThreadPool` per memorizzare il mittente di un canale che trasmette istanze `Job`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-16/src/lib.rs:here}}
@@ -513,15 +298,11 @@ the channel.
 
 </Listing>
 
-In `ThreadPool::new`, we create our new channel and have the pool hold the
-sender. This will successfully compile.
+In `ThreadPool::new`, creiamo il nostro nuovo canale e facciamo sì che il pool mantenga il mittente. Questo compilerà con successo.
 
-Let’s try passing a receiver of the channel into each `Worker` as the thread
-pool creates the channel. We know we want to use the receiver in the thread that
-the `Worker` instances spawn, so we’ll reference the `receiver` parameter in the
-closure. The code in Listing 21-17 won’t quite compile yet.
+Proviamo a passare un ricevitore del canale a ogni `Worker` mentre il thread pool crea il canale. Sappiamo che vogliamo usare il ricevitore nel thread che le istanze `Worker` generano, quindi faremo riferimento al parametro `receiver` nella closure. Il codice nella Listing 21-17 non compilerà ancora del tutto.
 
-<Listing number="21-17" file-name="src/lib.rs" caption="Passing the receiver to each `Worker`">
+<Listing number="21-17" file-name="src/lib.rs" caption="Passare il ricevitore a ogni `Worker`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-17/src/lib.rs:here}}
@@ -529,34 +310,21 @@ closure. The code in Listing 21-17 won’t quite compile yet.
 
 </Listing>
 
-We’ve made some small and straightforward changes: We pass the receiver into
-`Worker::new`, and then we use it inside the closure.
+Abbiamo apportato alcune piccole e semplici modifiche: passiamo il ricevitore a `Worker::new`, e poi lo usiamo all'interno della closure.
 
-When we try to check this code, we get this error:
+Quando proviamo a controllare questo codice, otteniamo questo errore:
 
 ```console
 {{#include ../listings/ch21-web-server/listing-21-17/output.txt}}
 ```
 
-The code is trying to pass `receiver` to multiple `Worker` instances. This
-won’t work, as you’ll recall from Chapter 16: The channel implementation that
-Rust provides is multiple _producer_, single _consumer_. This means we can’t
-just clone the consuming end of the channel to fix this code. We also don’t
-want to send a message multiple times to multiple consumers; we want one list
-of messages with multiple `Worker` instances such that each message gets
-processed once.
+Il codice sta cercando di passare `receiver` a più istanze `Worker`. Questo non funzionerà, come ricorderai dal Capitolo 16: l'implementazione del canale fornita da Rust è multi _produttore_, singolo _consumatore_. Questo significa che non possiamo semplicemente clonare l'estremità consumatrice del canale per correggere questo codice. Non vogliamo nemmeno inviare un messaggio più volte a più consumatori; vogliamo una lista di messaggi con più istanze `Worker` in modo che ogni messaggio venga elaborato una sola volta.
 
-Additionally, taking a job off the channel queue involves mutating the
-`receiver`, so the threads need a safe way to share and modify `receiver`;
-otherwise, we might get race conditions (as covered in Chapter 16).
+Inoltre, prelevare un lavoro dalla coda del canale implica mutare il `receiver`, quindi i thread hanno bisogno di un modo sicuro per condividere e modificare `receiver`; altrimenti, potremmo ottenere condizioni di race (come trattato nel Capitolo 16).
 
-Recall the thread-safe smart pointers discussed in Chapter 16: To share
-ownership across multiple threads and allow the threads to mutate the value, we
-need to use `Arc<Mutex<T>>`. The `Arc` type will let multiple `Worker` instances
-own the receiver, and `Mutex` will ensure that only one `Worker` gets a job from
-the receiver at a time. Listing 21-18 shows the changes we need to make.
+Ricorda i puntatori intelligenti thread-safe discussi nel Capitolo 16: per condividere l'ownership tra più thread e permettere ai thread di mutare il valore, dobbiamo usare `Arc<Mutex<T>>`. Il tipo `Arc` permetterà a più istanze `Worker` di possedere il ricevitore, e `Mutex` assicurerà che solo un `Worker` ottenga un lavoro dal ricevitore alla volta. La Listing 21-18 mostra le modifiche che dobbiamo apportare.
 
-<Listing number="21-18" file-name="src/lib.rs" caption="Sharing the receiver among the `Worker` instances using `Arc` and `Mutex`">
+<Listing number="21-18" file-name="src/lib.rs" caption="Condividere il ricevitore tra le istanze `Worker` usando `Arc` e `Mutex`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-18/src/lib.rs:here}}
@@ -564,21 +332,15 @@ the receiver at a time. Listing 21-18 shows the changes we need to make.
 
 </Listing>
 
-In `ThreadPool::new`, we put the receiver in an `Arc` and a `Mutex`. For each
-new `Worker`, we clone the `Arc` to bump the reference count so that the
-`Worker` instances can share ownership of the receiver.
+In `ThreadPool::new`, mettiamo il ricevitore in un `Arc` e un `Mutex`. Per ogni nuovo `Worker`, cloniamo l'`Arc` per incrementare il conteggio dei riferimenti così che le istanze `Worker` possano condividere l'ownership del ricevitore.
 
-With these changes, the code compiles! We’re getting there!
+Con queste modifiche, il codice compila! Ci stiamo arrivando!
 
-#### Implementing the `execute` Method
+#### Implementare il metodo `execute`
 
-Let’s finally implement the `execute` method on `ThreadPool`. We’ll also change
-`Job` from a struct to a type alias for a trait object that holds the type of
-closure that `execute` receives. As discussed in the [“Type Synonyms and Type
-Aliases”][type-aliases]<!-- ignore --> section in Chapter 20, type aliases
-allow us to make long types shorter for ease of use. Look at Listing 21-19.
+Implementiamo finalmente il metodo `execute` su `ThreadPool`. Cambieremo anche `Job` da una struct a un alias di tipo per un trait object che contiene il tipo di closure che `execute` riceve. Come discusso nella sezione ["Sinonimi di tipo e alias di tipo"][type-aliases]<!-- ignore --> nel Capitolo 20, gli alias di tipo ci permettono di rendere i tipi lunghi più corti per facilità d'uso. Guarda la Listing 21-19.
 
-<Listing number="21-19" file-name="src/lib.rs" caption="Creating a `Job` type alias for a `Box` that holds each closure and then sending the job down the channel">
+<Listing number="21-19" file-name="src/lib.rs" caption="Creare un alias di tipo `Job` per un `Box` che contiene ogni closure e poi inviare il lavoro giù per il canale">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-19/src/lib.rs:here}}
@@ -586,22 +348,11 @@ allow us to make long types shorter for ease of use. Look at Listing 21-19.
 
 </Listing>
 
-After creating a new `Job` instance using the closure we get in `execute`, we
-send that job down the sending end of the channel. We’re calling `unwrap` on
-`send` for the case that sending fails. This might happen if, for example, we
-stop all our threads from executing, meaning the receiving end has stopped
-receiving new messages. At the moment, we can’t stop our threads from
-executing: Our threads continue executing as long as the pool exists. The
-reason we use `unwrap` is that we know the failure case won’t happen, but the
-compiler doesn’t know that.
+Dopo aver creato una nuova istanza `Job` usando la closure che otteniamo in `execute`, inviamo quel lavoro giù per l'estremità di invio del canale. Chiamiamo `unwrap` su `send` per il caso in cui l'invio fallisca. Questo potrebbe accadere se, ad esempio, fermiamo tutti i nostri thread dall'eseguire, il che significa che l'estremità ricevente ha smesso di ricevere nuovi messaggi. Al momento, non possiamo fermare i nostri thread dall'eseguire: i nostri thread continuano a eseguire finché il pool esiste. La ragione per cui usiamo `unwrap` è che sappiamo che il caso di fallimento non accadrà, ma il compilatore non lo sa.
 
-But we’re not quite done yet! In the `Worker`, our closure being passed to
-`thread::spawn` still only _references_ the receiving end of the channel.
-Instead, we need the closure to loop forever, asking the receiving end of the
-channel for a job and running the job when it gets one. Let’s make the change
-shown in Listing 21-20 to `Worker::new`.
+Ma non abbiamo ancora finito! Nel `Worker`, la nostra closure passata a `thread::spawn` ancora solo _fa riferimento_ all'estremità ricevente del canale. Invece, abbiamo bisogno che la closure faccia un loop per sempre, chiedendo all'estremità ricevente del canale un lavoro ed eseguendo il lavoro quando ne ottiene uno. Facciamo la modifica mostrata nella Listing 21-20 a `Worker::new`.
 
-<Listing number="21-20" file-name="src/lib.rs" caption="Receiving and executing the jobs in the `Worker` instance’s thread">
+<Listing number="21-20" file-name="src/lib.rs" caption="Ricevere ed eseguire i lavori nel thread dell'istanza `Worker`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-20/src/lib.rs:here}}
@@ -609,25 +360,13 @@ shown in Listing 21-20 to `Worker::new`.
 
 </Listing>
 
-Here, we first call `lock` on the `receiver` to acquire the mutex, and then we
-call `unwrap` to panic on any errors. Acquiring a lock might fail if the mutex
-is in a _poisoned_ state, which can happen if some other thread panicked while
-holding the lock rather than releasing the lock. In this situation, calling
-`unwrap` to have this thread panic is the correct action to take. Feel free to
-change this `unwrap` to an `expect` with an error message that is meaningful to
-you.
+Qui, chiamiamo prima `lock` sul `receiver` per acquisire il mutex, e poi chiamiamo `unwrap` per andare in panic su eventuali errori. L'acquisizione di un lock potrebbe fallire se il mutex è in uno stato _poisoned_, il che può accadere se un altro thread è andato in panic mentre teneva il lock invece di rilasciarlo. In questa situazione, chiamare `unwrap` per far andare in panic questo thread è l'azione corretta da intraprendere. Sentiti libero di cambiare questo `unwrap` in un `expect` con un messaggio di errore che sia significativo per te.
 
-If we get the lock on the mutex, we call `recv` to receive a `Job` from the
-channel. A final `unwrap` moves past any errors here as well, which might occur
-if the thread holding the sender has shut down, similar to how the `send`
-method returns `Err` if the receiver shuts down.
+Se otteniamo il lock sul mutex, chiamiamo `recv` per ricevere un `Job` dal canale. Un ultimo `unwrap` supera anche eventuali errori qui, che potrebbero verificarsi se il thread che tiene il mittente si è spento, simile a come il metodo `send` restituisce `Err` se il ricevitore si spegne.
 
-The call to `recv` blocks, so if there is no job yet, the current thread will
-wait until a job becomes available. The `Mutex<T>` ensures that only one
-`Worker` thread at a time is trying to request a job.
+La chiamata a `recv` blocca, quindi se non c'è ancora un lavoro, il thread corrente aspetterà finché un lavoro non diventa disponibile. Il `Mutex<T>` assicura che solo un thread `Worker` alla volta stia cercando di richiedere un lavoro.
 
-Our thread pool is now in a working state! Give it a `cargo run` and make some
-requests:
+Il nostro thread pool è ora in uno stato funzionante! Dagli un `cargo run` e fai alcune richieste:
 
 <!-- manual-regeneration
 cd listings/ch21-web-server/listing-21-20
@@ -674,27 +413,15 @@ Worker 0 got a job; executing.
 Worker 2 got a job; executing.
 ```
 
-Success! We now have a thread pool that executes connections asynchronously.
-There are never more than four threads created, so our system won’t get
-overloaded if the server receives a lot of requests. If we make a request to
-_/sleep_, the server will be able to serve other requests by having another
-thread run them.
+Successo! Ora abbiamo un thread pool che esegue le connessioni in modo asincrono. Non vengono mai creati più di quattro thread, quindi il nostro sistema non verrà sovraccaricato se il server riceve molte richieste. Se facciamo una richiesta a _/sleep_, il server sarà in grado di servire altre richieste avendo un altro thread che le esegue.
 
-> Note: If you open _/sleep_ in multiple browser windows simultaneously, they
-> might load one at a time in five-second intervals. Some web browsers execute
-> multiple instances of the same request sequentially for caching reasons. This
-> limitation is not caused by our web server.
+> Nota: Se apri _/sleep_ in più finestre del browser contemporaneamente, potrebbero caricarsi una alla volta a intervalli di cinque secondi. Alcuni browser web eseguono più istanze della stessa richiesta in sequenza per motivi di caching. Questa limitazione non è causata dal nostro web server.
 
-This is a good time to pause and consider how the code in Listings 21-18, 21-19,
-and 21-20 would be different if we were using futures instead of a closure for
-the work to be done. What types would change? How would the method signatures be
-different, if at all? What parts of the code would stay the same?
+Questo è un buon momento per fare una pausa e considerare come il codice nelle Listing 21-18, 21-19 e 21-20 sarebbe diverso se stessimo usando futures invece di una closure per il lavoro da fare. Quali tipi cambierebbero? Come sarebbero diverse le firme dei metodi, se lo fossero? Quali parti del codice rimarrebbero le stesse?
 
-After learning about the `while let` loop in Chapter 17 and Chapter 19, you
-might be wondering why we didn’t write the `Worker` thread code as shown in
-Listing 21-21.
+Dopo aver imparato il ciclo `while let` nel Capitolo 17 e nel Capitolo 19, potresti chiederti perché non abbiamo scritto il codice del thread `Worker` come mostrato nella Listing 21-21.
 
-<Listing number="21-21" file-name="src/lib.rs" caption="An alternative implementation of `Worker::new` using `while let`">
+<Listing number="21-21" file-name="src/lib.rs" caption="Un'implementazione alternativa di `Worker::new` usando `while let`">
 
 ```rust,ignore,not_desired_behavior
 {{#rustdoc_include ../listings/ch21-web-server/listing-21-21/src/lib.rs:here}}
@@ -702,24 +429,9 @@ Listing 21-21.
 
 </Listing>
 
-This code compiles and runs but doesn’t result in the desired threading
-behavior: A slow request will still cause other requests to wait to be
-processed. The reason is somewhat subtle: The `Mutex` struct has no public
-`unlock` method because the ownership of the lock is based on the lifetime of
-the `MutexGuard<T>` within the `LockResult<MutexGuard<T>>` that the `lock`
-method returns. At compile time, the borrow checker can then enforce the rule
-that a resource guarded by a `Mutex` cannot be accessed unless we hold the
-lock. However, this implementation can also result in the lock being held
-longer than intended if we aren’t mindful of the lifetime of the
-`MutexGuard<T>`.
+Questo codice compila ed esegue ma non risulta nel comportamento di threading desiderato: una richiesta lenta causerà ancora alle altre richieste di aspettare per essere elaborate. La ragione è alquanto sottile: la struct `Mutex` non ha un metodo pubblico `unlock` perché l'ownership del lock è basata sul lifetime del `MutexGuard<T>` all'interno del `LockResult<MutexGuard<T>>` che il metodo `lock` restituisce. Al momento della compilazione, il borrow checker può quindi imporre la regola che una risorsa protetta da un `Mutex` non può essere acceduta a meno che non teniamo il lock. Tuttavia, questa implementazione può anche risultare nel lock tenuto più a lungo del previsto se non siamo attenti al lifetime del `MutexGuard<T>`.
 
-The code in Listing 21-20 that uses `let job =
-receiver.lock().unwrap().recv().unwrap();` works because with `let`, any
-temporary values used in the expression on the right-hand side of the equal
-sign are immediately dropped when the `let` statement ends. However, `while
-let` (and `if let` and `match`) does not drop temporary values until the end of
-the associated block. In Listing 21-21, the lock remains held for the duration
-of the call to `job()`, meaning other `Worker` instances cannot receive jobs.
+Il codice nella Listing 21-20 che usa `let job = receiver.lock().unwrap().recv().unwrap();` funziona perché con `let`, qualsiasi valore temporaneo usato nell'espressione a destra del segno di uguale viene immediatamente scartato quando l'istruzione `let` finisce. Tuttavia, `while let` (e `if let` e `match`) non scarta i valori temporanei fino alla fine del blocco associato. Nella Listing 21-21, il lock rimane tenuto per la durata della chiamata a `job()`, il che significa che altre istanze `Worker` non possono ricevere lavori.
 
 [type-aliases]: ch20-03-advanced-types.html#type-synonyms-and-type-aliases
 [integer-types]: ch03-02-data-types.html#integer-types

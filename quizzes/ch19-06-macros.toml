@@ -20,48 +20,48 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 11
 context = """
-The `manylet` macro syntactically duplicates the expression `e` as a binding to each
-variable on the left-hand side of the equals. However, because `s` is an owned string, 
-then the first binding to `x` moves `s`, and the second binding to `y` is invalid.
+La macro `manylet` duplica sintatticamente l'espressione `e` come binding per ogni
+variabile a sinistra dell'uguale. Tuttavia, poiché `s` è una stringa posseduta,
+il primo binding a `x` sposta `s`, rendendo invalido il secondo binding a `y`.
 """
 
 [[questions]]
 id = "f4f664ef-4b0b-43ac-ba90-5051a4ef89fb"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following are valid reasons for implementing a macro as a
-procedural macro instead of a declarative macro?
+Quali dei seguenti sono motivi validi per implementare una macro come macro
+procedurale invece che come macro dichiarativa?
 """
 answer.answer = [
-    "You want to integrate with Rust's derive system",
-    "Your macro requires nontrivial analysis of the macro user's syntax",
+    "Vuoi integrarti con il sistema derive di Rust",
+    "La tua macro richiede un'analisi non banale della sintassi dell'utente della macro",
 ]
 prompt.distractors = [
-  "You want to generate variable-length sequences of code",
-  "Your macro requires an entire item as input, not just an expression"
+  "Vuoi generare sequenze di codice di lunghezza variabile",
+  "La tua macro richiede un intero item come input, non solo un'espressione"
 ]
 context = """
-Procedural macros are the only way to create a custom derive. Procedural macros
-are also useful when you need code to analyze the macro user's syntax &mdash; declarative
-macros only permit shuffling around the input, not e.g. computing its size.
+Le macro procedurali sono l'unico modo per creare un derive personalizzato. Le macro procedurali
+sono utili anche quando è necessario che il codice analizzi la sintassi dell'utente della macro &mdash; le
+macro dichiarative permettono solo di riorganizzare l'input, non ad esempio di calcolarne la dimensione.
 
-Declarative macros can generate variable-length sequences of code, and can wrap/produce
-items and not just expressions.
+Le macro dichiarative possono generare sequenze di codice di lunghezza variabile e possono avvolgere/produrre
+item e non solo espressioni.
 """
 
 [[questions]]
 id = "4c7dce03-99c6-41e3-8482-ccf4e30974ff"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following best describes the input to a procedural macro? 
+Quale delle seguenti descrive meglio l'input di una macro procedurale?
 """
-answer.answer = "The input is a sequence of tokens"
+answer.answer = "L'input è una sequenza di token"
 prompt.distractors = [
-  "The input is a typed control-flow graph",
-   "The input is an abstract syntax tree",
-  "The input is a byte-string"
+  "L'input è un grafo di controllo del flusso tipizzato",
+   "L'input è un albero sintattico astratto",
+  "L'input è una stringa di byte"
 ]
 context = """
-Procedural macros take as input (and produce as output) token streams.
-You can use crates like `syn` to convert tokens to syntax trees.
+Le macro procedurali prendono in input (e producono in output) flussi di token.
+Puoi usare crate come `syn` per convertire i token in alberi sintattici.
 """

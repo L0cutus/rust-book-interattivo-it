@@ -1,15 +1,15 @@
 [[questions]]
 id = "a162c2c8-aadf-4963-a997-02a1035f2459"
 type = "MultipleChoice"
-prompt.prompt = "Which of the following statements best describes the function of the `use` keyword?"
-answer.answer = "`use` reduces the verbosity of referring to items in the used path"
+prompt.prompt = "Quale delle seguenti affermazioni descrive meglio la funzione della parola chiave `use`?"
+answer.answer = "`use` riduce la verbosità nel riferirsi agli elementi del percorso utilizzato"
 prompt.distractors = [
-  "`use` copies the contents of an item from one module to another",
-  "`use` allows access to items that circumvents normal privacy rules",
-  "`use` indicates to the compiler that an item will be used and should be optimized"
+  "`use` copia il contenuto di un elemento da un modulo a un altro",
+  "`use` consente l'accesso agli elementi aggirando le normali regole di privacy",
+  "`use` indica al compilatore che un elemento verrà utilizzato e deve essere ottimizzato"
 ]
 context = """
-`use` allows references to items in the used path that are shorter than without the `use`, reducing the verbosity of reference.
+`use` consente di fare riferimento agli elementi nel percorso utilizzato con nomi più brevi rispetto a quando non si usa `use`, riducendo la verbosità dei riferimenti.
 """
 
 
@@ -17,7 +17,7 @@ context = """
 id = "eccc2099-9880-4628-8474-f1d55e2a4a4a"
 type = "ShortAnswer"
 prompt.prompt = """
-Consider this module and `use` statement:
+Considera questo modulo e questa istruzione `use`:
 
 ```
 pub mod parent {
@@ -34,11 +34,11 @@ fn main() {
 }
 ```
 
-Inside `main`, what is the total number of paths that can refer to `a`, `b`, or `c` (not including those that use `self`, `super`, or `crate`)?
-Write your answer as a digit such as 0 or 1. For example, if the only two valid paths were `a` and `parent::b`, then the answer would be 2.
+All'interno di `main`, qual è il numero totale di percorsi che possono riferirsi a `a`, `b` o `c` (esclusi quelli che usano `self`, `super` o `crate`)?
+Scrivi la risposta come una cifra, ad esempio 0 o 1. Ad esempio, se gli unici due percorsi validi fossero `a` e `parent::b`, la risposta sarebbe 2.
 """
 answer.answer = "5"
 context = """
-There are two paths to `a`: `parent::a` and `a`. There are no paths to `b`, because it is private. There are three paths to `c`:
+Ci sono due percorsi per `a`: `parent::a` e `a`. Non ci sono percorsi per `b`, perché è privato. Ci sono tre percorsi per `c`:
 `parent::child::c`, `child::c`, `alias::c`.
 """

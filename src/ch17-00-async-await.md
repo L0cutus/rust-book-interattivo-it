@@ -1,167 +1,73 @@
-# Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams
+# Fondamenti della programmazione asincrona: Async, Await, Futures e Streams
 
-Many operations we ask the computer to do can take a while to finish. It would
-be nice if we could do something else while we’re waiting for those
-long-running processes to complete. Modern computers offer two techniques for
-working on more than one operation at a time: parallelism and concurrency. Our
-programs’ logic, however, is written in a mostly linear fashion. We’d like to
-be able to specify the operations a program should perform and points at which
-a function could pause and some other part of the program could run instead,
-without needing to specify up front exactly the order and manner in which each
-bit of code should run. _Asynchronous programming_ is an abstraction that lets
-us express our code in terms of potential pausing points and eventual results
-that takes care of the details of coordination for us.
+Molte operazioni che chiediamo al computer di eseguire possono richiedere tempo per completarsi. Sarebbe utile poter fare qualcos'altro mentre aspettiamo che questi processi a lunga esecuzione terminino. I computer moderni offrono due tecniche per lavorare su più operazioni contemporaneamente: il parallelismo e la concorrenza. La logica dei nostri programmi, tuttavia, è scritta in modo prevalentemente lineare. Vorremmo poter specificare le operazioni che un programma deve eseguire e i punti in cui una funzione potrebbe mettersi in pausa e un'altra parte del programma potrebbe essere eseguita al suo posto, senza dover specificare in anticipo esattamente l'ordine e il modo in cui ogni pezzo di codice dovrebbe essere eseguito. La _programmazione asincrona_ è un'astrazione che ci permette di esprimere il nostro codice in termini di potenziali punti di pausa e risultati finali, occupandosi dei dettagli del coordinamento per noi.
 
-This chapter builds on Chapter 16’s use of threads for parallelism and
-concurrency by introducing an alternative approach to writing code: Rust’s
-futures, streams, and the `async` and `await` syntax that let us express how
-operations could be asynchronous, and the third-party crates that implement
-asynchronous runtimes: code that manages and coordinates the execution of
-asynchronous operations.
+Questo capitolo si basa sull'uso dei thread per il parallelismo e la concorrenza introdotto nel Capitolo 16, presentando un approccio alternativo alla scrittura del codice: i futures, gli stream e la sintassi `async` e `await` di Rust, che ci permettono di esprimere come le operazioni potrebbero essere asincrone, e le crate di terze parti che implementano i runtime asincroni: codice che gestisce e coordina l'esecuzione delle operazioni asincrone.
 
-Let’s consider an example. Say you’re exporting a video you’ve created of a
-family celebration, an operation that could take anywhere from minutes to
-hours. The video export will use as much CPU and GPU power as it can. If you
-had only one CPU core and your operating system didn’t pause that export until
-it completed—that is, if it executed the export _synchronously_—you couldn’t do
-anything else on your computer while that task was running. That would be a
-pretty frustrating experience. Fortunately, your computer’s operating system
-can, and does, invisibly interrupt the export often enough to let you get other
-work done simultaneously.
+Consideriamo un esempio. Supponiamo di esportare un video creato per una celebrazione familiare, un'operazione che può richiedere da minuti a ore. L'esportazione del video utilizzerà tutta la potenza CPU e GPU disponibile. Se si disponesse di un solo core CPU e il sistema operativo non sospendesse l'esportazione fino al suo completamento — ovvero, se la eseguisse in modo _sincrono_ — non si potrebbe fare nient'altro sul computer mentre quel task è in esecuzione. Sarebbe un'esperienza piuttosto frustrante. Fortunatamente, il sistema operativo del computer può, e lo fa, interrompere invisibilmente l'esportazione abbastanza spesso da permettere di svolgere altri lavori contemporaneamente.
 
-Now say you’re downloading a video shared by someone else, which can also take
-a while but does not take up as much CPU time. In this case, the CPU has to
-wait for data to arrive from the network. While you can start reading the data
-once it starts to arrive, it might take some time for all of it to show up.
-Even once the data is all present, if the video is quite large, it could take
-at least a second or two to load it all. That might not sound like much, but
-it’s a very long time for a modern processor, which can perform billions of
-operations every second. Again, your operating system will invisibly interrupt
-your program to allow the CPU to perform other work while waiting for the
-network call to finish.
+Ora supponiamo di scaricare un video condiviso da qualcun altro, un'operazione che può anche richiedere tempo ma non occupa molto tempo CPU. In questo caso, la CPU deve attendere che i dati arrivino dalla rete. Sebbene si possa iniziare a leggere i dati non appena iniziano ad arrivare, potrebbe volerci del tempo perché tutti i dati siano disponibili. Anche una volta che tutti i dati sono presenti, se il video è piuttosto grande, potrebbe richiedere almeno un secondo o due per caricarlo completamente. Potrebbe non sembrare molto, ma è un tempo lunghissimo per un processore moderno, che può eseguire miliardi di operazioni al secondo. Ancora una volta, il sistema operativo interromperà invisibilmente il programma per permettere alla CPU di eseguire altri lavori mentre aspetta che la chiamata di rete finisca.
 
-The video export is an example of a _CPU-bound_ or _compute-bound_ operation.
-It’s limited by the computer’s potential data processing speed within the CPU
-or GPU, and how much of that speed it can dedicate to the operation. The video
-download is an example of an _I/O-bound_ operation, because it’s limited by the
-speed of the computer’s _input and output_; it can only go as fast as the data
-can be sent across the network.
+L'esportazione del video è un esempio di operazione _CPU-bound_ o _compute-bound_. È limitata dalla potenziale velocità di elaborazione dei dati del computer all'interno della CPU o della GPU, e da quanto di quella velocità può dedicare all'operazione. Il download del video è un esempio di operazione _I/O-bound_, perché è limitato dalla velocità dell'_input e output_ del computer; può procedere solo alla velocità con cui i dati possono essere inviati attraverso la rete.
 
-In both of these examples, the operating system’s invisible interrupts provide
-a form of concurrency. That concurrency happens only at the level of the entire
-program, though: the operating system interrupts one program to let other
-programs get work done. In many cases, because we understand our programs at a
-much more granular level than the operating system does, we can spot
-opportunities for concurrency that the operating system can’t see.
+In entrambi questi esempi, le interruzioni invisibili del sistema operativo forniscono una forma di concorrenza. Tuttavia, questa concorrenza avviene solo a livello dell'intero programma: il sistema operativo interrompe un programma per permettere ad altri programmi di svolgere il loro lavoro. In molti casi, poiché comprendiamo i nostri programmi a un livello molto più granulare rispetto al sistema operativo, possiamo individuare opportunità di concorrenza che il sistema operativo non può vedere.
 
-For example, if we’re building a tool to manage file downloads, we should be
-able to write our program so that starting one download won’t lock up the UI,
-and users should be able to start multiple downloads at the same time. Many
-operating system APIs for interacting with the network are _blocking_, though;
-that is, they block the program’s progress until the data they’re processing is
-completely ready.
+Ad esempio, se stiamo costruendo uno strumento per gestire i download di file, dovremmo essere in grado di scrivere il nostro programma in modo che l'avvio di un download non blocchi l'interfaccia utente, e gli utenti dovrebbero essere in grado di avviare più download contemporaneamente. Tuttavia, molte API del sistema operativo per interagire con la rete sono _blocking_; ovvero, bloccano l'avanzamento del programma fino a quando i dati che stanno elaborando non sono completamente pronti.
 
-> Note: This is how _most_ function calls work, if you think about it. However,
-> the term _blocking_ is usually reserved for function calls that interact with
-> files, the network, or other resources on the computer, because those are the
-> cases where an individual program would benefit from the operation being
-> _non_-blocking.
+> Nota: Questo è il modo in cui funzionano _la maggior parte_ delle chiamate di funzione, se ci si pensa. Tuttavia, il termine _blocking_ è solitamente riservato alle chiamate di funzione che interagiscono con file, la rete o altre risorse sul computer, perché sono i casi in cui un singolo programma beneficerebbe dell'operazione essere _non_-blocking.
 
-We could avoid blocking our main thread by spawning a dedicated thread to
-download each file. However, the overhead of the system resources used by those
-threads would eventually become a problem. It would be preferable if the call
-didn’t block in the first place, and instead we could define a number of tasks
-that we’d like our program to complete and allow the runtime to choose the best
-order and manner in which to run them.
+Potremmo evitare di bloccare il thread principale generando un thread dedicato per scaricare ogni file. Tuttavia, l'overhead delle risorse di sistema utilizzate da quei thread diventerebbe eventualmente un problema. Sarebbe preferibile che la chiamata non bloccasse affatto, e invece potremmo definire un certo numero di task che vorremmo che il nostro programma completasse e permettere al runtime di scegliere il miglior ordine e modo in cui eseguirli.
 
-That is exactly what Rust’s _async_ (short for _asynchronous_) abstraction
-gives us. In this chapter, you’ll learn all about async as we cover the
-following topics:
+È esattamente ciò che l'astrazione _async_ (abbreviazione di _asynchronous_) di Rust ci offre. In questo capitolo, imparerai tutto sull'async mentre tratteremo i seguenti argomenti:
 
-- How to use Rust’s `async` and `await` syntax and execute asynchronous
-  functions with a runtime
-- How to use the async model to solve some of the same challenges we looked at
-  in Chapter 16
-- How multithreading and async provide complementary solutions that you can
-  combine in many cases
+- Come usare la sintassi `async` e `await` di Rust ed eseguire funzioni asincrone con un runtime
+- Come usare il modello async per risolvere alcune delle stesse sfide che abbiamo esaminato nel Capitolo 16
+- Come il multithreading e l'async forniscano soluzioni complementari che si possono combinare in molti casi
 
-Before we see how async works in practice, though, we need to take a short
-detour to discuss the differences between parallelism and concurrency.
+Prima di vedere come funziona l'async in pratica, però, dobbiamo fare una breve deviazione per discutere le differenze tra parallelismo e concorrenza.
 
-## Parallelism and Concurrency
+## Parallelismo e Concorrenza
 
-We’ve treated parallelism and concurrency as mostly interchangeable so far. Now
-we need to distinguish between them more precisely, because the differences
-will show up as we start working.
+Finora abbiamo trattato parallelismo e concorrenza come termini intercambiabili. Ora dobbiamo distinguerli più precisamente, perché le differenze emergeranno quando inizieremo a lavorare.
 
-Consider the different ways a team could split up work on a software project.
-You could assign a single member multiple tasks, assign each member one task,
-or use a mix of the two approaches.
+Consideriamo i diversi modi in cui un team potrebbe suddividere il lavoro su un progetto software. Si potrebbe assegnare a un singolo membro più task, assegnare a ogni membro un task, o usare un mix dei due approcci.
 
-When an individual works on several different tasks before any of them is
-complete, this is _concurrency_. One way to implement concurrency is similar to
-having two different projects checked out on your computer, and when you get
-bored or stuck on one project, you switch to the other. You’re just one person,
-so you can’t make progress on both tasks at the exact same time, but you can
-multitask, making progress on one at a time by switching between them (see
-Figure 17-1).
+Quando un individuo lavora su diversi task diversi prima che uno di essi sia completo, questa è _concorrenza_. Un modo per implementare la concorrenza è simile ad avere due progetti diversi aperti sul computer, e quando ci si annoia o si è bloccati su un progetto, si passa all'altro. Si è solo una persona, quindi non si può fare progresso su entrambi i task esattamente nello stesso momento, ma si può fare multitasking, facendo progresso su uno alla volta passando dall'uno all'altro (vedi Figura 17-1).
 
 <figure>
 
 <img src="img/trpl17-01.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. Arrows point from A1 to B1, B1 to A2, A2 to B2, B2 to A3, A3 to A4, and A4 to B3. The arrows between the subtasks cross the boxes between Task A and Task B." />
 
-<figcaption>Figure 17-1: A concurrent workflow, switching between Task A and Task B</figcaption>
+<figcaption>Figura 17-1: Un flusso di lavoro concorrente, che alterna tra il Task A e il Task B</figcaption>
 
 </figure>
 
-When the team splits up a group of tasks by having each member take one task
-and work on it alone, this is _parallelism_. Each person on the team can make
-progress at the exact same time (see Figure 17-2).
+Quando il team suddivide un gruppo di task facendo sì che ogni membro ne prenda uno e ci lavori da solo, questo è _parallelismo_. Ogni persona nel team può fare progresso esattamente nello stesso momento (vedi Figura 17-2).
 
 <figure>
 
 <img src="img/trpl17-02.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. Arrows point from A1 to A2, A2 to A3, A3 to A4, B1 to B2, and B2 to B3. No arrows cross between the boxes for Task A and Task B." />
 
-<figcaption>Figure 17-2: A parallel workflow, where work happens on Task A and Task B independently</figcaption>
+<figcaption>Figura 17-2: Un flusso di lavoro parallelo, dove il lavoro avviene sul Task A e sul Task B indipendentemente</figcaption>
 
 </figure>
 
-In both of these workflows, you might have to coordinate between different
-tasks. Maybe you thought the task assigned to one person was totally
-independent from everyone else’s work, but it actually requires another person
-on the team to finish their task first. Some of the work could be done in
-parallel, but some of it was actually _serial_: it could only happen in a
-series, one task after the other, as in Figure 17-3.
+In entrambi questi flussi di lavoro, potrebbe essere necessario coordinarsi tra task diversi. Magari si pensava che il task assegnato a una persona fosse totalmente indipendente dal lavoro degli altri, ma in realtà richiede che un'altra persona nel team finisca prima il suo task. Parte del lavoro potrebbe essere fatto in parallelo, ma parte di esso era in realtà _seriale_: poteva avvenire solo in una serie, un task dopo l'altro, come nella Figura 17-3.
 
 <figure>
 
 <img src="img/trpl17-03.svg" class="center" alt="A diagram with stacked boxes labeled Task A and Task B, with diamonds in them representing subtasks. In Task A, arrows point from A1 to A2, from A2 to a pair of thick vertical lines like a “pause” symbol, and from that symbol to A3. In task B, arrows point from B1 to B2, from B2 to B3, from B3 to A3, and from B3 to B4." />
 
-<figcaption>Figure 17-3: A partially parallel workflow, where work happens on Task A and Task B independently until Task A3 is blocked on the results of Task B3.</figcaption>
+<figcaption>Figura 17-3: Un flusso di lavoro parzialmente parallelo, dove il lavoro avviene sul Task A e sul Task B indipendentemente fino a quando il Task A3 è bloccato sui risultati del Task B3.</figcaption>
 
 </figure>
 
-Likewise, you might realize that one of your own tasks depends on another of
-your tasks. Now your concurrent work has also become serial.
+Allo stesso modo, potresti renderti conto che uno dei tuoi task dipende da un altro dei tuoi task. Ora il tuo lavoro concorrente è diventato anche seriale.
 
-Parallelism and concurrency can intersect with each other, too. If you learn
-that a colleague is stuck until you finish one of your tasks, you’ll probably
-focus all your efforts on that task to “unblock” your colleague. You and your
-coworker are no longer able to work in parallel, and you’re also no longer able
-to work concurrently on your own tasks.
+Il parallelismo e la concorrenza possono intersecarsi tra loro. Se scopri che un collega è bloccato fino a quando non finisci uno dei tuoi task, probabilmente concentrerai tutti i tuoi sforzi su quel task per "sbloccare" il collega. Tu e il tuo collega non siete più in grado di lavorare in parallelo, e non sei più in grado di lavorare in modo concorrente sui tuoi task.
 
-The same basic dynamics come into play with software and hardware. On a machine
-with a single CPU core, the CPU can perform only one operation at a time, but
-it can still work concurrently. Using tools such as threads, processes, and
-async, the computer can pause one activity and switch to others before
-eventually cycling back to that first activity again. On a machine with
-multiple CPU cores, it can also do work in parallel. One core can be performing
-one task while another core performs a completely unrelated one, and those
-operations actually happen at the same time.
+Le stesse dinamiche di base entrano in gioco con software e hardware. Su una macchina con un singolo core CPU, la CPU può eseguire solo un'operazione alla volta, ma può comunque lavorare in modo concorrente. Utilizzando strumenti come thread, processi e async, il computer può mettere in pausa un'attività e passare ad altre prima di tornare eventualmente a quella prima attività. Su una macchina con più core CPU, può anche lavorare in parallelo. Un core può eseguire un task mentre un altro core esegue un task completamente non correlato, e quelle operazioni avvengono effettivamente nello stesso momento.
 
-Running async code in Rust usually happens concurrently. Depending on the
-hardware, the operating system, and the async runtime we are using (more on
-async runtimes shortly), that concurrency may also use parallelism under the
-hood.
+L'esecuzione di codice async in Rust avviene solitamente in modo concorrente. A seconda dell'hardware, del sistema operativo e del runtime async che stiamo usando (ne parleremo più avanti), quella concorrenza potrebbe anche usare il parallelismo sotto il cofano.
 
-Now, let’s dive into how async programming in Rust actually works.
+Ora, addentriamoci nel funzionamento effettivo della programmazione async in Rust.

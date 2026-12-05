@@ -11,8 +11,8 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 3
 context = """
-An array can only contain elements of a single type. The syntax `[message, 100]` creates an array with two elements.
-The variable `message` is a string, and the constant `100` is a number.
+Un array può contenere solo elementi di un singolo tipo. La sintassi `[message, 100]` crea un array con due elementi.
+La variabile `message` è una stringa, mentre la costante `100` è un numero.
 """
 
 [[questions]]
@@ -28,6 +28,6 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "4"
 context = """
-The syntax `[x; y]` declares an array with `y` copies of the value `x`. The syntax `(a, b)` destructures `t` and binds `a` to `[1; 2]`. 
-The syntax `t.1` refers to the second element of `t`, which is `[3; 4]`.
+La sintassi `[x; y]` dichiara un array con `y` copie del valore `x`. La sintassi `(a, b)` destruttura `t` e associa `a` a `[1; 2]`.
+La sintassi `t.1` si riferisce al secondo elemento di `t`, che è `[3; 4]`.
 """

@@ -19,15 +19,15 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "2"
 context = """
-The `move` keyword causes `n` to be copied into the closure, so the assignments
-`n = n + 1` within `thread::spawn` have no effect on the outer `n`.
+La parola chiave `move` fa sì che `n` venga copiato nella closure, quindi le assegnazioni
+`n = n + 1` all'interno di `thread::spawn` non hanno alcun effetto sulla `n` esterna.
 """
 
 [[questions]]
 id = "c2a84e6d-8143-4944-bf20-b00e49144ac9"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider this example from the text where a vector is improperly captured by a thread:
+Considera questo esempio del testo in cui un vettore viene acquisito impropriamente da un thread:
 
 ```
 use std::thread;
@@ -43,7 +43,7 @@ fn main() {
 }
 ```
 
-The Rust compiler includes this diagnostic:
+Il compilatore Rust include questa diagnosi:
 
 ```text
 note: function requires argument type to outlive `'static`
@@ -56,18 +56,17 @@ note: function requires argument type to outlive `'static`
   | |______^
 ```
 
-Recall that `'static` is the lifetime of references that are valid for the entire program's duration.
+Ricorda che `'static` è il lifetime dei riferimenti validi per l'intera durata del programma.
 
-Which of the following best describes the note "function requires argument type to outlive `'static`"?
+Quale delle seguenti opzioni descrive meglio la nota "function requires argument type to outlive `'static`"?
 """
-answer.answer = "Rust doesn't know how long a thread will run, so the thread's captures must live forever"
+answer.answer = "Rust non sa per quanto tempo un thread verrà eseguito, quindi le acquisizioni del thread devono vivere per sempre"
 prompt.distractors = [
-    "The closure passed to `thread::spawn` is not allowed to take any arguments",
-    "The vector `v` contains values that do not outlive `'static`",
-    "A closure may only capture string constants of type `&'static str`"
+    "La closure passata a `thread::spawn` non può accettare alcun argomento",
+    "Il vettore `v` contiene valori che non sopravvivono a `'static`",
+    "Una closure può acquisire solo costanti di stringa di tipo `&'static str`"
 ]
 context = """
-If a closure captures a reference to a value that lived less than `'static`, it's possible that the thread would live 
-longer than the value and violate memory safety. Note that [`thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html) 
-can be used to allow threads to capture non-static references by statically limiting the lifetime of the thread.
+Se una closure acquisisce un riferimento a un valore che ha vissuto meno di `'static`, è possibile che il thread viva più a lungo del valore, violando la sicurezza della memoria. Nota che [`thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html)
+può essere usato per consentire ai thread di acquisire riferimenti non statici limitando staticamente il lifetime del thread.
 """

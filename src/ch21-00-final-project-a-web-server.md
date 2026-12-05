@@ -1,41 +1,23 @@
-# Final Project: Building a Multithreaded Web Server
+# Progetto finale: creazione di un server web multithread
 
-It’s been a long journey, but we’ve reached the end of the book. In this
-chapter, we’ll build one more project together to demonstrate some of the
-concepts we covered in the final chapters, as well as recap some earlier
-lessons.
+È stato un lungo percorso, ma siamo giunti alla fine del libro. In questo capitolo, costruiremo insieme un ultimo progetto per dimostrare alcuni dei concetti trattati negli ultimi capitoli e per ripassare alcune lezioni precedenti.
 
-For our final project, we’ll make a web server that says “Hello!” and looks like
-Figure 21-1 in a web browser.
+Per il nostro progetto finale, creeremo un server web che visualizza “Hello!” e che appare come mostrato nella Figura 21-1 in un browser web.
 
-Here is our plan for building the web server:
+Ecco il nostro piano per la costruzione del server web:
 
-1. Learn a bit about TCP and HTTP.
-2. Listen for TCP connections on a socket.
-3. Parse a small number of HTTP requests.
-4. Create a proper HTTP response.
-5. Improve the throughput of our server with a thread pool.
+1. Imparare qualcosa su TCP e HTTP.
+2. Ascoltare le connessioni TCP su un socket.
+3. Analizzare un piccolo numero di richieste HTTP.
+4. Creare una risposta HTTP corretta.
+5. Migliorare la produttività del nostro server con un thread pool.
 
 <img alt="Screenshot of a web browser visiting the address 127.0.0.1:8080 displaying a webpage with the text content “Hello! Hi from Rust”" src="img/trpl21-01.png" class="center" style="width: 50%;" />
 
-<span class="caption">Figure 21-1: Our final shared project</span>
+<span class="caption">Figura 21-1: Il nostro progetto finale condiviso</span>
 
-Before we get started, we should mention two details. First, the method we’ll
-use won’t be the best way to build a web server with Rust. Community members
-have published a number of production-ready crates available at
-[crates.io](https://crates.io/) that provide more complete web server and
-thread pool implementations than we’ll build. However, our intention in this
-chapter is to help you learn, not to take the easy route. Because Rust is a
-systems programming language, we can choose the level of abstraction we want to
-work with and can go to a lower level than is possible or practical in other
-languages.
+Prima di iniziare, dovremmo menzionare due dettagli. In primo luogo, il metodo che utilizzeremo non sarà il modo migliore per costruire un server web con Rust. I membri della community hanno pubblicato numerosi crate pronti per la produzione disponibili su [crates.io](https://crates.io/) che offrono implementazioni di server web e thread pool più complete di quelle che costruiremo noi. Tuttavia, la nostra intenzione in questo capitolo è aiutarti ad apprendere, non a scegliere la strada più facile. Poiché Rust è un linguaggio di programmazione di sistema, possiamo scegliere il livello di astrazione con cui lavorare e possiamo scendere a un livello inferiore rispetto a quanto sia possibile o pratico in altri linguaggi.
 
-Second, we will not be using async and await here. Building a thread pool is a
-big enough challenge on its own, without adding in building an async runtime!
-However, we will note how async and await might be applicable to some of the
-same problems we will see in this chapter. Ultimately, as we noted back in
-Chapter 17, many async runtimes use thread pools for managing their work.
+In secondo luogo, non utilizzeremo `async` e `await` qui. La costruzione di un thread pool è già una sfida abbastanza grande di per sé, senza aggiungere anche la costruzione di un runtime asincrono! Tuttavia, faremo notare come `async` e `await` potrebbero essere applicabili ad alcuni degli stessi problemi che vedremo in questo capitolo. In definitiva, come abbiamo notato nel Capitolo 17, molti runtime asincroni utilizzano thread pool per gestire il loro lavoro.
 
-We’ll therefore write the basic HTTP server and thread pool manually so that
-you can learn the general ideas and techniques behind the crates you might use
-in the future.
+Scriveremo quindi il server HTTP di base e il thread pool manualmente, in modo che tu possa imparare le idee e le tecniche generali alla base dei crate che potresti usare in futuro.

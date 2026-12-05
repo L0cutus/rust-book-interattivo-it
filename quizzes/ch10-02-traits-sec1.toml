@@ -29,21 +29,21 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "bark\n(silence)"
 context = """
-The implementation of `MakeNoise` provides a specific implementation for `Dog` and uses the default implementation for `Cat`.
-Therefore calling `make_noise` on each prints `bark` and `(silence)`, respectively. 
+L'implementazione di `MakeNoise` fornisce un'implementazione specifica per `Dog` e usa l'implementazione predefinita per `Cat`.
+Pertanto, chiamare `make_noise` su ciascuno stampa rispettivamente `bark` e `(silence)`.
 """
 
 [[questions]]
 id = "783f2485-e5b9-483b-8368-064366c77285"
 type = "MultipleChoice"
-prompt.prompt = "The following are statements about what kinds of trait implementations are permitted by Rust. Select each statement which is true."
-prompt.distractors = ["You can implement an external trait for an external type"]
+prompt.prompt = "Le seguenti sono affermazioni sui tipi di implementazioni di trait consentite da Rust. Seleziona ogni affermazione vera."
+prompt.distractors = ["Puoi implementare un trait esterno per un tipo esterno"]
 answer.answer = [
-  "You can implement an external trait for a local type",
-  "You can implement a local trait for an external type",
-  "You can implement a local trait for a local type"
+  "Puoi implementare un trait esterno per un tipo locale",
+  "Puoi implementare un trait locale per un tipo esterno",
+  "Puoi implementare un trait locale per un tipo locale"
 ]
 context = """
-The "orphan rule" requires that you cannot implement an external trait for an external type, 
-to ensure code doesn't break if two crates provide conflicting implementations.
+La "orphan rule" richiede che tu non possa implementare un trait esterno per un tipo esterno,
+per garantire che il codice non si rompa se due crate forniscono implementazioni in conflitto.
 """

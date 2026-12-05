@@ -1,7 +1,7 @@
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the following function:
+Considera la seguente funzione:
 
 ```rust
 async fn print_letters() {
@@ -14,24 +14,24 @@ async fn print_letters() {
 }
 ```
 
-Which of the following strings can possibly be printed after running `print_letters().await`?
+Quale delle seguenti stringhe può essere stampata dopo l'esecuzione di `print_letters().await`?
 """
 prompt.distractors = ["`ABC`", "`BCA`", "`ACB`"]
 answer.answer = ["`CBA`"]
 context = """
-This program has deterministic behavior. The prints do not execute until the async blocks are awaited.
-The blocks are awaited in the order `c`/`b`/`a`, so the program will only print `CBA`.
+Questo programma ha un comportamento deterministico. Le stampe non vengono eseguite finché i blocchi async non vengono attesi.
+I blocchi vengono attesi nell'ordine `c`/`b`/`a`, quindi il programma stamperà solo `CBA`.
 """
 id = "8f62c158-525a-43a2-aa6a-0cc106cada10"
 
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are given a helper function `wait_all(a, b)` with the following behavior:
-* `wait_all` guarantees that `a` and `b` are executed to completion.
-* `wait_all` makes no guarantees regarding fairness or initial execution order.
+Supponiamo di avere una funzione helper `wait_all(a, b)` con il seguente comportamento:
+* `wait_all` garantisce che `a` e `b` vengano eseguiti fino al completamento.
+* `wait_all` non fornisce alcuna garanzia riguardo all'equità o all'ordine di esecuzione iniziale.
 
-Then given the following code:
+Dato il seguente codice:
 
 ```rust
 async fn print_letters() {
@@ -49,24 +49,24 @@ async fn print_letters() {
 }
 ```
 
-Which of the following strings can possibly be printed after running `print_letters().await`?
+Quale delle seguenti stringhe può essere stampata dopo l'esecuzione di `print_letters().await`?
 """
 prompt.distractors = ["`DABC`"]
 answer.answer = [
   "`ABCD`", "`CADB`", "`ACBD`"
 ]
 context = """
-The hypothetical `wait_all` primitive is like `join` but with fewer guarantees. Given only the spec in this problem, any interleaving of the
-two futures is valid. The only invalid output is one that inverts program execution order, i.e., `DABC` which would have `D` printed before `C`.
+Il primitivo ipotetico `wait_all` è simile a `join` ma con meno garanzie. Data solo la specifica di questo problema, qualsiasi interlacciamento dei
+due futuri è valido. L'unico output non valido è quello che inverte l'ordine di esecuzione del programma, ovvero `DABC`, che stamperebbe `D` prima di `C`.
 """
 id = "4b28f13e-9781-4d29-b886-7639fa527f36"
 
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are given a message-passing channel `channel()` which is non-blocking and *bounded*, 
-meaning `send` returns a future that completes once there is capacity in the channel.
-Assume you also have a function `join(a, b)` which *fairly* waits on both its arguments to completion. Then given this async code:
+Supponiamo di avere un canale di passaggio di messaggi `channel()` che è non bloccante e *limitato*,
+il che significa che `send` restituisce un futuro che si completa quando c'è capacità nel canale.
+Supponiamo anche di avere una funzione `join(a, b)` che attende *equamente* entrambi i suoi argomenti fino al completamento. Dato questo codice async:
 
 ```rust
 let (tx, mut rx) = channel(16);
@@ -76,15 +76,15 @@ let (n, _) = join(recv_fut, send_fut).await;
 println!("{}", n.unwrap());
 ```
 
-What will happen as a result of executing this code?
+Cosa accadrà come risultato dell'esecuzione di questo codice?
 """
 prompt.distractors = [
-  "The program prints `0` and loops forever",
-  "The program prints nothing and loops forever",
-  "The program panics"
+  "Il programma stampa `0` e va in loop all'infinito",
+  "Il programma non stampa nulla e va in loop all'infinito",
+  "Il programma va in panic"
 ]
-answer.answer = "The program prints `0` and exits"
+answer.answer = "Il programma stampa `0` ed esce"
 context = """
-Because the channel is non-blocking, we can create a receive future before sending without looping forever.
+Poiché il canale è non bloccante, possiamo creare un futuro di ricezione prima dell'invio senza andare in loop all'infinito.
 """
 id = "e23b7c48-3780-44e7-8ea4-df35032548a1"

@@ -2,14 +2,14 @@
 id = "5ae11501-25d9-4b94-8e88-aa1c2122779f"
 type = "MultipleChoice"
 prompt.prompt = """
-True/false: executing these two pieces of code results in the same value for `x`.
+Vero/Falso: l'esecuzione di questi due frammenti di codice produce lo stesso valore per `x`.
 
-Snippet 1:
+Frammento 1:
 ```
 let x = if cond { 1 } else { 2 };
 ```
 
-Snippet 2:
+Frammento 2:
 ```
 let x;
 if cond {
@@ -19,16 +19,15 @@ if cond {
 }
 ```
 
-(Note: both of these snippets compile!)
+(Nota: entrambi i frammenti compilano!)
 """
 answer.answer = "True"
 prompt.distractors = [ "False" ]
 context = """
-The first if-expression is a more concise way of representing the behavior of the second if-statement.
+La prima espressione `if` è un modo più conciso per rappresentare il comportamento della seconda istruzione `if`.
 
-Note that Rust **does not** require `x` to be initially declared with `let mut` in the second snippet.
-This is because Rust can determine that `x` is only ever assigned once, since only one branch of the 
-if-statement will ever execute.
+Nota che Rust **non** richiede che `x` sia dichiarato inizialmente con `let mut` nel secondo frammento.
+Questo perché Rust può determinare che `x` viene assegnato solo una volta, poiché verrà eseguita solo un ramo dell'istruzione `if`.
 """
 
 [[questions]]
@@ -44,5 +43,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 3
 context = """
-The condition to an if-expression must be a boolean. Rust does not have a concept of "truthy" or "falsy" values.
+La condizione di un'espressione `if` deve essere un booleano. Rust non ha il concetto di valori "truthy" o "falsy".
 """

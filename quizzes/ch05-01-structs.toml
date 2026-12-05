@@ -18,7 +18,7 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "2"
 context = """ 
-The `..a` syntax copies each field of `a` into `b` (except `y`), so the second `a.x += 1` has no effect on `b`.
+La sintassi `..a` copia ogni campo di `a` in `b` (eccetto `y`), quindi il secondo `a.x += 1` non ha alcun effetto su `b`.
 """
 
 [[questions]]
@@ -42,6 +42,5 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "2 3"
 context = """ 
-Rust understands that `.x` refers to a different object than `.y`, so it is valid to take simultaneous mutable references
-to both fields.
+Rust capisce che `.x` si riferisce a un oggetto diverso da `.y`, quindi è valido ottenere riferimenti mutabili simultanei a entrambi i campi.
 """

@@ -1,17 +1,7 @@
-# Object-Oriented Programming Features
+# Caratteristiche della programmazione orientata agli oggetti
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 
 <a id="object-oriented-programming-features-of-rust"></a>
 
-Object-oriented programming (OOP) is a way of modeling programs. Objects as a
-programmatic concept were introduced in the programming language Simula in the
-1960s. Those objects influenced Alan Kay’s programming architecture in which
-objects pass messages to each other. To describe this architecture, he coined
-the term _object-oriented programming_ in 1967. Many competing definitions
-describe what OOP is, and by some of these definitions Rust is object oriented
-but by others it is not. In this chapter, we’ll explore certain characteristics
-that are commonly considered object oriented and how those characteristics
-translate to idiomatic Rust. We’ll then show you how to implement an
-object-oriented design pattern in Rust and discuss the trade-offs of doing so
-versus implementing a solution using some of Rust’s strengths instead.
+La programmazione orientata agli oggetti (OOP) è un modo di modellare i programmi. Il concetto di oggetti come entità di programmazione fu introdotto nel linguaggio di programmazione Simula negli anni '60. Questi oggetti influenzarono l'architettura di programmazione di Alan Kay, in cui gli oggetti si scambiano messaggi tra loro. Per descrivere questa architettura, coniò il termine _programmazione orientata agli oggetti_ nel 1967. Esistono molte definizioni in competizione che descrivono cosa sia l'OOP e, secondo alcune di queste definizioni, Rust è orientato agli oggetti, mentre secondo altre non lo è. In questo capitolo, esploreremo alcune caratteristiche comunemente considerate orientate agli oggetti e come queste si traducono nel Rust idiomatico. Ti mostreremo quindi come implementare un pattern di progettazione orientato agli oggetti in Rust e discuteremo i compromessi di farlo rispetto all'implementazione di una soluzione che sfrutta alcuni dei punti di forza di Rust.

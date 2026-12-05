@@ -2,11 +2,11 @@
 id = "6e5e193e-579d-4a46-aae4-d35336b77b68"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
-/// Makes a string to separate lines of text, 
-/// returning a default if the provided string is blank
+/// Crea una stringa per separare righe di testo, 
+/// restituendo un valore predefinito se la stringa fornita è vuota
 fn make_separator(user_str: &str) -> &str {
     if user_str == "" {
         let default = "=".repeat(10);
@@ -17,7 +17,7 @@ fn make_separator(user_str: &str) -> &str {
 }
 ```
 
-If you tried to compile this function, which of the following best describes the compiler error you would get?
+Se provassi a compilare questa funzione, quale delle seguenti opzioni descrive meglio l'errore del compilatore che otterresti?
 """
 answer.answer = "cannot return reference to local variable `default`"
 prompt.distractors = [
@@ -26,19 +26,19 @@ prompt.distractors = [
   "function `make_separator` cannot return two different references"
 ]
 context = """
-Because `default` lives on the stack within `make_separator`, it will be deallocated once a call to `make_separator` ends.
-This leaves `&default` pointing to deallocated memory. Rust therefore complains that you cannot return a reference to a local variable.
+Poiché `default` risiede nello stack all'interno di `make_separator`, verrà deallocato una volta terminata la chiamata a `make_separator`.
+Questo lascia `&default` a puntare a memoria deallocata. Rust quindi segnala che non è possibile restituire un riferimento a una variabile locale.
 """
 
 [[questions]]
 id = "44a2eb01-b49a-497b-a9d2-207814d1db1e"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
-/// Makes a string to separate lines of text, 
-/// returning a default if the provided string is blank
+/// Crea una stringa per separare righe di testo, 
+/// restituendo un valore predefinito se la stringa fornita è vuota
 fn make_separator(user_str: &str) -> &str {
     if user_str == "" {
         let default = "=".repeat(10);
@@ -49,7 +49,7 @@ fn make_separator(user_str: &str) -> &str {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0515]: cannot return reference to local variable `default`
@@ -59,9 +59,9 @@ error[E0515]: cannot return reference to local variable `default`
   |         ^^^^^^^^ returns a reference to data owned by the current function
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (o quali) dei seguenti programmi
+(1) supererebbe la compilazione, e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
 answer.answer = ["""
 ```
@@ -75,21 +75,21 @@ prompt.distractors = [
 println!("{}", make_separator("Hello world!"));
 ```
 """,
-"None of these programs",
+"Nessuno di questi programmi",
 ]
 context = """
-The caller must pass an empty string to trigger the problematic if-condition. This returns a dangling pointer.
+Il chiamante deve passare una stringa vuota per attivare la condizione if problematica. Questo restituisce un puntatore pendente.
 """
 
 [[questions]]
 id = "815ae4cd-0f23-4da5-9dc2-0e81c664cc28"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
-/// Makes a string to separate lines of text, 
-/// returning a default if the provided string is blank
+/// Crea una stringa per separare righe di testo, 
+/// restituendo un valore predefinito se la stringa fornita è vuota
 fn make_separator(user_str: &str) -> &str {
     if user_str == "" {
         let default = "=".repeat(10);
@@ -100,10 +100,10 @@ fn make_separator(user_str: &str) -> &str {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera il compilatore Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -144,24 +144,24 @@ fn make_separator(user_str: `[String]`) -> `[String]` {
 """,
 ]
 context = """
-There is no valid way to return a pointer to a stack-allocated variable. The simple solution is therefore to change the return type to `String`
-and copy the input `user_str` into an owned string. However, requiring `user_str` to be a `String` would reduce the flexibility of the API, e.g.
-a caller could not call `make_separator` on a substring of a bigger string. It would also require callers to heap-allocate strings, e.g.
-they could not use a string literal like `make_separator("Rust")`.
+Non esiste un modo valido per restituire un puntatore a una variabile allocata nello stack. La soluzione semplice è quindi cambiare il tipo di ritorno in `String`
+e copiare l'input `user_str` in una stringa posseduta. Tuttavia, richiedere che `user_str` sia una `String` ridurrebbe la flessibilità dell'API, ad esempio
+un chiamante non potrebbe chiamare `make_separator` su una sottostringa di una stringa più grande. Richiederebbe inoltre ai chiamanti di allocare stringhe nell'heap, ad esempio
+non potrebbero usare una stringa letterale come `make_separator("Rust")`.
 
-The most idiomatic solution to this problem uses a construct you haven't seen yet: [`Cow`](https://doc.rust-lang.org/std/borrow/enum.Cow.html).
-The clone-on-write smart pointer would enable this function to return *either* an owned string *or* a string reference without a type error.
+La soluzione più idiomatica a questo problema utilizza una costruzione che non hai ancora visto: [`Cow`](https://doc.rust-lang.org/std/borrow/enum.Cow.html).
+Lo smart pointer clone-on-write consentirebbe a questa funzione di restituire *sia* una stringa posseduta *sia* un riferimento a stringa senza errori di tipo.
 """
 
 [[questions]]
 id = "1f4e5c06-ecdf-481d-9cae-8a25dafe9cfd"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
-/// Gets the string out of an option if it exists,
-/// returning a default otherwise
+/// Ottiene la stringa da un option se esiste,
+/// restituendo un valore predefinito altrimenti
 fn get_or_default(arg: &Option<String>) -> String {
     if arg.is_none() {
         return String::new();
@@ -171,7 +171,7 @@ fn get_or_default(arg: &Option<String>) -> String {
 }
 ```
 
-If you tried to compile this function, which of the following best describes the compiler error you would get?
+Se provassi a compilare questa funzione, quale delle seguenti opzioni descrive meglio l'errore del compilatore che otterresti?
 """
 answer.answer = "cannot move out of `arg` in `arg.unwrap()`"
 prompt.distractors = [
@@ -180,9 +180,8 @@ prompt.distractors = [
   "cannot return `s.clone()` which does not live long enough"
 ]
 context = """
-The function `Option::unwrap` expects `self`, meaning it expects ownership of `arg`. However `arg` is an immutable
-reference to an option, so it cannot provide ownership of the option. Therefore the compiler complains that we 
-cannot move out of `arg` via `unwrap`.
+La funzione `Option::unwrap` si aspetta `self`, il che significa che si aspetta la ownership di `arg`. Tuttavia `arg` è un riferimento immutabile
+a un option, quindi non può fornire la ownership dell'option. Pertanto il compilatore segnala che non possiamo spostare fuori da `arg` tramite `unwrap`.
 """
 
 
@@ -190,11 +189,11 @@ cannot move out of `arg` via `unwrap`.
 id = "989670b2-b038-47c4-9975-a93d6ee193e5"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
-/// Gets the string out of an option if it exists,
-/// returning a default otherwise
+/// Ottiene la stringa da un option se esiste,
+/// restituendo un valore predefinito altrimenti
 fn get_or_default(arg: &Option<String>) -> String {
     if arg.is_none() {
         return String::new();
@@ -204,7 +203,7 @@ fn get_or_default(arg: &Option<String>) -> String {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0507]: cannot move out of `*arg` which is behind a shared reference
@@ -218,9 +217,9 @@ error[E0507]: cannot move out of `*arg` which is behind a shared reference
     |             move occurs because `*arg` has type `Option<String>`, which does not implement the `Copy` trait
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (o quali) dei seguenti programmi
+(1) supererebbe la compilazione, e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
 answer.answer = [
 """
@@ -245,24 +244,24 @@ get_or_default(&opt);
 """, 
 ]
 prompt.distractors = [
-"None of these programs",
+"Nessuno di questi programmi",
 ]
 context = """
-All of these programs violate memory safety due to a double-free. If `arg.unwrap()` were permitted, then
-ownership of the string `String::from("Rust")` would be assumed by `s`. After `get_or_default` returns,
-then the string would be freed. However, `opt` also believes it owns the string, so 
-the string would be freed a second time on behalf of `opt`.
+Tutti questi programmi violano la sicurezza della memoria a causa di un doppio free. Se `arg.unwrap()` fosse consentito, allora
+la ownership della stringa `String::from("Rust")` verrebbe assunta da `s`. Dopo che `get_or_default` restituisce,
+la stringa verrebbe liberata. Tuttavia, `opt` crede ancora di possedere la stringa, quindi
+la stringa verrebbe liberata una seconda volta per conto di `opt`.
 """
 
 [[questions]]
 id = "3a8d5bb8-a204-43e6-b50a-d17c803dbe37"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
-/// Gets the string out of an option if it exists,
-/// returning a default otherwise
+/// Ottiene la stringa da un option se esiste,
+/// restituendo un valore predefinito altrimenti
 fn get_or_default(arg: &Option<String>) -> String {
     if arg.is_none() {
         return String::new();
@@ -272,10 +271,10 @@ fn get_or_default(arg: &Option<String>) -> String {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera il compilatore Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -323,10 +322,10 @@ fn get_or_default(arg: &Option<`[&str]`>) -> String {
 """,
 ]
 context = """
-The combination of `is_none` and `unwrap` here is a Rust anti-pattern, since a `match` combines the two functionalities and
-automatically deals with pushing the reference `&Option` into the interior to produce `&String`. Therefore the `match` solution
-is the most idiomatic, and passes the compiler without changing the intended type signature of the function.
+La combinazione di `is_none` e `unwrap` qui è un anti-pattern in Rust, poiché un `match` combina le due funzionalità e
+gestisce automaticamente lo spostamento del riferimento `&Option` all'interno per produrre `&String`. Pertanto la soluzione con `match`
+è la più idiomatica e supera il compilatore senza modificare la firma di tipo intesa della funzione.
 
-The solution of changing `&Option` to `Option` is not desirable because it requires the caller to provide ownership of their option,
-which is a far more restrictive API.
+La soluzione di cambiare `&Option` in `Option` non è desiderabile perché richiede al chiamante di fornire la ownership del proprio option,
+il che rappresenta un'API molto più restrittiva.
 """

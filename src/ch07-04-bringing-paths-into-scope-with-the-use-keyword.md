@@ -1,18 +1,10 @@
-## Bringing Paths into Scope with the `use` Keyword
+## Portare i percorsi nell'ambito (scope) con la parola chiave `use`
 
-Having to write out the paths to call functions can feel inconvenient and
-repetitive. In Listing 7-7, whether we chose the absolute or relative path to
-the `add_to_waitlist` function, every time we wanted to call `add_to_waitlist`
-we had to specify `front_of_house` and `hosting` too. Fortunately, there’s a
-way to simplify this process: We can create a shortcut to a path with the `use`
-keyword once and then use the shorter name everywhere else in the scope.
+Scrivere per esteso i percorsi per chiamare le funzioni può risultare scomodo e ripetitivo. Nella Lista 7-7, indipendentemente dal fatto che avessimo scelto il percorso assoluto o relativo alla funzione `add_to_waitlist`, ogni volta che volevamo chiamare `add_to_waitlist` dovevamo specificare anche `front_of_house` e `hosting`. Fortunatamente, esiste un modo per semplificare questo processo: possiamo creare un'abbreviazione per un percorso con la parola chiave `use` una sola volta e poi usare il nome più breve ovunque nell'ambito.
 
-In Listing 7-11, we bring the `crate::front_of_house::hosting` module into the
-scope of the `eat_at_restaurant` function so that we only have to specify
-`hosting::add_to_waitlist` to call the `add_to_waitlist` function in
-`eat_at_restaurant`.
+Nella Lista 7-11, portiamo il modulo `crate::front_of_house::hosting` nell'ambito della funzione `eat_at_restaurant` in modo da dover specificare solo `hosting::add_to_waitlist` per chiamare la funzione `add_to_waitlist` in `eat_at_restaurant`.
 
-<Listing number="7-11" file-name="src/lib.rs" caption="Bringing a module into scope with `use`">
+<Listing number="7-11" file-name="src/lib.rs" caption="Portare un modulo nell'ambito con `use`">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-11/src/lib.rs}}
@@ -20,18 +12,11 @@ scope of the `eat_at_restaurant` function so that we only have to specify
 
 </Listing>
 
-Adding `use` and a path in a scope is similar to creating a symbolic link in
-the filesystem. By adding `use crate::front_of_house::hosting` in the crate
-root, `hosting` is now a valid name in that scope, just as though the `hosting`
-module had been defined in the crate root. Paths brought into scope with `use`
-also check privacy, like any other paths.
+Aggiungere `use` e un percorso in un ambito è simile alla creazione di un collegamento simbolico nel file system. Aggiungendo `use crate::front_of_house::hosting` nella radice della crate, `hosting` diventa ora un nome valido in quell'ambito, proprio come se il modulo `hosting` fosse stato definito nella radice della crate. Anche i percorsi portati nell'ambito con `use` rispettano le regole di privacy, come qualsiasi altro percorso.
 
-Note that `use` only creates the shortcut for the particular scope in which the
-`use` occurs. Listing 7-12 moves the `eat_at_restaurant` function into a new
-child module named `customer`, which is then a different scope than the `use`
-statement, so the function body won’t compile.
+Nota che `use` crea l'abbreviazione solo per l'ambito specifico in cui si trova la dichiarazione `use`. La Lista 7-12 sposta la funzione `eat_at_restaurant` in un nuovo modulo figlio chiamato `customer`, che si trova in un ambito diverso rispetto alla dichiarazione `use`, quindi il corpo della funzione non verrà compilato.
 
-<Listing number="7-12" file-name="src/lib.rs" caption="A `use` statement only applies in the scope it’s in.">
+<Listing number="7-12" file-name="src/lib.rs" caption="Una dichiarazione `use` si applica solo all'ambito in cui si trova.">
 
 ```rust,noplayground,test_harness,does_not_compile,ignore
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-12/src/lib.rs}}
@@ -39,26 +24,19 @@ statement, so the function body won’t compile.
 
 </Listing>
 
-The compiler error shows that the shortcut no longer applies within the
-`customer` module:
+L'errore del compilatore mostra che l'abbreviazione non è più valida all'interno del modulo `customer`:
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-12/output.txt}}
 ```
 
-Notice there’s also a warning that the `use` is no longer used in its scope! To
-fix this problem, move the `use` within the `customer` module too, or reference
-the shortcut in the parent module with `super::hosting` within the child
-`customer` module.
+Nota che c'è anche un avvertimento che indica che l'istruzione `use` non è più utilizzata nel suo ambito! Per risolvere questo problema, sposta l'istruzione `use` anche all'interno del modulo `customer`, oppure fai riferimento all'abbreviazione nel modulo genitore usando `super::hosting` all'interno del modulo figlio `customer`.
 
-### Creating Idiomatic `use` Paths
+### Creare percorsi `use` idiomatici
 
-In Listing 7-11, you might have wondered why we specified `use
-crate::front_of_house::hosting` and then called `hosting::add_to_waitlist` in
-`eat_at_restaurant`, rather than specifying the `use` path all the way out to
-the `add_to_waitlist` function to achieve the same result, as in Listing 7-13.
+Nella Lista 7-11, potresti esserti chiesto perché abbiamo specificato `use crate::front_of_house::hosting` e poi chiamato `hosting::add_to_waitlist` in `eat_at_restaurant`, invece di specificare il percorso `use` fino alla funzione `add_to_waitlist` per ottenere lo stesso risultato, come nella Lista 7-13.
 
-<Listing number="7-13" file-name="src/lib.rs" caption="Bringing the `add_to_waitlist` function into scope with `use`, which is unidiomatic">
+<Listing number="7-13" file-name="src/lib.rs" caption="Portare la funzione `add_to_waitlist` nell'ambito con `use`, il che non è idiomatico">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-13/src/lib.rs}}
@@ -66,20 +44,11 @@ the `add_to_waitlist` function to achieve the same result, as in Listing 7-13.
 
 </Listing>
 
-Although both Listing 7-11 and Listing 7-13 accomplish the same task, Listing
-7-11 is the idiomatic way to bring a function into scope with `use`. Bringing
-the function’s parent module into scope with `use` means we have to specify the
-parent module when calling the function. Specifying the parent module when
-calling the function makes it clear that the function isn’t locally defined
-while still minimizing repetition of the full path. The code in Listing 7-13 is
-unclear as to where `add_to_waitlist` is defined.
+Sebbene sia la Lista 7-11 che la Lista 7-13 svolgano lo stesso compito, la Lista 7-11 è il modo idiomatico per portare una funzione nell'ambito con `use`. Portare il modulo genitore della funzione nell'ambito con `use` significa che dobbiamo specificare il modulo genitore quando chiamiamo la funzione. Specificare il modulo genitore quando si chiama la funzione rende chiaro che la funzione non è definita localmente, minimizzando al contempo la ripetizione del percorso completo. Il codice nella Lista 7-13 non è chiaro su dove sia definito `add_to_waitlist`.
 
-On the other hand, when bringing in structs, enums, and other items with `use`,
-it’s idiomatic to specify the full path. Listing 7-14 shows the idiomatic way
-to bring the standard library’s `HashMap` struct into the scope of a binary
-crate.
+D'altra parte, quando si portano in ambito struct, enum e altri elementi con `use`, è idiomatico specificare il percorso completo. La Lista 7-14 mostra il modo idiomatico per portare la struct `HashMap` della libreria standard nell'ambito di una crate binaria.
 
-<Listing number="7-14" file-name="src/main.rs" caption="Bringing `HashMap` into scope in an idiomatic way">
+<Listing number="7-14" file-name="src/main.rs" caption="Portare `HashMap` nell'ambito in modo idiomatico">
 
 ```rust
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-14/src/main.rs}}
@@ -87,15 +56,11 @@ crate.
 
 </Listing>
 
-There’s no strong reason behind this idiom: It’s just the convention that has
-emerged, and folks have gotten used to reading and writing Rust code this way.
+Non c'è una ragione forte dietro questa idiomia: è semplicemente la convenzione che è emersa, e le persone si sono abituate a leggere e scrivere codice Rust in questo modo.
 
-The exception to this idiom is if we’re bringing two items with the same name
-into scope with `use` statements, because Rust doesn’t allow that. Listing 7-15
-shows how to bring two `Result` types into scope that have the same name but
-different parent modules, and how to refer to them.
+L'eccezione a questa idiomia è se stiamo portando in ambito due elementi con lo stesso nome tramite dichiarazioni `use`, perché Rust non lo consente. La Lista 7-15 mostra come portare in ambito due tipi `Result` che hanno lo stesso nome ma moduli genitori diversi, e come riferirsi a loro.
 
-<Listing number="7-15" file-name="src/lib.rs" caption="Bringing two types with the same name into the same scope requires using their parent modules.">
+<Listing number="7-15" file-name="src/lib.rs" caption="Portare in ambito due tipi con lo stesso nome richiede l'uso dei loro moduli genitori.">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-15/src/lib.rs:here}}
@@ -103,19 +68,13 @@ different parent modules, and how to refer to them.
 
 </Listing>
 
-As you can see, using the parent modules distinguishes the two `Result` types.
-If instead we specified `use std::fmt::Result` and `use std::io::Result`, we’d
-have two `Result` types in the same scope, and Rust wouldn’t know which one we
-meant when we used `Result`.
+Come puoi vedere, usare i moduli genitori distingue i due tipi `Result`. Se invece avessimo specificato `use std::fmt::Result` e `use std::io::Result`, avremmo due tipi `Result` nello stesso ambito, e Rust non saprebbe a quale dei due ci riferiamo quando usiamo `Result`.
 
-### Providing New Names with the `as` Keyword
+### Fornire nuovi nomi con la parola chiave `as`
 
-There’s another solution to the problem of bringing two types of the same name
-into the same scope with `use`: After the path, we can specify `as` and a new
-local name, or _alias_, for the type. Listing 7-16 shows another way to write
-the code in Listing 7-15 by renaming one of the two `Result` types using `as`.
+C'è un'altra soluzione al problema di portare in ambito due tipi con lo stesso nome con `use`: dopo il percorso, possiamo specificare `as` e un nuovo nome locale, o _alias_, per il tipo. La Lista 7-16 mostra un altro modo per scrivere il codice della Lista 7-15 rinominando uno dei due tipi `Result` usando `as`.
 
-<Listing number="7-16" file-name="src/lib.rs" caption="Renaming a type when it’s brought into scope with the `as` keyword">
+<Listing number="7-16" file-name="src/lib.rs" caption="Rinominare un tipo quando viene portato in ambito con la parola chiave `as`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-16/src/lib.rs:here}}
@@ -123,24 +82,15 @@ the code in Listing 7-15 by renaming one of the two `Result` types using `as`.
 
 </Listing>
 
-In the second `use` statement, we chose the new name `IoResult` for the
-`std::io::Result` type, which won’t conflict with the `Result` from `std::fmt`
-that we’ve also brought into scope. Listing 7-15 and Listing 7-16 are
-considered idiomatic, so the choice is up to you!
+Nella seconda istruzione `use`, abbiamo scelto il nuovo nome `IoResult` per il tipo `std::io::Result`, che non entrerà in conflitto con il `Result` di `std::fmt` che abbiamo anche portato in ambito. La Lista 7-15 e la Lista 7-16 sono considerate idiomatiche, quindi la scelta spetta a te!
 
-### Re-exporting Names with `pub use`
+### Riesportare nomi con `pub use`
 
-When we bring a name into scope with the `use` keyword, the name is private to
-the scope into which we imported it. To enable code outside that scope to refer
-to that name as if it had been defined in that scope, we can combine `pub` and
-`use`. This technique is called _re-exporting_ because we’re bringing an item
-into scope but also making that item available for others to bring into their
-scope.
+Quando portiamo un nome in ambito con la parola chiave `use`, il nome è privato per l'ambito in cui l'abbiamo importato. Per consentire al codice esterno a quell'ambito di riferirsi a quel nome come se fosse stato definito in quell'ambito, possiamo combinare `pub` e `use`. Questa tecnica è chiamata _riesportazione_ perché portiamo un elemento in ambito ma rendiamo anche quell'elemento disponibile affinché altri possano portarlo nei loro ambiti.
 
-Listing 7-17 shows the code in Listing 7-11 with `use` in the root module
-changed to `pub use`.
+La Lista 7-17 mostra il codice della Lista 7-11 con `use` nel modulo radice cambiato in `pub use`.
 
-<Listing number="7-17" file-name="src/lib.rs" caption="Making a name available for any code to use from a new scope with `pub use`">
+<Listing number="7-17" file-name="src/lib.rs" caption="Rendere un nome disponibile per qualsiasi codice da un nuovo ambito con `pub use`">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-17/src/lib.rs}}
@@ -148,29 +98,13 @@ changed to `pub use`.
 
 </Listing>
 
-Before this change, external code would have to call the `add_to_waitlist`
-function by using the path
-`restaurant::front_of_house::hosting::add_to_waitlist()`, which also would have
-required the `front_of_house` module to be marked as `pub`. Now that this `pub
-use` has re-exported the `hosting` module from the root module, external code
-can use the path `restaurant::hosting::add_to_waitlist()` instead.
+Prima di questa modifica, il codice esterno avrebbe dovuto chiamare la funzione `add_to_waitlist` usando il percorso `restaurant::front_of_house::hosting::add_to_waitlist()`, il che avrebbe anche richiesto che il modulo `front_of_house` fosse marcato come `pub`. Ora che questa `pub use` ha riesportato il modulo `hosting` dal modulo radice, il codice esterno può usare il percorso `restaurant::hosting::add_to_waitlist()` invece.
 
-Re-exporting is useful when the internal structure of your code is different
-from how programmers calling your code would think about the domain. For
-example, in this restaurant metaphor, the people running the restaurant think
-about “front of house” and “back of house.” But customers visiting a restaurant
-probably won’t think about the parts of the restaurant in those terms. With `pub
-use`, we can write our code with one structure but expose a different structure.
-Doing so makes our library well organized for programmers working on the library
-and programmers calling the library. We’ll look at another example of `pub use`
-and how it affects your crate’s documentation in [“Exporting a Convenient Public
-API”][ch14-pub-use]<!-- ignore --> in Chapter 14.
+La riesportazione è utile quando la struttura interna del tuo codice è diversa da come i programmatori che chiamano il tuo codice penserebbero al dominio. Ad esempio, in questa metafora del ristorante, le persone che gestiscono il ristorante pensano in termini di "sala" e "cucina". Ma i clienti che visitano un ristorante probabilmente non penseranno alle parti del ristorante in questi termini. Con `pub use`, possiamo scrivere il nostro codice con una struttura ma esporne una diversa. Facendo ciò, rendiamo la nostra libreria ben organizzata sia per i programmatori che lavorano sulla libreria sia per i programmatori che la chiamano. Esamineremo un altro esempio di `pub use` e di come influisce sulla documentazione della tua crate in ["Esportare un'API pubblica conveniente"][ch14-pub-use]<!-- ignore --> nel Capitolo 14.
 
-### Using External Packages
+### Utilizzare pacchetti esterni
 
-In Chapter 2, we programmed a guessing game project that used an external
-package called `rand` to get random numbers. To use `rand` in our project, we
-added this line to _Cargo.toml_:
+Nel Capitolo 2, abbiamo programmato un progetto di gioco a indovinare che usava un pacchetto esterno chiamato `rand` per ottenere numeri casuali. Per usare `rand` nel nostro progetto, abbiamo aggiunto questa riga a _Cargo.toml_:
 
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -186,48 +120,31 @@ added this line to _Cargo.toml_:
 
 </Listing>
 
-Adding `rand` as a dependency in _Cargo.toml_ tells Cargo to download the
-`rand` package and any dependencies from [crates.io](https://crates.io/) and
-make `rand` available to our project.
+Aggiungere `rand` come dipendenza in _Cargo.toml_ dice a Cargo di scaricare il pacchetto `rand` e le sue dipendenze da [crates.io](https://crates.io/) e rendere `rand` disponibile al nostro progetto.
 
-Then, to bring `rand` definitions into the scope of our package, we added a
-`use` line starting with the name of the crate, `rand`, and listed the items we
-wanted to bring into scope. Recall that in [“Generating a Random
-Number”][rand]<!-- ignore --> in Chapter 2, we brought the `Rng` trait into
-scope and called the `rand::thread_rng` function:
+Poi, per portare le definizioni di `rand` nell'ambito del nostro pacchetto, abbiamo aggiunto una riga `use` che inizia con il nome della crate, `rand`, e abbiamo elencato gli elementi che volevamo portare in ambito. Ricorda che in ["Generare un numero casuale"][rand]<!-- ignore --> nel Capitolo 2, abbiamo portato il trait `Rng` in ambito e chiamato la funzione `rand::thread_rng`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch02-guessing-game-tutorial/listing-02-03/src/main.rs:ch07-04}}
 ```
 
-Members of the Rust community have made many packages available at
-[crates.io](https://crates.io/), and pulling any of them into your package
-involves these same steps: listing them in your package’s _Cargo.toml_ file and
-using `use` to bring items from their crates into scope.
+I membri della comunità Rust hanno reso disponibili molti pacchetti su [crates.io](https://crates.io/), e includerne uno nel tuo pacchetto comporta gli stessi passaggi: elencarli nel file _Cargo.toml_ del tuo pacchetto e usare `use` per portare gli elementi dalle loro crate in ambito.
 
-Note that the standard `std` library is also a crate that’s external to our
-package. Because the standard library is shipped with the Rust language, we
-don’t need to change _Cargo.toml_ to include `std`. But we do need to refer to
-it with `use` to bring items from there into our package’s scope. For example,
-with `HashMap` we would use this line:
+Nota che anche la libreria standard `std` è una crate esterna al nostro pacchetto. Poiché la libreria standard viene distribuita con il linguaggio Rust, non dobbiamo modificare _Cargo.toml_ per includere `std`. Ma dobbiamo riferirci ad essa con `use` per portare gli elementi da lì nell'ambito del nostro pacchetto. Ad esempio, con `HashMap` useremmo questa riga:
 
 ```rust
 use std::collections::HashMap;
 ```
 
-This is an absolute path starting with `std`, the name of the standard library
-crate.
+Questo è un percorso assoluto che inizia con `std`, il nome della crate della libreria standard.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="using-nested-paths-to-clean-up-large-use-lists"></a>
 
-### Using Nested Paths to Clean Up `use` Lists
+### Utilizzare percorsi annidati per ripulire le liste `use`
 
-If we’re using multiple items defined in the same crate or same module, listing
-each item on its own line can take up a lot of vertical space in our files. For
-example, these two `use` statements we had in the guessing game in Listing 2-4
-bring items from `std` into scope:
+Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni `use` che avevamo nel gioco a indovinare nella Lista 2-4 portano elementi da `std` in ambito:
 
 <Listing file-name="src/main.rs">
 
@@ -237,12 +154,9 @@ bring items from `std` into scope:
 
 </Listing>
 
-Instead, we can use nested paths to bring the same items into scope in one
-line. We do this by specifying the common part of the path, followed by two
-colons, and then curly brackets around a list of the parts of the paths that
-differ, as shown in Listing 7-18.
+Invece, possiamo usare percorsi annidati per portare gli stessi elementi in ambito in una sola riga. Lo facciamo specificando la parte comune del percorso, seguita da due punti, e poi parentesi graffe attorno a una lista delle parti dei percorsi che differiscono, come mostrato nella Lista 7-18.
 
-<Listing number="7-18" file-name="src/main.rs" caption="Specifying a nested path to bring multiple items with the same prefix into scope">
+<Listing number="7-18" file-name="src/main.rs" caption="Specificare un percorso annidato per portare in ambito più elementi con lo stesso prefisso">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-18/src/main.rs:here}}
@@ -250,16 +164,11 @@ differ, as shown in Listing 7-18.
 
 </Listing>
 
-In bigger programs, bringing many items into scope from the same crate or
-module using nested paths can reduce the number of separate `use` statements
-needed by a lot!
+In programmi più grandi, portare in ambito molti elementi dalla stessa crate o modulo usando percorsi annidati può ridurre notevolmente il numero di separate istruzioni `use` necessarie!
 
-We can use a nested path at any level in a path, which is useful when combining
-two `use` statements that share a subpath. For example, Listing 7-19 shows two
-`use` statements: one that brings `std::io` into scope and one that brings
-`std::io::Write` into scope.
+Possiamo usare un percorso annidato a qualsiasi livello di un percorso, il che è utile quando si combinano due istruzioni `use` che condividono un sottopercorso. Ad esempio, la Lista 7-19 mostra due istruzioni `use`: una che porta `std::io` in ambito e una che porta `std::io::Write` in ambito.
 
-<Listing number="7-19" file-name="src/lib.rs" caption="Two `use` statements where one is a subpath of the other">
+<Listing number="7-19" file-name="src/lib.rs" caption="Due istruzioni `use` dove una è un sottopercorso dell'altra">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-19/src/lib.rs}}
@@ -267,11 +176,9 @@ two `use` statements that share a subpath. For example, Listing 7-19 shows two
 
 </Listing>
 
-The common part of these two paths is `std::io`, and that’s the complete first
-path. To merge these two paths into one `use` statement, we can use `self` in
-the nested path, as shown in Listing 7-20.
+La parte comune di questi due percorsi è `std::io`, ed è il primo percorso completo. Per unire questi due percorsi in una singola istruzione `use`, possiamo usare `self` nel percorso annidato, come mostrato nella Lista 7-20.
 
-<Listing number="7-20" file-name="src/lib.rs" caption="Combining the paths in Listing 7-19 into one `use` statement">
+<Listing number="7-20" file-name="src/lib.rs" caption="Combinare i percorsi della Lista 7-19 in una singola istruzione `use`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-20/src/lib.rs}}
@@ -279,35 +186,23 @@ the nested path, as shown in Listing 7-20.
 
 </Listing>
 
-This line brings `std::io` and `std::io::Write` into scope.
+Questa riga porta `std::io` e `std::io::Write` in ambito.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-glob-operator"></a>
 
-### Importing Items with the Glob Operator
+### Importare elementi con l'operatore glob
 
-If we want to bring _all_ public items defined in a path into scope, we can
-specify that path followed by the `*` glob operator:
+Se vogliamo portare in ambito _tutti_ gli elementi pubblici definiti in un percorso, possiamo specificare quel percorso seguito dall'operatore glob `*`:
 
 ```rust
 use std::collections::*;
 ```
 
-This `use` statement brings all public items defined in `std::collections` into
-the current scope. Be careful when using the glob operator! Glob can make it
-harder to tell what names are in scope and where a name used in your program
-was defined. Additionally, if the dependency changes its definitions, what
-you’ve imported changes as well, which may lead to compiler errors when you
-upgrade the dependency if the dependency adds a definition with the same name
-as a definition of yours in the same scope, for example.
+Questa istruzione `use` porta tutti gli elementi pubblici definiti in `std::collections` nell'ambito corrente. Fai attenzione quando usi l'operatore glob! Glob può rendere più difficile capire quali nomi sono in ambito e dove è stato definito un nome usato nel tuo programma. Inoltre, se la dipendenza cambia le sue definizioni, anche ciò che hai importato cambia, il che può portare a errori del compilatore quando aggiorni la dipendenza se questa aggiunge una definizione con lo stesso nome di una tua definizione nello stesso ambito, ad esempio.
 
-The glob operator is often used when testing to bring everything under test into
-the `tests` module; we’ll talk about that in [“How to Write
-Tests”][writing-tests]<!-- ignore --> in Chapter 11. The glob operator is also
-sometimes used as part of the prelude pattern: See [the standard library
-documentation](https://doc.rust-lang.org/std/prelude/index.html#other-preludes)<!-- ignore --> for more
-information on that pattern.
+L'operatore glob è spesso usato durante i test per portare tutto ciò che è sotto test nel modulo `tests`; ne parleremo in ["Come scrivere test"][writing-tests]<!-- ignore --> nel Capitolo 11. L'operatore glob è anche talvolta usato come parte del pattern prelude: consulta la [documentazione della libreria standard](https://doc.rust-lang.org/std/prelude/index.html#other-preludes)<!-- ignore --> per maggiori informazioni su quel pattern.
 
 {{#quiz ../quizzes/ch07-04-use.toml}}
 

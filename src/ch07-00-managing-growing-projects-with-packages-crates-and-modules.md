@@ -2,51 +2,23 @@
 
 <a id="managing-growing-projects-with-packages-crates-and-modules"></a>
 
-# Packages, Crates, and Modules
+# Package, Crate e Moduli
 
-As you write large programs, organizing your code will become increasingly
-important. By grouping related functionality and separating code with distinct
-features, you’ll clarify where to find code that implements a particular
-feature and where to go to change how a feature works.
+Man mano che scrivi programmi di grandi dimensioni, organizzare il tuo codice diventerà sempre più importante. Raggruppando funzionalità correlate e separando il codice con caratteristiche distinte, chiarirai dove trovare il codice che implementa una particolare funzionalità e dove andare per modificare il modo in cui una funzionalità funziona.
 
-The programs we’ve written so far have been in one module in one file. As a
-project grows, you should organize code by splitting it into multiple modules
-and then multiple files. A package can contain multiple binary crates and
-optionally one library crate. As a package grows, you can extract parts into
-separate crates that become external dependencies. This chapter covers all
-these techniques. For very large projects comprising a set of interrelated
-packages that evolve together, Cargo provides workspaces, which we’ll cover in
-[“Cargo Workspaces”][workspaces]<!-- ignore --> in Chapter 14.
+I programmi che abbiamo scritto finora si trovavano tutti in un unico modulo in un unico file. Man mano che un progetto cresce, dovresti organizzare il codice dividendolo in più moduli e poi in più file. Un package può contenere più crate binari e opzionalmente una crate libreria. Man mano che un package cresce, puoi estrarre parti in crate separate che diventano dipendenze esterne. Questo capitolo copre tutte queste tecniche. Per progetti molto grandi composti da un insieme di package interconnessi che evolvono insieme, Cargo fornisce i workspace, che tratteremo in [“Cargo Workspaces”][workspaces]<!-- ignore --> nel Capitolo 14.
 
-We’ll also discuss encapsulating implementation details, which lets you reuse
-code at a higher level: Once you’ve implemented an operation, other code can
-call your code via its public interface without having to know how the
-implementation works. The way you write code defines which parts are public for
-other code to use and which parts are private implementation details that you
-reserve the right to change. This is another way to limit the amount of detail
-you have to keep in your head.
+Discuteremo anche dell'incapsulamento dei dettagli di implementazione, che ti consente di riutilizzare il codice a un livello superiore: una volta implementata un'operazione, altro codice può chiamare il tuo codice tramite la sua interfaccia pubblica senza dover sapere come funziona l'implementazione. Il modo in cui scrivi il codice definisce quali parti sono pubbliche per l'uso da parte di altro codice e quali parti sono dettagli di implementazione privati di cui ti riservi il diritto di modificare. Questo è un altro modo per limitare la quantità di dettagli che devi tenere a mente.
 
-A related concept is scope: The nested context in which code is written has a
-set of names that are defined as “in scope.” When reading, writing, and
-compiling code, programmers and compilers need to know whether a particular
-name at a particular spot refers to a variable, function, struct, enum, module,
-constant, or other item and what that item means. You can create scopes and
-change which names are in or out of scope. You can’t have two items with the
-same name in the same scope; tools are available to resolve name conflicts.
+Un concetto correlato è l'ambito (scope): il contesto annidato in cui viene scritto il codice ha un insieme di nomi definiti come "nell'ambito". Quando si legge, si scrive e si compila il codice, i programmatori e i compilatori devono sapere se un particolare nome in un particolare punto si riferisce a una variabile, una funzione, una struct, un enum, un modulo, una costante o un altro elemento e cosa significa quell'elemento. Puoi creare ambiti e cambiare quali nomi sono dentro o fuori dall'ambito. Non puoi avere due elementi con lo stesso nome nello stesso ambito; sono disponibili strumenti per risolvere i conflitti di nomi.
 
-Rust has a number of features that allow you to manage your code’s
-organization, including which details are exposed, which details are private,
-and what names are in each scope in your programs. These features, sometimes
-collectively referred to as the _module system_, include:
+Rust ha una serie di funzionalità che ti consentono di gestire l'organizzazione del tuo codice, inclusi quali dettagli sono esposti, quali dettagli sono privati e quali nomi sono in ciascun ambito nei tuoi programmi. Queste funzionalità, talvolta indicate collettivamente come il _sistema dei moduli_, includono:
 
-* **Packages**: A Cargo feature that lets you build, test, and share crates
-* **Crates**: A tree of modules that produces a library or executable
-* **Modules and use**: Let you control the organization, scope, and privacy of
-paths
-* **Paths**: A way of naming an item, such as a struct, function, or module
+* **Package**: Una funzionalità di Cargo che ti consente di costruire, testare e condividere crate
+* **Crate**: Un albero di moduli che produce una libreria o un eseguibile
+* **Moduli e use**: Ti consentono di controllare l'organizzazione, l'ambito e la privacy dei percorsi
+* **Percorsi**: Un modo per nominare un elemento, come una struct, una funzione o un modulo
 
-In this chapter, we’ll cover all these features, discuss how they interact, and
-explain how to use them to manage scope. By the end, you should have a solid
-understanding of the module system and be able to work with scopes like a pro!
+In questo capitolo, tratteremo tutte queste funzionalità, discuteremo come interagiscono e spiegheremo come usarle per gestire l'ambito. Alla fine, dovresti avere una solida comprensione del sistema dei moduli ed essere in grado di lavorare con gli ambiti come un professionista!
 
 [workspaces]: ch14-03-cargo-workspaces.html

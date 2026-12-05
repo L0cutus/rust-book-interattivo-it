@@ -1,50 +1,22 @@
-## Characteristics of Object-Oriented Languages
+## Caratteristiche dei linguaggi orientati agli oggetti
 
-There is no consensus in the programming community about what features a
-language must have to be considered object oriented. Rust is influenced by many
-programming paradigms, including OOP; for example, we explored the features
-that came from functional programming in Chapter 13. Arguably, OOP languages
-share certain common characteristics—namely, objects, encapsulation, and
-inheritance. Let’s look at what each of those characteristics means and whether
-Rust supports it.
+Nella comunità della programmazione non esiste un consenso su quali funzionalità un linguaggio debba avere per essere considerato orientato agli oggetti. Rust è influenzato da molti paradigmi di programmazione, tra cui l'OOP; ad esempio, nel Capitolo 13 abbiamo esplorato le funzionalità derivate dalla programmazione funzionale. Si può sostenere che i linguaggi OOP condividano alcune caratteristiche comuni, ovvero oggetti, incapsulamento ed ereditarietà. Vediamo cosa significa ciascuna di queste caratteristiche e se Rust le supporta.
 
-### Objects Contain Data and Behavior
+### Gli oggetti contengono dati e comportamento
 
-The book _Design Patterns: Elements of Reusable Object-Oriented Software_ by
-Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides (Addison-Wesley,
-1994), colloquially referred to as _The Gang of Four_ book, is a catalog of
-object-oriented design patterns. It defines OOP in this way:
+Il libro _Design Patterns: Elements of Reusable Object-Oriented Software_ di Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides (Addison-Wesley, 1994), comunemente noto come il libro dei _Gang of Four_, è un catalogo di pattern di progettazione orientati agli oggetti. Esso definisce l'OOP in questo modo:
 
-> Object-oriented programs are made up of objects. An **object** packages both
-> data and the procedures that operate on that data. The procedures are
-> typically called **methods** or **operations**.
+> I programmi orientati agli oggetti sono composti da oggetti. Un **oggetto** incapsula sia i dati sia le procedure che operano su quei dati. Le procedure sono tipicamente chiamate **metodi** o **operazioni**.
 
-Using this definition, Rust is object oriented: Structs and enums have data,
-and `impl` blocks provide methods on structs and enums. Even though structs and
-enums with methods aren’t _called_ objects, they provide the same
-functionality, according to the Gang of Four’s definition of objects.
+Utilizzando questa definizione, Rust è orientato agli oggetti: gli struct e gli enum hanno dati, e i blocchi `impl` forniscono metodi sugli struct e sugli enum. Sebbene gli struct e gli enum con metodi non vengano _chiamati_ oggetti, forniscono la stessa funzionalità, secondo la definizione di oggetto dei Gang of Four.
 
-### Encapsulation That Hides Implementation Details
+### Incapsulamento che nasconde i dettagli di implementazione
 
-Another aspect commonly associated with OOP is the idea of _encapsulation_,
-which means that the implementation details of an object aren’t accessible to
-code using that object. Therefore, the only way to interact with an object is
-through its public API; code using the object shouldn’t be able to reach into
-the object’s internals and change data or behavior directly. This enables the
-programmer to change and refactor an object’s internals without needing to
-change the code that uses the object.
+Un altro aspetto comunemente associato all'OOP è l'idea di _incapsulamento_, che significa che i dettagli di implementazione di un oggetto non sono accessibili al codice che utilizza quell'oggetto. Pertanto, l'unico modo per interagire con un oggetto è attraverso la sua API pubblica; il codice che utilizza l'oggetto non dovrebbe essere in grado di accedere agli interni dell'oggetto e modificare direttamente i dati o il comportamento. Ciò consente al programmatore di modificare e refactorizzare gli interni di un oggetto senza dover modificare il codice che utilizza l'oggetto.
 
-We discussed how to control encapsulation in Chapter 7: We can use the `pub`
-keyword to decide which modules, types, functions, and methods in our code
-should be public, and by default everything else is private. For example, we
-can define a struct `AveragedCollection` that has a field containing a vector
-of `i32` values. The struct can also have a field that contains the average of
-the values in the vector, meaning the average doesn’t have to be computed on
-demand whenever anyone needs it. In other words, `AveragedCollection` will
-cache the calculated average for us. Listing 18-1 has the definition of the
-`AveragedCollection` struct.
+Abbiamo discusso come controllare l'incapsulamento nel Capitolo 7: possiamo usare la parola chiave `pub` per decidere quali moduli, tipi, funzioni e metodi nel nostro codice dovrebbero essere pubblici, e per impostazione predefinita tutto il resto è privato. Ad esempio, possiamo definire uno struct `AveragedCollection` che ha un campo contenente un vettore di valori `i32`. Lo struct può anche avere un campo che contiene la media dei valori nel vettore, il che significa che la media non deve essere calcolata su richiesta ogni volta che qualcuno ne ha bisogno. In altre parole, `AveragedCollection` memorizzerà nella cache la media calcolata per noi. La Listing 18-1 contiene la definizione dello struct `AveragedCollection`.
 
-<Listing number="18-1" file-name="src/lib.rs" caption="An `AveragedCollection` struct that maintains a list of integers and the average of the items in the collection">
+<Listing number="18-1" file-name="src/lib.rs" caption="Uno struct `AveragedCollection` che mantiene una lista di interi e la media degli elementi nella collezione">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-01/src/lib.rs}}
@@ -52,13 +24,9 @@ cache the calculated average for us. Listing 18-1 has the definition of the
 
 </Listing>
 
-The struct is marked `pub` so that other code can use it, but the fields within
-the struct remain private. This is important in this case because we want to
-ensure that whenever a value is added or removed from the list, the average is
-also updated. We do this by implementing `add`, `remove`, and `average` methods
-on the struct, as shown in Listing 18-2.
+Lo struct è marcato `pub` in modo che altro codice possa usarlo, ma i campi all'interno dello struct rimangono privati. Questo è importante in questo caso perché vogliamo assicurarci che ogni volta che un valore viene aggiunto o rimosso dalla lista, anche la media venga aggiornata. Facciamo ciò implementando i metodi `add`, `remove` e `average` sullo struct, come mostrato nella Listing 18-2.
 
-<Listing number="18-2" file-name="src/lib.rs" caption="Implementations of the public methods `add`, `remove`, and `average` on `AveragedCollection`">
+<Listing number="18-2" file-name="src/lib.rs" caption="Implementazioni dei metodi pubblici `add`, `remove` e `average` su `AveragedCollection`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch18-oop/listing-18-02/src/lib.rs:here}}
@@ -66,86 +34,34 @@ on the struct, as shown in Listing 18-2.
 
 </Listing>
 
-The public methods `add`, `remove`, and `average` are the only ways to access
-or modify data in an instance of `AveragedCollection`. When an item is added to
-`list` using the `add` method or removed using the `remove` method, the
-implementations of each call the private `update_average` method that handles
-updating the `average` field as well.
+I metodi pubblici `add`, `remove` e `average` sono gli unici modi per accedere o modificare i dati in un'istanza di `AveragedCollection`. Quando un elemento viene aggiunto a `list` usando il metodo `add` o rimosso usando il metodo `remove`, le implementazioni di ciascuno chiamano il metodo privato `update_average` che gestisce anche l'aggiornamento del campo `average`.
 
-We leave the `list` and `average` fields private so that there is no way for
-external code to add or remove items to or from the `list` field directly;
-otherwise, the `average` field might become out of sync when the `list`
-changes. The `average` method returns the value in the `average` field,
-allowing external code to read the `average` but not modify it.
+Lasciamo i campi `list` e `average` privati in modo che non ci sia modo per il codice esterno di aggiungere o rimuovere elementi dal campo `list` direttamente; altrimenti, il campo `average` potrebbe diventare non sincronizzato quando la `list` cambia. Il metodo `average` restituisce il valore nel campo `average`, consentendo al codice esterno di leggere la `average` ma non di modificarla.
 
-Because we’ve encapsulated the implementation details of the struct
-`AveragedCollection`, we can easily change aspects, such as the data structure,
-in the future. For instance, we could use a `HashSet<i32>` instead of a
-`Vec<i32>` for the `list` field. As long as the signatures of the `add`,
-`remove`, and `average` public methods stayed the same, code using
-`AveragedCollection` wouldn’t need to change. If we made `list` public instead,
-this wouldn’t necessarily be the case: `HashSet<i32>` and `Vec<i32>` have
-different methods for adding and removing items, so the external code would
-likely have to change if it were modifying `list` directly.
+Poiché abbiamo incapsulato i dettagli di implementazione dello struct `AveragedCollection`, possiamo facilmente cambiare aspetti, come la struttura dei dati, in futuro. Ad esempio, potremmo usare un `HashSet<i32>` invece di un `Vec<i32>` per il campo `list`. Finché le firme dei metodi pubblici `add`, `remove` e `average` rimangono le stesse, il codice che usa `AveragedCollection` non avrebbe bisogno di cambiare. Se rendessimo `list` pubblico invece, questo non sarebbe necessariamente il caso: `HashSet<i32>` e `Vec<i32>` hanno metodi diversi per aggiungere e rimuovere elementi, quindi il codice esterno probabilmente dovrebbe cambiare se stesse modificando `list` direttamente.
 
-If encapsulation is a required aspect for a language to be considered object
-oriented, then Rust meets that requirement. The option to use `pub` or not for
-different parts of code enables encapsulation of implementation details.
+Se l'incapsulamento è un aspetto richiesto affinché un linguaggio sia considerato orientato agli oggetti, allora Rust soddisfa questo requisito. L'opzione di usare o meno `pub` per diverse parti del codice consente l'incapsulamento dei dettagli di implementazione.
 
-### Inheritance as a Type System and as Code Sharing
+### Ereditarietà come sistema di tipi e come condivisione del codice
 
-_Inheritance_ is a mechanism whereby an object can inherit elements from
-another object’s definition, thus gaining the parent object’s data and behavior
-without you having to define them again.
+L'_ereditarietà_ è un meccanismo mediante il quale un oggetto può ereditare elementi dalla definizione di un altro oggetto, acquisendo così i dati e il comportamento dell'oggetto genitore senza che tu debba definirli di nuovo.
 
-If a language must have inheritance to be object oriented, then Rust is not
-such a language. There is no way to define a struct that inherits the parent
-struct’s fields and method implementations without using a macro.
+Se un linguaggio deve avere l'ereditarietà per essere orientato agli oggetti, allora Rust non è tale linguaggio. Non c'è modo di definire uno struct che erediti i campi e le implementazioni dei metodi dello struct genitore senza usare una macro.
 
-However, if you’re used to having inheritance in your programming toolbox, you
-can use other solutions in Rust, depending on your reason for reaching for
-inheritance in the first place.
+Tuttavia, se sei abituato ad avere l'ereditarietà nel tuo toolbox di programmazione, puoi usare altre soluzioni in Rust, a seconda del motivo per cui ti sei rivolto all'ereditarietà in primo luogo.
 
-You would choose inheritance for two main reasons. One is for reuse of code:
-You can implement particular behavior for one type, and inheritance enables you
-to reuse that implementation for a different type. You can do this in a limited
-way in Rust code using default trait method implementations, which you saw in
-Listing 10-14 when we added a default implementation of the `summarize` method
-on the `Summary` trait. Any type implementing the `Summary` trait would have
-the `summarize` method available on it without any further code. This is
-similar to a parent class having an implementation of a method and an
-inheriting child class also having the implementation of the method. We can
-also override the default implementation of the `summarize` method when we
-implement the `Summary` trait, which is similar to a child class overriding the
-implementation of a method inherited from a parent class.
+Sceglieresti l'ereditarietà per due motivi principali. Uno è per il riutilizzo del codice: puoi implementare un particolare comportamento per un tipo, e l'ereditarietà ti consente di riutilizzare quell'implementazione per un tipo diverso. Puoi farlo in modo limitato nel codice Rust usando le implementazioni di default dei metodi dei trait, che hai visto nella Listing 10-14 quando abbiamo aggiunto un'implementazione di default del metodo `summarize` sul trait `Summary`. Qualsiasi tipo che implementa il trait `Summary` avrebbe il metodo `summarize` disponibile su di esso senza ulteriore codice. Questo è simile a una classe genitore che ha un'implementazione di un metodo e una classe figlia che eredita ha anche l'implementazione del metodo. Possiamo anche sovrascrivere l'implementazione di default del metodo `summarize` quando implementiamo il trait `Summary`, il che è simile a una classe figlia che sovrascrive l'implementazione di un metodo ereditato da una classe genitore.
 
-The other reason to use inheritance relates to the type system: to enable a
-child type to be used in the same places as the parent type. This is also
-called _polymorphism_, which means that you can substitute multiple objects for
-each other at runtime if they share certain characteristics.
+L'altro motivo per usare l'ereditarietà riguarda il sistema di tipi: per consentire a un tipo figlio di essere usato negli stessi posti del tipo genitore. Questo è anche chiamato _polimorfismo_, che significa che puoi sostituire più oggetti l'uno con l'altro a runtime se condividono certe caratteristiche.
 
-> ### Polymorphism
+> ### Polimorfismo
 >
-> To many people, polymorphism is synonymous with inheritance. But it’s
-> actually a more general concept that refers to code that can work with data of
-> multiple types. For inheritance, those types are generally subclasses.
+> Per molte persone, il polimorfismo è sinonimo di ereditarietà. Ma è in realtà un concetto più generale che si riferisce al codice che può funzionare con dati di più tipi. Per l'ereditarietà, quei tipi sono generalmente sottoclassi.
 >
-> Rust instead uses generics to abstract over different possible types and
-> trait bounds to impose constraints on what those types must provide. This is
-> sometimes called _bounded parametric polymorphism_.
+> Rust invece usa i generics per astrarsi su diversi possibili tipi e i vincoli dei trait per imporre vincoli su ciò che quei tipi devono fornire. Questo è talvolta chiamato _polimorfismo parametrico vincolato_.
 
-Rust has chosen a different set of trade-offs by not offering inheritance.
-Inheritance is often at risk of sharing more code than necessary. Subclasses
-shouldn’t always share all characteristics of their parent class but will do so
-with inheritance. This can make a program’s design less flexible. It also
-introduces the possibility of calling methods on subclasses that don’t make
-sense or that cause errors because the methods don’t apply to the subclass. In
-addition, some languages will only allow _single inheritance_ (meaning a
-subclass can only inherit from one class), further restricting the flexibility
-of a program’s design.
+Rust ha scelto un diverso insieme di compromessi non offrendo l'ereditarietà. L'ereditarietà è spesso a rischio di condividere più codice del necessario. Le sottoclassi non dovrebbero sempre condividere tutte le caratteristiche della loro classe genitore, ma lo faranno con l'ereditarietà. Questo può rendere il design di un programma meno flessibile. Introduce anche la possibilità di chiamare metodi sulle sottoclassi che non hanno senso o che causano errori perché i metodi non si applicano alla sottoclasse. Inoltre, alcuni linguaggi permetteranno solo l'_ereditarietà singola_ (il che significa che una sottoclasse può ereditare solo da una classe), limitando ulteriormente la flessibilità del design di un programma.
 
-For these reasons, Rust takes the different approach of using trait objects
-instead of inheritance to achieve polymorphism at runtime. Let’s look at how
-trait objects work.
+Per queste ragioni, Rust adotta l'approccio diverso di usare gli oggetti trait invece dell'ereditarietà per ottenere il polimorfismo a runtime. Vediamo come funzionano gli oggetti trait.
 
 {{#quiz ../quizzes/ch17-01-what-is-oo.toml}}

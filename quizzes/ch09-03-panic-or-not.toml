@@ -2,9 +2,9 @@
 id = "31c55174-3fdf-4a21-959c-bb4056def264"
 type = "MultipleChoice"
 prompt.prompt = """
-A Rust programmer is designing a library for writing command-line interfaces. 
-As a part of this library, they are implementing a function to parse command-line flags provided by a user. 
-Which implementation would be most appropriate for this domain?
+Un programmatore Rust sta progettando una libreria per la creazione di interfacce a riga di comando.
+Come parte di questa libreria, sta implementando una funzione per analizzare i flag della riga di comando forniti dall'utente.
+Quale implementazione sarebbe la più appropriata per questo dominio?
 
 ```
 fn parse_flag_v1(flag: &str) -> Result<String, String> {
@@ -26,7 +26,7 @@ answer.answer = "`parse_flag_v1`"
 prompt.distractors = [ "`parse_flag_v2`" ]
 prompt.answerIndex = 0
 context = """
-Here, the programmer would likely want to use a *recoverable* error (the `Result`). If a CLI user passes an incorrectly formatted flag,
-then the CLI library might want to provide additional help like displaying the possible set of flags. A panic would force the application
-to only show the panic message, and would probably be a worse user experience.
+In questo caso, il programmatore vorrebbe probabilmente utilizzare un errore *recuperabile* (il `Result`). Se un utente della CLI passa un flag formattato in modo errato,
+la libreria CLI potrebbe voler fornire ulteriore aiuto, come la visualizzazione dell'insieme possibile di flag. Un panic costringerebbe l'applicazione
+a mostrare solo il messaggio di panic, il che probabilmente risulterebbe in una peggiore esperienza utente.
 """

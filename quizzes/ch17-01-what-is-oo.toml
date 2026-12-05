@@ -2,15 +2,15 @@
 id = "a4680619-9533-4cbb-a785-7b73570168af"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following aspects of object-oriented programming does Rust implement?
+Quale dei seguenti aspetti della programmazione orientata agli oggetti implementa Rust?
 """
 answer.answer = [
-    "Objects with methods",
-    "Encapsulation of private data",
+    "Oggetti con metodi",
+    "Incapsulamento dei dati privati",
 ]
 prompt.distractors = [
-    "Inheritance of superclass methods"
+    "Ereditarietà dei metodi della superclasse"
 ]
 context = """
-Rust contains objects (i.e. structs) and encapsulation (via the `pub` keyword), but not inheritance.
+Rust contiene oggetti (ovvero struct) e incapsulamento (tramite la parola chiave `pub`), ma non l'ereditarietà.
 """

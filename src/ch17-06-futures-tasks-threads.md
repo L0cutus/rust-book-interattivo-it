@@ -1,68 +1,25 @@
-## Putting It All Together: Futures, Tasks, and Threads
+## Mettere tutto insieme: future, task e thread
 
-As we saw in [Chapter 16][ch16]<!-- ignore -->, threads provide one approach to
-concurrency. We’ve seen another approach in this chapter: using async with
-futures and streams. If you’re wondering when to choose one method over the other,
-the answer is: it depends! And in many cases, the choice isn’t threads _or_
-async but rather threads _and_ async.
+Come abbiamo visto nel [Capitolo 16][ch16]<!-- ignore -->, i thread offrono un approccio alla concorrenza. In questo capitolo ne abbiamo visto un altro: l'uso di `async` con future e stream. Se ti stai chiedendo quando scegliere un metodo rispetto all'altro, la risposta è: dipende! E in molti casi, la scelta non è tra thread _o_ async, ma piuttosto tra thread _e_ async.
 
-Many operating systems have supplied threading-based concurrency models for
-decades now, and many programming languages support them as a result. However,
-these models are not without their tradeoffs. On many operating systems, they
-use a fair bit of memory for each thread. Threads are also only an option when
-your operating system and hardware support them. Unlike mainstream desktop and
-mobile computers, some embedded systems don’t have an OS at all, so they also
-don’t have threads.
+Molti sistemi operativi forniscono modelli di concorrenza basati sui thread da decenni e, di conseguenza, molti linguaggi di programmazione li supportano. Tuttavia, questi modelli non sono privi di compromessi. Su molti sistemi operativi, ogni thread utilizza una quantità significativa di memoria. I thread sono inoltre un'opzione disponibile solo quando il sistema operativo e l'hardware li supportano. A differenza dei computer desktop e mobili più diffusi, alcuni sistemi embedded non hanno affatto un sistema operativo, e quindi non hanno nemmeno i thread.
 
-The async model provides a different—and ultimately complementary—set of
-tradeoffs. In the async model, concurrent operations don’t require their own
-threads. Instead, they can run on tasks, as when we used `trpl::spawn_task` to
-kick off work from a synchronous function in the streams section. A task is
-similar to a thread, but instead of being managed by the operating system, it’s
-managed by library-level code: the runtime.
+Il modello async offre un diverso—e in ultima analisi complementare—insieme di compromessi. Nel modello async, le operazioni concorrenti non richiedono i propri thread. Possono invece essere eseguite su task, come quando abbiamo usato `trpl::spawn_task` per avviare un lavoro da una funzione sincrona nella sezione sugli stream. Un task è simile a un thread, ma invece di essere gestito dal sistema operativo, è gestito da codice a livello di libreria: il runtime.
 
-There’s a reason the APIs for spawning threads and spawning tasks are so
-similar. Threads act as a boundary for sets of synchronous operations;
-concurrency is possible _between_ threads. Tasks act as a boundary for sets of
-_asynchronous_ operations; concurrency is possible both _between_ and _within_
-tasks, because a task can switch between futures in its body. Finally, futures
-are Rust’s most granular unit of concurrency, and each future may represent a
-tree of other futures. The runtime—specifically, its executor—manages tasks,
-and tasks manage futures. In that regard, tasks are similar to lightweight,
-runtime-managed threads with added capabilities that come from being managed by
-a runtime instead of by the operating system.
+C'è un motivo per cui le API per l'avvio dei thread e dei task sono così simili. I thread agiscono come un confine per insiemi di operazioni sincrone; la concorrenza è possibile _tra_ i thread. I task agiscono come un confine per insiemi di operazioni _asincrone_; la concorrenza è possibile sia _tra_ che _all'interno_ dei task, perché un task può passare da una future all'altra nel suo corpo. Infine, le future sono l'unità di concorrenza più granulare di Rust, e ogni future può rappresentare un albero di altre future. Il runtime—in particolare, il suo executor—gestisce i task, e i task gestiscono le future. In questo senso, i task sono simili a thread leggeri gestiti dal runtime, con capacità aggiuntive derivanti dall'essere gestiti da un runtime invece che dal sistema operativo.
 
-This doesn’t mean that async tasks are always better than threads (or vice
-versa). Concurrency with threads is in some ways a simpler programming model
-than concurrency with `async`. That can be a strength or a weakness. Threads are
-somewhat “fire and forget”; they have no native equivalent to a future, so they
-simply run to completion without being interrupted except by the operating
-system itself.
+Questo non significa che i task async siano sempre migliori dei thread (o viceversa). La concorrenza con i thread è in un certo senso un modello di programmazione più semplice rispetto alla concorrenza con `async`. Questo può essere un punto di forza o di debolezza. I thread sono in qualche modo "lancia e dimentica"; non hanno un equivalente nativo di una future, quindi semplicemente vengono eseguiti fino al completamento senza essere interrotti, se non dal sistema operativo stesso.
 
-And it turns out that threads and tasks often work
-very well together, because tasks can (at least in some runtimes) be moved
-around between threads. In fact, under the hood, the runtime we’ve been
-using—including the `spawn_blocking` and `spawn_task` functions—is multithreaded
-by default! Many runtimes use an approach called _work stealing_ to
-transparently move tasks around between threads, based on how the threads are
-currently being utilized, to improve the system’s overall performance. That
-approach actually requires threads _and_ tasks, and therefore futures.
+Si scopre inoltre che thread e task spesso funzionano molto bene insieme, perché i task possono (almeno in alcuni runtime) essere spostati tra i thread. In effetti, sotto il cofano, il runtime che abbiamo utilizzato—incluso le funzioni `spawn_blocking` e `spawn_task`—è multithreaded per impostazione predefinita! Molti runtime utilizzano un approccio chiamato _work stealing_ per spostare in modo trasparente i task tra i thread, in base a come i thread sono attualmente utilizzati, per migliorare le prestazioni complessive del sistema. Questo approccio richiede effettivamente thread _e_ task, e quindi anche future.
 
-When thinking about which method to use when, consider these rules of thumb:
+Quando pensi a quale metodo usare e quando, considera queste regole pratiche:
 
-- If the work is _very parallelizable_ (that is, CPU-bound), such as processing
-  a bunch of data where each part can be processed separately, threads are a
-  better choice.
-- If the work is _very concurrent_ (that is, I/O-bound), such as handling
-  messages from a bunch of different sources that may come in at different
-  intervals or different rates, async is a better choice.
+- Se il lavoro è _molto parallelizzabile_ (ovvero, limitato dalla CPU), come l'elaborazione di un grande volume di dati dove ogni parte può essere elaborata separatamente, i thread sono una scelta migliore.
+- Se il lavoro è _molto concorrente_ (ovvero, limitato dall'I/O), come la gestione di messaggi provenienti da molte fonti diverse che possono arrivare a intervalli o velocità diverse, async è una scelta migliore.
 
-And if you need both parallelism and concurrency, you don’t have to choose
-between threads and async. You can use them together freely, letting each
-play the part it’s best at. For example, Listing 17-25 shows a fairly common
-example of this kind of mix in real-world Rust code.
+E se hai bisogno sia di parallelismo che di concorrenza, non devi scegliere tra thread e async. Puoi usarli insieme liberamente, lasciando che ciascuno svolga il ruolo in cui eccelle. Ad esempio, la Lista 17-25 mostra un esempio abbastanza comune di questo tipo di miscela nel codice Rust reale.
 
-<Listing number="17-25" caption="Sending messages with blocking code in a thread and awaiting the messages in an async block" file-name="src/main.rs">
+<Listing number="17-25" caption="Invio di messaggi con codice bloccante in un thread e attesa dei messaggi in un blocco async" file-name="src/main.rs">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-25/src/main.rs:all}}
@@ -70,34 +27,17 @@ example of this kind of mix in real-world Rust code.
 
 </Listing>
 
-We begin by creating an async channel, then spawning a thread that takes
-ownership of the sender side of the channel using the `move` keyword. Within
-the thread, we send the numbers 1 through 10, sleeping for a second between
-each. Finally, we run a future created with an async block passed to
-`trpl::block_on` just as we have throughout the chapter. In that future, we
-await those messages, just as in the other message-passing examples we have
-seen.
+Iniziamo creando un canale async, quindi avviamo un thread che assume la proprietà del lato mittente del canale usando la parola chiave `move`. All'interno del thread, inviamo i numeri da 1 a 10, dormendo per un secondo tra uno e l'altro. Infine, eseguiamo una future creata con un blocco async passato a `trpl::block_on`, proprio come abbiamo fatto per tutto il capitolo. In quella future, attendiamo quei messaggi, proprio come negli altri esempi di passaggio di messaggi che abbiamo visto.
 
-To return to the scenario we opened the chapter with, imagine running a set of
-video encoding tasks using a dedicated thread (because video encoding is
-compute-bound) but notifying the UI that those operations are done with an
-async channel. There are countless examples of these kinds of combinations in
-real-world use cases.
+Per tornare allo scenario con cui abbiamo aperto il capitolo, immagina di eseguire un insieme di task di codifica video usando un thread dedicato (perché la codifica video è limitata dalla CPU) ma notificando all'interfaccia utente che queste operazioni sono terminate tramite un canale async. Ci sono innumerevoli esempi di questo tipo di combinazioni in casi d'uso reali.
 
-## Summary
+## Riepilogo
 
-This isn’t the last you’ll see of concurrency in this book. The project in
-[Chapter 21][ch21]<!-- ignore --> will apply these concepts in a more realistic
-situation than the simpler examples discussed here and compare problem-solving
-with threading versus tasks and futures more directly.
+Non è l'ultima volta che vedrai la concorrenza in questo libro. Il progetto nel [Capitolo 21][ch21]<!-- ignore --> applicherà questi concetti in una situazione più realistica rispetto ai semplici esempi discussi qui e confronterà più direttamente la risoluzione dei problemi con i thread rispetto ai task e alle future.
 
-No matter which of these approaches you choose, Rust gives you the tools you
-need to write safe, fast, concurrent code—whether for a high-throughput web
-server or an embedded operating system.
+Indipendentemente dall'approccio che scegli, Rust ti fornisce gli strumenti necessari per scrivere codice concorrente sicuro e veloce—che si tratti di un server web ad alta produttività o di un sistema operativo embedded.
 
-Next, we’ll talk about idiomatic ways to model problems and structure solutions
-as your Rust programs get bigger. In addition, we’ll discuss how Rust’s idioms
-relate to those you might be familiar with from object-oriented programming.
+Successivamente, parleremo di modi idiomatici per modellare i problemi e strutturare le soluzioni man mano che i tuoi programmi Rust diventano più grandi. Inoltre, discuteremo come gli idiomi di Rust si relazionano a quelli che potresti conoscere dalla programmazione orientata agli oggetti.
 
 [ch16]: http://localhost:3000/ch16-00-concurrency.html
 [combining-futures]: ch17-03-more-futures.html#building-our-own-async-abstractions

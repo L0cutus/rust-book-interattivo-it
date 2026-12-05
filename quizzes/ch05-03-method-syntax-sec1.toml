@@ -1,17 +1,17 @@
 [[questions]]
 id = "ae4e06f6-5fdc-43d9-929c-85eba3559a82"
 type = "MultipleChoice"
-prompt.prompt = "What is the keyword for constructor functions in Rust?"
-answer.answer = "None of the above"
+prompt.prompt = "Qual è la parola chiave per le funzioni costruttore in Rust?"
+answer.answer = "Nessuna delle precedenti"
 prompt.distractors = [
   "`constructor`",
   "`new`",
-  "The name of the type being constructed",
+  "Il nome del tipo che viene costruito",
 ]
 prompt.answerIndex = 3
 context = """
-Rust does not have a keyword for constructor functions. The idiomatic way to define a constructor function is to make an associated function called `new`, 
-but that is not enforced by the language.
+Rust non ha una parola chiave per le funzioni costruttore. Il modo idiomatico per definire una funzione costruttore è creare una funzione associata chiamata `new`,
+ma ciò non è imposto dal linguaggio.
 """
 
 [[questions]]
@@ -32,5 +32,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 5
 context = """ 
-Methods can only be implemented for types (e.g. `impl Point`), not variables (like `p`).
+I metodi possono essere implementati solo per i tipi (ad es. `impl Point`), non per le variabili (come `p`).
 """

@@ -2,7 +2,7 @@
 id = "0aad53ff-89d7-4d14-8e3d-c17809220252"
 type = "ShortAnswer"
 prompt.prompt = """
-Imagine using a third-party function whose implementation you don't know, but whose type signature is this:
+Immagina di usare una funzione di terze parti la cui implementazione non conosci, ma la cui firma del tipo è questa:
 
 ```
 fn mystery<T>(x: T) -> T {
@@ -10,17 +10,17 @@ fn mystery<T>(x: T) -> T {
 }
 ```
 
-Then you call `mystery` like this:
+Poi chiami `mystery` così:
 
 ```
 let y = mystery(3);
 ```
 
-Assuming `mystery` uses no unsafe code, then the value of `y` must be :
+Assumendo che `mystery` non usi codice unsafe, il valore di `y` deve essere:
 """
 answer.answer = "3"
 context = """
-The only possible function (without unsafe code) that has the signature `T -> T` is the identity function:
+L'unica funzione possibile (senza codice unsafe) con la firma `T -> T` è la funzione identità:
 
 ```
 fn mystery<T>(x: T) -> T {
@@ -28,11 +28,11 @@ fn mystery<T>(x: T) -> T {
 }
 ```
 
-The function could of course panic or print, but the return value can only be the input. `mystery` does not know
-what type `T` is, so there is no way for `mystery` to generate or mutate a value of `T`.
-See [Theorems for free!](https://dl.acm.org/doi/pdf/10.1145/99370.99404) for more examples of this idea.
+La funzione potrebbe ovviamente andare in panic o stampare qualcosa, ma il valore restituito può essere solo l'input. `mystery` non sa
+che tipo è `T`, quindi non c'è modo per `mystery` di generare o modificare un valore di tipo `T`.
+Vedi [Theorems for free!](https://dl.acm.org/doi/pdf/10.1145/99370.99404) per altri esempi di questo concetto.
 
-**3 really is the correct answer! If you disagree with the answer, please don't submit a bug report!**
+**3 è davvero la risposta corretta! Se non sei d'accordo con la risposta, per favore non inviare una segnalazione di bug!**
 """
 
 [[questions]]
@@ -52,8 +52,8 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 3
 context = """
-If a type is generic (like `T`), we cannot assume anything about it, including the ability to turn it into a string. Therefore `println!("{x}")` is invalid
-because `x: &T`.
+Se un tipo è generico (come `T`), non possiamo assumere nulla su di esso, inclusa la capacità di convertirlo in una stringa. Pertanto `println!("{x}")` non è valido
+perché `x: &T`.
 """
 
 
@@ -79,5 +79,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 8
 context = """
-These definitions of `f` conflict, and there is no way for Rust to determine which `f` should be used when `p.f()` is called. Therefore this is a compiler error.
+Queste definizioni di `f` sono in conflitto e non c'è modo per Rust di determinare quale `f` debba essere usata quando si chiama `p.f()`. Pertanto questo è un errore del compilatore.
 """

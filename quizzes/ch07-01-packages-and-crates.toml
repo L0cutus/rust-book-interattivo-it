@@ -2,19 +2,19 @@
 id = "904a0808-22d1-45e5-9611-cf143babbc41"
 type = "MultipleChoice"
 prompt.prompt = """
-Which is the correct order, where "A > B" means "A contains B"?
+Qual è l'ordine corretto, dove "A > B" significa "A contiene B"?
 """
 answer.answer = "package > crate > module"
 prompt.distractors = [ "module > crate > package", "crate > package > module" ]
 context = """
-A package is the top-level organizational unit, containing crates. A crate contains modules.
+Un package è l'unità organizzativa di livello superiore, che contiene crate. Una crate contiene moduli.
 """
 
 [[questions]]
 id = "d45c7cbe-6089-40b9-843c-fbb9ff48ca49"
 type = "ShortAnswer"
 prompt.prompt = """
-Imagine you see a Rust package `foobar` with the following files:
+Immagina di vedere un package Rust `foobar` con i seguenti file:
 
 ```text
 foobar
@@ -28,10 +28,10 @@ foobar
         └── alt.rs
 ```
 
-How many crates does this package contain? Write your answer as a digit, e.g. 0, 1, and so on.
+Quante crate contiene questo package? Scrivi la tua risposta come una cifra, ad esempio 0, 1, e così via.
 """
 answer.answer = "3"
 context = """ 
-`main.rs` produces a binary crate, `lib.rs` produces a library crate, and `bin/alt.rs` produces a binary crate. The `util.rs` would presumably be used as a module within
-one of these crates, but it is not a special filename recognized by Rust, so it would not be its own crate. `build.rs` is a build script.
+`main.rs` produce una crate binaria, `lib.rs` produce una crate libreria e `bin/alt.rs` produce una crate binaria. `util.rs` verrebbe presumibilmente utilizzato come modulo all'interno
+di una di queste crate, ma non è un nome file speciale riconosciuto da Rust, quindi non sarebbe una crate a sé stante. `build.rs` è uno script di build.
 """

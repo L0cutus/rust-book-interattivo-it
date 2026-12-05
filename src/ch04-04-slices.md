@@ -1,23 +1,14 @@
-## The Slice Type
+## Il tipo Slice
 
-*Slices* let you reference a contiguous sequence of elements in a [collection](ch08-00-common-collections.md) 
-rather than the whole collection. A slice is a kind of reference, so it is a non-owning pointer.
+Gli *slice* ti permettono di fare riferimento a una sequenza contigua di elementi in una [raccolta](ch08-00-common-collections.md) anziché all'intera raccolta. Uno slice è una specie di riferimento, quindi è un puntatore non proprietario.
 
-To motivate why slices are useful, let's work through a small programming problem: 
-write a function that takes a string of
-words separated by spaces and returns the first word it finds in that string.
-If the function doesn’t find a space in the string, the whole string must be
-one word, so the entire string should be returned. Without slices, we might
-write the signature of the function like this:
+Per motivare l'utilità degli slice, risolviamo un piccolo problema di programmazione: scrivere una funzione che prenda una stringa di parole separate da spazi e restituisca la prima parola trovata in quella stringa. Se la funzione non trova uno spazio nella stringa, l'intera stringa deve essere una sola parola, quindi dovrebbe essere restituita tutta la stringa. Senza gli slice, potremmo scrivere la firma della funzione così:
 
 ```rust,ignore
 fn first_word(s: &String) -> ?
 ```
 
-The `first_word` function has a `&String` as a parameter. We don’t want
-ownership of the string, so this is fine. But what should we return? We don’t really have a
-way to talk about *part* of a string. However, we could return the index of the
-end of the word, indicated by a space. Let’s try that, as shown in Listing 4-7.
+La funzione `first_word` ha un `&String` come parametro. Non vogliamo l'ownership della stringa, quindi va bene. Ma cosa dovremmo restituire? Non abbiamo davvero un modo per parlare di una *parte* di una stringa. Tuttavia, potremmo restituire l'indice della fine della parola, indicato da uno spazio. Proviamo, come mostrato nella Listing 4-7.
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -25,51 +16,31 @@ end of the word, indicated by a space. Let’s try that, as shown in Listing 4-7
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-07/src/main.rs:here}}
 ```
 
-<span class="caption">Listing 4-7: The `first_word` function that returns a
-byte index value into the `String` parameter</span>
+<span class="caption">Listing 4-7: La funzione `first_word` che restituisce un valore di indice di byte nel parametro `String`</span>
 
-Because we need to go through the `String` element by element and check whether
-a value is a space, we’ll convert our `String` to an array of bytes using the
-`as_bytes` method:
+Poiché dobbiamo scorrere l'elemento `String` elemento per elemento e verificare se un valore è uno spazio, convertiamo la nostra `String` in un array di byte usando il metodo `as_bytes`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-07/src/main.rs:as_bytes}}
 ```
 
-Next, we create an iterator over the array of bytes using the `iter` method:
+Successivamente, creiamo un iteratore sull'array di byte usando il metodo `iter`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-07/src/main.rs:iter}}
 ```
 
-We’ll discuss iterators in more detail in [Chapter 13][ch13]<!-- ignore -->.
-For now, know that `iter` is a method that returns each element in a collection
-and that `enumerate` wraps the result of `iter` and returns each element as
-part of a tuple instead. The first element of the tuple returned from
-`enumerate` is the index, and the second element is a reference to the element.
-This is a bit more convenient than calculating the index ourselves.
+Discuteremo gli iteratori in modo più dettagliato nel [Capitolo 13][ch13]<!-- ignore -->. Per ora, sappi che `iter` è un metodo che restituisce ogni elemento in una raccolta e che `enumerate` avvolge il risultato di `iter` e restituisce ogni elemento come parte di una tupla invece. Il primo elemento della tupla restituita da `enumerate` è l'indice, e il secondo elemento è un riferimento all'elemento. Questo è un po' più conveniente che calcolare l'indice da soli.
 
-Because the `enumerate` method returns a tuple, we can use patterns to
-destructure that tuple. We’ll be discussing patterns more in [Chapter
-6][ch6]<!-- ignore -->. In the `for` loop, we specify a pattern that has `i`
-for the index in the tuple and `&item` for the single byte in the tuple.
-Because we get a reference to the element from `.iter().enumerate()`, we use
-`&` in the pattern.
+Poiché il metodo `enumerate` restituisce una tupla, possiamo usare i pattern per destrutturare quella tupla. Discuteremo i pattern più nel dettaglio nel [Capitolo 6][ch6]<!-- ignore -->. Nel ciclo `for`, specifichiamo un pattern che ha `i` per l'indice nella tupla e `&item` per il singolo byte nella tupla. Poiché otteniamo un riferimento all'elemento da `.iter().enumerate()`, usiamo `&` nel pattern.
 
-Inside the `for` loop, we search for the byte that represents the space by
-using the byte literal syntax. If we find a space, we return the position.
-Otherwise, we return the length of the string by using `s.len()`:
+All'interno del ciclo `for`, cerchiamo il byte che rappresenta lo spazio usando la sintassi letterale dei byte. Se troviamo uno spazio, restituiamo la posizione. Altrimenti, restituiamo la lunghezza della stringa usando `s.len()`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-07/src/main.rs:inside_for}}
 ```
 
-We now have a way to find out the index of the end of the first word in the
-string, but there’s a problem. We’re returning a `usize` on its own, but it’s
-only a meaningful number in the context of the `&String`. In other words,
-because it’s a separate value from the `String`, there’s no guarantee that it
-will still be valid in the future. Consider the program in Listing 4-8 that
-uses the `first_word` function from Listing 4-7.
+Ora abbiamo un modo per scoprire l'indice della fine della prima parola nella stringa, ma c'è un problema. Stiamo restituendo un `usize` da solo, ma è un numero significativo solo nel contesto del `&String`. In altre parole, poiché è un valore separato dalla `String`, non c'è garanzia che sarà ancora valido in futuro. Considera il programma nella Listing 4-8 che usa la funzione `first_word` della Listing 4-7.
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -93,33 +64,23 @@ fn main() {
 }
 ``` 
 
-<span class="caption">Listing 4-8: Storing the result from calling the
-`first_word` function and then changing the `String` contents</span>
+<span class="caption">Listing 4-8: Memorizzare il risultato della chiamata alla funzione `first_word` e poi modificare il contenuto della `String`</span>
 
-This program compiles without any errors, as `s` retains write permissions
-after calling `first_word`. Because `word` isn’t connected to the state of `s`
-at all, `word` still contains the value `5`. We could use that value `5` with
-the variable `s` to try to extract the first word out, but this would be a bug
-because the contents of `s` have changed since we saved `5` in `word`.
+Questo programma compila senza errori, poiché `s` mantiene i permessi di scrittura dopo la chiamata a `first_word`. Poiché `word` non è collegato allo stato di `s` in alcun modo, `word` contiene ancora il valore `5`. Potremmo usare quel valore `5` con la variabile `s` per provare a estrarre la prima parola, ma sarebbe un bug perché il contenuto di `s` è cambiato da quando abbiamo salvato `5` in `word`.
 
-Having to worry about the index in `word` getting out of sync with the data in
-`s` is tedious and error prone! Managing these indices is even more brittle if
-we write a `second_word` function. Its signature would have to look like this:
+Avere a che fare con l'indice in `word` che esce di sincronia con i dati in `s` è noioso e soggetto a errori! Gestire questi indici è ancora più fragile se scriviamo una funzione `second_word`. La sua firma dovrebbe assomigliare a questa:
 
 ```rust,ignore
 fn second_word(s: &String) -> (usize, usize) {
 ```
 
-Now we’re tracking a starting *and* an ending index, and we have even more
-values that were calculated from data in a particular state but aren’t tied to
-that state at all. We have three unrelated variables floating around that
-need to be kept in sync.
+Ora stiamo tracciando un indice di *inizio* e uno di *fine*, e abbiamo ancora più valori che sono stati calcolati da dati in uno stato particolare ma non sono legati a quello stato. Abbiamo tre variabili non correlate che fluttuano e che devono essere mantenute in sincronia.
 
-Luckily, Rust has a solution to this problem: string slices.
+Fortunatamente, Rust ha una soluzione a questo problema: gli slice di stringa.
 
-### String Slices
+### Slice di stringa
 
-A *string slice* is a reference to part of a `String`, and it looks like this:
+Uno *slice di stringa* è un riferimento a una parte di una `String`, e assomiglia a questo:
 
 ```aquascope,interpreter
 #fn main() {
@@ -131,15 +92,9 @@ let s2: &String = &s; `[]`
 #}
 ```
 
-Rather than a reference to the entire `String` (like `s2`), `hello` is a reference to a
-portion of the `String`, specified in the extra `[0..5]` bit. We create slices
-using a range within brackets by specifying `[starting_index..ending_index]`,
-where `starting_index` is the first position in the slice and `ending_index` is
-one more than the last position in the slice.
+Invece di un riferimento all'intera `String` (come `s2`), `hello` è un riferimento a una porzione della `String`, specificato nel bit extra `[0..5]`. Creiamo gli slice usando un intervallo tra parentesi quadre specificando `[starting_index..ending_index]`, dove `starting_index` è la prima posizione nello slice e `ending_index` è una posizione oltre l'ultima posizione nello slice.
 
-Slices are special kinds of references because they are "fat" pointers, or pointers
-with metadata. Here, the metadata is the length of the slice. We can see this metadata
-by changing our visualization to peek into the internals of Rust's data structures:
+Gli slice sono tipi speciali di riferimenti perché sono puntatori "grassi", o puntatori con metadati. Qui, i metadati sono la lunghezza dello slice. Possiamo vedere questi metadati cambiando la nostra visualizzazione per sbirciare all'interno delle strutture dati di Rust:
 
 ```aquascope,interpreter,concreteTypes,hideCode
 fn main() {
@@ -152,12 +107,9 @@ fn main() {
 }
 ```
 
-Observe that the variables `hello` and `world` have both a `ptr` and a `len` field, which together define the underlined regions
-of the string on the heap. You can also see here what a `String` actually looks like: a string is a vector of bytes (`Vec<u8>`),
-which contains a length `len` and a buffer `buf` that has a pointer `ptr` and a capacity `cap`.
+Osserva che le variabili `hello` e `world` hanno entrambe un campo `ptr` e un campo `len`, che insieme definiscono le regioni sottolineate della stringa sull'heap. Puoi anche vedere qui come appare effettivamente una `String`: una stringa è un vettore di byte (`Vec<u8>`), che contiene una lunghezza `len` e un buffer `buf` che ha un puntatore `ptr` e una capacità `cap`.
 
-Because slices are references, they also change the permissions on referenced data. For example, observe below that when
-`hello` is created as a slice of `s`, then `s` loses write and own permissions:
+Poiché gli slice sono riferimenti, modificano anche i permessi sui dati referenziati. Ad esempio, osserva qui sotto che quando `hello` viene creato come slice di `s`, allora `s` perde i permessi di scrittura e di proprietà:
 
 ```aquascope,permissions,stepper,boundaries
 fn main() {
@@ -168,10 +120,9 @@ fn main() {
 }
 ```
 
-#### Range syntax
+#### Sintassi degli intervalli
 
-With Rust’s `..` range syntax, if you want to start at index zero, you can drop
-the value before the two periods. In other words, these are equal:
+Con la sintassi degli intervalli `..` di Rust, se vuoi iniziare dall'indice zero, puoi omettere il valore prima dei due punti. In altre parole, questi sono uguali:
 
 ```rust
 let s = String::from("hello");
@@ -180,8 +131,7 @@ let slice = &s[0..2];
 let slice = &s[..2];
 ```
 
-By the same token, if your slice includes the last byte of the `String`, you
-can drop the trailing number. That means these are equal:
+Allo stesso modo, se il tuo slice include l'ultimo byte della `String`, puoi omettere il numero finale. Ciò significa che questi sono uguali:
 
 ```rust
 let s = String::from("hello");
@@ -192,8 +142,7 @@ let slice = &s[3..len];
 let slice = &s[3..];
 ```
 
-You can also drop both values to take a slice of the entire string. So these
-are equal:
+Puoi anche omettere entrambi i valori per prendere uno slice dell'intera stringa. Quindi questi sono uguali:
 
 ```rust
 let s = String::from("hello");
@@ -204,17 +153,11 @@ let slice = &s[0..len];
 let slice = &s[..];
 ```
 
-> Note: String slice range indices must occur at valid UTF-8 character
-> boundaries. If you attempt to create a string slice in the middle of a
-> multibyte character, your program will exit with an error. For the purposes
-> of introducing string slices, we are assuming ASCII only in this section; a
-> more thorough discussion of UTF-8 handling is in the [“Storing UTF-8 Encoded
-> Text with Strings”][strings]<!-- ignore --> section of Chapter 8.
+> Nota: gli indici degli intervalli degli slice di stringa devono trovarsi su confini validi dei caratteri UTF-8. Se tenti di creare uno slice di stringa nel mezzo di un carattere multibyte, il tuo programma uscirà con un errore. Per gli scopi di introdurre gli slice di stringa, stiamo assumendo solo ASCII in questa sezione; una discussione più approfondita sulla gestione UTF-8 è nella sezione ["Memorizzare testo codificato UTF-8 con le Stringhe"][strings]<!-- ignore --> del Capitolo 8.
 
-#### Rewriting `first_word` with string slices
+#### Riscrivere `first_word` con gli slice di stringa
 
-With all this information in mind, let’s rewrite `first_word` to return a
-slice. The type that signifies “string slice” is written as `&str`:
+Con tutte queste informazioni in mente, riscriviamo `first_word` per restituire uno slice. Il tipo che significa "slice di stringa" è scritto come `&str`:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -222,29 +165,17 @@ slice. The type that signifies “string slice” is written as `&str`:
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-18-first-word-slice/src/main.rs:here}}
 ```
 
-We get the index for the end of the word in the same way as we did in Listing
-4-7, by looking for the first occurrence of a space. When we find a space, we
-return a string slice using the start of the string and the index of the space
-as the starting and ending indices.
+Otteniamo l'indice per la fine della parola nello stesso modo in cui abbiamo fatto nella Listing 4-7, cercando la prima occorrenza di uno spazio. Quando troviamo uno spazio, restituiamo uno slice di stringa usando l'inizio della stringa e l'indice dello spazio come indici di inizio e fine.
 
-Now when we call `first_word`, we get back a single value that is tied to the
-underlying data. The value is made up of a reference to the starting point of
-the slice and the number of elements in the slice.
+Ora quando chiamiamo `first_word`, otteniamo un singolo valore che è legato ai dati sottostanti. Il valore è composto da un riferimento al punto di inizio dello slice e dal numero di elementi nello slice.
 
-Returning a slice would also work for a `second_word` function:
+Restituire uno slice funzionerebbe anche per una funzione `second_word`:
 
 ```rust,ignore
 fn second_word(s: &String) -> &str {
 ```
 
-We now have a straightforward API that’s much harder to mess up, because the
-compiler will ensure the references into the `String` remain valid. Remember
-the bug in the program in Listing 4-8, when we got the index to the end of the
-first word but then cleared the string so our index was invalid? That code was
-logically incorrect but didn’t show any immediate errors. The problems would
-show up later if we kept trying to use the first word index with an emptied
-string. Slices make this bug impossible and let us know we have a problem with
-our code much sooner. For example:
+Ora abbiamo un'API semplice che è molto più difficile da sbagliare, perché il compiler assicurerà che i riferimenti nella `String` rimangano validi. Ricorda il bug nel programma della Listing 4-8, quando abbiamo ottenuto l'indice alla fine della prima parola ma poi abbiamo cancellato la stringa rendendo il nostro indice non valido? Quel codice era logicamente errato ma non mostrava errori immediati. I problemi si sarebbero presentati più tardi se avessimo continuato a provare a usare l'indice della prima parola con una stringa svuotata. Gli slice rendono questo bug impossibile e ci fanno sapere che abbiamo un problema con il nostro codice molto prima. Ad esempio:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -268,63 +199,43 @@ fn main() {
 }
 ```
 
-You can see that calling `first_word` now removes the write permission from `s`,
-which prevents us from calling `s.clear()`. Here’s the compiler error:
+Puoi vedere che chiamare `first_word` ora rimuove il permesso di scrittura da `s`, il che ci impedisce di chiamare `s.clear()`. Ecco l'errore del compiler:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-19-slice-error/output.txt}}
 ```
 
-Recall from the borrowing rules that if we have an immutable reference to
-something, we cannot also take a mutable reference. Because `clear` needs to
-truncate the `String`, it needs to get a mutable reference. The `println!`
-after the call to `clear` uses the reference in `word`, so the immutable
-reference must still be active at that point. Rust disallows the mutable
-reference in `clear` and the immutable reference in `word` from existing at the
-same time, and compilation fails. Not only has Rust made our API easier to use,
-but it has also eliminated an entire class of errors at compile time!
+Ricorda dalle regole del prestito (borrowing) che se abbiamo un riferimento immutabile a qualcosa, non possiamo anche prendere un riferimento mutabile. Poiché `clear` deve troncare la `String`, ha bisogno di ottenere un riferimento mutabile. La `println!` dopo la chiamata a `clear` usa il riferimento in `word`, quindi il riferimento immutabile deve ancora essere attivo a quel punto. Rust non consente al riferimento mutabile in `clear` e al riferimento immutabile in `word` di esistere contemporaneamente, e la compilazione fallisce. Non solo Rust ha reso la nostra API più facile da usare, ma ha anche eliminato un'intera classe di errori al momento della compilazione!
 
-#### String Literals Are Slices
+#### I letterali di stringa sono slice
 
-Recall that we talked about string literals being stored inside the binary. Now
-that we know about slices, we can properly understand string literals:
+Ricorda che abbiamo parlato di come i letterali di stringa siano memorizzati all'interno del binario. Ora che sappiamo degli slice, possiamo capire correttamente i letterali di stringa:
 
 ```rust
 let s = "Hello, world!";
 ```
 
-The type of `s` here is `&str`: it’s a slice pointing to that specific point of
-the binary. This is also why string literals are immutable; `&str` is an
-immutable reference.
+Il tipo di `s` qui è `&str`: è uno slice che punta a quel punto specifico del binario. Questo è anche il motivo per cui i letterali di stringa sono immutabili; `&str` è un riferimento immutabile.
 
-#### String Slices as Parameters
+#### Gli slice di stringa come parametri
 
-Knowing that you can take slices of literals and `String` values leads us to
-one more improvement on `first_word`, and that’s its signature:
+Sapere che puoi prendere slice di letterali e valori `String` ci porta a un ulteriore miglioramento di `first_word`, e cioè la sua firma:
 
 ```rust,ignore
 fn first_word(s: &String) -> &str {
 ```
 
-A more experienced Rustacean would write the signature shown in Listing 4-9
-instead because it allows us to use the same function on both `&String` values
-and `&str` values.
+Un Rustacean più esperto scriverebbe la firma mostrata nella Listing 4-9 invece perché ci permette di usare la stessa funzione sia su valori `&String` che su valori `&str`.
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-09/src/main.rs:here}}
 ```
 
-<span class="caption">Listing 4-9: Improving the `first_word` function by using
-a string slice for the type of the `s` parameter</span>
+<span class="caption">Listing 4-9: Migliorare la funzione `first_word` usando uno slice di stringa per il tipo del parametro `s`</span>
 
-If we have a string slice, we can pass that directly. If we have a `String`, we
-can pass a slice of the `String` or a reference to the `String`. This
-flexibility takes advantage of *deref coercions*, a feature we will cover in the
-[“Implicit Deref Coercions with Functions and
-Methods”][deref-coercions]<!--ignore--> section of Chapter 15.
+Se abbiamo uno slice di stringa, possiamo passarlo direttamente. Se abbiamo una `String`, possiamo passare uno slice della `String` o un riferimento alla `String`. Questa flessibilità sfrutta le *coercizioni di dereferenziazione*, una caratteristica che tratteremo nella sezione ["Coercizioni implicite di dereferenziazione con funzioni e metodi"][deref-coercions]<!--ignore--> del Capitolo 15.
 
-Defining a function to take a string slice instead of a reference to a `String`
-makes our API more general and useful without losing any functionality:
+Definire una funzione che prenda uno slice di stringa invece di un riferimento a una `String` rende la nostra API più generale e utile senza perdere alcuna funzionalità:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -332,17 +243,15 @@ makes our API more general and useful without losing any functionality:
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-09/src/main.rs:usage}}
 ```
 
-### Other Slices
+### Altri slice
 
-String slices, as you might imagine, are specific to strings. But there’s a
-more general slice type, too. Consider this array:
+Gli slice di stringa, come puoi immaginare, sono specifici per le stringhe. Ma c'è anche un tipo di slice più generale. Considera questo array:
 
 ```rust
 let a = [1, 2, 3, 4, 5];
 ```
 
-Just as we might want to refer to a part of a string, we might want to refer
-to part of an array. We’d do so like this:
+Proprio come potremmo voler fare riferimento a una parte di una stringa, potremmo voler fare riferimento a una parte di un array. Lo faremmo così:
 
 ```rust
 let a = [1, 2, 3, 4, 5];
@@ -352,19 +261,13 @@ let slice = &a[1..3];
 assert_eq!(slice, &[2, 3]);
 ```
 
-This slice has the type `&[i32]`. It works the same way as string slices do, by
-storing a reference to the first element and a length. You’ll use this kind of
-slice for all sorts of other collections. We’ll discuss these collections in
-detail when we talk about vectors in Chapter 8.
+Questo slice ha il tipo `&[i32]`. Funziona allo stesso modo degli slice di stringa, memorizzando un riferimento al primo elemento e una lunghezza. Userai questo tipo di slice per tutti i tipi di altre raccolte. Discuteremo queste raccolte in dettaglio quando parleremo dei vettori nel Capitolo 8.
 
 {{#quiz ../quizzes/ch04-04-slices.toml}}
 
-## Summary
+## Riepilogo
 
-Slices are a special kind of reference that refer to sub-ranges of a sequence, like a 
-string or a vector. At runtime, a slice is represented as a "fat pointer" which contains
-a pointer to the beginning of the range and a length of the range. One advantage of slices
-over index-based ranges is that the slice cannot be invalidated while it's being used.
+Gli slice sono un tipo speciale di riferimento che si riferiscono a sotto-intervalli di una sequenza, come una stringa o un vettore. Al momento dell'esecuzione, uno slice è rappresentato come un "puntatore grasso" che contiene un puntatore all'inizio dell'intervallo e una lunghezza dell'intervallo. Un vantaggio degli slice rispetto agli intervalli basati su indici è che lo slice non può essere invalidato mentre viene utilizzato.
 
 [ch13]: ch13-02-iterators.html
 [ch6]: ch06-02-match.html#patterns-that-bind-to-values

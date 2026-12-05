@@ -1,34 +1,11 @@
-# Writing Automated Tests
+# Scrivere test automatizzati
 
-In his 1972 essay “The Humble Programmer,” Edsger W. Dijkstra said that “program
-testing can be a very effective way to show the presence of bugs, but it is
-hopelessly inadequate for showing their absence.” That doesn’t mean we shouldn’t
-try to test as much as we can!
+Nel suo saggio del 1972 “The Humble Programmer”, Edsger W. Dijkstra affermava che “il testing dei programmi può essere un modo molto efficace per dimostrare la presenza di bug, ma è disperatamente inadeguato per dimostrarne l’assenza”. Questo non significa che non dovremmo provare a testare il più possibile!
 
-_Correctness_ in our programs is the extent to which our code does what we
-intend it to do. Rust is designed with a high degree of concern about the
-correctness of programs, but correctness is complex and not easy to prove.
-Rust’s type system shoulders a huge part of this burden, but the type system
-cannot catch everything. As such, Rust includes support for writing automated
-software tests.
+La _correttezza_ nei nostri programmi indica quanto il nostro codice faccia ciò che intendiamo che faccia. Rust è progettato con una forte attenzione alla correttezza dei programmi, ma la correttezza è complessa e non è facile da dimostrare. Il sistema di tipi di Rust si fa carico di gran parte di questo onere, ma il sistema di tipi non può rilevare tutto. Per questo motivo, Rust include il supporto per la scrittura di test software automatizzati.
 
-Say we write a function `add_two` that adds 2 to whatever number is passed to
-it. This function’s signature accepts an integer as a parameter and returns an
-integer as a result. When we implement and compile that function, Rust does all
-the type checking and borrow checking that you’ve learned so far to ensure
-that, for instance, we aren’t passing a `String` value or an invalid reference
-to this function. But Rust _can’t_ check that this function will do precisely
-what we intend, which is return the parameter plus 2 rather than, say, the
-parameter plus 10 or the parameter minus 50! That’s where tests come in.
+Supponiamo di scrivere una funzione `add_two` che aggiunge 2 al numero che le viene passato. La firma di questa funzione accetta un intero come parametro e restituisce un intero come risultato. Quando implementiamo e compiliamo quella funzione, Rust esegue tutti i controlli dei tipi e i controlli del borrow checker che hai imparato finora per garantire che, ad esempio, non stiamo passando un valore `String` o un riferimento non valido a questa funzione. Ma Rust _non può_ verificare che questa funzione faccia esattamente ciò che intendiamo, ovvero restituire il parametro più 2 anziché, ad esempio, il parametro più 10 o il parametro meno 50! È qui che entrano in gioco i test.
 
-We can write tests that assert, for example, that when we pass `3` to the
-`add_two` function, the returned value is `5`. We can run these tests whenever
-we make changes to our code to make sure any existing correct behavior has not
-changed.
+Possiamo scrivere test che asseriscono, ad esempio, che quando passiamo `3` alla funzione `add_two`, il valore restituito è `5`. Possiamo eseguire questi test ogni volta che apportiamo modifiche al nostro codice per assicurarci che il comportamento corretto esistente non sia cambiato.
 
-Testing is a complex skill: Although we can’t cover in one chapter every detail
-about how to write good tests, in this chapter we will discuss the mechanics of
-Rust’s testing facilities. We’ll talk about the annotations and macros
-available to you when writing your tests, the default behavior and options
-provided for running your tests, and how to organize tests into unit tests and
-integration tests.
+Il testing è un’abilità complessa: sebbene non possiamo coprire in un solo capitolo ogni dettaglio su come scrivere buoni test, in questo capitolo discuteremo la meccanica delle funzionalità di testing di Rust. Parleremo delle annotazioni e delle macro disponibili quando scrivi i tuoi test, del comportamento predefinito e delle opzioni fornite per eseguire i tuoi test, e di come organizzare i test in unit test e integration test.

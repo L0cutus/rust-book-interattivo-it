@@ -1,5 +1,5 @@
-# End of Experiment
+# Fine dell'esperimento
 
-Thank you for participating in our experiment! We hope you got something useful from our additions. Your participation will help make Rust better for everyone.
+Grazie per aver partecipato al nostro esperimento! Speriamo che tu abbia trovato utili le nostre aggiunte. La tua partecipazione contribuirà a rendere Rust migliore per tutti.
 
-You can follow [@tonofcrates](https://mastodon.social/@tonofcrates) on Mastodon if you want to hear about future updates to this experiment.
+Se desideri ricevere aggiornamenti su futuri sviluppi di questo esperimento, puoi seguire [@tonofcrates](https://mastodon.social/@tonofcrates) su Mastodon.

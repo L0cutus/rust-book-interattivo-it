@@ -1,42 +1,26 @@
-## How to Write Tests
+## Come scrivere test
 
-_Tests_ are Rust functions that verify that the non-test code is functioning in
-the expected manner. The bodies of test functions typically perform these three
-actions:
+I _test_ sono funzioni Rust che verificano che il codice non di test funzioni nel modo previsto. I corpi delle funzioni di test in genere eseguono queste tre azioni:
 
-- Set up any needed data or state.
-- Run the code you want to test.
-- Assert that the results are what you expect.
+- Configurano i dati o lo stato necessari.
+- Eseguono il codice che si desidera testare.
+- Affermano che i risultati siano quelli attesi.
 
-Let’s look at the features Rust provides specifically for writing tests that
-take these actions, which include the `test` attribute, a few macros, and the
-`should_panic` attribute.
+Diamo un’occhiata alle funzionalità che Rust fornisce specificamente per scrivere test che eseguono queste azioni, tra cui l’attributo `test`, alcune macro e l’attributo `should_panic`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-anatomy-of-a-test-function"></a>
 
-### Structuring Test Functions
+### Struttura delle funzioni di test
 
-At its simplest, a test in Rust is a function that’s annotated with the `test`
-attribute. Attributes are metadata about pieces of Rust code; one example is
-the `derive` attribute we used with structs in Chapter 5. To change a function
-into a test function, add `#[test]` on the line before `fn`. When you run your
-tests with the `cargo test` command, Rust builds a test runner binary that runs
-the annotated functions and reports on whether each test function passes or
-fails.
+Nella sua forma più semplice, un test in Rust è una funzione annotata con l’attributo `test`. Gli attributi sono metadati su parti di codice Rust; un esempio è l’attributo `derive` che abbiamo usato con gli struct nel Capitolo 5. Per trasformare una funzione in una funzione di test, aggiungi `#[test]` sulla riga prima di `fn`. Quando esegui i tuoi test con il comando `cargo test`, Rust compila un binario di esecuzione dei test che esegue le funzioni annotate e riporta se ogni funzione di test passa o fallisce.
 
-Whenever we make a new library project with Cargo, a test module with a test
-function in it is automatically generated for us. This module gives you a
-template for writing your tests so that you don’t have to look up the exact
-structure and syntax every time you start a new project. You can add as many
-additional test functions and as many test modules as you want!
+Ogni volta che creiamo un nuovo progetto di libreria con Cargo, viene generato automaticamente per noi un modulo di test contenente una funzione di test. Questo modulo ti fornisce un modello per scrivere i tuoi test, così non devi cercare ogni volta la struttura e la sintassi esatte quando inizi un nuovo progetto. Puoi aggiungere tutte le funzioni di test aggiuntive e tutti i moduli di test che desideri!
 
-We’ll explore some aspects of how tests work by experimenting with the template
-test before we actually test any code. Then, we’ll write some real-world tests
-that call some code that we’ve written and assert that its behavior is correct.
+Esploreremo alcuni aspetti del funzionamento dei test sperimentando il test modello prima di testare effettivamente qualsiasi codice. Poi, scriveremo alcuni test reali che chiamano codice che abbiamo scritto e affermano che il suo comportamento è corretto.
 
-Let’s create a new library project called `adder` that will add two numbers:
+Creiamo un nuovo progetto di libreria chiamato `adder` che sommarà due numeri:
 
 ```console
 $ cargo new adder --lib
@@ -44,10 +28,9 @@ $ cargo new adder --lib
 $ cd adder
 ```
 
-The contents of the _src/lib.rs_ file in your `adder` library should look like
-Listing 11-1.
+Il contenuto del file _src/lib.rs_ nella tua libreria `adder` dovrebbe essere simile alla Lista 11-1.
 
-<Listing number="11-1" file-name="src/lib.rs" caption="The code generated automatically by `cargo new`">
+<Listing number="11-1" file-name="src/lib.rs" caption="Il codice generato automaticamente da `cargo new`">
 
 <!-- manual-regeneration
 cd listings/ch11-writing-automated-tests
@@ -66,24 +49,15 @@ cd ../../..
 
 </Listing>
 
-The file starts with an example `add` function so that we have something to
-test.
+Il file inizia con una funzione di esempio `add` così da avere qualcosa da testare.
 
-For now, let’s focus solely on the `it_works` function. Note the `#[test]`
-annotation: This attribute indicates this is a test function, so the test
-runner knows to treat this function as a test. We might also have non-test
-functions in the `tests` module to help set up common scenarios or perform
-common operations, so we always need to indicate which functions are tests.
+Per ora, concentriamoci esclusivamente sulla funzione `it_works`. Nota l’annotazione `#[test]`: questo attributo indica che questa è una funzione di test, quindi l’esecutore dei test sa di trattare questa funzione come un test. Potremmo anche avere funzioni non di test nel modulo `tests` per aiutare a configurare scenari comuni o eseguire operazioni comuni, quindi dobbiamo sempre indicare quali funzioni sono test.
 
-The example function body uses the `assert_eq!` macro to assert that `result`,
-which contains the result of calling `add` with 2 and 2, equals 4. This
-assertion serves as an example of the format for a typical test. Let’s run it
-to see that this test passes.
+Il corpo della funzione di esempio usa la macro `assert_eq!` per affermare che `result`, che contiene il risultato della chiamata a `add` con 2 e 2, è uguale a 4. Questa affermazione serve come esempio del formato per un test tipico. Eseguiamolo per vedere che questo test passa.
 
-The `cargo test` command runs all tests in our project, as shown in Listing
-11-2.
+Il comando `cargo test` esegue tutti i test nel nostro progetto, come mostrato nella Lista 11-2.
 
-<Listing number="11-2" caption="The output from running the automatically generated test">
+<Listing number="11-2" caption="L’output dell’esecuzione del test generato automaticamente">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-01/output.txt}}
@@ -91,35 +65,15 @@ The `cargo test` command runs all tests in our project, as shown in Listing
 
 </Listing>
 
-Cargo compiled and ran the test. We see the line `running 1 test`. The next
-line shows the name of the generated test function, called `tests::it_works`,
-and that the result of running that test is `ok`. The overall summary `test
-result: ok.` means that all the tests passed, and the portion that reads `1
-passed; 0 failed` totals the number of tests that passed or failed.
+Cargo ha compilato ed eseguito il test. Vediamo la riga `running 1 test`. La riga successiva mostra il nome della funzione di test generata, chiamata `tests::it_works`, e che il risultato dell’esecuzione di quel test è `ok`. Il riepilogo complessivo `test result: ok.` significa che tutti i test sono passati, e la parte che recita `1 passed; 0 failed` totalizza il numero di test che sono passati o falliti.
 
-It’s possible to mark a test as ignored so that it doesn’t run in a particular
-instance; we’ll cover that in the [“Ignoring Tests Unless Specifically
-Requested”][ignoring]<!-- ignore --> section later in this chapter. Because we
-haven’t done that here, the summary shows `0 ignored`. We can also pass an
-argument to the `cargo test` command to run only tests whose name matches a
-string; this is called _filtering_, and we’ll cover it in the [“Running a
-Subset of Tests by Name”][subset]<!-- ignore --> section. Here, we haven’t
-filtered the tests being run, so the end of the summary shows `0 filtered out`.
+È possibile marcare un test come ignorato in modo che non venga eseguito in una particolare istanza; tratteremo questo argomento nella sezione [“Ignorare i test a meno che non siano specificamente richiesti”][ignoring]<!-- ignore --> più avanti in questo capitolo. Poiché non l’abbiamo fatto qui, il riepilogo mostra `0 ignored`. Possiamo anche passare un argomento al comando `cargo test` per eseguire solo i test il cui nome corrisponde a una stringa; questo è chiamato _filtraggio_, e lo tratteremo nella sezione [“Eseguire un sottoinsieme di test per nome”][subset]<!-- ignore -->. Qui, non abbiamo filtrato i test in esecuzione, quindi la fine del riepilogo mostra `0 filtered out`.
 
-The `0 measured` statistic is for benchmark tests that measure performance.
-Benchmark tests are, as of this writing, only available in nightly Rust. See
-[the documentation about benchmark tests][bench] to learn more.
+La statistica `0 measured` è per i test di benchmark che misurano le prestazioni. I test di benchmark sono, al momento della stesura di questo testo, disponibili solo in Rust nightly. Vedi [la documentazione sui test di benchmark][bench] per saperne di più.
 
-The next part of the test output starting at `Doc-tests adder` is for the
-results of any documentation tests. We don’t have any documentation tests yet,
-but Rust can compile any code examples that appear in our API documentation.
-This feature helps keep your docs and your code in sync! We’ll discuss how to
-write documentation tests in the [“Documentation Comments as
-Tests”][doc-comments]<!-- ignore --> section of Chapter 14. For now, we’ll
-ignore the `Doc-tests` output.
+La parte successiva dell’output del test che inizia con `Doc-tests adder` riguarda i risultati di eventuali test della documentazione. Non abbiamo ancora test della documentazione, ma Rust può compilare qualsiasi esempio di codice che appare nella nostra documentazione API. Questa funzionalità aiuta a mantenere sincronizzati la tua documentazione e il tuo codice! Discuteremo come scrivere test della documentazione nella sezione [“Commenti della documentazione come test”][doc-comments]<!-- ignore --> del Capitolo 14. Per ora, ignoreremo l’output di `Doc-tests`.
 
-Let’s start to customize the test to our own needs. First, change the name of
-the `it_works` function to a different name, such as `exploration`, like so:
+Iniziamo a personalizzare il test secondo le nostre esigenze. Per prima cosa, cambia il nome della funzione `it_works` in un nome diverso, come `exploration`, così:
 
 <span class="filename">Filename: src/lib.rs</span>
 
@@ -127,21 +81,15 @@ the `it_works` function to a different name, such as `exploration`, like so:
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/src/lib.rs}}
 ```
 
-Then, run `cargo test` again. The output now shows `exploration` instead of
-`it_works`:
+Poi, esegui di nuovo `cargo test`. L’output ora mostra `exploration` invece di `it_works`:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/output.txt}}
 ```
 
-Now we’ll add another test, but this time we’ll make a test that fails! Tests
-fail when something in the test function panics. Each test is run in a new
-thread, and when the main thread sees that a test thread has died, the test is
-marked as failed. In Chapter 9, we talked about how the simplest way to panic
-is to call the `panic!` macro. Enter the new test as a function named
-`another`, so your _src/lib.rs_ file looks like Listing 11-3.
+Ora aggiungeremo un altro test, ma questa volta creeremo un test che fallisce! I test falliscono quando qualcosa nella funzione di test va in panic. Ogni test viene eseguito in un nuovo thread, e quando il thread principale vede che un thread di test è morto, il test viene marcato come fallito. Nel Capitolo 9, abbiamo parlato di come il modo più semplice per andare in panic sia chiamare la macro `panic!`. Inserisci il nuovo test come una funzione chiamata `another`, così il tuo file _src/lib.rs_ sarà simile alla Lista 11-3.
 
-<Listing number="11-3" file-name="src/lib.rs" caption="Adding a second test that will fail because we call the `panic!` macro">
+<Listing number="11-3" file-name="src/lib.rs" caption="Aggiunta di un secondo test che fallirà perché chiamiamo la macro `panic!`">
 
 ```rust,panics,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-03/src/lib.rs}}
@@ -149,10 +97,9 @@ is to call the `panic!` macro. Enter the new test as a function named
 
 </Listing>
 
-Run the tests again using `cargo test`. The output should look like Listing
-11-4, which shows that our `exploration` test passed and `another` failed.
+Esegui di nuovo i test usando `cargo test`. L’output dovrebbe essere simile alla Lista 11-4, che mostra che il nostro test `exploration` è passato e `another` è fallito.
 
-<Listing number="11-4" caption="Test results when one test passes and one test fails">
+<Listing number="11-4" caption="Risultati dei test quando un test passa e un test fallisce">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-03/output.txt}}
@@ -165,41 +112,23 @@ rg panicked listings/ch11-writing-automated-tests/listing-11-03/output.txt
 check the line number of the panic matches the line number in the following paragraph
  -->
 
-Instead of `ok`, the line `test tests::another` shows `FAILED`. Two new
-sections appear between the individual results and the summary: The first
-displays the detailed reason for each test failure. In this case, we get the
-details that `tests::another` failed because it panicked with the message `Make
-this test fail` on line 17 in the _src/lib.rs_ file. The next section lists
-just the names of all the failing tests, which is useful when there are lots of
-tests and lots of detailed failing test output. We can use the name of a
-failing test to run just that test to debug it more easily; we’ll talk more
-about ways to run tests in the [“Controlling How Tests Are
-Run”][controlling-how-tests-are-run]<!-- ignore --> section.
+Invece di `ok`, la riga `test tests::another` mostra `FAILED`. Due nuove sezioni appaiono tra i risultati individuali e il riepilogo: la prima mostra il motivo dettagliato per ogni fallimento del test. In questo caso, otteniamo i dettagli che `tests::another` è fallito perché è andato in panic con il messaggio `Make this test fail` alla riga 17 nel file _src/lib.rs_. La sezione successiva elenca solo i nomi di tutti i test falliti, il che è utile quando ci sono molti test e molti output dettagliati di test falliti. Possiamo usare il nome di un test fallito per eseguire solo quel test per debuggarlo più facilmente; parleremo più avanti dei modi per eseguire i test nella sezione [“Controllare come vengono eseguiti i test”][controlling-how-tests-are-run]<!-- ignore -->.
 
-The summary line displays at the end: Overall, our test result is `FAILED`. We
-had one test pass and one test fail.
+La riga di riepilogo viene visualata alla fine: nel complesso, il nostro risultato del test è `FAILED`. Abbiamo avuto un test passato e un test fallito.
 
-Now that you’ve seen what the test results look like in different scenarios,
-let’s look at some macros other than `panic!` that are useful in tests.
+Ora che hai visto come appaiono i risultati dei test in diversi scenari, diamo un’occhiata ad alcune macro diverse da `panic!` che sono utili nei test.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="checking-results-with-the-assert-macro"></a>
 
-### Checking Results with `assert!`
+### Verificare i risultati con `assert!`
 
-The `assert!` macro, provided by the standard library, is useful when you want
-to ensure that some condition in a test evaluates to `true`. We give the
-`assert!` macro an argument that evaluates to a Boolean. If the value is
-`true`, nothing happens and the test passes. If the value is `false`, the
-`assert!` macro calls `panic!` to cause the test to fail. Using the `assert!`
-macro helps us check that our code is functioning in the way we intend.
+La macro `assert!`, fornita dalla libreria standard, è utile quando vuoi assicurarti che una certa condizione in un test valuti a `true`. Passiamo alla macro `assert!` un argomento che valuta a un Booleano. Se il valore è `true`, non succede nulla e il test passa. Se il valore è `false`, la macro `assert!` chiama `panic!` per causare il fallimento del test. Usare la macro `assert!` ci aiuta a verificare che il nostro codice funzioni nel modo in cui intendiamo.
 
-In Chapter 5, Listing 5-15, we used a `Rectangle` struct and a `can_hold`
-method, which are repeated here in Listing 11-5. Let’s put this code in the
-_src/lib.rs_ file, then write some tests for it using the `assert!` macro.
+Nel Capitolo 5, Lista 5-15, abbiamo usato uno struct `Rectangle` e un metodo `can_hold`, che sono ripetuti qui nella Lista 11-5. Mettiamo questo codice nel file _src/lib.rs_, poi scriviamo alcuni test per esso usando la macro `assert!`.
 
-<Listing number="11-5" file-name="src/lib.rs" caption="The `Rectangle` struct and its `can_hold` method from Chapter 5">
+<Listing number="11-5" file-name="src/lib.rs" caption="Lo struct `Rectangle` e il suo metodo `can_hold` dal Capitolo 5">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-05/src/lib.rs}}
@@ -207,13 +136,9 @@ _src/lib.rs_ file, then write some tests for it using the `assert!` macro.
 
 </Listing>
 
-The `can_hold` method returns a Boolean, which means it’s a perfect use case
-for the `assert!` macro. In Listing 11-6, we write a test that exercises the
-`can_hold` method by creating a `Rectangle` instance that has a width of 8 and
-a height of 7 and asserting that it can hold another `Rectangle` instance that
-has a width of 5 and a height of 1.
+Il metodo `can_hold` restituisce un Booleano, il che significa che è un caso d’uso perfetto per la macro `assert!`. Nella Lista 11-6, scriviamo un test che esercita il metodo `can_hold` creando un’istanza di `Rectangle` che ha una larghezza di 8 e un’altezza di 7 e affermando che può contenere un’altra istanza di `Rectangle` che ha una larghezza di 5 e un’altezza di 1.
 
-<Listing number="11-6" file-name="src/lib.rs" caption="A test for `can_hold` that checks whether a larger rectangle can indeed hold a smaller rectangle">
+<Listing number="11-6" file-name="src/lib.rs" caption="Un test per `can_hold` che verifica se un rettangolo più grande può effettivamente contenere un rettangolo più piccolo">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-06/src/lib.rs:here}}
@@ -221,26 +146,15 @@ has a width of 5 and a height of 1.
 
 </Listing>
 
-Note the `use super::*;` line inside the `tests` module. The `tests` module is
-a regular module that follows the usual visibility rules we covered in Chapter
-7 in the [“Paths for Referring to an Item in the Module
-Tree”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore -->
-section. Because the `tests` module is an inner module, we need to bring the
-code under test in the outer module into the scope of the inner module. We use
-a glob here, so anything we define in the outer module is available to this
-`tests` module.
+Nota la riga `use super::*;` all’interno del modulo `tests`. Il modulo `tests` è un modulo regolare che segue le usuali regole di visibilità che abbiamo trattato nel Capitolo 7 nella sezione [“Percorsi per riferirsi a un elemento nell’albero dei moduli”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore -->. Poiché il modulo `tests` è un modulo interno, dobbiamo portare il codice sotto test nel modulo esterno nell’ambito (scope) del modulo interno. Usiamo un glob qui, quindi tutto ciò che definiamo nel modulo esterno è disponibile per questo modulo `tests`.
 
-We’ve named our test `larger_can_hold_smaller`, and we’ve created the two
-`Rectangle` instances that we need. Then, we called the `assert!` macro and
-passed it the result of calling `larger.can_hold(&smaller)`. This expression is
-supposed to return `true`, so our test should pass. Let’s find out!
+Abbiamo chiamato il nostro test `larger_can_hold_smaller`, e abbiamo creato le due istanze di `Rectangle` di cui abbiamo bisogno. Poi, abbiamo chiamato la macro `assert!` e le abbiamo passato il risultato della chiamata a `larger.can_hold(&smaller)`. Questa espressione dovrebbe restituire `true`, quindi il nostro test dovrebbe passare. Vediamo!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-06/output.txt}}
 ```
 
-It does pass! Let’s add another test, this time asserting that a smaller
-rectangle cannot hold a larger rectangle:
+Passa! Aggiungiamo un altro test, questa volta affermando che un rettangolo più piccolo non può contenere un rettangolo più grande:
 
 <span class="filename">Filename: src/lib.rs</span>
 
@@ -248,54 +162,37 @@ rectangle cannot hold a larger rectangle:
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/src/lib.rs:here}}
 ```
 
-Because the correct result of the `can_hold` function in this case is `false`,
-we need to negate that result before we pass it to the `assert!` macro. As a
-result, our test will pass if `can_hold` returns `false`:
+Poiché il risultato corretto della funzione `can_hold` in questo caso è `false`, dobbiamo negare quel risultato prima di passarlo alla macro `assert!`. Di conseguenza, il nostro test passerà se `can_hold` restituisce `false`:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/output.txt}}
 ```
 
-Two tests that pass! Now let’s see what happens to our test results when we
-introduce a bug in our code. We’ll change the implementation of the `can_hold`
-method by replacing the greater-than sign (`>`) with a less-than sign (`<`)
-when it compares the widths:
+Due test che passano! Ora vediamo cosa succede ai nostri risultati dei test quando introduciamo un bug nel nostro codice. Cambieremo l’implementazione del metodo `can_hold` sostituendo il segno di maggiore (`>`) con un segno di minore (`<`) quando confronta le larghezze:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/src/lib.rs:here}}
 ```
 
-Running the tests now produces the following:
+Eseguire i test ora produce il seguente output:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/output.txt}}
 ```
 
-Our tests caught the bug! Because `larger.width` is `8` and `smaller.width` is
-`5`, the comparison of the widths in `can_hold` now returns `false`: 8 is not
-less than 5.
+I nostri test hanno individuato il bug! Poiché `larger.width` è `8` e `smaller.width` è `5`, il confronto delle larghezze in `can_hold` ora restituisce `false`: 8 non è minore di 5.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a>
 
-### Testing Equality with `assert_eq!` and `assert_ne!`
+### Testare l’uguaglianza con `assert_eq!` e `assert_ne!`
 
-A common way to verify functionality is to test for equality between the result
-of the code under test and the value you expect the code to return. You could
-do this by using the `assert!` macro and passing it an expression using the
-`==` operator. However, this is such a common test that the standard library
-provides a pair of macros—`assert_eq!` and `assert_ne!`—to perform this test
-more conveniently. These macros compare two arguments for equality or
-inequality, respectively. They’ll also print the two values if the assertion
-fails, which makes it easier to see _why_ the test failed; conversely, the
-`assert!` macro only indicates that it got a `false` value for the `==`
-expression, without printing the values that led to the `false` value.
+Un modo comune per verificare la funzionalità è testare l’uguaglianza tra il risultato del codice sotto test e il valore che ti aspetti che il codice restituisca. Potresti farlo usando la macro `assert!` e passandole un’espressione che usa l’operatore `==`. Tuttavia, questo è un test così comune che la libreria standard fornisce una coppia di macro—`assert_eq!` e `assert_ne!`—per eseguire questo test in modo più conveniente. Queste macro confrontano due argomenti per uguaglianza o disuguaglianza, rispettivamente. Stamperanno anche i due valori se l’affermazione fallisce, il che rende più facile vedere _perché_ il test è fallito; al contrario, la macro `assert!` indica solo che ha ottenuto un valore `false` per l’espressione `==`, senza stampare i valori che hanno portato al valore `false`.
 
-In Listing 11-7, we write a function named `add_two` that adds `2` to its
-parameter, and then we test this function using the `assert_eq!` macro.
+Nella Lista 11-7, scriviamo una funzione chiamata `add_two` che aggiunge `2` al suo parametro, e poi testiamo questa funzione usando la macro `assert_eq!`.
 
-<Listing number="11-7" file-name="src/lib.rs" caption="Testing the function `add_two` using the `assert_eq!` macro">
+<Listing number="11-7" file-name="src/lib.rs" caption="Testare la funzione `add_two` usando la macro `assert_eq!`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-07/src/lib.rs}}
@@ -303,142 +200,82 @@ parameter, and then we test this function using the `assert_eq!` macro.
 
 </Listing>
 
-Let’s check that it passes!
+Verifichiamo che passi!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-07/output.txt}}
 ```
 
-We create a variable named `result` that holds the result of calling
-`add_two(2)`. Then, we pass `result` and `4` as the arguments to the
-`assert_eq!` macro. The output line for this test is `test tests::it_adds_two
-... ok`, and the `ok` text indicates that our test passed!
+Creiamo una variabile chiamata `result` che contiene il risultato della chiamata a `add_two(2)`. Poi, passiamo `result` e `4` come argomenti alla macro `assert_eq!`. La riga di output per questo test è `test tests::it_adds_two ... ok`, e il testo `ok` indica che il nostro test è passato!
 
-Let’s introduce a bug into our code to see what `assert_eq!` looks like when it
-fails. Change the implementation of the `add_two` function to instead add `3`:
+Introduciamo un bug nel nostro codice per vedere come appare `assert_eq!` quando fallisce. Cambia l’implementazione della funzione `add_two` per aggiungere invece `3`:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/src/lib.rs:here}}
 ```
 
-Run the tests again:
+Esegui di nuovo i test:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/output.txt}}
 ```
 
-Our test caught the bug! The `tests::it_adds_two` test failed, and the message
-tells us that the assertion that failed was `left == right` and what the `left`
-and `right` values are. This message helps us start debugging: The `left`
-argument, where we had the result of calling `add_two(2)`, was `5`, but the
-`right` argument was `4`. You can imagine that this would be especially helpful
-when we have a lot of tests going on.
+Il nostro test ha individuato il bug! Il test `tests::it_adds_two` è fallito, e il messaggio ci dice che l’affermazione fallita era `left == right` e quali sono i valori di `left` e `right`. Questo messaggio ci aiuta a iniziare il debug: l’argomento `left`, dove avevamo il risultato della chiamata a `add_two(2)`, era `5`, ma l’argomento `right` era `4`. Puoi immaginare che questo sarebbe particolarmente utile quando abbiamo molti test in corso.
 
-Note that in some languages and test frameworks, the parameters to equality
-assertion functions are called `expected` and `actual`, and the order in which
-we specify the arguments matters. However, in Rust, they’re called `left` and
-`right`, and the order in which we specify the value we expect and the value
-the code produces doesn’t matter. We could write the assertion in this test as
-`assert_eq!(4, result)`, which would result in the same failure message that
-displays `` assertion `left == right` failed ``.
+Nota che in alcuni linguaggi e framework di test, i parametri per le funzioni di affermazione di uguaglianza sono chiamati `expected` e `actual`, e l’ordine in cui specifichiamo gli argomenti conta. Tuttavia, in Rust, sono chiamati `left` e `right`, e l’ordine in cui specifichiamo il valore che ci aspettiamo e il valore che il codice produce non conta. Potremmo scrivere l’affermazione in questo test come `assert_eq!(4, result)`, il che risulterebbe nello stesso messaggio di fallimento che mostra `` assertion `left == right` failed ``.
 
-The `assert_ne!` macro will pass if the two values we give it are not equal and
-will fail if they are equal. This macro is most useful for cases when we’re not
-sure what a value _will_ be, but we know what the value definitely _shouldn’t_
-be. For example, if we’re testing a function that is guaranteed to change its
-input in some way, but the way in which the input is changed depends on the day
-of the week that we run our tests, the best thing to assert might be that the
-output of the function is not equal to the input.
+La macro `assert_ne!` passerà se i due valori che le diamo non sono uguali e fallirà se sono uguali. Questa macro è più utile nei casi in cui non siamo sicuri di quale sarà un valore, ma sappiamo cosa il valore _non_ dovrebbe essere. Ad esempio, se stiamo testando una funzione che è garantita per cambiare il suo input in qualche modo, ma il modo in cui l’input viene cambiato dipende dal giorno della settimana in cui eseguiamo i nostri test, la cosa migliore da affermare potrebbe essere che l’output della funzione non è uguale all’input.
 
-Under the surface, the `assert_eq!` and `assert_ne!` macros use the operators
-`==` and `!=`, respectively. When the assertions fail, these macros print their
-arguments using debug formatting, which means the values being compared must
-implement the `PartialEq` and `Debug` traits. All primitive types and most of
-the standard library types implement these traits. For structs and enums that
-you define yourself, you’ll need to implement `PartialEq` to assert equality of
-those types. You’ll also need to implement `Debug` to print the values when the
-assertion fails. Because both traits are derivable traits, as mentioned in
-Listing 5-12 in Chapter 5, this is usually as straightforward as adding the
-`#[derive(PartialEq, Debug)]` annotation to your struct or enum definition. See
-Appendix C, [“Derivable Traits,”][derivable-traits]<!-- ignore --> for more
-details about these and other derivable traits.
+Sotto la superficie, le macro `assert_eq!` e `assert_ne!` usano gli operatori `==` e `!=`, rispettivamente. Quando le affermazioni falliscono, queste macro stampano i loro argomenti usando la formattazione debug, il che significa che i valori confrontati devono implementare i trait `PartialEq` e `Debug`. Tutti i tipi primitivi e la maggior parte dei tipi della libreria standard implementano questi trait. Per gli struct e gli enum che definisci tu stesso, dovrai implementare `PartialEq` per affermare l’uguaglianza di quei tipi. Dovrai anche implementare `Debug` per stampare i valori quando l’affermazione fallisce. Poiché entrambi i trait sono derivabili, come menzionato nella Lista 5-12 nel Capitolo 5, questo è di solito semplice come aggiungere l’annotazione `#[derive(PartialEq, Debug)]` alla definizione del tuo struct o enum. Vedi l’Appendice C, [“Trait derivabili”][derivable-traits]<!-- ignore --> per maggiori dettagli su questi e altri trait derivabili.
 
-### Adding Custom Failure Messages
+### Aggiungere messaggi di fallimento personalizzati
 
-You can also add a custom message to be printed with the failure message as
-optional arguments to the `assert!`, `assert_eq!`, and `assert_ne!` macros. Any
-arguments specified after the required arguments are passed along to the
-`format!` macro (discussed in [“Concatenating with `+` or
-`format!`”][concatenating]<!--
-ignore --> in Chapter 8), so you can pass a format string that contains `{}`
-placeholders and values to go in those placeholders. Custom messages are useful
-for documenting what an assertion means; when a test fails, you’ll have a better
-idea of what the problem is with the code.
+Puoi anche aggiungere un messaggio personalizzato da stampare con il messaggio di fallimento come argomenti opzionali alle macro `assert!`, `assert_eq!` e `assert_ne!`. Qualsiasi argomento specificato dopo gli argomenti obbligatori viene passato alla macro `format!` (discusso in [“Concatenare con `+` o `format!`”][concatenating]<!-- ignore --> nel Capitolo 8), quindi puoi passare una stringa di formato che contiene segnaposto `{}` e valori da inserire in quei segnaposto. I messaggi personalizzati sono utili per documentare cosa significa un’affermazione; quando un test fallisce, avrai un’idea migliore di quale sia il problema con il codice.
 
-For example, let’s say we have a function that greets people by name and we
-want to test that the name we pass into the function appears in the output:
+Ad esempio, supponiamo che abbiamo una funzione che saluta le persone per nome e vogliamo testare che il nome che passiamo alla funzione appaia nell’output:
 
 <span class="filename">Filename: src/lib.rs</span>
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-05-greeter/src/lib.rs}}
 ```
 
-The requirements for this program haven’t been agreed upon yet, and we’re
-pretty sure the `Hello` text at the beginning of the greeting will change. We
-decided we don’t want to have to update the test when the requirements change,
-so instead of checking for exact equality to the value returned from the
-`greeting` function, we’ll just assert that the output contains the text of the
-input parameter.
+I requisiti per questo programma non sono ancora stati concordati, e siamo abbastanza sicuri che il testo `Hello` all’inizio del saluto cambierà. Abbiamo deciso che non vogliamo dover aggiornare il test quando i requisiti cambiano, quindi invece di controllare l’uguaglianza esatta con il valore restituito dalla funzione `greeting`, affermeremo semplicemente che l’output contiene il testo del parametro di input.
 
-Now let’s introduce a bug into this code by changing `greeting` to exclude
-`name` to see what the default test failure looks like:
+Ora introduciamo un bug in questo codice cambiando `greeting` per escludere `name` per vedere come appare il fallimento del test predefinito:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/src/lib.rs:here}}
 ```
 
-Running this test produces the following:
+Eseguire questo test produce il seguente output:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/output.txt}}
 ```
 
-This result just indicates that the assertion failed and which line the
-assertion is on. A more useful failure message would print the value from the
-`greeting` function. Let’s add a custom failure message composed of a format
-string with a placeholder filled in with the actual value we got from the
-`greeting` function:
+Questo risultato indica solo che l’affermazione è fallita e su quale riga si trova l’affermazione. Un messaggio di fallimento più utile stamperebbe il valore dalla funzione `greeting`. Aggiungiamo un messaggio di fallimento personalizzato composto da una stringa di formato con un segnaposto riempito con il valore effettivo che abbiamo ottenuto dalla funzione `greeting`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/src/lib.rs:here}}
 ```
 
-Now when we run the test, we’ll get a more informative error message:
+Ora quando eseguiamo il test, otterremo un messaggio di errore più informativo:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/output.txt}}
 ```
 
-We can see the value we actually got in the test output, which would help us
-debug what happened instead of what we were expecting to happen.
+Possiamo vedere il valore che abbiamo effettivamente ottenuto nell’output del test, il che ci aiuterebbe a debuggare cosa è successo invece di cosa ci aspettavamo che succedesse.
 
-### Checking for Panics with `should_panic`
+### Verificare i panic con `should_panic`
 
-In addition to checking return values, it’s important to check that our code
-handles error conditions as we expect. For example, consider the `Guess` type
-that we created in Chapter 9, Listing 9-13. Other code that uses `Guess`
-depends on the guarantee that `Guess` instances will contain only values
-between 1 and 100. We can write a test that ensures that attempting to create a
-`Guess` instance with a value outside that range panics.
+Oltre a verificare i valori restituiti, è importante verificare che il nostro codice gestisca le condizioni di errore come ci aspettiamo. Ad esempio, considera il tipo `Guess` che abbiamo creato nel Capitolo 9, Lista 9-13. Altro codice che usa `Guess` dipende dalla garanzia che le istanze di `Guess` conterranno solo valori tra 1 e 100. Possiamo scrivere un test che assicuri che tentare di creare un’istanza di `Guess` con un valore fuori da quell’intervallo vada in panic.
 
-We do this by adding the attribute `should_panic` to our test function. The
-test passes if the code inside the function panics; the test fails if the code
-inside the function doesn’t panic.
+Facciamo questo aggiungendo l’attributo `should_panic` alla nostra funzione di test. Il test passa se il codice all’interno della funzione va in panic; il test fallisce se il codice all’interno della funzione non va in panic.
 
-Listing 11-8 shows a test that checks that the error conditions of `Guess::new`
-happen when we expect them to.
+La Lista 11-8 mostra un test che verifica che le condizioni di errore di `Guess::new` accadano quando ci aspettiamo che accada.
 
-<Listing number="11-8" file-name="src/lib.rs" caption="Testing that a condition will cause a `panic!`">
+<Listing number="11-8" file-name="src/lib.rs" caption="Testare che una condizione causerà un `panic!`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-08/src/lib.rs}}
@@ -446,41 +283,29 @@ happen when we expect them to.
 
 </Listing>
 
-We place the `#[should_panic]` attribute after the `#[test]` attribute and
-before the test function it applies to. Let’s look at the result when this test
-passes:
+Mettiamo l’attributo `#[should_panic]` dopo l’attributo `#[test]` e prima della funzione di test a cui si applica. Vediamo il risultato quando questo test passa:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-08/output.txt}}
 ```
 
-Looks good! Now let’s introduce a bug in our code by removing the condition
-that the `new` function will panic if the value is greater than 100:
+Sembra buono! Ora introduciamo un bug nel nostro codice rimuovendo la condizione che la funzione `new` vada in panic se il valore è maggiore di 100:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/src/lib.rs:here}}
 ```
 
-When we run the test in Listing 11-8, it will fail:
+Quando eseguiamo il test nella Lista 11-8, fallirà:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/output.txt}}
 ```
 
-We don’t get a very helpful message in this case, but when we look at the test
-function, we see that it’s annotated with `#[should_panic]`. The failure we got
-means that the code in the test function did not cause a panic.
+Non otteniamo un messaggio molto utile in questo caso, ma quando guardiamo la funzione di test, vediamo che è annotata con `#[should_panic]`. Il fallimento che abbiamo ottenuto significa che il codice nella funzione di test non ha causato un panic.
 
-Tests that use `should_panic` can be imprecise. A `should_panic` test would
-pass even if the test panics for a different reason from the one we were
-expecting. To make `should_panic` tests more precise, we can add an optional
-`expected` parameter to the `should_panic` attribute. The test harness will
-make sure that the failure message contains the provided text. For example,
-consider the modified code for `Guess` in Listing 11-9 where the `new` function
-panics with different messages depending on whether the value is too small or
-too large.
+I test che usano `should_panic` possono essere imprecisi. Un test `should_panic` passerebbe anche se il test va in panic per una ragione diversa da quella che ci aspettavamo. Per rendere i test `should_panic` più precisi, possiamo aggiungere un parametro opzionale `expected` all’attributo `should_panic`. L’ambiente di test assicurerà che il messaggio di fallimento contenga il testo fornito. Ad esempio, considera il codice modificato per `Guess` nella Lista 11-9 dove la funzione `new` va in panic con messaggi diversi a seconda che il valore sia troppo piccolo o troppo grande.
 
-<Listing number="11-9" file-name="src/lib.rs" caption="Testing for a `panic!` with a panic message containing a specified substring">
+<Listing number="11-9" file-name="src/lib.rs" caption="Testare per un `panic!` con un messaggio di panic contenente una sottostringa specificata">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-09/src/lib.rs:here}}
@@ -488,63 +313,39 @@ too large.
 
 </Listing>
 
-This test will pass because the value we put in the `should_panic` attribute’s
-`expected` parameter is a substring of the message that the `Guess::new`
-function panics with. We could have specified the entire panic message that we
-expect, which in this case would be `Guess value must be less than or equal to
-100, got 200`. What you choose to specify depends on how much of the panic
-message is unique or dynamic and how precise you want your test to be. In this
-case, a substring of the panic message is enough to ensure that the code in the
-test function executes the `else if value > 100` case.
+Questo test passerà perché il valore che mettiamo nel parametro `expected` dell’attributo `should_panic` è una sottostringa del messaggio con cui la funzione `Guess::new` va in panic. Avremmo potuto specificare l’intero messaggio di panic che ci aspettiamo, che in questo caso sarebbe `Guess value must be less than or equal to 100, got 200`. Cosa scegli di specificare dipende da quanto del messaggio di panic è unico o dinamico e da quanto vuoi che il tuo test sia preciso. In questo caso, una sottostringa del messaggio di panic è sufficiente per assicurare che il codice nella funzione di test esegua il caso `else if value > 100`.
 
-To see what happens when a `should_panic` test with an `expected` message
-fails, let’s again introduce a bug into our code by swapping the bodies of the
-`if value < 1` and the `else if value > 100` blocks:
+Per vedere cosa succede quando un test `should_panic` con un messaggio `expected` fallisce, introduciamo di nuovo un bug nel nostro codice scambiando i corpi dei blocchi `if value < 1` e `else if value > 100`:
 
 ```rust,ignore,not_desired_behavior
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/src/lib.rs:here}}
 ```
 
-This time when we run the `should_panic` test, it will fail:
+Questa volta quando eseguiamo il test `should_panic`, fallirà:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/output.txt}}
 ```
 
-The failure message indicates that this test did indeed panic as we expected,
-but the panic message did not include the expected string `less than or equal
-to 100`. The panic message that we did get in this case was `Guess value must
-be greater than or equal to 1, got 200`. Now we can start figuring out where
-our bug is!
+Il messaggio di fallimento indica che questo test ha effettivamente fatto panic come ci aspettavamo, ma il messaggio di panic non includeva la stringa attesa `less than or equal to 100`. Il messaggio di panic che abbiamo ottenuto in questo caso era `Guess value must be greater than or equal to 1, got 200`. Ora possiamo iniziare a capire dove è il nostro bug!
 
-### Using `Result<T, E>` in Tests
+### Usare `Result<T, E>` nei test
 
-All of our tests so far panic when they fail. We can also write tests that use
-`Result<T, E>`! Here’s the test from Listing 11-1, rewritten to use `Result<T,
-E>` and return an `Err` instead of panicking:
+Tutti i nostri test finora vanno in panic quando falliscono. Possiamo anche scrivere test che usano `Result<T, E>`! Ecco il test dalla Lista 11-1, riscritto per usare `Result<T,
+E>` e restituire un `Err` invece di andare in panic:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-10-result-in-tests/src/lib.rs:here}}
 ```
 
-The `it_works` function now has the `Result<(), String>` return type. In the
-body of the function, rather than calling the `assert_eq!` macro, we return
-`Ok(())` when the test passes and an `Err` with a `String` inside when the test
-fails.
+La funzione `it_works` ora ha il tipo di ritorno `Result<(), String>`. Nel corpo della funzione, invece di chiamare la macro `assert_eq!`, restituiamo `Ok(())` quando il test passa e un `Err` con una `String` all’interno quando il test fallisce.
 
-Writing tests so that they return a `Result<T, E>` enables you to use the
-question mark operator in the body of tests, which can be a convenient way to
-write tests that should fail if any operation within them returns an `Err`
-variant.
+Scrivere test in modo che restituiscano un `Result<T, E>` ti permette di usare l’operatore punto interrogativo nel corpo dei test, il che può essere un modo conveniente per scrivere test che dovrebbero fallire se qualsiasi operazione al loro interno restituisce una variante `Err`.
 
-You can’t use the `#[should_panic]` annotation on tests that use `Result<T,
-E>`. To assert that an operation returns an `Err` variant, _don’t_ use the
-question mark operator on the `Result<T, E>` value. Instead, use
-`assert!(value.is_err())`.
+Non puoi usare l’annotazione `#[should_panic]` sui test che usano `Result<T,
+E>`. Per affermare che un’operazione restituisce una variante `Err`, _non_ usare l’operatore punto interrogativo sul valore `Result<T, E>`. Invece, usa `assert!(value.is_err())`.
 
-Now that you know several ways to write tests, let’s look at what is happening
-when we run our tests and explore the different options we can use with `cargo
-test`.
+Ora che conosci diversi modi per scrivere test, diamo un’occhiata a cosa succede quando eseguiamo i nostri test ed esploriamo le diverse opzioni che possiamo usare con `cargo test`.
 
 {{#quiz ../quizzes/ch11-01-writing-tests.toml}}
 

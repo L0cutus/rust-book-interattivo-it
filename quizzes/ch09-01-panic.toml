@@ -1,23 +1,22 @@
 [[questions]]
 id = "18bf21e1-4e1a-4e98-861d-c7032710a8ad"
 type = "ShortAnswer"
-prompt.prompt = "What is the name of the environment variable you should set to `1` to see the backtrace of a panic?"
+prompt.prompt = "Qual è il nome della variabile d'ambiente che dovresti impostare a `1` per vedere il backtrace di un panic?"
 answer.answer = "RUST_BACKTRACE"
 context = """
-For example, you can run from the command line: `RUST_BACKTRACE=1 cargo run`
+Ad esempio, puoi eseguire da riga di comando: `RUST_BACKTRACE=1 cargo run`
 """
 
 [[questions]]
 id = "23cabd75-88f5-4ff8-8bf5-4bd4d1a9e64a"
 type = "MultipleChoice"
-prompt.prompt = "Which of the following is NOT a good reason to use a panic?"
-answer.answer = "The program has reached an error state which should be communicated to a caller function"
+prompt.prompt = "Quale delle seguenti NON è una buona ragione per usare un panic?"
+answer.answer = "Il programma ha raggiunto uno stato di errore che dovrebbe essere comunicato a una funzione chiamante"
 prompt.distractors = [
-  "The program is about to perform a dangerous operation",
-  "The program should stop executing as soon as possible",
-  "The program has reached an unrecoverable error state"
+  "Il programma sta per eseguire un'operazione pericolosa",
+  "Il programma dovrebbe interrompere l'esecuzione il prima possibile",
+  "Il programma ha raggiunto uno stato di errore irrecuperabile"
 ]
 context = """
-A panic should not be used to communicate failure *within* the program. The default assumption is that caller functions
-will not try to catch panics.
+Un panic non dovrebbe essere usato per comunicare un fallimento *all'interno* del programma. L'assunzione predefinita è che le funzioni chiamanti non cercheranno di intercettare i panic.
 """

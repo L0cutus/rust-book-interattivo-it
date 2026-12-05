@@ -2,7 +2,7 @@
 id = "c753bc38-0dc1-44d5-8b06-136fdbbc26d2"
 type = "MultipleChoice"
 prompt.prompt = """
-When you run `cargo build` with no additional flags, which profile is used by default?
+Quando esegui `cargo build` senza flag aggiuntivi, quale profilo viene utilizzato per impostazione predefinita?
 """
 answer.answer = "`dev`"
 prompt.distractors = [
@@ -10,6 +10,6 @@ prompt.distractors = [
     "`build`",
 ]
 context = """
-To minimize compile times, the default profile is `dev`. You should add `--release` if you want the `release` profile
-for longer compile times but faster code execution. (There is no `build` profile).
+Per minimizzare i tempi di compilazione, il profilo predefinito è `dev`. Dovresti aggiungere `--release` se desideri il profilo `release`,
+che comporta tempi di compilazione più lunghi ma un'esecuzione del codice più veloce. (Non esiste un profilo `build`).
 """

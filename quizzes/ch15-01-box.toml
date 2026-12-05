@@ -12,23 +12,23 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "2"
 context = """
-A box can hold a mutable reference, so dereferencing `b` twice gets back to `n`.
+Un box può contenere un riferimento mutabile, quindi dereferenziare `b` due volte riporta a `n`.
 """
 
 [[questions]]
 id = "57595a80-c79f-4aae-a1d4-cdaf212d7c21"
 type = "ShortAnswer"
 prompt.prompt = """
-Say we have a program with a variable:
+Supponiamo di avere un programma con una variabile:
 
 ```
 let x: [Box<(usize, usize)>; 4] = /* ... */
 ```
 
-For a compile target with a 64-bit architecture, what is the minimum possible size in memory (in bytes) of `x` on the stack? 
-Write your answer in digits, e.g. 0, 1, so on.
+Per un target di compilazione con architettura a 64 bit, qual è la dimensione minima possibile in memoria (in byte) di `x` sullo stack?
+Scrivi la risposta in cifre, ad es. 0, 1, e così via.
 """
 answer.answer = "32"
 context = """
-A box contains a pointer, which is 8 bytes on a 64-bit architecture. An array of 4 pointers is therefore at least 4 * 8 = 32 bytes.
+Un box contiene un puntatore, che è di 8 byte su un'architettura a 64 bit. Un array di 4 puntatori è quindi di almeno 4 * 8 = 32 byte.
 """

@@ -1,16 +1,16 @@
 [[questions]]
 id = "889ca9ac-0f4b-4abf-82c4-be9cd4d4f7ad"
 type = "MultipleChoice"
-prompt.prompt = "Which of the following is NOT a kind of undefined behavior?"
-answer.answer = "Having a pointer to freed memory in a stack frame"
+prompt.prompt = "Quale delle seguenti NON è un tipo di comportamento indefinito?"
+answer.answer = "Avere un puntatore a memoria liberata in uno stack frame"
 prompt.distractors = [
-  "Using a pointer that points to freed memory",
-  "Freeing the same memory a second time",
-  "Using a non-boolean value as an `if` condition"
+  "Usare un puntatore che punta a memoria liberata",
+  "Liberare la stessa memoria una seconda volta",
+  "Usare un valore non booleano come condizione di un `if`"
 ]
 context = """
-It can be perfectly safe to have a pointer to freed memory in a stack frame. 
-The important thing is to not *use* that pointer again, e.g. by reading it or freeing it.
+Può essere perfettamente sicuro avere un puntatore a memoria liberata in uno stack frame.
+La cosa importante è non *usare* di nuovo quel puntatore, ad esempio leggendo o liberando la memoria a cui punta.
 """
 
 [[questions]]
@@ -31,7 +31,7 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "hello world"
 context = """
-This program is valid because `s` is not used after moving it into `add_suffix`.
+Questo programma è valido perché `s` non viene usato dopo essere stato spostato in `add_suffix`.
 """
 
 [[questions]]
@@ -51,27 +51,27 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 8
 context = """
-Because `s` could be moved inside of the if-statement, it is illegal to use it on line 8.
-While the if-statement will never execute in this program because `b` is always `false`,
-Rust does not in general try to determine whether if-statements will or won't execute. Rust just
-assumes that it *might* be executed, and therefore `s` *might* be moved.
+Poiché `s` potrebbe essere spostato all'interno dell'istruzione if, è illegale usarlo alla riga 8.
+Sebbene l'istruzione if non venga mai eseguita in questo programma perché `b` è sempre `false`,
+Rust in generale non cerca di determinare se le istruzioni if verranno o meno eseguite. Rust
+assume semplicemente che *potrebbe* essere eseguita, e quindi `s` *potrebbe* essere spostato.
 """
 
 [[questions]]
 id = "f7d67c11-60bb-4d92-8cc2-8ce82cf4c974"
 type = "MultipleChoice"
 prompt.prompt = """
-Say we have a function that moves a box, like this:
+Supponiamo di avere una funzione che sposta un box, come questa:
 ```
 fn move_a_box(b: Box<i32>) {
   // This space intentionally left blank
 }
 ```
 
-Below are four snippets which are rejected by the Rust compiler. 
-Imagine that Rust instead allowed these snippets to compile and run. 
-Select each snippet that would cause undefined behavior, or select 
-"None of these snippets" if none of these snippets would cause undefined behavior.
+Di seguito ci sono quattro snippet che vengono rifiutati dal compilatore Rust.
+Immagina che Rust invece permettesse a questi snippet di compilare ed eseguire.
+Seleziona ogni snippet che causerebbe comportamento indefinito, oppure seleziona
+"None of these snippets" se nessuno di questi snippet causerebbe comportamento indefinito.
 """
 answer.answer = [
 """
@@ -108,12 +108,12 @@ move_a_box(b2);
 "None of these snippets"
 ]
 context = """
-The key idea is that when a box is passed to `move_a_box`, its memory is deallocated after `move_a_box` ends.
-Therefore:
-* Reading `b` via `println` after `move_a_box` is undefined behavior, as it reads freed memory.
-* Giving `b` a second owner is undefined behavior, as it would cause Rust to free the box a second time on behalf of `b2`. It doesn't matter whether the `let b2 = b` binding happens
-  before or after `move_a_box`.
+L'idea chiave è che quando un box viene passato a `move_a_box`, la sua memoria viene deallocata dopo che `move_a_box` termina.
+Pertanto:
+* Leggere `b` tramite `println` dopo `move_a_box` è comportamento indefinito, poiché legge memoria liberata.
+* Dare a `b` un secondo proprietario è comportamento indefinito, poiché causerebbe a Rust di liberare il box una seconda volta per conto di `b2`. Non importa se il binding `let b2 = b` avviene
+  prima o dopo `move_a_box`.
 
-However, doing `let b2 = b` and then `println` is not undefined behavior. Although `b` is moved, its data is not deallocated until `move_a_box` is called at the end. Therefore 
-this program is technically safe, although still rejected by Rust.
+Tuttavia, fare `let b2 = b` e poi `println` non è comportamento indefinito. Sebbene `b` sia spostato, i suoi dati non vengono deallocati fino a quando `move_a_box` non viene chiamato alla fine. Pertanto
+questo programma è tecnicamente sicuro, sebbene venga comunque rifiutato da Rust.
 """

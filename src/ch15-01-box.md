@@ -1,44 +1,44 @@
-## Using `Box<T>` to Point to Data on the Heap
+## Usare `Box<T>` per puntare ai dati sull'heap
 
-The most straightforward smart pointer is a box, whose type is written
-`Box<T>`. _Boxes_ allow you to store data on the heap rather than the stack.
-What remains on the stack is the pointer to the heap data. Refer to Chapter 4
-to review the difference between the stack and the heap.
+Il puntatore intelligente più semplice è la box, il cui tipo è scritto come
+`Box<T>`. Le _box_ ti permettono di memorizzare i dati sull'heap anziché sullo
+stack. Ciò che rimane sullo stack è il puntatore ai dati sull'heap. Fai
+riferimento al Capitolo 4 per ripassare la differenza tra stack e heap.
 
-Boxes don’t have performance overhead, other than storing their data on the
-heap instead of on the stack. But they don’t have many extra capabilities
-either. You’ll use them most often in these situations:
+Le box non hanno un sovraccarico di prestazioni, a parte il fatto di memorizzare
+i loro dati sull'heap invece che sullo stack. Ma non hanno nemmeno molte
+capacità aggiuntive. Le userai più spesso in queste situazioni:
 
-- When you have a type whose size can’t be known at compile time, and you want
-  to use a value of that type in a context that requires an exact size
-- When you have a large amount of data, and you want to transfer ownership but
-  ensure that the data won’t be copied when you do so
-- When you want to own a value, and you care only that it’s a type that
-  implements a particular trait rather than being of a specific type
+- Quando hai un tipo la cui dimensione non può essere nota in fase di compilazione, e vuoi
+  usare un valore di quel tipo in un contesto che richiede una dimensione esatta
+- Quando hai una grande quantità di dati, e vuoi trasferirne l'ownership ma
+  assicurarti che i dati non vengano copiati quando lo fai
+- Quando vuoi possedere un valore, e ti interessa solo che sia un tipo che
+  implementa un particolare trait piuttosto che essere di un tipo specifico
 
-We’ll demonstrate the first situation in [“Enabling Recursive Types with
-Boxes”](#enabling-recursive-types-with-boxes)<!-- ignore -->. In the second
-case, transferring ownership of a large amount of data can take a long time
-because the data is copied around on the stack. To improve performance in this
-situation, we can store the large amount of data on the heap in a box. Then,
-only the small amount of pointer data is copied around on the stack, while the
-data it references stays in one place on the heap. The third case is known as a
-_trait object_, and [“Using Trait Objects to Abstract over Shared
-Behavior”][trait-objects]<!-- ignore --> in Chapter 18 is devoted to that
-topic. So, what you learn here you’ll apply again in that section!
+Dimostreremo la prima situazione in ["Abilitare tipi ricorsivi con le
+box"](#enabling-recursive-types-with-boxes)<!-- ignore -->. Nel secondo
+caso, il trasferimento dell'ownership di una grande quantità di dati può richiedere
+molto tempo perché i dati vengono copiati sullo stack. Per migliorare le prestazioni in questa
+situazione, possiamo memorizzare la grande quantità di dati sull'heap in una box. Quindi,
+solo la piccola quantità di dati del puntatore viene copiata sullo stack, mentre i
+dati a cui fa riferimento rimangono in un unico punto sull'heap. Il terzo caso è noto come
+_trait object_, e ["Usare i trait object per astrarsi sul comportamento
+condiviso"][trait-objects]<!-- ignore --> nel Capitolo 18 è dedicato a quell'
+argomento. Quindi, ciò che impari qui lo applicherai di nuovo in quella sezione!
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 
 <a id="using-boxt-to-store-data-on-the-heap"></a>
 
-### Storing Data on the Heap
+### Memorizzare dati sull'heap
 
-Before we discuss the heap storage use case for `Box<T>`, we’ll cover the
-syntax and how to interact with values stored within a `Box<T>`.
+Prima di discutere il caso d'uso dell'archiviazione sull'heap per `Box<T>`, tratteremo la
+sintassi e come interagire con i valori memorizzati all'interno di una `Box<T>`.
 
-Listing 15-1 shows how to use a box to store an `i32` value on the heap.
+La Listing 15-1 mostra come usare una box per memorizzare un valore `i32` sull'heap.
 
-<Listing number="15-1" file-name="src/main.rs" caption="Storing an `i32` value on the heap using a box">
+<Listing number="15-1" file-name="src/main.rs" caption="Memorizzare un valore `i32` sull'heap usando una box">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-01/src/main.rs}}
@@ -46,73 +46,73 @@ Listing 15-1 shows how to use a box to store an `i32` value on the heap.
 
 </Listing>
 
-We define the variable `b` to have the value of a `Box` that points to the
-value `5`, which is allocated on the heap. This program will print `b = 5`; in
-this case, we can access the data in the box similarly to how we would if this
-data were on the stack. Just like any owned value, when a box goes out of
-scope, as `b` does at the end of `main`, it will be deallocated. The
-deallocation happens both for the box (stored on the stack) and the data it
-points to (stored on the heap).
+Definiamo la variabile `b` con il valore di una `Box` che punta al
+valore `5`, che è allocato sull'heap. Questo programma stamperà `b = 5`; in
+questo caso, possiamo accedere ai dati nella box in modo simile a come faremmo se questi
+dati fossero sullo stack. Proprio come qualsiasi valore posseduto, quando una box esce dall'
+ambito (scope), come fa `b` alla fine di `main`, verrà deallocata. La
+deallocazione avviene sia per la box (memorizzata sullo stack) che per i dati a cui
+punta (memorizzati sull'heap).
 
-Putting a single value on the heap isn’t very useful, so you won’t use boxes by
-themselves in this way very often. Having values like a single `i32` on the
-stack, where they’re stored by default, is more appropriate in the majority of
-situations. Let’s look at a case where boxes allow us to define types that we
-wouldn’t be allowed to define if we didn’t have boxes.
+Mettere un singolo valore sull'heap non è molto utile, quindi non userai le box da sole
+in questo modo molto spesso. Avere valori come un singolo `i32` sullo
+stack, dove sono memorizzati per impostazione predefinita, è più appropriato nella maggior parte delle
+situazioni. Diamo un'occhiata a un caso in cui le box ci permettono di definire tipi che
+non ci sarebbe permesso definire se non avessimo le box.
 
-### Enabling Recursive Types with Boxes
+### Abilitare tipi ricorsivi con le box
 
-A value of a _recursive type_ can have another value of the same type as part of
-itself. Recursive types pose an issue because Rust needs to know at compile time
-how much space a type takes up. However, the nesting of values of recursive
-types could theoretically continue infinitely, so Rust can’t know how much space
-the value needs. Because boxes have a known size, we can enable recursive types
-by inserting a box in the recursive type definition.
+Un valore di un _tipo ricorsivo_ può avere un altro valore dello stesso tipo come parte di
+sé stesso. I tipi ricorsivi pongono un problema perché Rust deve sapere in fase di compilazione
+quanto spazio occupa un tipo. Tuttavia, l'annidamento di valori di tipi
+ricorsivi potrebbe teoricamente continuare all'infinito, quindi Rust non può sapere quanto spazio
+il valore richiede. Poiché le box hanno una dimensione nota, possiamo abilitare i tipi ricorsivi
+inserendo una box nella definizione del tipo ricorsivo.
 
-As an example of a recursive type, let’s explore the cons list. This is a data
-type commonly found in functional programming languages. The cons list type
-we’ll define is straightforward except for the recursion; therefore, the
-concepts in the example we’ll work with will be useful anytime you get into
-more complex situations involving recursive types.
+Come esempio di tipo ricorsivo, esploriamo la cons list. Questo è un tipo di dato
+comune nei linguaggi di programmazione funzionali. Il tipo di cons list
+che definiremo è semplice tranne che per la ricorsione; quindi, i
+concetti nell'esempio con cui lavoreremo saranno utili ogni volta che ti troverai in
+situazioni più complesse che coinvolgono tipi ricorsivi.
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 
 <a id="more-information-about-the-cons-list"></a>
 
-#### Understanding the Cons List
+#### Capire la cons list
 
-A _cons list_ is a data structure that comes from the Lisp programming language
-and its dialects, is made up of nested pairs, and is the Lisp version of a
-linked list. Its name comes from the `cons` function (short for _construct
-function_) in Lisp that constructs a new pair from its two arguments. By
-calling `cons` on a pair consisting of a value and another pair, we can
-construct cons lists made up of recursive pairs.
+Una _cons list_ è una struttura dati che proviene dal linguaggio di programmazione Lisp
+e dai suoi dialetti, è composta da coppie annidate ed è la versione Lisp di una
+lista collegata. Il suo nome deriva dalla funzione `cons` (abbreviazione di _construct
+function_) in Lisp che costruisce una nuova coppia dai suoi due argomenti.
+Chiamando `cons` su una coppia composta da un valore e un'altra coppia, possiamo
+costruire cons list composte da coppie ricorsive.
 
-For example, here’s a pseudocode representation of a cons list containing the
-list `1, 2, 3` with each pair in parentheses:
+Ad esempio, ecco una rappresentazione in pseudocodice di una cons list contenente la
+lista `1, 2, 3` con ogni coppia tra parentesi:
 
 ```text
 (1, (2, (3, Nil)))
 ```
 
-Each item in a cons list contains two elements: the value of the current item
-and of the next item. The last item in the list contains only a value called
-`Nil` without a next item. A cons list is produced by recursively calling the
-`cons` function. The canonical name to denote the base case of the recursion is
-`Nil`. Note that this is not the same as the “null” or “nil” concept discussed
-in Chapter 6, which is an invalid or absent value.
+Ogni elemento in una cons list contiene due elementi: il valore dell'elemento corrente
+e quello dell'elemento successivo. L'ultimo elemento nella lista contiene solo un valore chiamato
+`Nil` senza un elemento successivo. Una cons list è prodotta chiamando ricorsivamente la
+funzione `cons`. Il nome canonico per denotare il caso base della ricorsione è
+`Nil`. Nota che questo non è lo stesso concetto di "null" o "nil" discusso
+nel Capitolo 6, che è un valore non valido o assente.
 
-The cons list isn’t a commonly used data structure in Rust. Most of the time
-when you have a list of items in Rust, `Vec<T>` is a better choice to use.
-Other, more complex recursive data types _are_ useful in various situations,
-but by starting with the cons list in this chapter, we can explore how boxes
-let us define a recursive data type without much distraction.
+La cons list non è una struttura dati comunemente usata in Rust. La maggior parte delle volte
+quando hai una lista di elementi in Rust, `Vec<T>` è una scelta migliore da usare.
+Altri tipi di dati ricorsivi più complessi _sono_ utili in varie situazioni,
+ma iniziando con la cons list in questo capitolo, possiamo esplorare come le box
+ci permettono di definire un tipo di dati ricorsivo senza troppe distrazioni.
 
-Listing 15-2 contains an enum definition for a cons list. Note that this code
-won’t compile yet, because the `List` type doesn’t have a known size, which
-we’ll demonstrate.
+La Listing 15-2 contiene una definizione di enum per una cons list. Nota che questo codice
+non compilerà ancora, perché il tipo `List` non ha una dimensione nota, cosa che
+dimostreremo.
 
-<Listing number="15-2" file-name="src/main.rs" caption="The first attempt at defining an enum to represent a cons list data structure of `i32` values">
+<Listing number="15-2" file-name="src/main.rs" caption="Il primo tentativo di definire un enum per rappresentare una struttura dati di cons list di valori `i32`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-02/src/main.rs:here}}
@@ -120,15 +120,15 @@ we’ll demonstrate.
 
 </Listing>
 
-> Note: We’re implementing a cons list that holds only `i32` values for the
-> purposes of this example. We could have implemented it using generics, as we
-> discussed in Chapter 10, to define a cons list type that could store values of
-> any type.
+> Nota: Stiamo implementando una cons list che contiene solo valori `i32` per gli
+> scopi di questo esempio. Avremmo potuto implementarla usando i generics, come abbiamo
+> discusso nel Capitolo 10, per definire un tipo di cons list che potesse memorizzare valori di
+> qualsiasi tipo.
 
-Using the `List` type to store the list `1, 2, 3` would look like the code in
+Usare il tipo `List` per memorizzare la lista `1, 2, 3` sembrerebbe il codice nella
 Listing 15-3.
 
-<Listing number="15-3" file-name="src/main.rs" caption="Using the `List` enum to store the list `1, 2, 3`">
+<Listing number="15-3" file-name="src/main.rs" caption="Usare l'enum `List` per memorizzare la lista `1, 2, 3`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-03/src/main.rs:here}}
@@ -136,15 +136,15 @@ Listing 15-3.
 
 </Listing>
 
-The first `Cons` value holds `1` and another `List` value. This `List` value is
-another `Cons` value that holds `2` and another `List` value. This `List` value
-is one more `Cons` value that holds `3` and a `List` value, which is finally
-`Nil`, the non-recursive variant that signals the end of the list.
+Il primo valore `Cons` contiene `1` e un altro valore `List`. Questo valore `List` è
+un altro valore `Cons` che contiene `2` e un altro valore `List`. Questo valore `List`
+è un altro valore `Cons` che contiene `3` e un valore `List`, che è infine
+`Nil`, la variante non ricorsiva che segnala la fine della lista.
 
-If we try to compile the code in Listing 15-3, we get the error shown in
+Se proviamo a compilare il codice nella Listing 15-3, otteniamo l'errore mostrato nella
 Listing 15-4.
 
-<Listing number="15-4" caption="The error we get when attempting to define a recursive enum">
+<Listing number="15-4" caption="L'errore che otteniamo quando tentiamo di definire un enum ricorsivo">
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-03/output.txt}}
@@ -152,50 +152,49 @@ Listing 15-4.
 
 </Listing>
 
-The error shows this type “has infinite size.” The reason is that we’ve defined
-`List` with a variant that is recursive: It holds another value of itself
-directly. As a result, Rust can’t figure out how much space it needs to store a
-`List` value. Let’s break down why we get this error. First, we’ll look at how
-Rust decides how much space it needs to store a value of a non-recursive type.
+L'errore mostra che questo tipo "ha dimensione infinita". Il motivo è che abbiamo definito
+`List` con una variante che è ricorsiva: contiene un altro valore di sé stesso
+direttamente. Di conseguenza, Rust non può capire quanto spazio gli serve per memorizzare un
+valore `List`. Analizziamo perché otteniamo questo errore. Prima, guarderemo come
+Rust decide quanto spazio gli serve per memorizzare un valore di un tipo non ricorsivo.
 
-#### Computing the Size of a Non-Recursive Type
+#### Calcolare la dimensione di un tipo non ricorsivo
 
-Recall the `Message` enum we defined in Listing 6-2 when we discussed enum
-definitions in Chapter 6:
+Ricorda l'enum `Message` che abbiamo definito nella Listing 6-2 quando abbiamo discusso le definizioni di enum
+nel Capitolo 6:
 
 ```rust
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/listing-06-02/src/main.rs:here}}
 ```
 
-To determine how much space to allocate for a `Message` value, Rust goes
-through each of the variants to see which variant needs the most space. Rust
-sees that `Message::Quit` doesn’t need any space, `Message::Move` needs enough
-space to store two `i32` values, and so forth. Because only one variant will be
-used, the most space a `Message` value will need is the space it would take to
-store the largest of its variants.
+Per determinare quanto spazio allocare per un valore `Message`, Rust passa
+in rassegna ogni variante per vedere quale variante richiede più spazio. Rust
+vede che `Message::Quit` non richiede spazio, `Message::Move` richiede abbastanza
+spazio per memorizzare due valori `i32`, e così via. Poiché verrà usata solo una variante, lo spazio massimo che un valore `Message`
+richiederà è lo spazio che servirebbe per memorizzare la più grande delle sue varianti.
 
-Contrast this with what happens when Rust tries to determine how much space a
-recursive type like the `List` enum in Listing 15-2 needs. The compiler starts
-by looking at the `Cons` variant, which holds a value of type `i32` and a value
-of type `List`. Therefore, `Cons` needs an amount of space equal to the size of
-an `i32` plus the size of a `List`. To figure out how much memory the `List`
-type needs, the compiler looks at the variants, starting with the `Cons`
-variant. The `Cons` variant holds a value of type `i32` and a value of type
-`List`, and this process continues infinitely, as shown in Figure 15-1.
+Confronta questo con ciò che accade quando Rust cerca di determinare quanto spazio richiede un
+tipo ricorsivo come l'enum `List` nella Listing 15-2. Il compilatore inizia
+guardando la variante `Cons`, che contiene un valore di tipo `i32` e un valore
+di tipo `List`. Quindi, `Cons` richiede una quantità di spazio pari alla dimensione di
+un `i32` più la dimensione di un `List`. Per capire quanta memoria richiede il tipo `List`,
+il compilatore guarda le varianti, iniziando con la variante `Cons`.
+La variante `Cons` contiene un valore di tipo `i32` e un valore di tipo
+`List`, e questo processo continua all'infinito, come mostrato nella Figura 15-1.
 
-<img alt="An infinite Cons list: a rectangle labeled 'Cons' split into two smaller rectangles. The first smaller rectangle holds the label 'i32', and the second smaller rectangle holds the label 'Cons' and a smaller version of the outer 'Cons' rectangle. The 'Cons' rectangles continue to hold smaller and smaller versions of themselves until the smallest comfortably sized rectangle holds an infinity symbol, indicating that this repetition goes on forever." src="img/trpl15-01.svg" class="center" style="width: 50%;" />
+<img alt="Una cons list infinita: un rettangolo etichettato 'Cons' diviso in due rettangoli più piccoli. Il primo rettangolo più piccolo contiene l'etichetta 'i32', e il secondo rettangolo più piccolo contiene l'etichetta 'Cons' e una versione più piccola del rettangolo 'Cons' esterno. I rettangoli 'Cons' continuano a contenere versioni sempre più piccole di sé stessi fino a quando il rettangolo più piccolo di dimensioni comode contiene un simbolo di infinito, indicando che questa ripetizione continua per sempre." src="img/trpl15-01.svg" class="center" style="width: 50%;" />
 
-<span class="caption">Figure 15-1: An infinite `List` consisting of infinite
-`Cons` variants</span>
+<span class="caption">Figura 15-1: Una `List` infinita composta da infinite
+varianti `Cons`</span>
 
-<!-- Old headings. Do not remove or links may break. -->
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 
 <a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a>
 
-#### Getting a Recursive Type with a Known Size
+#### Ottenere un tipo ricorsivo con una dimensione nota
 
-Because Rust can’t figure out how much space to allocate for recursively
-defined types, the compiler gives an error with this helpful suggestion:
+Poiché Rust non può capire quanto spazio allocare per tipi definiti ricorsivamente,
+il compilatore dà un errore con questo utile suggerimento:
 
 <!-- manual-regeneration
 after doing automatic regeneration, look at listings/ch15-smart-pointers/listing-15-03/output.txt and copy the relevant line
@@ -208,23 +207,23 @@ help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
   |               ++++    +
 ```
 
-In this suggestion, _indirection_ means that instead of storing a value
-directly, we should change the data structure to store the value indirectly by
-storing a pointer to the value instead.
+In questo suggerimento, _indirection_ significa che invece di memorizzare un valore
+direttamente, dovremmo cambiare la struttura dati per memorizzare il valore indirettamente
+memorizzando un puntatore al valore invece.
 
-Because a `Box<T>` is a pointer, Rust always knows how much space a `Box<T>`
-needs: A pointer’s size doesn’t change based on the amount of data it’s
-pointing to. This means we can put a `Box<T>` inside the `Cons` variant instead
-of another `List` value directly. The `Box<T>` will point to the next `List`
-value that will be on the heap rather than inside the `Cons` variant.
-Conceptually, we still have a list, created with lists holding other lists, but
-this implementation is now more like placing the items next to one another
-rather than inside one another.
+Poiché una `Box<T>` è un puntatore, Rust sa sempre quanto spazio richiede una `Box<T>`:
+la dimensione di un puntatore non cambia in base alla quantità di dati a cui
+punta. Questo significa che possiamo mettere una `Box<T>` dentro la variante `Cons` invece
+di un altro valore `List` direttamente. La `Box<T>` punterà al prossimo valore `List`
+che sarà sull'heap piuttosto che dentro la variante `Cons`.
+Concettualmente, abbiamo ancora una lista, creata con liste che contengono altre liste, ma
+questa implementazione è ora più simile a mettere gli elementi uno accanto all'altro
+piuttosto che uno dentro l'altro.
 
-We can change the definition of the `List` enum in Listing 15-2 and the usage
-of the `List` in Listing 15-3 to the code in Listing 15-5, which will compile.
+Possiamo cambiare la definizione dell'enum `List` nella Listing 15-2 e l'uso
+del `List` nella Listing 15-3 con il codice nella Listing 15-5, che compilerà.
 
-<Listing number="15-5" file-name="src/main.rs" caption="The definition of `List` that uses `Box<T>` in order to have a known size">
+<Listing number="15-5" file-name="src/main.rs" caption="The definition of `List` that uses `Box<T>` per avere una dimensione nota">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-05/src/main.rs}}
@@ -232,33 +231,31 @@ of the `List` in Listing 15-3 to the code in Listing 15-5, which will compile.
 
 </Listing>
 
-The `Cons` variant needs the size of an `i32` plus the space to store the box’s
-pointer data. The `Nil` variant stores no values, so it needs less space on the
-stack than the `Cons` variant. We now know that any `List` value will take up
-the size of an `i32` plus the size of a box’s pointer data. By using a box,
-we’ve broken the infinite, recursive chain, so the compiler can figure out the
-size it needs to store a `List` value. Figure 15-2 shows what the `Cons`
-variant looks like now.
+La variante `Cons` richiede la dimensione di un `i32` più lo spazio per memorizzare i dati del puntatore della box.
+La variante `Nil` non memorizza valori, quindi richiede meno spazio sullo
+stack rispetto alla variante `Cons`. Ora sappiamo che qualsiasi valore `List`
+occuperà la dimensione di un `i32` più la dimensione dei dati del puntatore della box. Usando una box,
+abbiamo interrotto la catena ricorsiva infinita, quindi il compilatore può capire la
+dimensione che gli serve per memorizzare un valore `List`. La Figura 15-2 mostra come appare ora la variante `Cons`.
 
-<img alt="A rectangle labeled 'Cons' split into two smaller rectangles. The first smaller rectangle holds the label 'i32', and the second smaller rectangle holds the label 'Box' with one inner rectangle that contains the label 'usize', representing the finite size of the box's pointer." src="img/trpl15-02.svg" class="center" />
+<img alt="Un rettangolo etichettato 'Cons' diviso in due rettangoli più piccoli. Il primo rettangolo più piccolo contiene l'etichetta 'i32', e il secondo rettangolo più piccolo contiene l'etichetta 'Box' con un rettangolo interno che contiene l'etichetta 'usize', rappresentando la dimensione finita del puntatore della box." src="img/trpl15-02.svg" class="center" />
 
-<span class="caption">Figure 15-2: A `List` that is not infinitely sized,
-because `Cons` holds a `Box`</span>
+<span class="caption">Figura 15-2: Una `List` che non ha dimensione infinita,
+perché `Cons` contiene una `Box`</span>
 
-Boxes provide only the indirection and heap allocation; they don’t have any
-other special capabilities, like those we’ll see with the other smart pointer
-types. They also don’t have the performance overhead that these special
-capabilities incur, so they can be useful in cases like the cons list where the
-indirection is the only feature we need. We’ll look at more use cases for boxes
-in Chapter 18.
+Le box forniscono solo l'indirection e l'allocazione sull'heap; non hanno altre
+capacità speciali, come quelle che vedremo con gli altri tipi di puntatori intelligenti.
+Non hanno nemmeno il sovraccarico di prestazioni che queste capacità speciali comportano, quindi
+possono essere utili in casi come la cons list dove l'indirection è l'unica caratteristica di cui abbiamo bisogno.
+Esamineremo altri casi d'uso per le box nel Capitolo 18.
 
-The `Box<T>` type is a smart pointer because it implements the `Deref` trait,
-which allows `Box<T>` values to be treated like references. When a `Box<T>`
-value goes out of scope, the heap data that the box is pointing to is cleaned
-up as well because of the `Drop` trait implementation. These two traits will be
-even more important to the functionality provided by the other smart pointer
-types we’ll discuss in the rest of this chapter. Let’s explore these two traits
-in more detail.
+Il tipo `Box<T>` è un puntatore intelligente perché implementa il trait `Deref`,
+che permette ai valori `Box<T>` di essere trattati come riferimenti. Quando un valore `Box<T>`
+esce dall'ambito (scope), i dati sull'heap a cui la box punta vengono puliti anche loro
+grazie all'implementazione del trait `Drop`. Questi due trait saranno
+ancora più importanti per la funzionalità fornita dagli altri tipi di puntatori intelligenti
+di cui discuteremo nel resto di questo capitolo. Esploriamo questi due trait
+in maggiore dettaglio.
 
 {{#quiz ../quizzes/ch15-01-box.toml}}
 

@@ -1,14 +1,14 @@
-## Fixing Ownership Errors
+## Correzione degli errori di ownership
 
-Learning how to fix an ownership error is a core Rust skill. When the borrow checker rejects your code, how should you respond? In this section, we will discuss several case studies of common ownership errors. Each case study will present a function rejected by the compiler. Then we will explain why Rust rejects the function, and show several ways to fix it.
+Imparare a correggere un errore di ownership è una competenza fondamentale di Rust. Quando il borrow checker rifiuta il tuo codice, come dovresti reagire? In questa sezione discuteremo diversi casi studio di comuni errori di ownership. Ogni caso studio presenterà una funzione rifiutata dal compilatore. Poi spiegheremo perché Rust rifiuta la funzione e mostreremo diversi modi per correggerla.
 
-A common theme will be understanding whether a function is *actually* safe or unsafe. Rust will always reject an unsafe program[^safe-subset]. But sometimes, Rust will also reject a safe program. These case studies will show how to respond to errors in both situations.
+Un tema comune sarà capire se una funzione è *effettivamente* sicura o insicura. Rust rifiuterà sempre un programma insicuro[^safe-subset]. Ma a volte, Rust rifiuterà anche un programma sicuro. Questi casi studio mostreranno come rispondere agli errori in entrambe le situazioni.
 
 <!-- The last two sections have shown how a Rust program can be **unsafe** if it triggers undefined behavior. The ownership guarantee is that Rust will reject all unsafe programs. However, Rust will also reject *some* safe programs. Fixing an ownership error will depend on whether your program is *actually* safe or unsafe. -->
 
-### Fixing an Unsafe Program: Returning a Reference to the Stack
+### Correzione di un programma insicuro: restituire un riferimento allo stack
 
-Our first case study is about returning a reference to the stack, just like we discussed last section in ["Data Must Outlive All Of Its References"](ch04-02-references-and-borrowing.html#data-must-outlive-all-of-its-references). Here's the function we looked at:
+Il nostro primo caso studio riguarda la restituzione di un riferimento allo stack, proprio come abbiamo discusso nella sezione precedente in ["I dati devono sopravvivere a tutti i loro riferimenti"](ch04-02-references-and-borrowing.html#data-must-outlive-all-of-its-references). Ecco la funzione che abbiamo esaminato:
 
 ```rust,ignore,does_not_compile
 fn return_a_string() -> &String {
@@ -17,9 +17,9 @@ fn return_a_string() -> &String {
 }
 ```
 
-When thinking about how to fix this function, we need to ask: **why is this program unsafe?** Here, the issue is with the lifetime of the referred data. If you want to pass around a reference to a string, you have to make sure that the underlying string lives long enough. 
+Quando si pensa a come correggere questa funzione, dobbiamo chiederci: **perché questo programma è insicuro?** Qui, il problema riguarda il lifetime dei dati referenziati. Se vuoi passare un riferimento a una stringa, devi assicurarti che la stringa sottostante viva abbastanza a lungo.
 
-Depending on the situation, here are four ways you can extend the lifetime of the string. One is to move ownership of the string out of the function, changing `&String` to `String`:
+A seconda della situazione, ecco quattro modi per estendere il lifetime della stringa. Uno è spostare l'ownership della stringa fuori dalla funzione, cambiando `&String` in `String`:
 
 ```rust
 fn return_a_string() -> String {
@@ -28,7 +28,7 @@ fn return_a_string() -> String {
 }
 ```
 
-Another possibility is to return a string literal, which lives forever (indicated by `'static`). This solution applies if we never intend to change the string, and then a heap allocation is unnecessary:
+Un'altra possibilità è restituire una stringa letterale, che vive per sempre (indicato da `'static`). Questa soluzione si applica se non abbiamo intenzione di modificare la stringa, e in tal caso un'allocazione sull'heap è inutile:
 
 ```rust
 fn return_a_string() -> &'static str {
@@ -36,7 +36,7 @@ fn return_a_string() -> &'static str {
 }
 ```
 
-Another possibility is to defer borrow-checking to runtime by using garbage collection. For example, you can use a [reference-counted pointer][rc]:
+Un'altra possibilità è rimandare il controllo dei prestiti al runtime utilizzando la garbage collection. Ad esempio, puoi usare un [puntatore a conteggio di riferimenti][rc]:
 
 ```rust
 use std::rc::Rc;
@@ -46,9 +46,9 @@ fn return_a_string() -> Rc<String> {
 }
 ```
 
-We will discuss reference-counting more in Chapter 15.4 ["`Rc<T>`, the Reference Counted Smart Pointer"](ch15-04-rc.html). In short, `Rc::clone` only clones a pointer to `s` and not the data itself. At runtime, the `Rc` checks when the last `Rc` pointing to data has been dropped, and then deallocates the data.
+Discuteremo il conteggio dei riferimenti più approfonditamente nel Capitolo 15.4 ["`Rc<T>`, lo smart pointer a conteggio di riferimenti"](ch15-04-rc.html). In breve, `Rc::clone` clona solo un puntatore a `s` e non i dati stessi. Al runtime, l'`Rc` verifica quando l'ultimo `Rc` che punta ai dati è stato rilasciato, e poi dealloca i dati.
 
-Yet another possibility is to have the caller provide a "slot" to put the string using a mutable reference:
+Un'ulteriore possibilità è far sì che il chiamante fornisca uno "slot" in cui inserire la stringa utilizzando un riferimento mutabile:
 
 ```rust
 fn return_a_string(output: &mut String) {
@@ -56,14 +56,14 @@ fn return_a_string(output: &mut String) {
 }
 ```
 
-With this strategy, the caller is responsible for creating space for the string. This style can be verbose, but it can also be more memory-efficient if the caller needs to carefully control when allocations occur.
+Con questa strategia, il chiamante è responsabile della creazione dello spazio per la stringa. Questo stile può essere verboso, ma può anche essere più efficiente in termini di memoria se il chiamante deve controllare attentamente quando avvengono le allocazioni.
 
-Which strategy is most appropriate will depend on your application. But the key idea is to recognize the root issue underlying the surface-level ownership error. How long should my string live? Who should be in charge of deallocating it? Once you have a clear answer to those questions, then it's a matter of changing your API to match.
+Quale strategia sia la più appropriata dipenderà dalla tua applicazione. Ma l'idea chiave è riconoscere il problema radice sottostante l'errore di ownership superficiale. Quanto a lungo dovrebbe vivere la mia stringa? Chi dovrebbe essere responsabile della sua deallocazione? Una volta che hai una risposta chiara a queste domande, si tratta solo di modificare la tua API per adattarla.
 
 
-### Fixing an Unsafe Program: Not Enough Permissions
+### Correzione di un programma insicuro: permessi insufficienti
 
-Another common issue is trying to mutate read-only data, or trying to drop data behind a reference. For example, let's say we tried to write a function `stringify_name_with_title`. This function is supposed to create a person's full name from a vector of name parts, including an extra title.
+Un altro problema comune è tentare di modificare dati di sola lettura, o tentare di rilasciare dati dietro un riferimento. Ad esempio, supponiamo di aver provato a scrivere una funzione `stringify_name_with_title`. Questa funzione dovrebbe creare il nome completo di una persona da un vettore di parti del nome, includendo un titolo extra.
 
 ```aquascope,permissions,stepper,boundaries,shouldFail
 fn stringify_name_with_title(name: &Vec<String>) -> String {
@@ -75,7 +75,7 @@ fn stringify_name_with_title(name: &Vec<String>) -> String {
 // ideally: ["Ferris", "Jr."] => "Ferris Jr. Esq."
 ```
 
-This program is rejected by the borrow checker because `name` is an immutable reference, but `name.push(..)` requires the @Perm{write} permission. This program is unsafe because `push` could invalidate other references to `name` outside of `stringify_name_with_title`, like this:
+Questo programma viene rifiutato dal borrow checker perché `name` è un riferimento immutabile, ma `name.push(..)` richiede il permesso @Perm{write}. Questo programma è insicuro perché `push` potrebbe invalidare altri riferimenti a `name` al di fuori di `stringify_name_with_title`, come questo:
 
 ```aquascope,interpreter,shouldFail,horizontal
 #fn stringify_name_with_title(name: &Vec<String>) -> String {
@@ -91,9 +91,9 @@ fn main() {
 }
 ```
 
-In this example, a reference `first` to `name[0]` is created before calling `stringify_name_with_title`. The function `name.push(..)` reallocates the contents of `name`, which invalidates `first`, causing the `println` to read deallocated memory.
+In questo esempio, un riferimento `first` a `name[0]` viene creato prima di chiamare `stringify_name_with_title`. La funzione `name.push(..)` rialloca il contenuto di `name`, il che invalida `first`, causando la lettura di memoria deallocata da parte di `println`.
 
-So how do we fix this API? One straightforward solution is to change the type of `name` from `&Vec<String>` to `&mut Vec<String>`:
+Quindi, come correggiamo questa API? Una soluzione diretta è cambiare il tipo di `name` da `&Vec<String>` a `&mut Vec<String>`:
 
 ```rust,ignore
 fn stringify_name_with_title(name: &mut Vec<String>) -> String {
@@ -103,9 +103,9 @@ fn stringify_name_with_title(name: &mut Vec<String>) -> String {
 }
 ```
 
-But this is not a good solution! **Functions should not mutate their inputs if the caller would not expect it.** A person calling `stringify_name_with_title` probably does not expect their vector to be modified by this function. Another function like `add_title_to_name` might be expected to mutate its input, but not our function.
+Ma questa non è una buona soluzione! **Le funzioni non dovrebbero modificare i loro input se il chiamante non se lo aspetta.** Una persona che chiama `stringify_name_with_title` probabilmente non si aspetta che il suo vettore venga modificato da questa funzione. Un'altra funzione come `add_title_to_name` potrebbe essere attesa per modificare il suo input, ma non la nostra funzione.
 
-Another option is to take ownership of the name, by changing `&Vec<String>` to `Vec<String>`:
+Un'altra opzione è prendere l'ownership del nome, cambiando `&Vec<String>` in `Vec<String>`:
 
 ```rust,ignore
 fn stringify_name_with_title(mut name: Vec<String>) -> String {
@@ -115,9 +115,9 @@ fn stringify_name_with_title(mut name: Vec<String>) -> String {
 }
 ```
 
-But this is also not a good solution! **It is very rare for Rust functions to take ownership of heap-owning data structures like `Vec` and `String`.**  This version of `stringify_name_with_title` would make the input `name` unusable, which is very annoying to a caller as we discussed at the beginning of ["References and Borrowing"](ch04-02-references-and-borrowing.html).
+Ma anche questa non è una buona soluzione! **È molto raro che le funzioni Rust prendano l'ownership di strutture dati che possiedono l'heap come `Vec` e `String`.** Questa versione di `stringify_name_with_title` renderebbe l'input `name` inutilizzabile, il che è molto fastidioso per un chiamante come abbiamo discusso all'inizio di ["Riferimenti e prestiti (borrowing)"](ch04-02-references-and-borrowing.html).
 
-So the choice of `&Vec` is actually a good one, which we do *not* want to change. Instead, we can change the body of the function. There are many possible fixes which vary in how much memory they use. One possibility is to clone the input `name`:
+Quindi la scelta di `&Vec` è in realtà una buona scelta, che *non* vogliamo cambiare. Invece, possiamo modificare il corpo della funzione. Ci sono molte possibili correzioni che variano in base alla quantità di memoria che utilizzano. Una possibilità è clonare l'input `name`:
 
 ```rust,ignore
 fn stringify_name_with_title(name: &Vec<String>) -> String {
@@ -128,7 +128,7 @@ fn stringify_name_with_title(name: &Vec<String>) -> String {
 }
 ```
 
-By cloning `name`, we are allowed to mutate the local copy of the vector. However, the clone copies every string in the input. We can avoid unnecessary copies by adding the suffix later:
+Clonando `name`, ci è permesso modificare la copia locale del vettore. Tuttavia, la clonazione copia ogni stringa nell'input. Possiamo evitare copie inutili aggiungendo il suffisso in seguito:
 
 ```rust,ignore
 fn stringify_name_with_title(name: &Vec<String>) -> String {
@@ -138,15 +138,15 @@ fn stringify_name_with_title(name: &Vec<String>) -> String {
 }
 ```
 
-This solution works because [`slice::join`] already copies the data in `name` into the string `full`.
+Questa soluzione funziona perché [`slice::join`] copia già i dati in `name` nella stringa `full`.
 
-In general, writing Rust functions is a careful balance of asking for the *right* level of permissions. For this example, it's most idiomatic to only expect the read permission on `name`.
+In generale, scrivere funzioni Rust è un attento equilibrio nel richiedere il livello *giusto* di permessi. Per questo esempio, è più idiomatico aspettarsi solo il permesso di lettura su `name`.
 
 {{#quiz ../quizzes/ch04-03-fixing-ownership-errors-sec1-idioms.toml}}
 
-### Fixing an Unsafe Program: Aliasing and Mutating a Data Structure
+### Correzione di un programma insicuro: aliasing e modifica di una struttura dati
 
-Another unsafe operation is using a reference to heap data that gets deallocated by another alias. For example, here's a function that gets a reference to the largest string in a vector, and then uses it while mutating the vector:
+Un'altra operazione insicura è usare un riferimento a dati sull'heap che vengono deallocati da un altro alias. Ad esempio, ecco una funzione che ottiene un riferimento alla stringa più grande in un vettore, e poi lo usa mentre modifica il vettore:
 
 ```aquascope,permissions,stepper,boundaries,shouldFail
 fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {`(focus,paths:*dst)`
@@ -160,11 +160,11 @@ fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {`(focus,paths:*dst)`
 }
 ```
 
-> *Note:* this example uses [iterators] and [closures] to succinctly find a reference to the largest string. We will discuss those features in later chapters, and for now we will provide an intuitive sense of how the features work here.
+> *Nota:* questo esempio usa [iteratori] e [closure] per trovare in modo conciso un riferimento alla stringa più grande. Discuteremo queste funzionalità in capitoli successivi, e per ora forniremo un'intuizione su come funzionano qui.
 
-This program is rejected by the borrow checker because `let largest = ..` removes the @Perm{write} permissions on `dst`. However, `dst.push(..)` requires the @Perm{write} permission. Again, we should ask: **why is this program unsafe?** Because `dst.push(..)` could deallocate the contents of `dst`, invalidating the reference `largest`.
+Questo programma viene rifiutato dal borrow checker perché `let largest = ..` rimuove i permessi @Perm{write} su `dst`. Tuttavia, `dst.push(..)` richiede il permesso @Perm{write}. Di nuovo, dovremmo chiederci: **perché questo programma è insicuro?** Perché `dst.push(..)` potrebbe deallocare il contenuto di `dst`, invalidando il riferimento `largest`.
 
-To fix the program, the key insight is that we need to shorten the lifetime of `largest` to not overlap with `dst.push(..)`. One possibility is to clone `largest`:
+Per correggere il programma, l'intuizione chiave è che dobbiamo accorciare il lifetime di `largest` in modo che non si sovrapponga a `dst.push(..)`. Una possibilità è clonare `largest`:
 
 ```rust
 fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
@@ -177,9 +177,9 @@ fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
 }
 ```
 
-However, this may cause a performance hit for allocating and copying the string data.
+Tuttavia, ciò potrebbe causare un calo delle prestazioni per l'allocazione e la copia dei dati della stringa.
 
-Another possibility is to perform all the length comparisons first, and then mutate `dst` afterwards:
+Un'altra possibilità è eseguire tutti i confronti di lunghezza prima, e poi modificare `dst` successivamente:
 
 ```rust
 fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
@@ -190,10 +190,10 @@ fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
 }
 ```
 
-However, this also causes a performance hit for allocating the vector `to_add`.
+Tuttavia, anche questo causa un calo delle prestazioni per l'allocazione del vettore `to_add`.
 
-A final possibility is to copy out the length of `largest`, since we don't actually need the contents of `largest`, just its length. 
-This solution is arguably the most idiomatic and the most performant:
+Una possibilità finale è copiare fuori la lunghezza di `largest`, poiché non abbiamo effettivamente bisogno del contenuto di `largest`, solo della sua lunghezza.
+Questa soluzione è probabilmente la più idiomatica e la più performante:
 
 ```rust
 fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
@@ -206,11 +206,11 @@ fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
 }
 ```
 
-These solutions all share in common the key idea: shortening the lifetime of borrows on `dst` to not overlap with a mutation to `dst`.
+Queste soluzioni hanno tutte in comune l'idea chiave: accorciare il lifetime dei prestiti su `dst` in modo che non si sovrappongano a una modifica di `dst`.
 
-### Fixing an Unsafe Program: Copying vs. Moving Out of a Collection
+### Correzione di un programma insicuro: copiare vs. spostare fuori da una collezione
 
-A common confusion for Rust learners happens when copying data out of a collection, like a vector. For example, here's a safe program that copies a number out of a vector:
+Una confusione comune per chi impara Rust accade quando si copiano dati fuori da una collezione, come un vettore. Ad esempio, ecco un programma sicuro che copia un numero fuori da un vettore:
 
 ```aquascope,permissions,stepper,boundaries
 #fn main() {
@@ -220,7 +220,7 @@ let n: i32 = *n_ref;`{}`
 #}
 ```
 
-The dereference operation `*n_ref` expects just the @Perm{read} permission, which the path `*n_ref` has. But what happens if we change the type of elements in the vector from `i32` to `String`? Then it turns out we no longer have the necessary permissions:
+L'operazione di dereferenziazione `*n_ref` si aspetta solo il permesso @Perm{read}, che il percorso `*n_ref` ha. Ma cosa succede se cambiamo il tipo degli elementi nel vettore da `i32` a `String`? Allora risulta che non abbiamo più i permessi necessari:
 
 ```aquascope,permissions,stepper,boundaries,shouldFail
 #fn main() {
@@ -231,7 +231,7 @@ let s: String = *s_ref;`[]``{}`
 #}
 ```
 
-The first program will compile, but the second program will not compile. Rust gives the following error message:
+Il primo programma verrà compilato, ma il secondo programma non verrà compilato. Rust dà il seguente messaggio di errore:
 
 ```text
 error[E0507]: cannot move out of `*s_ref` which is behind a shared reference
@@ -243,9 +243,9 @@ error[E0507]: cannot move out of `*s_ref` which is behind a shared reference
   |         move occurs because `*s_ref` has type `String`, which does not implement the `Copy` trait
 ```
 
-The issue is that the vector `v` owns the string "Hello world". When we dereference `s_ref`, that tries to take ownership of the string from the vector. But references are non-owning pointers &mdash; we can't take ownership *through* a reference. Therefore Rust complains that we "cannot move out of \[...\] a shared reference".
+Il problema è che il vettore `v` possiede la stringa "Hello world". Quando dereferenziamo `s_ref`, questo tenta di prendere l'ownership della stringa dal vettore. Ma i riferimenti sono puntatori non proprietari &mdash; non possiamo prendere l'ownership *attraverso* un riferimento. Pertanto Rust si lamenta che "non possiamo spostare fuori \[...\] un riferimento condiviso".
 
-But why is this unsafe? We can illustrate the problem by simulating the rejected program:
+Ma perché questo è insicuro? Possiamo illustrare il problema simulando il programma rifiutato:
 
 ```aquascope,interpreter,shouldFail,horizontal
 #fn main() {
@@ -260,28 +260,28 @@ drop(v);`[]`
 #}
 ```
 
-What happens here is a **double-free.** After executing `let s = *s_ref`, both `v` and `s` think they own "Hello world". After `s` is dropped, "Hello world" is deallocated. Then `v` is dropped, and undefined behavior happens when the string is freed a second time.
+Quello che succede qui è un **double-free** (doppio rilascio). Dopo l'esecuzione di `let s = *s_ref`, sia `v` che `s` pensano di possedere "Hello world". Dopo che `s` viene rilasciato, "Hello world" viene deallocato. Poi `v` viene rilasciato, e si verifica un comportamento indefinito quando la stringa viene liberata una seconda volta.
 
-> *Note:* after executing `s = *s_ref`, we don't even have to use `v` or `s` to cause undefined behavior through the double-free. As soon as we move the string out from `s_ref`, undefined behavior will happen once the elements are dropped.
+> *Nota:* dopo l'esecuzione di `s = *s_ref`, non dobbiamo nemmeno usare `v` o `s` per causare un comportamento indefinito attraverso il double-free. Non appena spostiamo la stringa fuori da `s_ref`, si verificherà un comportamento indefinito una volta che gli elementi vengono rilasciati.
 
-However, this undefined behavior does not happen when the vector contains `i32` elements. The difference is that copying a `String` copies a pointer to heap data. Copying an `i32` does not.
-In technical terms, Rust says that the type `i32` implements the `Copy` trait, while `String` does not implement `Copy` (we will discuss traits in a later chapter).
+Tuttavia, questo comportamento indefinito non accade quando il vettore contiene elementi `i32`. La differenza è che copiare una `String` copia un puntatore ai dati sull'heap. Copiare un `i32` no.
+In termini tecnici, Rust dice che il tipo `i32` implementa il trait `Copy`, mentre `String` non implementa `Copy` (discuteremo i trait in un capitolo successivo).
 
-In sum, **if a value does not own heap data, then it can be copied without a move.** For example:
+In sintesi, **se un valore non possiede dati sull'heap, allora può essere copiato senza uno spostamento.** Ad esempio:
 
-* An `i32` **does not** own heap data, so it **can** be copied without a move. 
-* A `String` **does** own heap data, so it **can not** be copied without a move.
-* An `&String` **does not** own heap data, so it **can** be copied without a move.
+* Un `i32` **non** possiede dati sull'heap, quindi **può** essere copiato senza uno spostamento. 
+* Una `String` **possiede** dati sull'heap, quindi **non può** essere copiata senza uno spostamento.
+* Un `&String` **non** possiede dati sull'heap, quindi **può** essere copiato senza uno spostamento.
 
-> *Note:* One exception to this rule is mutable references. For example, `&mut i32` is not a copyable type. So if you do something like:
+> *Nota:* Un'eccezione a questa regola sono i riferimenti mutabili. Ad esempio, `&mut i32` non è un tipo copiabile. Quindi se fai qualcosa come:
 > ```rust,ignore
 > let mut n = 0;
 > let a = &mut n;
 > let b = a;
 > ```
-> Then `a` cannot be used after being assigned to `b`. That prevents two mutable references to the same data from being used at the same time.
+> Allora `a` non può essere usato dopo essere stato assegnato a `b`. Questo impedisce che due riferimenti mutabili agli stessi dati vengano usati contemporaneamente.
 
-So if we have a vector of non-`Copy` types like `String`, then how do we safely get access to an element of the vector? Here's a few different ways to safely do so. First, you can avoid taking ownership of the string and just use an immutable reference:
+Quindi, se abbiamo un vettore di tipi non-`Copy` come `String`, come facciamo ad accedere in modo sicuro a un elemento del vettore? Ecco alcuni modi diversi per farlo in modo sicuro. Primo, puoi evitare di prendere l'ownership della stringa e usare semplicemente un riferimento immutabile:
 
 ```rust,ignore
 # fn main() {
@@ -291,7 +291,7 @@ println!("{s_ref}!");
 # }
 ```
 
-Second, you can clone the data if you want to get ownership of the string while leaving the vector alone:
+Secondo, puoi clonare i dati se vuoi ottenere l'ownership della stringa lasciando invariato il vettore:
 
 ```rust,ignore
 # fn main() {
@@ -302,7 +302,7 @@ println!("{s}");
 # }
 ```
 
-Finally, you can use a method like [`Vec::remove`] to move the string out of the vector:
+Infine, puoi usare un metodo come [`Vec::remove`] per spostare la stringa fuori dal vettore:
 
 ```rust,ignore
 # fn main() {
@@ -315,11 +315,11 @@ assert!(v.len() == 0);
 ```
 
 
-### Fixing a Safe Program: Mutating Different Tuple Fields
+### Correzione di un programma sicuro: modificare campi diversi di una tupla
 
-The above examples are cases where a program is unsafe. Rust may also reject safe programs. One common issue is that Rust tries to track permissions at a fine-grained level. However, Rust may conflate two different places as the same place. 
+Gli esempi sopra sono casi in cui un programma è insicuro. Rust può anche rifiutare programmi sicuri. Un problema comune è che Rust cerca di tracciare i permessi a un livello granulare. Tuttavia, Rust può confondere due posti diversi come lo stesso posto.
  
-Let's first look at an example of fine-grained permission tracking that passes the borrow checker. This program shows how you can borrow one field of a tuple, and write to a different field of the same tuple:
+Diamo prima un'occhiata a un esempio di tracciamento granulare dei permessi che supera il borrow checker. Questo programma mostra come puoi prendere in prestito un campo di una tupla e scrivere su un campo diverso della stessa tupla:
 
 ```aquascope,permissions,stepper,boundaries
 #fn main() {
@@ -333,9 +333,9 @@ println!("{first} {}", name.1);
 #}
 ```
 
-The statement `let first = &name.0` borrows `name.0`. This borrow removes @Perm{write}@Perm{own} permissions from `name.0`. It also removes @Perm{write}@Perm{own} permissions from `name`. (For example, one could not pass `name` to a function that takes as input a value of type `(String, String)`.) But `name.1` still retains the @Perm{write} permission, so doing `name.1.push_str(...)` is a valid operation.
+L'istruzione `let first = &name.0` prende in prestito `name.0`. Questo prestito rimuove i permessi @Perm{write}@Perm{own} da `name.0`. Rimuove anche i permessi @Perm{write}@Perm{own} da `name`. (Ad esempio, non si potrebbe passare `name` a una funzione che accetta come input un valore di tipo `(String, String)`.) Ma `name.1` mantiene ancora il permesso @Perm{write}, quindi fare `name.1.push_str(...)` è un'operazione valida.
 
-However, Rust can lose track of exactly which places are borrowed. For example, let's say we refactor the expression `&name.0` into a function `get_first`. Notice how after calling `get_first(&name)`, Rust now removes the @Perm{write} permission on `name.1`:
+Tuttavia, Rust può perdere traccia esattamente di quali posti sono presi in prestito. Ad esempio, supponiamo di refattorizzare l'espressione `&name.0` in una funzione `get_first`. Nota come dopo aver chiamato `get_first(&name)`, Rust ora rimuove il permesso @Perm{write} su `name.1`:
 
 ```aquascope,permissions,stepper,boundaries,shouldFail
 fn get_first(name: &(String, String)) -> &String {
@@ -353,7 +353,7 @@ fn main() {
 }
 ```
 
-Now we can't do `name.1.push_str(..)`! Rust will return this error:
+Ora non possiamo fare `name.1.push_str(..)`! Rust restituirà questo errore:
 
 ```text
 error[E0502]: cannot borrow `name.1` as mutable because it is also borrowed as immutable
@@ -367,15 +367,15 @@ error[E0502]: cannot borrow `name.1` as mutable because it is also borrowed as i
    |                ----- immutable borrow later used here
 ```
 
-That's strange, since the program was safe before we edited it. The edit we made doesn't meaningfully change the runtime behavior. So why does it matter that we put `&name.0` into a function?
+È strano, dato che il programma era sicuro prima che lo modificassimo. La modifica che abbiamo apportato non cambia significativamente il comportamento a runtime. Quindi perché conta che abbiamo messo `&name.0` in una funzione?
 
-The problem is that Rust doesn't look at the implementation of `get_first` when deciding what `get_first(&name)` should borrow. Rust only looks at the type signature, which just says "some `String` in the input gets borrowed". Rust conservatively decides then that both `name.0` and `name.1` get borrowed, and eliminates write and own permissions on both. 
+Il problema è che Rust non guarda l'implementazione di `get_first` quando decide cosa `get_first(&name)` dovrebbe prendere in prestito. Rust guarda solo la firma del tipo, che dice semplicemente "qualche `String` nell'input viene preso in prestito". Rust decide quindi in modo conservativo che sia `name.0` che `name.1` vengono presi in prestito, ed elimina i permessi di scrittura e ownership su entrambi.
 
-Remember, the key idea is that **the program above is safe.** It has no undefined behavior! A future version of Rust may be smart enough to let it compile, but for today, it gets rejected. So how should we work around the borrow checker today? One possibility is to inline the expression `&name.0`, like in the original program. Another possibility is to defer borrow checking to runtime with [cells], which we will discuss in future chapters.
+Ricorda, l'idea chiave è che **il programma sopra è sicuro.** Non ha alcun comportamento indefinito! Una versione futura di Rust potrebbe essere abbastanza intelligente da permettergli di compilare, ma per oggi, viene rifiutato. Quindi come dovremmo aggirare il borrow checker oggi? Una possibilità è inlineare l'espressione `&name.0`, come nel programma originale. Un'altra possibilità è rimandare il controllo dei prestiti al runtime con [cell], che discuteremo in capitoli futuri.
 
-### Fixing a Safe Program: Mutating Different Array Elements
+### Correzione di un programma sicuro: modificare elementi diversi di un array
 
-A similar kind of problem arises when we borrow elements of an array. For example, observe what places are borrowed when we take a mutable reference to an array:
+Un problema simile sorge quando prendiamo in prestito elementi di un array. Ad esempio, osserva quali posti vengono presi in prestito quando prendiamo un riferimento mutabile a un array:
 
 ```aquascope,permissions,stepper,boundaries
 #fn main() {
@@ -386,14 +386,14 @@ println!("{a:?}");
 #}
 ```
 
-Rust's borrow checker does not contain different places for `a[0]`, `a[1]`, and so on. It uses a single place `a[_]` that represents *all* indexes of `a`. Rust does this because it cannot always determine the value of an index. For example, imagine a more complex scenario like this:
+Il borrow checker di Rust non contiene posti diversi per `a[0]`, `a[1]`, e così via. Usa un singolo posto `a[_]` che rappresenta *tutti* gli indici di `a`. Rust fa questo perché non può sempre determinare il valore di un indice. Ad esempio, immagina uno scenario più complesso come questo:
 
 ```rust,ignore
 let idx = a_complex_function();
 let x = &mut a[idx];
 ```
 
-What is the value of `idx`? Rust isn't going to guess, so it assumes `idx` could be anything. For example, let's say we try to read from one array index while writing to a different one:
+Qual è il valore di `idx`? Rust non farà supposizioni, quindi assume che `idx` potrebbe essere qualsiasi cosa. Ad esempio, supponiamo di provare a leggere da un indice dell'array mentre si scrive su un altro:
 
 ```aquascope,permissions,boundaries,stepper,shouldFail
 #fn main() {
@@ -404,7 +404,7 @@ let y = &a[2];`{}`
 #}
 ```
 
-However, Rust will reject this program because `a` gave its read permission to `x`. The compiler's error message says the same thing:
+Tuttavia, Rust rifiuterà questo programma perché `a` ha dato il suo permesso di lettura a `x`. Il messaggio di errore del compilatore dice la stessa cosa:
 
 ```text
 error[E0502]: cannot borrow `a[_]` as immutable because it is also borrowed as mutable
@@ -421,7 +421,7 @@ error[E0502]: cannot borrow `a[_]` as immutable because it is also borrowed as m
 <!-- However, Rust will reject this program because `a` gave its read permission to `x`. -->
 
 
-Again, **this program is safe.** For cases like these, Rust often provides a function in the standard library that can work around the borrow checker. For example, we could use [`slice::split_at_mut`][split_at_mut]:
+Di nuovo, **questo programma è sicuro.** Per casi come questi, Rust spesso fornisce una funzione nella libreria standard che può aggirare il borrow checker. Ad esempio, potremmo usare [`slice::split_at_mut`][split_at_mut]:
 
 ```rust,ignore
 # fn main() {
@@ -433,7 +433,7 @@ let y = &a_r[0];
 # }
 ```
 
-You might wonder, but how is `split_at_mut` implemented? In some Rust libraries, especially core types like `Vec` or `slice`, you will often find **`unsafe` blocks**. `unsafe` blocks allow the use of "raw" pointers, which are not checked for safety by the borrow checker. For example, we could use an unsafe block to accomplish our task:
+Potresti chiederti, ma come è implementato `split_at_mut`? In alcune librerie Rust, specialmente nei tipi core come `Vec` o `slice`, troverai spesso **blocchi `unsafe`**. I blocchi `unsafe` permettono l'uso di puntatori "raw", che non vengono controllati per la sicurezza dal borrow checker. Ad esempio, potremmo usare un blocco unsafe per svolgere il nostro compito:
 
 ```rust,ignore
 # fn main() {
@@ -444,13 +444,13 @@ unsafe { *x += *y; } // DO NOT DO THIS unless you know what you're doing!
 # }
 ```
 
-Unsafe code is sometimes necessary to work around the limitations of the borrow checker. As a general strategy, let's say the borrow checker rejects a program you think is actually safe. Then you should look for standard library functions (like `split_at_mut`) that contain `unsafe` blocks which solve your problem. We will discuss unsafe code further in [Chapter 20][unsafe]. For now, just be aware that unsafe code is how Rust implements certain otherwise-impossible patterns.
+Il codice unsafe è a volte necessario per aggirare i limiti del borrow checker. Come strategia generale, supponiamo che il borrow checker rifiuti un programma che pensi sia effettivamente sicuro. Allora dovresti cercare funzioni della libreria standard (come `split_at_mut`) che contengono blocchi `unsafe` che risolvono il tuo problema. Discuteremo il codice unsafe più approfonditamente nel [Capitolo 20][unsafe]. Per ora, tieni solo presente che il codice unsafe è il modo in cui Rust implementa certi pattern altrimenti impossibili.
 
 {{#quiz ../quizzes/ch04-03-fixing-ownership-errors-sec2-safety.toml}}
 
-### Summary
+### Riepilogo
 
-When fixing an ownership error, you should ask yourself: is my program actually unsafe? If yes, then you need to understand the root cause of the unsafety. If no, then you need to understand the limitations of the borrow checker to work around them.
+Quando correggi un errore di ownership, dovresti chiederti: il mio programma è effettivamente insicuro? Se sì, allora devi capire la causa radice dell'insicurezza. Se no, allora devi capire i limiti del borrow checker per aggirarli.
 
 [rc]: https://doc.rust-lang.org/std/rc/index.html
 [cells]: https://doc.rust-lang.org/std/cell/index.html
@@ -461,4 +461,4 @@ When fixing an ownership error, you should ask yourself: is my program actually 
 [iterators]: ch13-02-iterators.html
 [closures]: ch13-01-closures.html
 
-[^safe-subset]: This guarantee applies for programs written in the "safe subset" of Rust. If you use `unsafe` code or invoke unsafe components (like calling a C library), then you must take extra care to avoid undefined behavior.
+[^safe-subset]: Questa garanzia si applica ai programmi scritti nel "sottoinsieme sicuro" di Rust. Se usi codice `unsafe` o invochi componenti unsafe (come chiamare una libreria C), allora devi prestare particolare attenzione per evitare il comportamento indefinito.

@@ -29,6 +29,6 @@ deref
 0 -1
 """
 context = """
-The `AccessLogger` will print "deref" every time `n` is dereferenced, which occurs twice.
-Note that copying `n` to `n2` does not dereference `n`.
+`AccessLogger` stamperà "deref" ogni volta che `n` viene dereferenziato, il che accade due volte.
+Nota che copiare `n` in `n2` non dereferenzia `n`.
 """

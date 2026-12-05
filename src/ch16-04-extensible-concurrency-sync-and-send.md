@@ -3,104 +3,57 @@
 <a id="extensible-concurrency-with-the-sync-and-send-traits"></a>
 <a id="extensible-concurrency-with-the-send-and-sync-traits"></a>
 
-## Extensible Concurrency with `Send` and `Sync`
+## Concorrenza estendibile con `Send` e `Sync`
 
-Interestingly, almost every concurrency feature we’ve talked about so far in
-this chapter has been part of the standard library, not the language. Your
-options for handling concurrency are not limited to the language or the
-standard library; you can write your own concurrency features or use those
-written by others.
+È interessante notare che quasi tutte le funzionalità di concorrenza di cui abbiamo parlato finora in questo capitolo fanno parte della libreria standard, non del linguaggio. Le tue opzioni per gestire la concorrenza non sono limitate al linguaggio o alla libreria standard; puoi scrivere le tue funzionalità di concorrenza o usare quelle scritte da altri.
 
-However, among the key concurrency concepts that are embedded in the language
-rather than the standard library are the `std::marker` traits `Send` and `Sync`.
+Tuttavia, tra i concetti chiave di concorrenza incorporati nel linguaggio piuttosto che nella libreria standard ci sono i trait `std::marker` `Send` e `Sync`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="allowing-transference-of-ownership-between-threads-with-send"></a>
 
-### Transferring Ownership Between Threads
+### Trasferire l'ownership tra thread
 
-The `Send` marker trait indicates that ownership of values of the type
-implementing `Send` can be transferred between threads. Almost every Rust type
-implements `Send`, but there are some exceptions, including `Rc<T>`: This
-cannot implement `Send` because if you cloned an `Rc<T>` value and tried to
-transfer ownership of the clone to another thread, both threads might update
-the reference count at the same time. For this reason, `Rc<T>` is implemented
-for use in single-threaded situations where you don’t want to pay the
-thread-safe performance penalty.
+Il trait marker `Send` indica che l'ownership dei valori del tipo che implementa `Send` può essere trasferita tra thread. Quasi tutti i tipi Rust implementano `Send`, ma ci sono alcune eccezioni, tra cui `Rc<T>`: questo non può implementare `Send` perché se clonassi un valore `Rc<T>` e tentassi di trasferire l'ownership del clone a un altro thread, entrambi i thread potrebbero aggiornare il conteggio dei riferimenti contemporaneamente. Per questo motivo, `Rc<T>` è implementato per essere utilizzato in situazioni single-threaded dove non si vuole pagare la penalità di prestazioni per la sicurezza dei thread.
 
-Therefore, Rust’s type system and trait bounds ensure that you can never
-accidentally send an `Rc<T>` value across threads unsafely. When we tried to do
-this in Listing 16-14, we got the error `` the trait `Send` is not implemented
-for `Rc<Mutex<i32>>` ``. When we switched to `Arc<T>`, which does implement
-`Send`, the code compiled.
+Pertanto, il sistema di tipi di Rust e i vincoli dei trait (trait bounds) assicurano che non potrai mai inviare accidentalmente un valore `Rc<T>` tra thread in modo non sicuro. Quando abbiamo provato a farlo nella Lista 16-14, abbiamo ricevuto l'errore `` the trait `Send` is not implemented for `Rc<Mutex<i32>>` ``. Quando siamo passati a `Arc<T>`, che implementa `Send`, il codice è stato compilato.
 
-Any type composed entirely of `Send` types is automatically marked as `Send` as
-well. Almost all primitive types are `Send`, aside from raw pointers, which
-we’ll discuss in Chapter 20.
+Qualsiasi tipo composto interamente da tipi `Send` viene automaticamente contrassegnato come `Send`. Quasi tutti i tipi primitivi sono `Send`, ad eccezione dei puntatori raw, di cui parleremo nel Capitolo 20.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="allowing-access-from-multiple-threads-with-sync"></a>
 
-### Accessing from Multiple Threads
+### Accesso da più thread
 
-The `Sync` marker trait indicates that it is safe for the type implementing
-`Sync` to be referenced from multiple threads. In other words, any type `T`
-implements `Sync` if `&T` (an immutable reference to `T`) implements `Send`,
-meaning the reference can be sent safely to another thread. Similar to `Send`,
-primitive types all implement `Sync`, and types composed entirely of types that
-implement `Sync` also implement `Sync`.
+Il trait marker `Sync` indica che è sicuro che il tipo che implementa `Sync` venga referenziato da più thread. In altre parole, qualsiasi tipo `T` implementa `Sync` se `&T` (un riferimento immutabile a `T`) implementa `Send`, il che significa che il riferimento può essere inviato in modo sicuro a un altro thread. Similmente a `Send`, tutti i tipi primitivi implementano `Sync`, e i tipi composti interamente da tipi che implementano `Sync` implementano anch'essi `Sync`.
 
 <!-- BEGIN INTERVENTION: 43081862-aac8-4e18-9c55-1107ea4c7cc1 -->
 
-`Sync` is the most similar concept in Rust to the colloquial meaning of the phrase "thread-safe", i.e. that a particular piece of data can be safely used by multiple concurrent threads. The reason for having separate `Send` and `Sync` traits is that a type can sometimes be one, or both, or neither. For example:
-*  The smart pointer `Rc<T>` is also neither `Send` nor `Sync`, for reasons described above.
-* The `RefCell<T>` type (which we talked about in Chapter 15) and the
-family of related `Cell<T>` types are `Send` (if `T: Send`), but they are not `Sync`. A `RefCell` can be sent across a thread boundary, but not accessed concurrently because the implementation of borrow checking that `RefCell<T>` does at runtime is not thread-safe. 
-* The smart pointer `Mutex<T>` is `Send` and `Sync`, and can be used to share access with multiple threads as you saw in the [“Sharing a `Mutex<T>` Between Multiple Threads”][sharing-a-mutext-between-multiple-threads]<!-- ignore --> section.
-* The type `MutexGuard<'a, T>` that is returned by `Mutex::lock` is `Sync` (if `T: Sync`) but not `Send`. It is specifically not `Send` because [some platforms mandate that mutexes are unlocked by the same thread that locked them][mutex-guards-are-not-send].
+`Sync` è il concetto in Rust più simile al significato colloquiale dell'espressione "thread-safe", ovvero che un particolare dato può essere utilizzato in modo sicuro da più thread concorrenti. La ragione per avere trait `Send` e `Sync` separati è che un tipo può talvolta essere uno, entrambi o nessuno dei due. Ad esempio:
+*  Il puntatore smart `Rc<T>` non è né `Send` né `Sync`, per le ragioni descritte sopra.
+* Il tipo `RefCell<T>` (di cui abbiamo parlato nel Capitolo 15) e la famiglia di tipi correlati `Cell<T>` sono `Send` (se `T: Send`), ma non sono `Sync`. Un `RefCell` può essere inviato oltre il confine di un thread, ma non può essere accessibile in modo concorrente perché l'implementazione del controllo dei prestiti (borrow checking) che `RefCell<T>` effettua a runtime non è thread-safe. 
+* Il puntatore smart `Mutex<T>` è `Send` e `Sync`, e può essere usato per condividere l'accesso con più thread come hai visto nella sezione [“Condividere un `Mutex<T>` tra più thread”][sharing-a-mutext-between-multiple-threads]<!-- ignore -->.
+* Il tipo `MutexGuard<'a, T>` restituito da `Mutex::lock` è `Sync` (se `T: Sync`) ma non `Send`. Non è specificamente `Send` perché [alcune piattaforme impongono che i mutex siano sbloccati dallo stesso thread che li ha bloccati][mutex-guards-are-not-send].
 
 <!-- END INTERVENTION: 43081862-aac8-4e18-9c55-1107ea4c7cc1 -->
 
 
 
-### Implementing `Send` and `Sync` Manually Is Unsafe
+### Implementare manualmente `Send` e `Sync` è non sicuro
 
-Because types composed entirely of other types that implement the `Send` and
-`Sync` traits also automatically implement `Send` and `Sync`, we don’t have to
-implement those traits manually. As marker traits, they don’t even have any
-methods to implement. They’re just useful for enforcing invariants related to
-concurrency.
+Poiché i tipi composti interamente da altri tipi che implementano i trait `Send` e `Sync` implementano automaticamente anche `Send` e `Sync`, non dobbiamo implementare manualmente questi trait. Essendo trait marker, non hanno nemmeno metodi da implementare. Sono semplicemente utili per imporre invarianti relativi alla concorrenza.
 
-Manually implementing these traits involves implementing unsafe Rust code.
-We’ll talk about using unsafe Rust code in Chapter 20; for now, the important
-information is that building new concurrent types not made up of `Send` and
-`Sync` parts requires careful thought to uphold the safety guarantees. [“The
-Rustonomicon”][nomicon] has more information about these guarantees and how to
-uphold them.
+L'implementazione manuale di questi trait implica l'uso di codice Rust non sicuro (unsafe). Parleremo dell'uso del codice Rust non sicuro nel Capitolo 20; per ora, l'informazione importante è che la costruzione di nuovi tipi concorrenti non composti da parti `Send` e `Sync` richiede un'attenta riflessione per mantenere le garanzie di sicurezza. [“The Rustonomicon”][nomicon] ha maggiori informazioni su queste garanzie e su come mantenerle.
 
-## Summary
+## Riepilogo
 
-This isn’t the last you’ll see of concurrency in this book: The next chapter
-focuses on async programming, and the project in Chapter 21 will use the
-concepts in this chapter in a more realistic situation than the smaller
-examples discussed here.
+Non è l'ultima volta che vedrai la concorrenza in questo libro: il prossimo capitolo si concentra sulla programmazione asincrona, e il progetto nel Capitolo 21 utilizzerà i concetti di questo capitolo in una situazione più realistica rispetto ai piccoli esempi discussi qui.
 
-As mentioned earlier, because very little of how Rust handles concurrency is
-part of the language, many concurrency solutions are implemented as crates.
-These evolve more quickly than the standard library, so be sure to search
-online for the current, state-of-the-art crates to use in multithreaded
-situations.
+Come menzionato in precedenza, poiché molto poco di come Rust gestisce la concorrenza fa parte del linguaggio, molte soluzioni di concorrenza sono implementate come crate. Queste evolvono più velocemente della libreria standard, quindi assicurati di cercare online le crate attuali e all'avanguardia da usare in situazioni multithreaded.
 
-The Rust standard library provides channels for message passing and smart
-pointer types, such as `Mutex<T>` and `Arc<T>`, that are safe to use in
-concurrent contexts. The type system and the borrow checker ensure that the
-code using these solutions won’t end up with data races or invalid references.
-Once you get your code to compile, you can rest assured that it will happily
-run on multiple threads without the kinds of hard-to-track-down bugs common in
-other languages. Concurrent programming is no longer a concept to be afraid of:
-Go forth and make your programs concurrent, fearlessly!
+La libreria standard di Rust fornisce canali per il passaggio di messaggi e tipi di puntatori smart, come `Mutex<T>` e `Arc<T>`, che sono sicuri da usare in contesti concorrenti. Il sistema di tipi e il borrow checker assicurano che il codice che usa queste soluzioni non finisca con data race o riferimenti non validi. Una volta che il tuo codice compila, puoi essere certo che funzionerà felicemente su più thread senza i tipi di bug difficili da rintracciare comuni in altri linguaggi. La programmazione concorrente non è più un concetto di cui avere paura: vai avanti e rendi i tuoi programmi concorrenti, senza paura!
 
 {{#quiz ../quizzes/ch16-04-extensible-concurrency-send-and-sync.toml}}
 

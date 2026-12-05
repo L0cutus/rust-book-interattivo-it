@@ -2,7 +2,7 @@
 id = "7fbda6e4-dca7-458e-ab52-fab03181f90b"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the variables `s2` and `s3` in the following program. These two variables will be located in memory within the stack frame for `main`. Each variable has a size in memory on the stack, *not* including the size of pointed data. Which statement is true about the sizes of `s2` and `s3`?
+Considera le variabili `s2` e `s3` nel seguente programma. Queste due variabili si troveranno in memoria all'interno dello stack frame di `main`. Ogni variabile ha una dimensione in memoria sullo stack, *esclusa* la dimensione dei dati a cui punta. Quale affermazione è vera riguardo alle dimensioni di `s2` e `s3`?
 
 ```
 fn main() {
@@ -12,13 +12,13 @@ fn main() {
 }
 ```
 """
-answer.answer = "`s3` has more bytes than `s2`"
+answer.answer = "`s3` occupa più byte di `s2`"
 prompt.distractors = [
-  "`s3` has the same number of bytes as `s2`",
-  "`s3` has fewer bytes than `s2`"
+  "`s3` occupa lo stesso numero di byte di `s2`",
+  "`s3` occupa meno byte di `s2`"
 ]
 context = """
-The type `&String` is a normal reference consisting of a single pointer, so 8 bytes on a 64-bit architecture. The type `&str` is a special slice reference which consists of a pointer *and* a length, so 16 bytes. Therefore `s3` of type `&str` uses more memory than `s2` of type `&String`. You can verify this yourself using [`std::mem::size_of`](https://doc.rust-lang.org/std/mem/fn.size_of.html), like so:
+Il tipo `&String` è un normale riferimento costituito da un singolo puntatore, quindi 8 byte su un'architettura a 64 bit. Il tipo `&str` è uno speciale riferimento a slice che consiste di un puntatore *e* una lunghezza, quindi 16 byte. Pertanto `s3`, di tipo `&str`, utilizza più memoria di `s2`, di tipo `&String`. Puoi verificarlo tu stesso usando [`std::mem::size_of`](https://doc.rust-lang.org/std/mem/fn.size_of.html), in questo modo:
 
 ```rust
 fn main() {
@@ -30,7 +30,7 @@ fn main() {
 }
 ```
 
-Also, note that Rust will implicitly convert string references to either `&String` or `&str` based on the context of the reference. So the expression `&s` produces two different values based on the expected type of `&s`.
+Inoltre, nota che Rust converte implicitamente i riferimenti a stringhe in `&String` o `&str` in base al contesto del riferimento. Quindi l'espressione `&s` produce due valori diversi in base al tipo atteso di `&s`.
 """
 
 [[questions]]
@@ -50,5 +50,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 5
 context = """
-Because `s.as_bytes()` produces an immutable reference to `s`, it is illegal to mutate `s` (via `push_str`) inside the for-loop.
+Poiché `s.as_bytes()` produce un riferimento immutabile a `s`, non è consentito modificare `s` (tramite `push_str`) all'interno del ciclo for.
 """

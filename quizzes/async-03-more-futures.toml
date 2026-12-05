@@ -1,7 +1,7 @@
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Given a function `sleep(d)` that sleeps for the given duration, consider this function:
+Data una funzione `sleep(d)` che sospende l'esecuzione per la durata specificata, considera questa funzione:
 
 ```rust
 let futs: Vec<_> = [1, 2, 3].iter().map(|n| async move {
@@ -15,25 +15,25 @@ for fut in futs {
 }
 ```
 
-When executed, about how many seconds should this take to execute?
+Quando viene eseguita, in circa quanti secondi dovrebbe completarsi?
 """
 prompt.distractors = ["5", "0"]
 answer.answer = "15"
 context = """
-Without using a function like `join_all`, the futures will not run concurrently. Therefore this code would take 15 seconds (5 seconds per list element).
+Senza usare una funzione come `join_all`, i future non verranno eseguiti in modo concorrente. Pertanto, questo codice richiederebbe 15 secondi (5 secondi per ogni elemento della lista).
 """
 id = "68680e2e-7a9f-4cee-8080-70e57fe5a2b3"
 
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are designing a utility function with the following specification:
+Immagina di progettare una funzione di utilità con la seguente specifica:
 
-> `map_stringify` takes two arguments: a vector of inputs, and an async function that converts the input to an output,
-> where the outputs can be converted to strings.
-> `map_stringify` returns a vector of stringified outputs.
+> `map_stringify` accetta due argomenti: un vettore di input e una funzione asincrona che converte l'input in un output,
+> dove gli output possono essere convertiti in stringhe.
+> `map_stringify` restituisce un vettore di output convertiti in stringhe.
 
-Which function type signature best encodes this specification?
+Quale firma di funzione codifica meglio questa specifica?
 """
 prompt.distractors = [
 """
@@ -72,7 +72,7 @@ where
 ```
 """
 context = """
-Here's one implementation of the specified function:
+Ecco un'implementazione della funzione specificata:
 
 ```rust
 async fn map_stringify<I, O, F>(
@@ -95,8 +95,8 @@ id = "b42a9c5b-bfe7-4d6f-967a-f8ff2a6faa0d"
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are writing a program that needs to run some async code, but every 500ms check to see if the computation should be halted.
-Which helper function would be most appropriate for accomplishing this task?
+Immagina di scrivere un programma che deve eseguire del codice asincrono, ma deve verificare ogni 500 ms se il calcolo deve essere interrotto.
+Quale funzione di supporto sarebbe più appropriata per svolgere questo compito?
 """
 prompt.distractors = [
   "`join`",
@@ -105,6 +105,6 @@ prompt.distractors = [
 ]
 answer.answer = "`race` / `select`"
 context = """
-For instance, you could run a `select` in a loop between a long-running future and a sleep future that completes in 500ms.
+Ad esempio, potresti eseguire un `select` in un ciclo tra un future a lunga esecuzione e un future di sleep che si completa in 500 ms.
 """
 id = "7da21e95-8e03-412b-8c4d-90ccfc8c6802"

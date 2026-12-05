@@ -2,8 +2,7 @@
 id = "97781ca8-ad58-449c-9769-e20b9d2e42a6"
 type = "MultipleChoice"
 prompt.prompt = """
-Say you have a variable `v` of type `&mut Vec<i32>`, and you want to call the `len` method with the
-following signature:
+Supponiamo di avere una variabile `v` di tipo `&mut Vec<i32>` e di voler chiamare il metodo `len` con la seguente firma:
 
 ```
 impl Vec<i32> {
@@ -13,24 +12,24 @@ impl Vec<i32> {
 }
 ```
 
-If you try to compile the expression `v.len()`, which of the following statements best describes what happens?
+Se provi a compilare l'espressione `v.len()`, quale delle seguenti affermazioni descrive meglio ciò che accade?
 """
-answer.answer = "It compiles, because the `&mut` reference is implicitly reborrowed as an `&` reference"
+answer.answer = "Compila, perché il riferimento `&mut` viene implicitamente ri-prestato come un riferimento `&`"
 prompt.distractors = [
-  "It does not compile, because `&mut Vec<i32>` is not the same type as `&Vec<i32>`",
-  "It does not compile, `v` is not explicitly dereferenced",
-  "It compiles, because `&self` can take any kind of reference"
+  "Non compila, perché `&mut Vec<i32>` non è dello stesso tipo di `&Vec<i32>`",
+  "Non compila, `v` non è esplicitamente dereferenziato",
+  "Compila, perché `&self` può accettare qualsiasi tipo di riferimento"
 ]
 context = """
-The expression `v.len()` desugars to `Vec::len(&*v)`, which is a valid re-borrow of `v`, so this expression compiles.
-You cannot, however, pass `v` directly to `Vec::len`, since `&self` specifically refers to immutable references.
+L'espressione `v.len()` viene desuggerita in `Vec::len(&*v)`, che è un valido ri-prestito di `v`, quindi questa espressione compila.
+Non puoi, tuttavia, passare `v` direttamente a `Vec::len`, poiché `&self` si riferisce specificamente ai riferimenti immutabili.
 """
 
 [[questions]]
 id = "35a75881-eb08-486c-92b3-413ab512138a"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider these two methods that increment a field of a struct. Which style would be more idiomatic for Rust?
+Considera questi due metodi che incrementano un campo di una struct. Quale stile sarebbe più idiomatico per Rust?
 
 ```
 struct Point(i32, i32);
@@ -43,13 +42,13 @@ impl Point {
 answer.answer = "`incr_v2`"
 prompt.distractors = [
   "`incr_v1`",
-  "Both are idiomatic",
-  "Neither are idiomatic"
+  "Entrambi sono idiomatici",
+  "Nessuno dei due è idiomatico"
 ]
 prompt.answerIndex = 1
 context = """
-The `incr_v1` method is not idiomatic, because it consumes ownership of the `Point`. This means after calling `p.incr_v1()`, `p` 
-would be unusable, which is probably not intended for this method.
+Il metodo `incr_v1` non è idiomatico, perché consuma l'ownership del `Point`. Questo significa che dopo aver chiamato `p.incr_v1()`, `p`
+sarebbe inutilizzabile, il che probabilmente non è l'intento per questo metodo.
 """
 
 [[questions]]
@@ -72,7 +71,7 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "1"
 context = """ 
-Remember that `.0` is valid for tuple structs like `Point`.
+Ricorda che `.0` è valido per le tuple struct come `Point`.
 """
 
 [[questions]]
@@ -100,6 +99,6 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 16
 context = """ 
-Because `get_x` mutably borrows all of `p`, a program cannot use `p` in any way until `x` is no longer used. 
-Therefore reading `x` and `p.y` in the same line is an ownership error.
+Poiché `get_x` effettua un prestito mutabile dell'intera `p`, il programma non può usare `p` in alcun modo finché `x` non viene più utilizzato.
+Pertanto, leggere `x` e `p.y` nella stessa riga è un errore di ownership.
 """

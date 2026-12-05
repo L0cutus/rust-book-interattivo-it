@@ -16,8 +16,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 4
 context = """
-The `!` type is not an appropriate return type for this function because it only panics
-some of the time, not all of the time.
+Il tipo `!` non è un tipo di ritorno appropriato per questa funzione perché va in panic solo alcune volte, non sempre.
 """
 
 [[questions]]
@@ -36,6 +35,5 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 6
 context = """
-The call to `is_equal` passes values of type `&str`. That means `T = str`. However, `str`
-is only allowed to be used in such a generic function if `T` is marked as `?Sized`.
+La chiamata a `is_equal` passa valori di tipo `&str`. Questo significa che `T = str`. Tuttavia, `str` può essere utilizzato in una funzione generica di questo tipo solo se `T` è marcato come `?Sized`.
 """

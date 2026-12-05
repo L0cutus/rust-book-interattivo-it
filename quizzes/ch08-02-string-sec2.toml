@@ -1,31 +1,31 @@
 [[questions]]
 id = "da6daf92-5b2c-4f8d-97de-6905dbc77936"
 type = "MultipleChoice"
-prompt.prompt = "Which statement is the best explanation for why Rust does not allow string indexing?"
-answer.answer = "Indexing strings is ambiguous because strings represent several granularities of sequenced data"
+prompt.prompt = "Quale affermazione è la migliore spiegazione del motivo per cui Rust non consente l'indicizzazione delle stringhe?"
+answer.answer = "L'indicizzazione delle stringhe è ambigua perché le stringhe rappresentano diverse granularità di dati sequenziati"
 prompt.distractors = [
-  "Indexing strings is unsafe because it can cause a segfault or buffer overflow",
-  "Indexing strings is inefficient because string are null-terminated so their length cannot be efficiently computed",
-  "Indexing strings would make Rust too easy to use, and Rust developers need job security"
+  "L'indicizzazione delle stringhe è non sicura perché può causare un segfault o un buffer overflow",
+  "L'indicizzazione delle stringhe è inefficiente perché le stringhe sono terminate da null, quindi la loro lunghezza non può essere calcolata in modo efficiente",
+  "L'indicizzazione delle stringhe renderebbe Rust troppo facile da usare e gli sviluppatori Rust hanno bisogno di sicurezza del posto di lavoro"
 ]
 context = """
-A UTF-8 string can be interpreted as a sequence of bytes, characters, or grapheme clusters. None of these is necessarily the "default" way
-of interpreting a string, so a default indexing operation does not make sense.
+Una stringa UTF-8 può essere interpretata come una sequenza di byte, caratteri o cluster di grafemi. Nessuna di queste è necessariamente il modo "predefinito"
+di interpretare una stringa, quindi un'operazione di indicizzazione predefinita non ha senso.
 """
 
 [[questions]]
 id = "9366278e-a3f5-4759-ac72-e3c7d248da44"
 type = "MultipleChoice"
 prompt.prompt = """
-Which statement best describes the difference between the types of a string slice `&str` and a byte slice `&[u8]`?
+Quale affermazione descrive meglio la differenza tra i tipi di una slice di stringa `&str` e una slice di byte `&[u8]`?
 """
-answer.answer = "`&str` points to bytes that can always be interpreted as UTF-8, whereas `&[u8]` can be any byte sequence"
+answer.answer = "`&str` punta a byte che possono sempre essere interpretati come UTF-8, mentre `&[u8]` può essere qualsiasi sequenza di byte"
 prompt.distractors = [
-  "`&str` always points to data stored in the program binary, whereas `&[u8]` can be stored anywhere in memory",
-  "`&str` cannot be further sliced, while `&[u8]` can be sliced again",
-  "`&str` can be constructed from a `String`, while `&[u8]` can only come from a `Vec`"
+  "`&str` punta sempre a dati memorizzati nel binario del programma, mentre `&[u8]` può essere memorizzato ovunque nella memoria",
+  "`&str` non può essere ulteriormente affettata, mentre `&[u8]` può essere affettata di nuovo",
+  "`&str` può essere costruita da una `String`, mentre `&[u8]` può provenire solo da un `Vec`"
 ]
 context = """
-`&str` is a promise that the byte sequence it points to will always be valid UTF-8. Therefore a programmer who wants to e.g. print out
-an `&str` never needs to check if it is valid, or worry about accidentally interpreting an invalid string.
+`&str` è una promessa che la sequenza di byte a cui punta sarà sempre UTF-8 valido. Pertanto, un programmatore che vuole, ad esempio, stampare
+una `&str` non deve mai verificare se è valida, né preoccuparsi di interpretare accidentalmente una stringa non valida.
 """

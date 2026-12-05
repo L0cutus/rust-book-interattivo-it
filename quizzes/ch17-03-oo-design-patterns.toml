@@ -2,9 +2,9 @@
 id = "d19f9e83-d4c2-41d5-9fc7-81db5135eb1e"
 type = "MultipleChoice"
 prompt.prompt = """
-In the running example from this section, a blog post could have one of three states: `Draft`, `PendingReview`, and `Published`. In the example, each state was represented as a struct, and state transitions was represented as trait methods returning trait objects.
+Nell'esempio di questa sezione, un post del blog poteva avere uno di tre stati: `Draft`, `PendingReview` e `Published`. Nell'esempio, ogni stato era rappresentato come una struct e le transizioni di stato erano rappresentate come metodi di trait che restituivano oggetti trait.
 
-An alternative implementation could represent the states as an enum, like this:
+Un'implementazione alternativa potrebbe rappresentare gli stati come un enum, in questo modo:
 
 ```
 enum BlogState {
@@ -25,29 +25,30 @@ impl Post {
 }
 ```
 
-Which of the following are good reasons to prefer the struct/trait representation over the enum representation?
+Quali delle seguenti sono buone ragioni per preferire la rappresentazione struct/trait rispetto a quella enum?
 """
 answer.answer = [
-    "An API client could add a new state to the system",
-    "Adding a new state does not require modifying methods on every other state"
+    "Un client dell'API potrebbe aggiungere un nuovo stato al sistema",
+    "L'aggiunta di un nuovo stato non richiede la modifica dei metodi di tutti gli altri stati"
 ]
 prompt.distractors = [
-    "The use of `match` is slower at runtime than dynamic dispatch",
-    "An API client could add a new method for all states in the system"
+    "L'uso di `match` è più lento in fase di esecuzione rispetto al dispatch dinamico",
+    "Un client dell'API potrebbe aggiungere un nuovo metodo per tutti gli stati del sistema"
 ]
 context = """
-The struct/trait approach is extensible in the sense that an API client could potentially
-create a new state (such as `Retracted`) without changing the core API functionality. When
-adding this state, the methods for other states do not need to be changed. Whereas with enums,
-a client cannot add a new branch to the enum. Moreover, all `match` expressions must be updated
-when a state is added.
+L'approccio struct/trait è estensibile nel senso che un client dell'API potrebbe potenzialmente
+creare un nuovo stato (come `Retracted`) senza modificare la funzionalità principale dell'API. Quando
+si aggiunge questo stato, i metodi degli altri stati non devono essere modificati. Invece, con gli enum,
+un client non può aggiungere un nuovo ramo all'enum. Inoltre, tutte le espressioni `match` devono essere aggiornate
+quando viene aggiunto uno stato.
 
-A `match` is not likely to be slower than dynamic dispatch. A match is a simple branch based on
-an enum's tag, while dynamic dispatch requires a layer of indirection through a trait
-object's virtual table with non-inlined function calls.
+Un `match` non è probabilmente più lento del dispatch dinamico. Un match è un semplice ramo basato sul
+tag di un enum, mentre il dispatch dinamico richiede un livello di indirezione attraverso la tabella virtuale di un
+oggetto trait con chiamate a funzioni non inlineate.
 
-An API client cannot add a new *method* for existing states in the struct/trait approach, they 
-can only add new states. The methods are fixed by the API author's trait definition. Note that you could add a new method which only builds on existing methods via extension traits, such as:
+Un client dell'API non può aggiungere un nuovo *metodo* per gli stati esistenti nell'approccio struct/trait, può
+solo aggiungere nuovi stati. I metodi sono fissati dalla definizione del trait dell'autore dell'API. Nota che potresti
+aggiungere un nuovo metodo che si basa solo su metodi esistenti tramite trait di estensione, come:
 
 ```
 trait StateExt {
@@ -61,5 +62,5 @@ impl<S: State> StateExt for S {
 }
 ```
 
-But these extensions cannot read the private data of the states.
+Ma queste estensioni non possono leggere i dati privati degli stati.
 """

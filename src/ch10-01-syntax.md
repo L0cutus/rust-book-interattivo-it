@@ -1,22 +1,14 @@
-## Generic Data Types
+## Tipi di dati generici
 
-We use generics to create definitions for items like function signatures or
-structs, which we can then use with many different concrete data types. Let’s
-first look at how to define functions, structs, enums, and methods using
-generics. Then, we’ll discuss how generics affect code performance.
+Usiamo i generici per creare definizioni per elementi come le firme delle funzioni o gli struct, che possiamo poi usare con molti diversi tipi di dati concreti. Diamo prima un'occhiata a come definire funzioni, struct, enum e metodi usando i generici. Poi, discuteremo come i generici influenzano le prestazioni del codice.
 
-### In Function Definitions
+### Nelle definizioni di funzioni
 
-When defining a function that uses generics, we place the generics in the
-signature of the function where we would usually specify the data types of the
-parameters and return value. Doing so makes our code more flexible and provides
-more functionality to callers of our function while preventing code duplication.
+Quando definiamo una funzione che usa i generici, inseriamo i generici nella firma della funzione dove di solito specifichiamo i tipi di dati dei parametri e del valore di ritorno. Facendo così, rendiamo il nostro codice più flessibile e forniamo più funzionalità a chi chiama la nostra funzione, evitando al contempo la duplicazione del codice.
 
-Continuing with our `largest` function, Listing 10-4 shows two functions that
-both find the largest value in a slice. We’ll then combine these into a single
-function that uses generics.
+Continuando con la nostra funzione `largest`, la Lista 10-4 mostra due funzioni che trovano entrambe il valore più grande in una slice. Le combineremo poi in una singola funzione che usa i generici.
 
-<Listing number="10-4" file-name="src/main.rs" caption="Two functions that differ only in their names and in the types in their signatures">
+<Listing number="10-4" file-name="src/main.rs" caption="Due funzioni che differiscono solo per il nome e per i tipi nelle loro firme">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-04/src/main.rs:here}}
@@ -24,40 +16,21 @@ function that uses generics.
 
 </Listing>
 
-The `largest_i32` function is the one we extracted in Listing 10-3 that finds
-the largest `i32` in a slice. The `largest_char` function finds the largest
-`char` in a slice. The function bodies have the same code, so let’s eliminate
-the duplication by introducing a generic type parameter in a single function.
+La funzione `largest_i32` è quella che abbiamo estratto nella Lista 10-3 che trova il valore `i32` più grande in una slice. La funzione `largest_char` trova il valore `char` più grande in una slice. I corpi delle funzioni hanno lo stesso codice, quindi eliminiamo la duplicazione introducendo un parametro di tipo generico in una singola funzione.
 
-To parameterize the types in a new single function, we need to name the type
-parameter, just as we do for the value parameters to a function. You can use
-any identifier as a type parameter name. But we’ll use `T` because, by
-convention, type parameter names in Rust are short, often just one letter, and
-Rust’s type-naming convention is UpperCamelCase. Short for _type_, `T` is the
-default choice of most Rust programmers.
+Per parametrizzare i tipi in una nuova singola funzione, dobbiamo dare un nome al parametro di tipo, proprio come facciamo per i parametri di valore di una funzione. Puoi usare qualsiasi identificatore come nome per un parametro di tipo. Ma useremo `T` perché, per convenzione, i nomi dei parametri di tipo in Rust sono brevi, spesso solo una lettera, e la convenzione di denominazione dei tipi di Rust è UpperCamelCase. Abbreviazione di _type_, `T` è la scelta predefinita della maggior parte dei programmatori Rust.
 
-When we use a parameter in the body of the function, we have to declare the
-parameter name in the signature so that the compiler knows what that name
-means. Similarly, when we use a type parameter name in a function signature, we
-have to declare the type parameter name before we use it. To define the generic
-`largest` function, we place type name declarations inside angle brackets,
-`<>`, between the name of the function and the parameter list, like this:
+Quando usiamo un parametro nel corpo della funzione, dobbiamo dichiarare il nome del parametro nella firma affinché il compilatore sappia cosa significa quel nome. Allo stesso modo, quando usiamo un nome di parametro di tipo nella firma di una funzione, dobbiamo dichiarare il nome del parametro di tipo prima di usarlo. Per definire la funzione generica `largest`, inseriamo le dichiarazioni dei nomi dei tipi tra parentesi angolari, `<>`, tra il nome della funzione e la lista dei parametri, così:
 
 ```rust,ignore
 fn largest<T>(list: &[T]) -> &T {
 ```
 
-We read this definition as “The function `largest` is generic over some type
-`T`.” This function has one parameter named `list`, which is a slice of values
-of type `T`. The `largest` function will return a reference to a value of the
-same type `T`.
+Leggiamo questa definizione come "La funzione `largest` è generica rispetto a un certo tipo `T`". Questa funzione ha un parametro chiamato `list`, che è una slice di valori di tipo `T`. La funzione `largest` restituirà un riferimento a un valore dello stesso tipo `T`.
 
-Listing 10-5 shows the combined `largest` function definition using the generic
-data type in its signature. The listing also shows how we can call the function
-with either a slice of `i32` values or `char` values. Note that this code won’t
-compile yet.
+La Lista 10-5 mostra la definizione combinata della funzione `largest` che usa il tipo di dati generico nella sua firma. La lista mostra anche come possiamo chiamare la funzione con una slice di valori `i32` o di valori `char`. Nota che questo codice non compila ancora.
 
-<Listing number="10-5" file-name="src/main.rs" caption="The `largest` function using generic type parameters; this doesn’t compile yet">
+<Listing number="10-5" file-name="src/main.rs" caption="La funzione `largest` che usa parametri di tipo generici; questo non compila ancora">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-05/src/main.rs}}
@@ -65,27 +38,25 @@ compile yet.
 
 </Listing>
 
-If we compile this code right now, we’ll get this error:
+Se compiliamo questo codice adesso, otterremo questo errore:
 
 ```console
 {{#include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-05/output.txt}}
 ```
 
 <!-- BEGIN INTERVENTION: 0aad53ff-89d7-4d14-8e3d-c17809220252 -->
-The issue above is that when `largest` takes a slice `&[T]` as input, the function cannot assume *anything* about the type `T`. It could be `i32`, it could be `String`, it could be [`File`](https://doc.rust-lang.org/std/fs/struct.File.html). However, `largest` requires that `T` is something you can compare with `>` (i.e. that `T` implements `PartialOrd`, a trait which we will discuss in the next section). Some types like `i32` and `String` are comparable, but other types like `File` are not comparable.
+Il problema sopra è che quando `largest` accetta una slice `&[T]` come input, la funzione non può assumere *nulla* sul tipo `T`. Potrebbe essere `i32`, potrebbe essere `String`, potrebbe essere [`File`](https://doc.rust-lang.org/std/fs/struct.File.html). Tuttavia, `largest` richiede che `T` sia qualcosa con cui puoi confrontare con `>` (cioè che `T` implementi `PartialOrd`, un trait di cui parleremo nella prossima sezione). Alcuni tipi come `i32` e `String` sono confrontabili, ma altri tipi come `File` non lo sono.
 
-In a language like C++ with [templates](https://en.cppreference.com/w/cpp/language/templates), the compiler would not complain about the implementation of `largest`, but instead it would complain about trying to call `largest` on e.g. a file slice `&[File]`. Rust instead requires you to state the expected capabilities of generic types up front. If `T` needs to be comparable, then `largest` must say so. Therefore this compiler error says `largest` will not compile until `T` is restricted.
+In un linguaggio come C++ con i [template](https://en.cppreference.com/w/cpp/language/templates), il compilatore non si lamenterebbe dell'implementazione di `largest`, ma invece si lamenterebbe del tentativo di chiamare `largest` su, ad esempio, una slice di file `&[File]`. Rust invece richiede che tu dichiari in anticipo le capacità previste dei tipi generici. Se `T` deve essere confrontabile, allora `largest` deve dichiararlo. Pertanto, questo errore del compilatore dice che `largest` non compilerà finché `T` non sarà limitato.
 
-Additionally, unlike languages like Java where all objects have a set of core methods like [`Object.toString()`](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#toString()), there are no core methods in Rust. Without restrictions, a generic type `T` has no capabilities: it cannot be printed, cloned, or mutated (although it can be dropped).
+Inoltre, a differenza di linguaggi come Java dove tutti gli oggetti hanno un insieme di metodi core come [`Object.toString()`](https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#toString()), non ci sono metodi core in Rust. Senza limitazioni, un tipo generico `T` non ha capacità: non può essere stampato, clonato o mutato (anche se può essere rilasciato).
 <!-- END INTERVENTION -->
 
-### In Struct Definitions
+### Nelle definizioni di struct
 
-We can also define structs to use a generic type parameter in one or more
-fields using the `<>` syntax. Listing 10-6 defines a `Point<T>` struct to hold
-`x` and `y` coordinate values of any type.
+Possiamo anche definire struct che usano un parametro di tipo generico in uno o più campi usando la sintassi `<>`. La Lista 10-6 definisce uno struct `Point<T>` per contenere i valori delle coordinate `x` e `y` di qualsiasi tipo.
 
-<Listing number="10-6" file-name="src/main.rs" caption="A `Point<T>` struct that holds `x` and `y` values of type `T`">
+<Listing number="10-6" file-name="src/main.rs" caption="A `Point<T>` che contiene valori `x` e `y` di tipo `T`">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-06/src/main.rs}}
@@ -93,18 +64,11 @@ fields using the `<>` syntax. Listing 10-6 defines a `Point<T>` struct to hold
 
 </Listing>
 
-The syntax for using generics in struct definitions is similar to that used in
-function definitions. First, we declare the name of the type parameter inside
-angle brackets just after the name of the struct. Then, we use the generic type
-in the struct definition where we would otherwise specify concrete data types.
+La sintassi per usare i generici nelle definizioni di struct è simile a quella usata nelle definizioni di funzioni. Prima, dichiariamo il nome del parametro di tipo tra parentesi angolari subito dopo il nome dello struct. Poi, usiamo il tipo generico nella definizione dello struct dove altrimenti specificheremmo tipi di dati concreti.
 
-Note that because we’ve used only one generic type to define `Point<T>`, this
-definition says that the `Point<T>` struct is generic over some type `T`, and
-the fields `x` and `y` are _both_ that same type, whatever that type may be. If
-we create an instance of a `Point<T>` that has values of different types, as in
-Listing 10-7, our code won’t compile.
+Nota che poiché abbiamo usato solo un tipo generico per definire `Point<T>`, questa definizione dice che lo struct `Point<T>` è generico rispetto a un certo tipo `T`, e i campi `x` e `y` sono _entrambi_ quel stesso tipo, qualunque esso sia. Se creiamo un'istanza di un `Point<T>` che ha valori di tipi diversi, come nella Lista 10-7, il nostro codice non compila.
 
-<Listing number="10-7" file-name="src/main.rs" caption="The fields `x` and `y` must be the same type because both have the same generic data type `T`.">
+<Listing number="10-7" file-name="src/main.rs" caption="I campi `x` e `y` devono essere dello stesso tipo perché entrambi hanno lo stesso tipo di dati generico `T`.">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-07/src/main.rs}}
@@ -112,21 +76,15 @@ Listing 10-7, our code won’t compile.
 
 </Listing>
 
-In this example, when we assign the integer value `5` to `x`, we let the
-compiler know that the generic type `T` will be an integer for this instance of
-`Point<T>`. Then, when we specify `4.0` for `y`, which we’ve defined to have
-the same type as `x`, we’ll get a type mismatch error like this:
+In questo esempio, quando assegniamo il valore intero `5` a `x`, facciamo sapere al compilatore che il tipo generico `T` sarà un intero per questa istanza di `Point<T>`. Poi, quando specifichiamo `4.0` per `y`, che abbiamo definito avere lo stesso tipo di `x`, otterremo un errore di tipo non corrispondente come questo:
 
 ```console
 {{#include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-07/output.txt}}
 ```
 
-To define a `Point` struct where `x` and `y` are both generics but could have
-different types, we can use multiple generic type parameters. For example, in
-Listing 10-8, we change the definition of `Point` to be generic over types `T`
-and `U` where `x` is of type `T` and `y` is of type `U`.
+Per definire uno struct `Point` dove `x` e `y` sono entrambi generici ma potrebbero avere tipi diversi, possiamo usare più parametri di tipo generico. Per esempio, nella Lista 10-8, cambiamo la definizione di `Point` per essere generica rispetto ai tipi `T` e `U` dove `x` è di tipo `T` e `y` è di tipo `U`.
 
-<Listing number="10-8" file-name="src/main.rs" caption="A `Point<T, U>` generic over two types so that `x` and `y` can be values of different types">
+<Listing number="10-8" file-name="src/main.rs" caption="A `Point<T, U>` generico rispetto a due tipi in modo che `x` e `y` possano essere valori di tipi diversi">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-08/src/main.rs}}
@@ -134,17 +92,11 @@ and `U` where `x` is of type `T` and `y` is of type `U`.
 
 </Listing>
 
-Now all the instances of `Point` shown are allowed! You can use as many generic
-type parameters in a definition as you want, but using more than a few makes
-your code hard to read. If you’re finding you need lots of generic types in
-your code, it could indicate that your code needs restructuring into smaller
-pieces.
+Ora tutte le istanze di `Point` mostrate sono consentite! Puoi usare quanti parametri di tipo generico vuoi in una definizione, ma usarne più di pochi rende il tuo codice difficile da leggere. Se ti accorgi di aver bisogno di molti tipi generici nel tuo codice, potrebbe indicare che il tuo codice ha bisogno di essere ristrutturato in parti più piccole.
 
-### In Enum Definitions
+### Nelle definizioni di enum
 
-As we did with structs, we can define enums to hold generic data types in their
-variants. Let’s take another look at the `Option<T>` enum that the standard
-library provides, which we used in Chapter 6:
+Come abbiamo fatto con gli struct, possiamo definire enum per contenere tipi di dati generici nelle loro varianti. Diamo un'altra occhiata all'enum `Option<T>` che la libreria standard fornisce, che abbiamo usato nel Capitolo 6:
 
 ```rust
 enum Option<T> {
@@ -153,15 +105,9 @@ enum Option<T> {
 }
 ```
 
-This definition should now make more sense to you. As you can see, the
-`Option<T>` enum is generic over type `T` and has two variants: `Some`, which
-holds one value of type `T`, and a `None` variant that doesn’t hold any value.
-By using the `Option<T>` enum, we can express the abstract concept of an
-optional value, and because `Option<T>` is generic, we can use this abstraction
-no matter what the type of the optional value is.
+Questa definizione dovrebbe ora avere più senso per te. Come puoi vedere, l'enum `Option<T>` è generico rispetto al tipo `T` e ha due varianti: `Some`, che contiene un valore di tipo `T`, e una variante `None` che non contiene alcun valore. Usando l'enum `Option<T>`, possiamo esprimere il concetto astratto di un valore opzionale, e poiché `Option<T>` è generico, possiamo usare questa astrazione indipendentemente dal tipo del valore opzionale.
 
-Enums can use multiple generic types as well. The definition of the `Result`
-enum that we used in Chapter 9 is one example:
+Gli enum possono usare anche più tipi generici. La definizione dell'enum `Result` che abbiamo usato nel Capitolo 9 è un esempio:
 
 ```rust
 enum Result<T, E> {
@@ -170,26 +116,15 @@ enum Result<T, E> {
 }
 ```
 
-The `Result` enum is generic over two types, `T` and `E`, and has two variants:
-`Ok`, which holds a value of type `T`, and `Err`, which holds a value of type
-`E`. This definition makes it convenient to use the `Result` enum anywhere we
-have an operation that might succeed (return a value of some type `T`) or fail
-(return an error of some type `E`). In fact, this is what we used to open a
-file in Listing 9-3, where `T` was filled in with the type `std::fs::File` when
-the file was opened successfully and `E` was filled in with the type
-`std::io::Error` when there were problems opening the file.
+L'enum `Result` è generico rispetto a due tipi, `T` e `E`, e ha due varianti: `Ok`, che contiene un valore di tipo `T`, e `Err`, che contiene un valore di tipo `E`. Questa definizione rende comodo usare l'enum `Result` ovunque abbiamo un'operazione che potrebbe avere successo (restituire un valore di un certo tipo `T`) o fallire (restituire un errore di un certo tipo `E`). In effetti, questo è ciò che abbiamo usato per aprire un file nella Lista 9-3, dove `T` è stato riempito con il tipo `std::fs::File` quando il file è stato aperto con successo e `E` è stato riempito con il tipo `std::io::Error` quando c'erano problemi nell'apertura del file.
 
-When you recognize situations in your code with multiple struct or enum
-definitions that differ only in the types of the values they hold, you can
-avoid duplication by using generic types instead.
+Quando riconosci situazioni nel tuo codice con multiple definizioni di struct o enum che differiscono solo nei tipi dei valori che contengono, puoi evitare la duplicazione usando tipi generici invece.
 
-### In Method Definitions
+### Nelle definizioni di metodi
 
-We can implement methods on structs and enums (as we did in Chapter 5) and use
-generic types in their definitions too. Listing 10-9 shows the `Point<T>`
-struct we defined in Listing 10-6 with a method named `x` implemented on it.
+Possiamo implementare metodi su struct ed enum (come abbiamo fatto nel Capitolo 5) e usare tipi generici nelle loro definizioni anche. La Lista 10-9 mostra lo struct `Point<T>` che abbiamo definito nella Lista 10-6 con un metodo chiamato `x` implementato su di esso.
 
-<Listing number="10-9" file-name="src/main.rs" caption="Implementing a method named `x` on the `Point<T>` struct that will return a reference to the `x` field of type `T`">
+<Listing number="10-9" file-name="src/main.rs" caption="Implementing a method named `x` on the `Point<T>` che restituirà un riferimento al campo `x` di tipo `T`">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-09/src/main.rs}}
@@ -197,25 +132,13 @@ struct we defined in Listing 10-6 with a method named `x` implemented on it.
 
 </Listing>
 
-Here, we’ve defined a method named `x` on `Point<T>` that returns a reference
-to the data in the field `x`.
+Qui, abbiamo definito un metodo chiamato `x` su `Point<T>` che restituisce un riferimento ai dati nel campo `x`.
 
-Note that we have to declare `T` just after `impl` so that we can use `T` to
-specify that we’re implementing methods on the type `Point<T>`. By declaring
-`T` as a generic type after `impl`, Rust can identify that the type in the
-angle brackets in `Point` is a generic type rather than a concrete type. We
-could have chosen a different name for this generic parameter than the generic
-parameter declared in the struct definition, but using the same name is
-conventional. If you write a method within an `impl` that declares a generic
-type, that method will be defined on any instance of the type, no matter what
-concrete type ends up substituting for the generic type.
+Nota che dobbiamo dichiarare `T` subito dopo `impl` così che possiamo usare `T` per specificare che stiamo implementando metodi sul tipo `Point<T>`. Dichiarando `T` come tipo generico dopo `impl`, Rust può identificare che il tipo tra parentesi angolari in `Point` è un tipo generico piuttosto che un tipo concreto. Avremmo potuto scegliere un nome diverso per questo parametro generico rispetto al parametro generico dichiarato nella definizione dello struct, ma usare lo stesso nome è convenzionale. Se scrivi un metodo all'interno di un `impl` che dichiara un tipo generico, quel metodo sarà definito su qualsiasi istanza del tipo, indipendentemente dal tipo concreto che alla fine sostituisce il tipo generico.
 
-We can also specify constraints on generic types when defining methods on the
-type. We could, for example, implement methods only on `Point<f32>` instances
-rather than on `Point<T>` instances with any generic type. In Listing 10-10, we
-use the concrete type `f32`, meaning we don’t declare any types after `impl`.
+Possiamo anche specificare vincoli sui tipi generici quando definiamo metodi sul tipo. Potremmo, per esempio, implementare metodi solo su istanze `Point<f32>` piuttosto che su istanze `Point<T>` con qualsiasi tipo generico. Nella Lista 10-10, usiamo il tipo concreto `f32`, il che significa che non dichiariamo alcun tipo dopo `impl`.
 
-<Listing number="10-10" file-name="src/main.rs" caption="An `impl` block that only applies to a struct with a particular concrete type for the generic type parameter `T`">
+<Listing number="10-10" file-name="src/main.rs" caption="Un blocco `impl` che si applica solo a uno struct con un particolare tipo concreto per il parametro di tipo generico `T`">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-10/src/main.rs:here}}
@@ -223,24 +146,15 @@ use the concrete type `f32`, meaning we don’t declare any types after `impl`.
 
 </Listing>
 
-This code means the type `Point<f32>` will have a `distance_from_origin`
-method; other instances of `Point<T>` where `T` is not of type `f32` will not
-have this method defined. The method measures how far our point is from the
-point at coordinates (0.0, 0.0) and uses mathematical operations that are
-available only for floating-point types.
+Questo codice significa che il tipo `Point<f32>` avrà un metodo `distance_from_origin`; altre istanze di `Point<T>` dove `T` non è di tipo `f32` non avranno questo metodo definito. Il metodo misura quanto è lontano il nostro punto dal punto alle coordinate (0.0, 0.0) e usa operazioni matematiche disponibili solo per i tipi in virgola mobile.
 
 <!-- BEGIN INTERVENTION: 694bb2d0-f2e6-4b0b-a3e7-2d9f9e8b3d09 -->
-You cannot simultaneously implement specific *and* generic methods of the same name this way. For example, if you implemented a general `distance_from_origin` for all types `T` and a specific `distance_from_origin` for `f32`, then the compiler will reject your program: Rust does not know which implementation to use when you call `Point<f32>::distance_from_origin`. More generally, Rust does not have inheritance-like mechanisms for specializing methods as you might find in an object-oriented language, with one exception (default trait methods) discussed in the next section.
+Non puoi implementare simultaneamente metodi specifici *e* generici con lo stesso nome in questo modo. Per esempio, se implementassi un `distance_from_origin` generale per tutti i tipi `T` e un `distance_from_origin` specifico per `f32`, il compilatore rifiuterà il tuo programma: Rust non sa quale implementazione usare quando chiami `Point<f32>::distance_from_origin`. Più in generale, Rust non ha meccanismi simili all'ereditarietà per specializzare i metodi come potresti trovare in un linguaggio orientato agli oggetti, con un'eccezione (metodi trait predefiniti) discussa nella prossima sezione.
 <!-- END INTERVENTION -->
 
-Generic type parameters in a struct definition aren’t always the same as those
-you use in that same struct’s method signatures. Listing 10-11 uses the generic
-types `X1` and `Y1` for the `Point` struct and `X2` and `Y2` for the `mixup`
-method signature to make the example clearer. The method creates a new `Point`
-instance with the `x` value from the `self` `Point` (of type `X1`) and the `y`
-value from the passed-in `Point` (of type `Y2`).
+I parametri di tipo generico in una definizione di struct non sono sempre gli stessi di quelli che usi nelle firme dei metodi dello stesso struct. La Lista 10-11 usa i tipi generici `X1` e `Y1` per lo struct `Point` e `X2` e `Y2` per la firma del metodo `mixup` per rendere l'esempio più chiaro. Il metodo crea una nuova istanza di `Point` con il valore `x` dal `Point` `self` (di tipo `X1`) e il valore `y` dal `Point` passato come argomento (di tipo `Y2`).
 
-<Listing number="10-11" file-name="src/main.rs" caption="A method that uses generic types that are different from its struct’s definition">
+<Listing number="10-11" file-name="src/main.rs" caption="Un metodo che usa tipi generici diversi dalla definizione del suo struct">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-11/src/main.rs}}
@@ -248,52 +162,26 @@ value from the passed-in `Point` (of type `Y2`).
 
 </Listing>
 
-In `main`, we’ve defined a `Point` that has an `i32` for `x` (with value `5`)
-and an `f64` for `y` (with value `10.4`). The `p2` variable is a `Point` struct
-that has a string slice for `x` (with value `"Hello"`) and a `char` for `y`
-(with value `c`). Calling `mixup` on `p1` with the argument `p2` gives us `p3`,
-which will have an `i32` for `x` because `x` came from `p1`. The `p3` variable
-will have a `char` for `y` because `y` came from `p2`. The `println!` macro
-call will print `p3.x = 5, p3.y = c`.
+In `main`, abbiamo definito un `Point` che ha un `i32` per `x` (con valore `5`) e un `f64` per `y` (con valore `10.4`). La variabile `p2` è uno struct `Point` che ha una slice di stringa per `x` (con valore `"Hello"`) e un `char` per `y` (con valore `c`). Chiamare `mixup` su `p1` con l'argomento `p2` ci dà `p3`, che avrà un `i32` per `x` perché `x` proveniva da `p1`. La variabile `p3` avrà un `char` per `y` perché `y` proveniva da `p2`. La chiamata alla macro `println!` stamperà `p3.x = 5, p3.y = c`.
 
-The purpose of this example is to demonstrate a situation in which some generic
-parameters are declared with `impl` and some are declared with the method
-definition. Here, the generic parameters `X1` and `Y1` are declared after
-`impl` because they go with the struct definition. The generic parameters `X2`
-and `Y2` are declared after `fn mixup` because they’re only relevant to the
-method.
+Lo scopo di questo esempio è dimostrare una situazione in cui alcuni parametri generici sono dichiarati con `impl` e alcuni sono dichiarati con la definizione del metodo. Qui, i parametri generici `X1` e `Y1` sono dichiarati dopo `impl` perché appartengono alla definizione dello struct. I parametri generici `X2` e `Y2` sono dichiarati dopo `fn mixup` perché sono rilevanti solo per il metodo.
 
-### Performance of Code Using Generics
+### Prestazioni del codice che usa i generici
 
-You might be wondering whether there is a runtime cost when using generic type
-parameters. The good news is that using generic types won’t make your program
-run any slower than it would with concrete types.
+Potresti chiederti se c'è un costo in fase di esecuzione quando si usano parametri di tipo generico. La buona notizia è che l'uso dei tipi generici non renderà il tuo programma più lento di quanto sarebbe con tipi concreti.
 
-Rust accomplishes this by performing monomorphization of the code using
-generics at compile time. _Monomorphization_ is the process of turning generic
-code into specific code by filling in the concrete types that are used when
-compiled. In this process, the compiler does the opposite of the steps we used
-to create the generic function in Listing 10-5: The compiler looks at all the
-places where generic code is called and generates code for the concrete types
-the generic code is called with.
+Rust ottiene questo eseguendo la monomorfizzazione del codice che usa i generici in fase di compilazione. La _monomorfizzazione_ è il processo di trasformazione del codice generico in codice specifico riempiendo i tipi concreti che vengono usati quando compilato. In questo processo, il compilatore fa l'opposto dei passaggi che abbiamo usato per creare la funzione generica nella Lista 10-5: il compilatore guarda tutti i posti dove il codice generico è chiamato e genera codice per i tipi concreti con cui il codice generico è chiamato.
 
-Let’s look at how this works by using the standard library’s generic
-`Option<T>` enum:
+Diamo un'occhiata a come funziona questo usando l'enum generico `Option<T>` della libreria standard:
 
 ```rust
 let integer = Some(5);
 let float = Some(5.0);
 ```
 
-When Rust compiles this code, it performs monomorphization. During that
-process, the compiler reads the values that have been used in `Option<T>`
-instances and identifies two kinds of `Option<T>`: One is `i32` and the other
-is `f64`. As such, it expands the generic definition of `Option<T>` into two
-definitions specialized to `i32` and `f64`, thereby replacing the generic
-definition with the specific ones.
+Quando Rust compila questo codice, esegue la monomorfizzazione. Durante quel processo, il compilatore legge i valori che sono stati usati nelle istanze di `Option<T>` e identifica due tipi di `Option<T>`: uno è `i32` e l'altro è `f64`. Come tale, espande la definizione generica di `Option<T>` in due definizioni specializzate per `i32` e `f64`, sostituendo così la definizione generica con quelle specifiche.
 
-The monomorphized version of the code looks similar to the following (the
-compiler uses different names than what we’re using here for illustration):
+La versione monomorfizzata del codice è simile alla seguente (il compilatore usa nomi diversi da quelli che stiamo usando qui per illustrazione):
 
 <Listing file-name="src/main.rs">
 
@@ -316,11 +204,6 @@ fn main() {
 
 </Listing>
 
-The generic `Option<T>` is replaced with the specific definitions created by
-the compiler. Because Rust compiles generic code into code that specifies the
-type in each instance, we pay no runtime cost for using generics. When the code
-runs, it performs just as it would if we had duplicated each definition by
-hand. The process of monomorphization makes Rust’s generics extremely efficient
-at runtime.
+Il `Option<T>` generico è sostituito dalle definizioni specifiche create dal compilatore. Poiché Rust compila il codice generico in codice che specifica il tipo in ogni istanza, non paghiamo alcun costo in fase di esecuzione per l'uso dei generici. Quando il codice viene eseguito, si comporta proprio come avrebbe fatto se avessimo duplicato ogni definizione a mano. Il processo di monomorfizzazione rende i generici di Rust estremamente efficienti in fase di esecuzione.
 
 {{#quiz ../quizzes/ch10-01-generics.toml}}

@@ -1,25 +1,13 @@
-# Common Collections
+# Collezioni comuni
 
-Rust’s standard library includes a number of very useful data structures called
-_collections_. Most other data types represent one specific value, but
-collections can contain multiple values. Unlike the built-in array and tuple
-types, the data that these collections point to is stored on the heap, which
-means the amount of data does not need to be known at compile time and can grow
-or shrink as the program runs. Each kind of collection has different
-capabilities and costs, and choosing an appropriate one for your current
-situation is a skill you’ll develop over time. In this chapter, we’ll discuss
-three collections that are used very often in Rust programs:
+La libreria standard di Rust include un certo numero di strutture dati molto utili chiamate _collezioni_. La maggior parte degli altri tipi di dati rappresenta un singolo valore specifico, ma le collezioni possono contenere più valori. A differenza dei tipi array e tuple integrati, i dati a cui puntano queste collezioni sono archiviati nell'heap, il che significa che la quantità di dati non deve essere nota al momento della compilazione e può crescere o ridursi durante l'esecuzione del programma. Ogni tipo di collezione ha diverse capacità e costi, e scegliere quella appropriata per la tua situazione attuale è un'abilità che svilupperai nel tempo. In questo capitolo, discuteremo tre collezioni utilizzate molto spesso nei programmi Rust:
 
-- A _vector_ allows you to store a variable number of values next to each other.
-- A _string_ is a collection of characters. We’ve mentioned the `String` type
-  previously, but in this chapter, we’ll talk about it in depth.
-- A _hash map_ allows you to associate a value with a specific key. It’s a
-  particular implementation of the more general data structure called a _map_.
+- Un _vettore_ ti consente di memorizzare un numero variabile di valori uno accanto all'altro.
+- Una _stringa_ è una collezione di caratteri. Abbiamo già menzionato il tipo `String` in precedenza, ma in questo capitolo ne parleremo in dettaglio.
+- Una _hash map_ ti consente di associare un valore a una chiave specifica. È un'implementazione particolare della struttura dati più generale chiamata _map_.
 
-To learn about the other kinds of collections provided by the standard library,
-see [the documentation][collections].
+Per conoscere gli altri tipi di collezioni forniti dalla libreria standard, consulta [la documentazione][collections].
 
-We’ll discuss how to create and update vectors, strings, and hash maps, as well
-as what makes each special.
+Discuteremo come creare e aggiornare vettori, stringhe e hash map, nonché ciò che rende speciale ciascuna di esse.
 
 [collections]: https://doc.rust-lang.org/std/collections/index.html

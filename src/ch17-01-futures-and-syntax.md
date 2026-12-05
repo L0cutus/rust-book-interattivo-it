@@ -1,65 +1,24 @@
-## Futures and the Async Syntax
+## Futures e la sintassi Async
 
-The key elements of asynchronous programming in Rust are _futures_ and Rust’s
-`async` and `await` keywords.
+Gli elementi chiave della programmazione asincrona in Rust sono i _futures_ e le parole chiave `async` e `await` di Rust.
 
-A _future_ is a value that may not be ready now but will become ready at some
-point in the future. (This same concept shows up in many languages, sometimes
-under other names such as _task_ or _promise_.) Rust provides a `Future` trait
-as a building block so that different async operations can be implemented with
-different data structures but with a common interface. In Rust, futures are
-types that implement the `Future` trait. Each future holds its own information
-about the progress that has been made and what “ready” means.
+Un _future_ è un valore che potrebbe non essere pronto ora, ma che diventerà pronto in un certo punto del futuro. (Questo stesso concetto appare in molti linguaggi, a volte con altri nomi come _task_ o _promise_.) Rust fornisce un trait `Future` come blocco di costruzione in modo che diverse operazioni asincrone possano essere implementate con diverse strutture dati ma con un'interfaccia comune. In Rust, i futures sono tipi che implementano il trait `Future`. Ogni future contiene le proprie informazioni sui progressi compiuti e su cosa significhi "pronto".
 
-You can apply the `async` keyword to blocks and functions to specify that they
-can be interrupted and resumed. Within an async block or async function, you
-can use the `await` keyword to _await a future_ (that is, wait for it to become
-ready). Any point where you await a future within an async block or function is
-a potential spot for that block or function to pause and resume. The process of
-checking with a future to see if its value is available yet is called _polling_.
+Puoi applicare la parola chiave `async` a blocchi e funzioni per specificare che possono essere interrotti e ripresi. All'interno di un blocco async o di una funzione async, puoi usare la parola chiave `await` per _attendere un future_ (ovvero, aspettare che diventi pronto). Qualsiasi punto in cui attendi un future all'interno di un blocco o di una funzione async è un potenziale punto in cui quel blocco o quella funzione può mettersi in pausa e riprendere. Il processo di verifica con un future per vedere se il suo valore è già disponibile è chiamato _polling_.
 
-Some other languages, such as C# and JavaScript, also use `async` and `await`
-keywords for async programming. If you’re familiar with those languages, you
-may notice some significant differences in how Rust handles the syntax. That’s
-for good reason, as we’ll see!
+Alcuni altri linguaggi, come C# e JavaScript, usano anche le parole chiave `async` e `await` per la programmazione asincrona. Se hai familiarità con quei linguaggi, potresti notare alcune differenze significative nel modo in cui Rust gestisce la sintassi. C'è un buon motivo, come vedremo!
 
-When writing async Rust, we use the `async` and `await` keywords most of the
-time. Rust compiles them into equivalent code using the `Future` trait, much as
-it compiles `for` loops into equivalent code using the `Iterator` trait.
-Because Rust provides the `Future` trait, though, you can also implement it for
-your own data types when you need to. Many of the functions we’ll see
-throughout this chapter return types with their own implementations of
-`Future`. We’ll return to the definition of the trait at the end of the chapter
-and dig into more of how it works, but this is enough detail to keep us moving
-forward.
+Quando scriviamo Rust asincrono, usiamo le parole chiave `async` e `await` la maggior parte delle volte. Rust le compila in codice equivalente usando il trait `Future`, proprio come compila i cicli `for` in codice equivalente usando il trait `Iterator`. Tuttavia, poiché Rust fornisce il trait `Future`, puoi anche implementarlo per i tuoi tipi di dati quando ne hai bisogno. Molte delle funzioni che vedremo in questo capitolo restituiscono tipi con le proprie implementazioni di `Future`. Torneremo alla definizione del trait alla fine del capitolo e approfondiremo come funziona, ma questo è un livello di dettaglio sufficiente per andare avanti.
 
-This may all feel a bit abstract, so let’s write our first async program: a
-little web scraper. We’ll pass in two URLs from the command line, fetch both of
-them concurrently, and return the result of whichever one finishes first. This
-example will have a fair bit of new syntax, but don’t worry—we’ll explain
-everything you need to know as we go.
+Tutto ciò potrebbe sembrare un po' astratto, quindi scriviamo il nostro primo programma asincrono: un piccolo web scraper. Passeremo due URL dalla riga di comando, li recupereremo contemporaneamente e restituirò il risultato di quello che finisce per primo. Questo esempio avrà una buona quantità di nuova sintassi, ma non preoccuparti: spiegheremo tutto ciò che devi sapere man mano che procediamo.
 
-## Our First Async Program
+## Il nostro primo programma asincrono
 
-To keep the focus of this chapter on learning async rather than juggling parts
-of the ecosystem, we’ve created the `trpl` crate (`trpl` is short for “The Rust
-Programming Language”). It re-exports all the types, traits, and functions
-you’ll need, primarily from the [`futures`][futures-crate]<!-- ignore --> and
-[`tokio`][tokio]<!-- ignore --> crates. The `futures` crate is an official home
-for Rust experimentation for async code, and it’s actually where the `Future`
-trait was originally designed. Tokio is the most widely used async runtime in
-Rust today, especially for web applications. There are other great runtimes out
-there, and they may be more suitable for your purposes. We use the `tokio`
-crate under the hood for `trpl` because it’s well tested and widely used.
+Per mantenere il focus di questo capitolo sull'apprendimento dell'asincrono piuttosto che sul destreggiarsi tra parti dell'ecosistema, abbiamo creato la crate `trpl` (`trpl` sta per "The Rust Programming Language"). Ri-esporta tutti i tipi, i trait e le funzioni di cui avrai bisogno, principalmente dalle crate [`futures`][futures-crate]<!-- ignore --> e [`tokio`][tokio]<!-- ignore -->. La crate `futures` è una sede ufficiale per la sperimentazione di Rust per il codice asincrono, ed è effettivamente dove il trait `Future` è stato originariamente progettato. Tokio è il runtime asincrono più utilizzato in Rust oggi, specialmente per le applicazioni web. Ci sono altri ottimi runtime là fuori, e potrebbero essere più adatti ai tuoi scopi. Usiamo la crate `tokio` sotto il cofano per `trpl` perché è ben testata e ampiamente utilizzata.
 
-In some cases, `trpl` also renames or wraps the original APIs to keep you
-focused on the details relevant to this chapter. If you want to understand what
-the crate does, we encourage you to check out [its source code][crate-source].
-You’ll be able to see what crate each re-export comes from, and we’ve left
-extensive comments explaining what the crate does.
+In alcuni casi, `trpl` rinomina o incapsula le API originali per mantenerti concentrato sui dettagli rilevanti per questo capitolo. Se vuoi capire cosa fa la crate, ti incoraggiamo a controllare [il suo codice sorgente][crate-source]. Potrai vedere da quale crate proviene ogni ri-esportazione, e abbiamo lasciato commenti estesi che spiegano cosa fa la crate.
 
-Create a new binary project named `hello-async` and add the `trpl` crate as a
-dependency:
+Crea un nuovo progetto binario chiamato `hello-async` e aggiungi la crate `trpl` come dipendenza:
 
 ```console
 $ cargo new hello-async
@@ -67,18 +26,13 @@ $ cd hello-async
 $ cargo add trpl
 ```
 
-Now we can use the various pieces provided by `trpl` to write our first async
-program. We’ll build a little command line tool that fetches two web pages,
-pulls the `<title>` element from each, and prints out the title of whichever
-page finishes that whole process first.
+Ora possiamo usare i vari pezzi forniti da `trpl` per scrivere il nostro primo programma asincrono. Costruiremo un piccolo strumento da riga di comando che recupera due pagine web, estrae l'elemento `<title>` da ciascuna e stampa il titolo della pagina che completa l'intero processo per prima.
 
-### Defining the page_title Function
+### Definire la funzione page_title
 
-Let’s start by writing a function that takes one page URL as a parameter, makes
-a request to it, and returns the text of the `<title>` element (see Listing
-17-1).
+Iniziamo scrivendo una funzione che prende un URL di pagina come parametro, fa una richiesta ad esso e restituisce il testo dell'elemento `<title>` (vedi Listing 17-1).
 
-<Listing number="17-1" file-name="src/main.rs" caption="Defining an async function to get the title element from an HTML page">
+<Listing number="17-1" file-name="src/main.rs" caption="Definire una funzione async per ottenere l'elemento title da una pagina HTML">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-01/src/main.rs:all}}
@@ -86,55 +40,17 @@ a request to it, and returns the text of the `<title>` element (see Listing
 
 </Listing>
 
-First, we define a function named `page_title` and mark it with the `async`
-keyword. Then we use the `trpl::get` function to fetch whatever URL is passed
-in and add the `await` keyword to await the response. To get the text of the
-`response`, we call its `text` method and once again await it with the `await`
-keyword. Both of these steps are asynchronous. For the `get` function, we have
-to wait for the server to send back the first part of its response, which will
-include HTTP headers, cookies, and so on and can be delivered separately from
-the response body. Especially if the body is very large, it can take some time
-for it all to arrive. Because we have to wait for the _entirety_ of the
-response to arrive, the `text` method is also async.
+Prima di tutto, definiamo una funzione chiamata `page_title` e la contrassegniamo con la parola chiave `async`. Poi usiamo la funzione `trpl::get` per recuperare l'URL passato e aggiungiamo la parola chiave `await` per attendere la risposta. Per ottenere il testo della `response`, chiamiamo il suo metodo `text` e lo attendiamo di nuovo con la parola chiave `await`. Entrambi questi passaggi sono asincroni. Per la funzione `get`, dobbiamo aspettare che il server invii la prima parte della sua risposta, che includerà header HTTP, cookie e così via, e che può essere consegnata separatamente dal corpo della risposta. Specialmente se il corpo è molto grande, può volerci del tempo perché arrivi tutto. Poiché dobbiamo aspettare l'_intera_ risposta affinché arrivi, anche il metodo `text` è asincrono.
 
-We have to explicitly await both of these futures, because futures in Rust are
-_lazy_: they don’t do anything until you ask them to with the `await` keyword.
-(In fact, Rust will show a compiler warning if you don’t use a future.) This
-might remind you of the discussion of iterators in the [“Processing a Series of
-Items with Iterators”][iterators-lazy]<!-- ignore --> section in Chapter 13.
-Iterators do nothing unless you call their `next` method—whether directly or by
-using `for` loops or methods such as `map` that use `next` under the hood.
-Likewise, futures do nothing unless you explicitly ask them to. This laziness
-allows Rust to avoid running async code until it’s actually needed.
+Dobbiamo attendere esplicitamente entrambi questi futures, perché i futures in Rust sono _pigri_ (lazy): non fanno nulla finché non glielo chiedi con la parola chiave `await`. (In effetti, Rust mostrerà un avvertimento del compilatore se non usi un future.) Questo potrebbe ricordarti la discussione sugli iteratori nella sezione ["Elaborare una serie di elementi con gli iteratori"][iterators-lazy]<!-- ignore --> del Capitolo 13. Gli iteratori non fanno nulla a meno che tu non chiami il loro metodo `next`—direttamente o usando cicli `for` o metodi come `map` che usano `next` sotto il cofano. Allo stesso modo, i futures non fanno nulla a meno che tu non glielo chieda esplicitamente. Questa pigrizia permette a Rust di evitare di eseguire codice asincrono finché non è effettivamente necessario.
 
-> Note: This is different from the behavior we saw when using `thread::spawn`
-> in the [“Creating a New Thread with spawn”][thread-spawn]<!-- ignore -->
-> section in Chapter 16, where the closure we passed to another thread started
-> running immediately. It’s also different from how many other languages
-> approach async. But it’s important for Rust to be able to provide its
-> performance guarantees, just as it is with iterators.
+> Nota: Questo è diverso dal comportamento che abbiamo visto quando usavamo `thread::spawn` nella sezione ["Creare un nuovo thread con spawn"][thread-spawn]<!-- ignore --> del Capitolo 16, dove la closure che abbiamo passato a un altro thread ha iniziato a essere eseguita immediatamente. È anche diverso da come molti altri linguaggi affrontano l'asincrono. Ma è importante che Rust sia in grado di fornire le sue garanzie di prestazioni, proprio come accade con gli iteratori.
 
-Once we have `response_text`, we can parse it into an instance of the `Html`
-type using `Html::parse`. Instead of a raw string, we now have a data type we
-can use to work with the HTML as a richer data structure. In particular, we can
-use the `select_first` method to find the first instance of a given CSS
-selector. By passing the string `"title"`, we’ll get the first `<title>`
-element in the document, if there is one. Because there may not be any matching
-element, `select_first` returns an `Option<ElementRef>`. Finally, we use the
-`Option::map` method, which lets us work with the item in the `Option` if it’s
-present, and do nothing if it isn’t. (We could also use a `match` expression
-here, but `map` is more idiomatic.) In the body of the function we supply to
-`map`, we call `inner_html` on the `title` to get its content, which is a
-`String`. When all is said and done, we have an `Option<String>`.
+Una volta che abbiamo `response_text`, possiamo analizzarlo in un'istanza del tipo `Html` usando `Html::parse`. Invece di una stringa grezza, ora abbiamo un tipo di dati che possiamo usare per lavorare con l'HTML come una struttura dati più ricca. In particolare, possiamo usare il metodo `select_first` per trovare la prima istanza di un dato selettore CSS. Passando la stringa `"title"`, otterremo il primo elemento `<title>` nel documento, se ce n'è uno. Poiché potrebbe non esserci alcun elemento corrispondente, `select_first` restituisce un `Option<ElementRef>`. Infine, usiamo il metodo `Option::map`, che ci permette di lavorare con l'elemento nell'`Option` se è presente, e non fare nulla se non lo è. (Potremmo anche usare un'espressione `match` qui, ma `map` è più idiomatico.) Nel corpo della funzione che forniamo a `map`, chiamiamo `inner_html` sul `title` per ottenere il suo contenuto, che è una `String`. Quando tutto è detto e fatto, abbiamo un `Option<String>`.
 
-Notice that Rust’s `await` keyword goes _after_ the expression you’re awaiting,
-not before it. That is, it’s a _postfix_ keyword. This may differ from what
-you’re used to if you’ve used `async` in other languages, but in Rust it makes
-chains of methods much nicer to work with. As a result, we could change the
-body of `page_title` to chain the `trpl::get` and `text` function calls
-together with `await` between them, as shown in Listing 17-2.
+Nota che la parola chiave `await` di Rust va _dopo_ l'espressione che stai attendendo, non prima. Cioè, è una parola chiave _postfissa_. Questo potrebbe differire da ciò a cui sei abituato se hai usato `async` in altri linguaggi, ma in Rust rende le catene di metodi molto più piacevoli con cui lavorare. Di conseguenza, potremmo cambiare il corpo di `page_title` per concatenare le chiamate alle funzioni `trpl::get` e `text` con `await` tra loro, come mostrato nel Listing 17-2.
 
-<Listing number="17-2" file-name="src/main.rs" caption="Chaining with the `await` keyword">
+<Listing number="17-2" file-name="src/main.rs" caption="Concatenare con la parola chiave `await`">
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-02/src/main.rs:chaining}}
@@ -142,20 +58,11 @@ together with `await` between them, as shown in Listing 17-2.
 
 </Listing>
 
-With that, we have successfully written our first async function! Before we add
-some code in `main` to call it, let’s talk a little more about what we’ve
-written and what it means.
+Con ciò, abbiamo scritto con successo la nostra prima funzione asincrona! Prima di aggiungere del codice in `main` per chiamarla, parliamo un po' di più di cosa abbiamo scritto e cosa significa.
 
-When Rust sees a _block_ marked with the `async` keyword, it compiles it into a
-unique, anonymous data type that implements the `Future` trait. When Rust sees
-a _function_ marked with `async`, it compiles it into a non-async function
-whose body is an async block. An async function’s return type is the type of
-the anonymous data type the compiler creates for that async block.
+Quando Rust vede un _blocco_ contrassegnato con la parola chiave `async`, lo compila in un tipo di dati unico e anonimo che implementa il trait `Future`. Quando Rust vede una _funzione_ contrassegnata con `async`, la compila in una funzione non-async il cui corpo è un blocco async. Il tipo di ritorno di una funzione async è il tipo del tipo di dati anonimo che il compilatore crea per quel blocco async.
 
-Thus, writing `async fn` is equivalent to writing a function that returns a
-_future_ of the return type. To the compiler, a function definition such as the
-`async fn page_title` in Listing 17-1 is roughly equivalent to a non-async
-function defined like this:
+Quindi, scrivere `async fn` è equivalente a scrivere una funzione che restituisce un _future_ del tipo di ritorno. Per il compilatore, una definizione di funzione come la `async fn page_title` nel Listing 17-1 è approssimativamente equivalente a una funzione non-async definita così:
 
 ```rust
 # extern crate trpl; // required for mdbook test
@@ -172,35 +79,25 @@ fn page_title(url: &str) -> impl Future<Output = Option<String>> {
 }
 ```
 
-Let’s walk through each part of the transformed version:
+Analizziamo ogni parte della versione trasformata:
 
-- It uses the `impl Trait` syntax we discussed back in Chapter 10 in the
-  [“Traits as Parameters”][impl-trait]<!-- ignore --> section.
-- The returned value implements the `Future` trait with an associated type of
-  `Output`. Notice that the `Output` type is `Option<String>`, which is the
-  same as the original return type from the `async fn` version of `page_title`.
-- All of the code called in the body of the original function is wrapped in
-  an `async move` block. Remember that blocks are expressions. This whole block
-  is the expression returned from the function.
-- This async block produces a value with the type `Option<String>`, as just
-  described. That value matches the `Output` type in the return type. This is
-  just like other blocks you have seen.
-- The new function body is an `async move` block because of how it uses the
-  `url` parameter. (We’ll talk much more about `async` versus `async move`
-  later in the chapter.)
+- Usa la sintassi `impl Trait` che abbiamo discusso nel Capitolo 10 nella sezione ["I trait come parametri"][impl-trait]<!-- ignore -->.
+- Il valore restituito implementa il trait `Future` con un tipo associato `Output`. Nota che il tipo `Output` è `Option<String>`, che è lo stesso del tipo di ritorno originale della versione `async fn` di `page_title`.
+- Tutto il codice chiamato nel corpo della funzione originale è racchiuso in un blocco `async move`. Ricorda che i blocchi sono espressioni. Questo intero blocco è l'espressione restituita dalla funzione.
+- Questo blocco async produce un valore con il tipo `Option<String>`, come appena descritto. Quel valore corrisponde al tipo `Output` nel tipo di ritorno. È proprio come gli altri blocchi che hai visto.
+- Il nuovo corpo della funzione è un blocco `async move` a causa di come usa il parametro `url`. (Parleremo molto di più di `async` versus `async move` più avanti nel capitolo.)
 
-Now we can call `page_title` in `main`.
+Ora possiamo chiamare `page_title` in `main`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id ="determining-a-single-pages-title"></a>
 
-### Executing an Async Function with a Runtime
+### Eseguire una funzione asincrona con un runtime
 
-To start, we’ll get the title for a single page, shown in Listing 17-3.
-Unfortunately, this code doesn’t compile yet.
+Per iniziare, otterremo il titolo per una singola pagina, mostrato nel Listing 17-3. Sfortunatamente, questo codice non compila ancora.
 
-<Listing number="17-3" file-name="src/main.rs" caption="Calling the `page_title` function from `main` with a user-supplied argument">
+<Listing number="17-3" file-name="src/main.rs" caption="Chiamare la funzione `page_title` da `main` con un argomento fornito dall'utente">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch17-async-await/listing-17-03/src/main.rs:main}}
@@ -208,15 +105,9 @@ Unfortunately, this code doesn’t compile yet.
 
 </Listing>
 
-We follow the same pattern we used to get command line arguments in the
-[“Accepting Command Line Arguments”][cli-args]<!-- ignore --> section in
-Chapter 12. Then we pass the URL argument to `page_title` and await the result.
-Because the value produced by the future is an `Option<String>`, we use a
-`match` expression to print different messages to account for whether the page
-had a `<title>`.
+Seguiamo lo stesso schema che abbiamo usato per ottenere gli argomenti da riga di comando nella sezione ["Accettare argomenti da riga di comando"][cli-args]<!-- ignore --> del Capitolo 12. Poi passiamo l'argomento URL a `page_title` e attendiamo il risultato. Poiché il valore prodotto dal future è un `Option<String>`, usiamo un'espressione `match` per stampare messaggi diversi per tenere conto del fatto che la pagina avesse o meno un `<title>`.
 
-The only place we can use the `await` keyword is in async functions or blocks,
-and Rust won’t let us mark the special `main` function as `async`.
+L'unico posto in cui possiamo usare la parola chiave `await` è nelle funzioni o nei blocchi async, e Rust non ci permette di contrassegnare la funzione speciale `main` come `async`.
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-03
@@ -232,37 +123,15 @@ error[E0752]: `main` function is not allowed to be `async`
   | ^^^^^^^^^^^^^^^ `main` function is not allowed to be `async`
 ```
 
-The reason `main` can’t be marked `async` is that async code needs a _runtime_:
-a Rust crate that manages the details of executing asynchronous code. A
-program’s `main` function can _initialize_ a runtime, but it’s not a runtime
-_itself_. (We’ll see more about why this is the case in a bit.) Every Rust
-program that executes async code has at least one place where it sets up a
-runtime that executes the futures.
+La ragione per cui `main` non può essere contrassegnata come `async` è che il codice asincrono ha bisogno di un _runtime_: una crate Rust che gestisce i dettagli dell'esecuzione del codice asincrono. La funzione `main` di un programma può _inizializzare_ un runtime, ma non è un runtime _essa stessa_. (Vedremo di più sul perché questo è il caso tra poco.) Ogni programma Rust che esegue codice asincrono ha almeno un posto in cui imposta un runtime che esegue i futures.
 
-Most languages that support async bundle a runtime, but Rust does not. Instead,
-there are many different async runtimes available, each of which makes different
-tradeoffs suitable to the use case it targets. For example, a high-throughput
-web server with many CPU cores and a large amount of RAM has very different
-needs than a microcontroller with a single core, a small amount of RAM, and no
-heap allocation ability. The crates that provide those runtimes also often
-supply async versions of common functionality such as file or network I/O.
+La maggior parte dei linguaggi che supportano l'asincrono includono un runtime, ma Rust no. Invece, ci sono molti diversi runtime asincroni disponibili, ognuno dei quali fa diversi compromessi adatti al caso d'uso che mira. Ad esempio, un server web ad alta produttività con molti core CPU e una grande quantità di RAM ha esigenze molto diverse rispetto a un microcontrollore con un singolo core, una piccola quantità di RAM e nessuna capacità di allocazione heap. Le crate che forniscono quei runtime spesso forniscono anche versioni asincrone di funzionalità comuni come l'I/O di file o di rete.
 
-Here, and throughout the rest of this chapter, we’ll use the `block_on`
-function from the `trpl` crate, which takes a future as an argument and blocks
-the current thread until this future runs to completion. Behind the scenes,
-calling `block_on` sets up a runtime using the `tokio` crate that’s used to run
-the future passed in (the `trpl` crate’s `block_on` behavior is similar to
-other runtime crates’ `block_on` functions). Once the future completes,
-`block_on` returns whatever value the future produced.
+Qui, e per il resto di questo capitolo, useremo la funzione `block_on` della crate `trpl`, che prende un future come argomento e blocca il thread corrente fino a quando questo future non viene eseguito fino al completamento. Sotto il cofano, chiamare `block_on` imposta un runtime usando la crate `tokio` che viene usata per eseguire il future passato (il comportamento di `block_on` della crate `trpl` è simile alle funzioni `block_on` di altre crate di runtime). Una volta che il future è completo, `block_on` restituisce qualsiasi valore prodotto dal future.
 
-We could pass the future returned by `page_title` directly to `block_on` and,
-once it completed, we could match on the resulting `Option<String>` as we tried
-to do in Listing 17-3. However, for most of the examples in the chapter (and
-most async code in the real world), we’ll be doing more than just one async
-function call, so instead we’ll pass an `async` block and explicitly await the
-result of the `page_title` call, as in Listing 17-4.
+Potremmo passare il future restituito da `page_title` direttamente a `block_on` e, una volta completato, potremmo fare un match sul resulting `Option<String>` come abbiamo provato a fare nel Listing 17-3. Tuttavia, per la maggior parte degli esempi nel capitolo (e per la maggior parte del codice asincrono nel mondo reale), faremo più di una sola chiamata a una funzione asincrona, quindi invece passeremo un blocco `async` e attenderemo esplicitamente il risultato della chiamata a `page_title`, come nel Listing 17-4.
 
-<Listing number="17-4" caption="Awaiting an async block with `trpl::block_on`" file-name="src/main.rs">
+<Listing number="17-4" caption="Attendere un blocco async con `trpl::block_on`" file-name="src/main.rs">
 
 <!-- should_panic,noplayground because mdbook test does not pass args -->
 
@@ -272,7 +141,7 @@ result of the `page_title` call, as in Listing 17-4.
 
 </Listing>
 
-When we run this code, we get the behavior we expected initially:
+Quando eseguiamo questo codice, otteniamo il comportamento che ci aspettavamo inizialmente:
 
 <!-- manual-regeneration
 cd listings/ch17-async-await/listing-17-04
@@ -289,59 +158,33 @@ The title for https://www.rust-lang.org was
             Rust Programming Language
 ```
 
-Phew—we finally have some working async code! But before we add the code to
-race two sites against each other, let’s briefly turn our attention back to how
-futures work.
+Uff—we finalmente abbiamo del codice asincrono funzionante! Ma prima di aggiungere il codice per far competere due siti l'uno contro l'altro, rivolgiamo brevemente la nostra attenzione di nuovo a come funzionano i futures.
 
-Each _await point_—that is, every place where the code uses the `await`
-keyword—represents a place where control is handed back to the runtime. To make
-that work, Rust needs to keep track of the state involved in the async block so
-that the runtime could kick off some other work and then come back when it’s
-ready to try advancing the first one again. This is an invisible state machine,
-as if you’d written an enum like this to save the current state at each await
-point:
+Ogni _punto di attesa_—cioè, ogni posto in cui il codice usa la parola chiave `await`—rappresenta un posto in cui il controllo viene restituito al runtime. Per far funzionare questo, Rust deve tenere traccia dello stato coinvolto nel blocco async in modo che il runtime possa avviare qualche altro lavoro e poi tornare quando è pronto a provare ad avanzare di nuovo il primo. Questa è una macchina a stati invisibile, come se avessi scritto un enum come questo per salvare lo stato corrente a ogni punto di attesa:
 
 ```rust
 {{#rustdoc_include ../listings/ch17-async-await/no-listing-state-machine/src/lib.rs:enum}}
 ```
 
-Writing the code to transition between each state by hand would be tedious and
-error-prone, however, especially when you need to add more functionality and
-more states to the code later. Fortunately, the Rust compiler creates and
-manages the state machine data structures for async code automatically. The
-normal borrowing and ownership rules around data structures all still apply,
-and happily, the compiler also handles checking those for us and provides
-useful error messages. We’ll work through a few of those later in the chapter.
+Scrivere il codice per transitare tra ogni stato a mano sarebbe noioso e soggetto a errori, tuttavia, specialmente quando devi aggiungere più funzionalità e più stati al codice in seguito. Fortunatamente, il compilatore Rust crea e gestisce automaticamente le strutture dati della macchina a stati per il codice asincrono. Le normali regole di prestito (borrowing) e ownership attorno alle strutture dati si applicano ancora, e felicemente, il compilatore gestisce anche il controllo di queste per noi e fornisce messaggi di errore utili. Lavoreremo attraverso alcuni di quelli più avanti nel capitolo.
 
-Ultimately, something has to execute this state machine, and that something is
-a runtime. (This is why you may come across mentions of _executors_ when
-looking into runtimes: an executor is the part of a runtime responsible for
-executing the async code.)
+In definitiva, qualcosa deve eseguire questa macchina a stati, e quel qualcosa è un runtime. (Questo è il motivo per cui potresti imbatterti in menzioni di _executor_ quando cerchi informazioni sui runtime: un executor è la parte di un runtime responsabile dell'esecuzione del codice asincrono.)
 
-Now you can see why the compiler stopped us from making `main` itself an async
-function back in Listing 17-3. If `main` were an async function, something else
-would need to manage the state machine for whatever future `main` returned, but
-`main` is the starting point for the program! Instead, we called the
-`trpl::block_on` function in `main` to set up a runtime and run the future
-returned by the `async` block until it’s done.
+Ora puoi vedere perché il compilatore ci ha impedito di rendere `main` stessa una funzione asincrona nel Listing 17-3. Se `main` fosse una funzione asincrona, qualcos'altro dovrebbe gestire la macchina a stati per qualsiasi future restituito da `main`, ma `main` è il punto di partenza del programma! Invece, abbiamo chiamato la funzione `trpl::block_on` in `main` per impostare un runtime ed eseguire il future restituito dal blocco `async` fino a quando non è fatto.
 
-> Note: Some runtimes provide macros so you _can_ write an async `main`
-> function. Those macros rewrite `async fn main() { ... }` to be a normal `fn
-> main`, which does the same thing we did by hand in Listing 17-4: call a
-> function that runs a future to completion the way `trpl::block_on` does.
+> Nota: Alcuni runtime forniscono macro in modo che tu _possa_ scrivere una funzione `main` asincrona. Quelle macro riscrivono `async fn main() { ... }` in una normale `fn main`, che fa la stessa cosa che abbiamo fatto a mano nel Listing 17-4: chiamare una funzione che esegue un future fino al completamento nel modo in cui fa `trpl::block_on`.
 
-Now let’s put these pieces together and see how we can write concurrent code.
+Ora mettiamo insieme questi pezzi e vediamo come possiamo scrivere codice concorrente.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="racing-our-two-urls-against-each-other"></a>
 
-### Racing Two URLs Against Each Other Concurrently
+### Far competere due URL l'uno contro l'altro contemporaneamente
 
-In Listing 17-5, we call `page_title` with two different URLs passed in from the
-command line and race them by selecting whichever future finishes first.
+Nel Listing 17-5, chiamiamo `page_title` con due diversi URL passati dalla riga di comando e li facciamo competere selezionando whichever future finisce per primo.
 
-<Listing number="17-5" caption="Calling `page_title` for two URLs to see which returns first" file-name="src/main.rs">
+<Listing number="17-5" caption="Chiamare `page_title` per due URL per vedere quale restituisce per primo" file-name="src/main.rs">
 
 <!-- should_panic,noplayground because mdbook does not pass args -->
 
@@ -351,23 +194,11 @@ command line and race them by selecting whichever future finishes first.
 
 </Listing>
 
-We begin by calling `page_title` for each of the user-supplied URLs. We save
-the resulting futures as `title_fut_1` and `title_fut_2`. Remember, these don’t
-do anything yet, because futures are lazy and we haven’t yet awaited them. Then
-we pass the futures to `trpl::select`, which returns a value to indicate which
-of the futures passed to it finishes first.
+Iniziamo chiamando `page_title` per ciascuno degli URL forniti dall'utente. Salviamo i futures risultanti come `title_fut_1` e `title_fut_2`. Ricorda, questi non fanno ancora nulla, perché i futures sono pigri e non li abbiamo ancora attesi. Poi passiamo i futures a `trpl::select`, che restituisce un valore per indicare quale dei futures passati ad esso finisce per primo.
 
-> Note: Under the hood, `trpl::select` is built on a more general `select`
-> function defined in the `futures` crate. The `futures` crate’s `select`
-> function can do a lot of things that the `trpl::select` function can’t, but
-> it also has some additional complexity that we can skip over for now.
+> Nota: Sotto il cofano, `trpl::select` è costruito su una funzione `select` più generale definita nella crate `futures`. La funzione `select` della crate `futures` può fare molte cose che la funzione `trpl::select` non può, ma ha anche una complessità aggiuntiva che possiamo saltare per ora.
 
-Either future can legitimately “win,” so it doesn’t make sense to return a
-`Result`. Instead, `trpl::select` returns a type we haven’t seen before,
-`trpl::Either`. The `Either` type is somewhat similar to a `Result` in that it
-has two cases. Unlike `Result`, though, there is no notion of success or
-failure baked into `Either`. Instead, it uses `Left` and `Right` to indicate
-“one or the other”:
+Entrambi i futures possono legittimamente "vincere", quindi non ha senso restituire un `Result`. Invece, `trpl::select` restituisce un tipo che non abbiamo mai visto prima, `trpl::Either`. Il tipo `Either` è in qualche modo simile a un `Result` in quanto ha due casi. A differenza di `Result`, tuttavia, non c'è nozione di successo o fallimento incorporata in `Either`. Invece, usa `Left` e `Right` per indicare "uno o l'altro":
 
 ```rust
 enum Either<A, B> {
@@ -376,22 +207,11 @@ enum Either<A, B> {
 }
 ```
 
-The `select` function returns `Left` with that future’s output if the first
-argument wins, and `Right` with the second future argument’s output if _that_
-one wins. This matches the order the arguments appear in when calling the
-function: the first argument is to the left of the second argument.
+La funzione `select` restituisce `Left` con l'output di quel future se il primo argomento vince, e `Right` con l'output del secondo future argomento se _quello_ vince. Questo corrisponde all'ordine in cui gli argomenti appaiono quando si chiama la funzione: il primo argomento è a sinistra del secondo argomento.
 
-We also update `page_title` to return the same URL passed in. That way, if the
-page that returns first does not have a `<title>` we can resolve, we can still
-print a meaningful message. With that information available, we wrap up by
-updating our `println!` output to indicate both which URL finished first and
-what, if any, the `<title>` is for the web page at that URL.
+Aggiorniamo anche `page_title` per restituire lo stesso URL passato. In questo modo, se la pagina che restituisce per prima non ha un `<title>` che possiamo risolvere, possiamo comunque stampare un messaggio significativo. Con quella informazione disponibile, concludiamo aggiornando la nostra uscita `println!` per indicare sia quale URL ha finito per primo sia quale, se presente, è il `<title>` per la pagina web a quell'URL.
 
-You have built a small working web scraper now! Pick a couple URLs and run the
-command line tool. You may discover that some sites are consistently faster
-than others, while in other cases the faster site varies from run to run. More
-importantly, you’ve learned the basics of working with futures, so now we can
-dig deeper into what we can do with async.
+Hai costruito un piccolo web scraper funzionante! Scegli un paio di URL ed esegui lo strumento da riga di comando. Potresti scoprire che alcuni siti sono costantemente più veloci di altri, mentre in altri casi il sito più veloce varia da esecuzione a esecuzione. Più importante, hai imparato le basi del lavoro con i futures, quindi ora possiamo approfondire cosa possiamo fare con l'asincrono.
 
 {{#quiz ../quizzes/async-01-futures-and-syntax.toml}}
 

@@ -2,24 +2,24 @@
 id = "cbe8ef63-4f7e-45fd-b11f-e6eba40587b0"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following best explains why an `i32` can be copied without a move, but a `String` cannot?
+Quale delle seguenti opzioni spiega meglio perché un `i32` può essere copiato senza un move, mentre una `String` non può?
 """
-answer.answer = "A `String` owns data on the heap, while an `i32` does not"
+answer.answer = "Una `String` possiede dati sull'heap, mentre un `i32` no"
 prompt.distractors = [
-    "An `i32` is smaller in memory than a `String`",
-    "An `i32` is a primitive type in Rust, while a `String` is not",
-    "A `String` can be placed on the heap, while an `i32` can only be placed on the stack"
+    "Un `i32` occupa meno memoria di una `String`",
+    "Un `i32` è un tipo primitivo in Rust, mentre una `String` non lo è",
+    "Una `String` può essere collocata sull'heap, mentre un `i32` può essere collocato solo sullo stack"
 ]
 context = """
-If a `String` could be copied without a move, then two variables could think they own
-the same string, leading to a double-free.
+Se una `String` potesse essere copiata senza un move, due variabili potrebbero pensare di possedere
+la stessa stringa, portando a un doppio free.
 """
 
 [[questions]]
 id = "512e1ec0-cd7b-4a90-949b-d7b08b4009a8"
 type = "MultipleChoice"
 prompt.prompt = """
-The following code snippet does not compile:
+Il seguente frammento di codice non compila:
 
 ```rust
 let s = String::from("Hello world");
@@ -28,25 +28,25 @@ let s2 = *s_ref;
 println!("{s2}");
 ```
 
-Which of the following best describes the undefined behavior that could occur if this program were allowed to execute?
+Quale delle seguenti opzioni descrive meglio il comportamento indefinito che potrebbe verificarsi se questo programma fosse eseguito?
 """
-answer.answer = "The string is freed twice at the end of the program"
+answer.answer = "La stringa viene liberata due volte alla fine del programma"
 prompt.distractors = [
-  "The read of `s2` in `println` is a use of freed memory",
-  "The dereference `*s_ref` is a use of freed memory",
-  "There is no undefined behavior in this program"
+  "La lettura di `s2` in `println` è un uso di memoria liberata",
+  "Il dereferenziamento `*s_ref` è un uso di memoria liberata",
+  "Non c'è alcun comportamento indefinito in questo programma"
 ]
 context = """
-The `println` is technically safe, since the string won't be deallocated until the end
-of the current scope. But then undefined behavior occurs, when the string is freed twice
-on behalf of `s` and `s2`.
+La `println` è tecnicamente sicura, poiché la stringa non verrà deallocata fino alla fine
+dell'ambito (scope) corrente. Ma poi si verifica un comportamento indefinito, quando la stringa viene liberata due volte
+per conto di `s` e `s2`.
 """
 
 [[questions]]
 id = "1e31e163-5bd4-4385-b222-33c19058bf6a"
 type = "MultipleChoice"
 prompt.prompt = """
-The following program does not compile:
+Il seguente programma non compila:
 
 ```rust
 fn copy_to_prev(v: &mut Vec<i32>, i: usize) {
@@ -59,19 +59,19 @@ fn main() {
 }
 ```
 
-Which of the following best describes the undefined behavior that could occur if this program were allowed to execute?
+Quale delle seguenti opzioni descrive meglio il comportamento indefinito che potrebbe verificarsi se questo programma fosse eseguito?
 """
-answer.answer = "There is no undefined behavior in this program"
+answer.answer = "Non c'è alcun comportamento indefinito in questo programma"
 prompt.distractors = [
-  "The assignment `*n` is a use of freed memory",
-  "The borrow `&mut v[i]` creates a pointer to freed memory",
-  "The read of `v[i - 1]` is a use of freed memory"
+  "L'assegnamento `*n` è un uso di memoria liberata",
+  "Il prestito (borrowing) `&mut v[i]` crea un puntatore a memoria liberata",
+  "La lettura di `v[i - 1]` è un uso di memoria liberata"
 ]
 context = """
-This program is safe. No undefined behavior could occur if it were executed. (If `i` was outside
-the bounds of `v`, then Rust will panic at runtime rather than cause undefined behavior.)
+Questo programma è sicuro. Non potrebbe verificarsi alcun comportamento indefinito se venisse eseguito. (Se `i` fosse fuori
+dai limiti di `v`, Rust andrebbe in panic a runtime piuttosto che causare un comportamento indefinito.)
 
-The issue is that Rust doesn't know for sure that `v[i]` and `v[i - 1]` are referring to different elements.
+Il problema è che Rust non sa con certezza che `v[i]` e `v[i - 1]` si riferiscono a elementi diversi.
 """
 
 
@@ -79,7 +79,7 @@ The issue is that Rust doesn't know for sure that `v[i]` and `v[i - 1]` are refe
 id = "4df75888-2cd5-4259-8629-46a307429fd0"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider this function that is a simplified variant of the function from the previous quiz:
+Considera questa funzione, una variante semplificata della funzione del quiz precedente:
 
 ```
 /// Adds "Ph.D." to a person's name
@@ -89,7 +89,7 @@ fn award_phd(name: &String) {
 }
 ```
 
-The Rust compiler rejects this function with the following error:
+Il compilatore Rust rifiuta questa funzione con il seguente errore:
 
 ```text
 error[E0507]: cannot move out of `*name` which is behind a shared reference
@@ -102,9 +102,9 @@ error[E0507]: cannot move out of `*name` which is behind a shared reference
   |                    help: consider borrowing here: `&*name`
 ```
 
-Assume that the compiler did NOT reject this function. Select each (if any) of the following programs that could
-possibly cause undefined behavior if executed. If none of these programs could cause undefined behavior, 
-then check "None of these programs" .
+Supponi che il compilatore NON abbia rifiutato questa funzione. Seleziona ciascuno (se presente) dei seguenti programmi che potrebbero
+causare un comportamento indefinito se eseguiti. Se nessuno di questi programmi potrebbe causare un comportamento indefinito,
+seleziona "Nessuno di questi programmi".
 """
 answer.answer = [
 """
@@ -131,14 +131,14 @@ println!("{}", name_ref);
 
 ]
 prompt.distractors = [
-  "None of these programs"
+  "Nessuno di questi programmi"
 ]
 context = """
-The statement `let mut name = *name` makes `name` take ownership of the input string.
-However, the caller also still retains ownership of the string. Therefore after `award_phd`
-finishes, the string is deallocated. Therefore every program above has undefined behavior, 
-because `name` will eventually be deallocated a second time. It does not matter whether `name`
-or a reference to `name` is read after calling `award_phd`.
+L'istruzione `let mut name = *name` fa sì che `name` acquisisca la proprietà (ownership) della stringa di input.
+Tuttavia, il chiamante conserva ancora la proprietà della stringa. Pertanto, dopo che `award_phd`
+termina, la stringa viene deallocata. Quindi ogni programma sopra ha un comportamento indefinito,
+perché `name` verrà alla fine deallocata una seconda volta. Non importa se `name`
+o un riferimento a `name` viene letto dopo la chiamata a `award_phd`.
 """
 
 [[questions]]
@@ -157,6 +157,6 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "0 2"
 context = """
-This program does compile, as the binding of `x` copies `point[0]`, allowing `y` to mutably borrow `point[1]`.
-The mutation `x += 1` does not affect `point`, while the mutation `*y += 1` does, so the final result is `0 2`.
+Questo programma compila, poiché il binding di `x` copia `point[0]`, permettendo a `y` di prendere in prestito mutabilmente `point[1]`.
+La mutazione `x += 1` non influisce su `point`, mentre la mutazione `*y += 1` sì, quindi il risultato finale è `0 2`.
 """

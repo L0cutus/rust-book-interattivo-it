@@ -2,35 +2,32 @@
 id = "7e4eeb62-55c2-443b-a8cc-fba060501245"
 type = "MultipleChoice"
 prompt.prompt = """
-Say you are publishing a library `foobar v0.1.0`. After running `cargo publish`, you realize there is a bug in one
-of your functions. Which of the following best describes how to overwrite the published crate at the same `v0.1.0` version?
+Supponiamo di pubblicare una libreria `foobar v0.1.0`. Dopo aver eseguito `cargo publish`, ti rendi conto che c'è un bug in una delle tue funzioni. Quale delle seguenti opzioni descrive meglio come sovrascrivere la crate pubblicata alla stessa versione `v0.1.0`?
 """
-answer.answer = "It is impossible to overwrite a published crate at a given version"
+answer.answer = "È impossibile sovrascrivere una crate pubblicata a una data versione"
 prompt.distractors = [
-    "Add the flag `--overwrite-published` to the `cargo publish` command",
-    "Login to Crates.io and delete `v0.1.0` of the published crate",   
-    "Run `cargo yank` and then run `cargo publish`"
+    "Aggiungi il flag `--overwrite-published` al comando `cargo publish`",
+    "Accedi a Crates.io ed elimina `v0.1.0` della crate pubblicata",
+    "Esegui `cargo yank` e poi esegui `cargo publish`"
 ]
 context = """
-Crates.io does not allow overwriting of published versions. The best option in these situations is to yank the buggy version
-and then publish a new version such as `v0.1.1`.
+Crates.io non consente di sovrascrivere le versioni pubblicate. La migliore opzione in queste situazioni è ritirare (yank) la versione con il bug e poi pubblicare una nuova versione come `v0.1.1`.
 """
 
 [[questions]]
 id = "84ac16a8-2460-4baf-8913-06da6e3603e6"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following steps is NOT required to publish a crate to Crates.io?
+Quale dei seguenti passaggi NON è richiesto per pubblicare una crate su Crates.io?
 """
-answer.answer = "Adding documentation to each public function in the crate"
+answer.answer = "Aggiungere documentazione a ogni funzione pubblica della crate"
 prompt.distractors = [
-    "Adding a license to the `[package]` section of `Cargo.toml`",    
-    "Registering and logging in to Crates.io",
-    "Selecting a crate name that is not registered on Crates.io"
+    "Aggiungere una licenza alla sezione `[package]` di `Cargo.toml`",
+    "Registrarsi e accedere a Crates.io",
+    "Selezionare un nome per la crate che non sia già registrato su Crates.io"
 ]
 context = """
-Adding documentation to public functions is certainly recommended, but not required by default. Note that if you
-want Rust to treat undocumented code as an error, you can add the following statement at the root of your library:
+Aggiungere documentazione alle funzioni pubbliche è certamente raccomandato, ma non è richiesto per impostazione predefinita. Nota che se vuoi che Rust consideri il codice non documentato come un errore, puoi aggiungere la seguente istruzione alla radice della tua libreria:
 
 ```
 #![deny(missing_docs)]

@@ -1,59 +1,27 @@
-## Appendix E: Editions
+## Appendice E: Edizioni
 
-In Chapter 1, you saw that `cargo new` adds a bit of metadata to your
-_Cargo.toml_ file about an edition. This appendix talks about what that means!
+Nel Capitolo 1, hai visto che `cargo new` aggiunge un po' di metadati al tuo file _Cargo.toml_ riguardo a un'edizione. Questo appendice spiega cosa significa!
 
-The Rust language and compiler have a six-week release cycle, meaning users get
-a constant stream of new features. Other programming languages release larger
-changes less often; Rust releases smaller updates more frequently. After a
-while, all of these tiny changes add up. But from release to release, it can be
-difficult to look back and say, “Wow, between Rust 1.10 and Rust 1.31, Rust has
-changed a lot!”
+Il linguaggio e il compilatore Rust hanno un ciclo di rilascio di sei settimane, il che significa che gli utenti ricevono un flusso costante di nuove funzionalità. Altri linguaggi di programmazione rilasciano modifiche più grandi meno spesso; Rust rilascia aggiornamenti più piccoli più frequentemente. Dopo un po', tutte queste piccole modifiche si accumulano. Ma da un rilascio all'altro, può essere difficile guardarsi indietro e dire: “Wow, tra Rust 1.10 e Rust 1.31, Rust è cambiato molto!”
 
-Every three years or so, the Rust team produces a new Rust _edition_. Each
-edition brings together the features that have landed into a clear package with
-fully updated documentation and tooling. New editions ship as part of the usual
-six-week release process.
+Circa ogni tre anni, il team di Rust produce una nuova _edizione_ di Rust. Ogni edizione riunisce le funzionalità che sono state introdotte in un pacchetto chiaro con documentazione e strumenti completamente aggiornati. Le nuove edizioni vengono rilasciate come parte del normale processo di rilascio di sei settimane.
 
-Editions serve different purposes for different people:
+Le edizioni servono a scopi diversi per persone diverse:
 
-- For active Rust users, a new edition brings together incremental changes into
-  an easy-to-understand package.
-- For non-users, a new edition signals that some major advancements have
-  landed, which might make Rust worth another look.
-- For those developing Rust, a new edition provides a rallying point for the
-  project as a whole.
+- Per gli utenti attivi di Rust, una nuova edizione riunisce le modifiche incrementali in un pacchetto facile da comprendere.
+- Per i non utenti, una nuova edizione segnala che sono state introdotte alcune importanti innovazioni, che potrebbero rendere Rust degno di un'altra occhiata.
+- Per chi sviluppa Rust, una nuova edizione fornisce un punto di raccolta per il progetto nel suo complesso.
 
-At the time of this writing, four Rust editions are available: Rust 2015, Rust
-2018, Rust 2021, and Rust 2024. This book is written using Rust 2024 edition
-idioms.
+Al momento della stesura di questo testo, sono disponibili quattro edizioni di Rust: Rust 2015, Rust 2018, Rust 2021 e Rust 2024. Questo libro è scritto utilizzando gli idiomi dell'edizione Rust 2024.
 
-The `edition` key in _Cargo.toml_ indicates which edition the compiler should
-use for your code. If the key doesn’t exist, Rust uses `2015` as the edition
-value for backward compatibility reasons.
+La chiave `edition` in _Cargo.toml_ indica quale edizione il compilatore dovrebbe usare per il tuo codice. Se la chiave non esiste, Rust usa `2015` come valore dell'edizione per motivi di compatibilità con le versioni precedenti.
 
-Each project can opt in to an edition other than the default 2015 edition.
-Editions can contain incompatible changes, such as including a new keyword that
-conflicts with identifiers in code. However, unless you opt in to those
-changes, your code will continue to compile even as you upgrade the Rust
-compiler version you use.
+Ogni progetto può scegliere di utilizzare un'edizione diversa dall'edizione predefinita 2015. Le edizioni possono contenere modifiche incompatibili, come l'inclusione di una nuova parola chiave che entra in conflitto con gli identificatori nel codice. Tuttavia, a meno che tu non scelga di adottare tali modifiche, il tuo codice continuerà a compilarsi anche quando aggiorni la versione del compilatore Rust che utilizzi.
 
-All Rust compiler versions support any edition that existed prior to that
-compiler’s release, and they can link crates of any supported editions
-together. Edition changes only affect the way the compiler initially parses
-code. Therefore, if you’re using Rust 2015 and one of your dependencies uses
-Rust 2018, your project will compile and be able to use that dependency. The
-opposite situation, where your project uses Rust 2018 and a dependency uses
-Rust 2015, works as well.
+Tutte le versioni del compilatore Rust supportano qualsiasi edizione esistente prima del rilascio di quel compilatore, e possono collegare insieme crate di qualsiasi edizione supportata. Le modifiche dell'edizione influenzano solo il modo in cui il compilatore analizza inizialmente il codice. Pertanto, se stai usando Rust 2015 e una delle tue dipendenze usa Rust 2018, il tuo progetto si compilerà e sarà in grado di usare quella dipendenza. Funziona anche la situazione opposta, in cui il tuo progetto usa Rust 2018 e una dipendenza usa Rust 2015.
 
-To be clear: Most features will be available on all editions. Developers using
-any Rust edition will continue to see improvements as new stable releases are
-made. However, in some cases, mainly when new keywords are added, some new
-features might only be available in later editions. You will need to switch
-editions if you want to take advantage of such features.
+Per essere chiari: la maggior parte delle funzionalità sarà disponibile in tutte le edizioni. Gli sviluppatori che utilizzano qualsiasi edizione di Rust continueranno a vedere miglioramenti man mano che vengono effettuate nuove versioni stabili. Tuttavia, in alcuni casi, principalmente quando vengono aggiunte nuove parole chiave, alcune nuove funzionalità potrebbero essere disponibili solo nelle edizioni successive. Dovrai cambiare edizione se vuoi sfruttare tali funzionalità.
 
-For more details, see [_The Rust Edition Guide_][edition-guide]. This is a
-complete book that enumerates the differences between editions and explains how
-to automatically upgrade your code to a new edition via `cargo fix`.
+Per maggiori dettagli, vedi [_The Rust Edition Guide_][edition-guide]. Questo è un libro completo che elenca le differenze tra le edizioni e spiega come aggiornare automaticamente il tuo codice a una nuova edizione tramite `cargo fix`.
 
 [edition-guide]: https://doc.rust-lang.org/stable/edition-guide

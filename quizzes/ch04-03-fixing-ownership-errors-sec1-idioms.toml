@@ -2,19 +2,19 @@
 id = "8c9f9173-c5ba-4914-9cfa-e3432f8414e1"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following is NOT a valid kind of fix to the issue of returning a stack reference from a function?
+Quale delle seguenti NON è una soluzione valida al problema di restituire un riferimento allo stack da una funzione?
 """
-answer.answer = "Extend the lifetime of the stack frame"
-prompt.distractors = ["Use a reference-counted pointer", "Take ownership of the returned value", "Expect a mutable slot from the caller"]
+answer.answer = "Estendere il lifetime dello stack frame"
+prompt.distractors = ["Usare un puntatore a conteggio di riferimenti", "Prendere l'ownership del valore restituito", "Aspettarsi uno slot mutabile dal chiamante"]
 context = """
-A stack frame cannot have its lifetime extended, so that is not a valid solution.
+Lo stack frame non può avere il suo lifetime esteso, quindi questa non è una soluzione valida.
 """
 
 [[questions]]
 id = "e6bc84ef-069c-4d1d-99ec-69b13492569c"
 type = "MultipleChoice"
 prompt.prompt = """
-Let's say a programmer tried writing the following function:
+Supponiamo che un programmatore abbia provato a scrivere la seguente funzione:
 
 ```
 /// Returns a person's name with "Ph.D." added as a title
@@ -25,7 +25,7 @@ fn award_phd(name: &String) -> String {
 }
 ```
 
-The Rust compiler rejects their code with the following error:
+Il compilatore Rust rifiuta il codice con il seguente errore:
 
 ```text
 error[E0507]: cannot move out of `*name` which is behind a shared reference
@@ -38,8 +38,8 @@ error[E0507]: cannot move out of `*name` which is behind a shared reference
   |                    help: consider borrowing here: `&*name`
 ```
 
-Given the stated purpose of the function, which of the following would be the most idiomatic fix to the program? 
-The differences from the function above are highlighted.
+Dato lo scopo dichiarato della funzione, quale delle seguenti sarebbe la soluzione più idiomatica al programma?
+Le differenze rispetto alla funzione precedente sono evidenziate.
 """
 answer.answer = """
 ```
@@ -77,16 +77,16 @@ fn award_phd(`[name: &mut String]`) {
 """
 ]
 context = """
-The function is not intended to change someone's original name, so changing the type of `name` to either `&mut String` or `String` 
-would be inappropriate. The solution proposed by the compiler of `&*name` is not sufficient --- an acceptable solution is to 
-clone the data with `name.clone()` and mutate the local copy.
+La funzione non è pensata per modificare il nome originale di qualcuno, quindi cambiare il tipo di `name` in `&mut String` o `String`
+sarebbe inappropriato. La soluzione proposta dal compilatore, `&*name`, non è sufficiente --- una soluzione accettabile è
+clonare i dati con `name.clone()` e modificare la copia locale.
 """
 
 [[questions]]
 id = "8020e4a2-f0b4-4eae-90ac-a87712d9d00b"
 type = "MultipleChoice"
 prompt.prompt = """
-Let's say a programmer tried writing the following function:
+Supponiamo che un programmatore abbia provato a scrivere la seguente funzione:
 
 ```
 /// Rounds all the floats in a vector to the nearest integer, in-place
@@ -97,7 +97,7 @@ fn round_in_place(v: &Vec<f32>) {
 }
 ```
 
-The Rust compiler rejects their code with the following error:
+Il compilatore Rust rifiuta il codice con il seguente errore:
 
 ```text
 error[E0594]: cannot assign to `*n`, which is behind a `&` reference
@@ -109,8 +109,8 @@ error[E0594]: cannot assign to `*n`, which is behind a `&` reference
   |         ^^^^^^^^^^^^^^ `n` is a `&` reference, so the data it refers to cannot be written
 ```
 
-Given the stated purpose of the function, which of the following would be the most idiomatic fix to the program? 
-The differences from the function above are highlighted.
+Dato lo scopo dichiarato della funzione, quale delle seguenti sarebbe la soluzione più idiomatica al programma?
+Le differenze rispetto alla funzione precedente sono evidenziate.
 """
 answer.answer = """
 ```
@@ -153,8 +153,8 @@ fn round_in_place(v: &Vec<f32>) {
 """,
 ]
 context = """
-Because this function is supposed to round a vector in-place, it would not be
-idiomatic to return a new copy of the same vector (`-> Vec<f32>`) or to consume
-ownership of the vector (`mut v: Vec<f32>`). The best solution is to change 
-the type signature from `&Vec<f32>` to `&mut Vec<f32>`.
+Poiché questa funzione dovrebbe arrotondare un vettore in-place, non sarebbe
+idiomatico restituire una nuova copia dello stesso vettore (`-> Vec<f32>`) o consumare
+l'ownership del vettore (`mut v: Vec<f32>`). La soluzione migliore è cambiare
+la firma della funzione da `&Vec<f32>` a `&mut Vec<f32>`.
 """

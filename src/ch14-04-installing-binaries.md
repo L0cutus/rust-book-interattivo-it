@@ -2,28 +2,13 @@
 
 <a id="installing-binaries-from-cratesio-with-cargo-install"></a>
 
-## Installing Binaries with `cargo install`
+## Installare binari con `cargo install`
 
-The `cargo install` command allows you to install and use binary crates
-locally. This isn’t intended to replace system packages; it’s meant to be a
-convenient way for Rust developers to install tools that others have shared on
-[crates.io](https://crates.io/)<!-- ignore -->. Note that you can only install
-packages that have binary targets. A _binary target_ is the runnable program
-that is created if the crate has a _src/main.rs_ file or another file specified
-as a binary, as opposed to a library target that isn’t runnable on its own but
-is suitable for including within other programs. Usually, crates have
-information in the README file about whether a crate is a library, has a
-binary target, or both.
+Il comando `cargo install` ti consente di installare e utilizzare crate binarie localmente. Questo non è pensato per sostituire i pacchetti di sistema; è piuttosto un modo comodo per gli sviluppatori Rust di installare strumenti condivisi da altri su [crates.io](https://crates.io/)<!-- ignore -->. Nota che puoi installare solo pacchetti che hanno target binari. Un _target binario_ è il programma eseguibile creato se la crate contiene un file _src/main.rs_ o un altro file specificato come binario, a differenza di un target libreria che non è eseguibile da solo ma è adatto per essere incluso in altri programmi. Di solito, le crate hanno informazioni nel file README su che tipo di crate sono: una libreria, un binario o entrambe.
 
-All binaries installed with `cargo install` are stored in the installation
-root’s _bin_ folder. If you installed Rust using _rustup.rs_ and don’t have any
-custom configurations, this directory will be *$HOME/.cargo/bin*. Ensure that
-this directory is in your `$PATH` to be able to run programs you’ve installed
-with `cargo install`.
+Tutti i binari installati con `cargo install` vengono salvati nella cartella _bin_ della radice di installazione. Se hai installato Rust usando _rustup.rs_ e non hai configurazioni personalizzate, questa directory sarà *$HOME/.cargo/bin*. Assicurati che questa directory sia presente nella tua variabile `$PATH` per poter eseguire i programmi installati con `cargo install`.
 
-For example, in Chapter 12 we mentioned that there’s a Rust implementation of
-the `grep` tool called `ripgrep` for searching files. To install `ripgrep`, we
-can run the following:
+Ad esempio, nel Capitolo 12 abbiamo menzionato che esiste un'implementazione Rust del tool `grep` chiamata `ripgrep` per la ricerca nei file. Per installare `ripgrep`, possiamo eseguire il seguente comando:
 
 <!-- manual-regeneration
 cargo install something you don't have, copy relevant output below
@@ -42,7 +27,4 @@ $ cargo install ripgrep
    Installed package `ripgrep v14.1.1` (executable `rg`)
 ```
 
-The second-to-last line of the output shows the location and the name of the
-installed binary, which in the case of `ripgrep` is `rg`. As long as the
-installation directory is in your `$PATH`, as mentioned previously, you can
-then run `rg --help` and start using a faster, Rustier tool for searching files!
+La penultima riga dell'output mostra la posizione e il nome del binario installato, che nel caso di `ripgrep` è `rg`. Finché la directory di installazione è presente nella tua `$PATH`, come menzionato in precedenza, puoi eseguire `rg --help` e iniziare a usare uno strumento più veloce e più "Rustico" per cercare nei file!

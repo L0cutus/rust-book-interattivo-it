@@ -2,33 +2,33 @@
 id = "d50dd9fb-f84c-4748-9e45-cd3dc8d5fb47"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following best describes why iterators are described as "lazy"?
+Quale delle seguenti affermazioni descrive meglio perché gli iteratori sono definiti "pigri"?
 """
-answer.answer = "An iterator has no effect until you call methods that extract elements from the iterator"
+answer.answer = "Un iteratore non ha alcun effetto finché non chiami i metodi che estraggono elementi dall'iteratore"
 prompt.distractors = [
-    "An iterator creates a copy of each item it iterates over", 
-    "An iterator takes ownership of the sequence of items it is iterating over", 
-    "An iterator will only iterate over a given number of items"
+    "Un iteratore crea una copia di ogni elemento su cui itera", 
+    "Un iteratore acquisisce la ownership della sequenza di elementi su cui sta iterando", 
+    "Un iteratore itera solo su un numero specifico di elementi"
 ]
 context = """
-Lazy generally means "does not do work until asked", and iterators do not perform any computation until
-`Iterator::next` is called.
+"Pigro" significa generalmente "non eseguire alcun lavoro finché non viene richiesto", e gli iteratori non eseguono alcun calcolo finché
+`Iterator::next` non viene chiamato.
 """
 
 [[questions]]
 id = "19eac65e-44ad-4349-9632-47bdbb519d46"
 type = "MultipleChoice"
 prompt.prompt = """
-True/false: these two code snippets are semantically equivalent where `iter` is an iterator.
+Vero/falso: questi due frammenti di codice sono semanticamente equivalenti dove `iter` è un iteratore.
 
-Snippet 1:
+Frammento 1:
 ```
 while let Some(x) = iter.next() {
     f(x);
 }
 ```
 
-Snippet 2:
+Frammento 2:
 ```
 for x in iter {
     f(x);
@@ -38,7 +38,7 @@ for x in iter {
 answer.answer = "True"
 prompt.distractors = ["False"]
 context = """
-The for-loop is a syntactic sugar for the `while let`, which is itself a sugar for `loop` and `break`.
+Il ciclo for è una sintassi semplificata (syntactic sugar) per il `while let`, che a sua volta è una semplificazione per `loop` e `break`.
 """
 
 [[questions]]
@@ -55,17 +55,16 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "4 2"
 context = """
-The order of iterators matters &mdash; a filter and a map is not the same as a map and a filter!
+L'ordine degli iteratori è importante &mdash; un filtro seguito da una mappa non è la stessa cosa di una mappa seguita da un filtro!
 
-You might wonder why the first filter uses `*x` and the second filter does not. 
-`v.iter()` produces an `Iterator<Item = &i32>`. The `.filter()` call takes an `Iterator<Item = T>` as input,
-and passes `&T` to its predicate. Therefore `x: &&i32` on line 3. The Rust standard library implements the
-remainder operator `%` for `&i32` on the left-hand side ([see the docs](https://doc.rust-lang.org/std/ops/trait.Rem.html#impl-Rem%3Ci32%3E-for-%26'a+i32)),
-but not for `&&i32`. So we have to dereference `x` once to use it in the expression `*x % 2`.
+Potresti chiederti perché il primo filtro usa `*x` mentre il secondo no. 
+`v.iter()` produce un `Iterator<Item = &i32>`. La chiamata `.filter()` accetta un `Iterator<Item = T>` come input,
+e passa `&T` alla sua funzione predicato. Pertanto `x: &&i32` alla riga 3. La libreria standard di Rust implementa l'operatore resto `%` per `&i32` sul lato sinistro ([vedi la documentazione](https://doc.rust-lang.org/std/ops/trait.Rem.html#impl-Rem%3Ci32%3E-for-%26'a+i32)),
+ma non per `&&i32`. Quindi dobbiamo dereferenziare `x` una volta per usarlo nell'espressione `*x % 2`.
 
-By contrast on line 4, when `.map()` takes an `Iterator<Item = T>` as input, it passes `T` to its closure.
-Therefore the closure in `map` takes `&i32` as input. The multiplication operator `*` is implemented for `&i32`,
-so `x` does not need to be dereferenced in `x * 2`. The operation `x * 2` produces a value of type `i32`, so
-the result of the map is an `Iterator<Item = i32>`. The `filter` then takes `x : &i32`, which also does not need
-a dereference to do `x % 2`. Now you know!
+Al contrario, alla riga 4, quando `.map()` accetta un `Iterator<Item = T>` come input, passa `T` alla sua closure.
+Pertanto la closure in `map` accetta `&i32` come input. L'operatore di moltiplicazione `*` è implementato per `&i32`,
+quindi `x` non deve essere dereferenziato in `x * 2`. L'operazione `x * 2` produce un valore di tipo `i32`, quindi
+il risultato della mappa è un `Iterator<Item = i32>`. Il `filter` accetta poi `x : &i32`, che non richiede nemmeno
+una dereferenziazione per eseguire `x % 2`. Ora lo sai!
 """

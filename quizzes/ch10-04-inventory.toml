@@ -2,7 +2,7 @@
 id = "9ff33b87-38e2-471b-8ca4-9c31a6431376"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Returns the n-th largest element in a slice
@@ -13,17 +13,17 @@ fn find_nth<T: Ord + Clone>(elems: &[T], n: usize) -> T {
 }
 ```
 
-If you tried to compile this program, which of the following best describes the compiler error you would get?
+Se provassi a compilare questo programma, quale delle seguenti descrive meglio l'errore del compilatore che otterresti?
 """
-answer.answer = "cannot borrow `elems` as mutable for `sort`"
+answer.answer = "non è possibile prendere in prestito `elems` come mutabile per `sort`"
 prompt.distractors = [
-  "cannot move out of shared reference for `clone`",
-  "cannot move out of shared reference in expression `&elems[n]`",
-  "the lifetime of `T` must outlive `&[T]`",
+  "non è possibile spostare fuori da un riferimento condiviso per `clone`",
+  "non è possibile spostare fuori da un riferimento condiviso nell'espressione `&elems[n]`",
+  "il lifetime di `T` deve superare quello di `&[T]`",
 ]
 context = """
-The method `slice::sort` expects a mutable reference to a slice, but
-instead gets an immutable reference.
+Il metodo `slice::sort` si aspetta un riferimento mutabile a una slice, ma
+riceve invece un riferimento immutabile.
 """
 
 
@@ -31,7 +31,7 @@ instead gets an immutable reference.
 id = "3ee8d846-d282-4de1-8e83-5ca0bc44fc13"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Returns the n-th largest element in a slice
@@ -42,7 +42,7 @@ fn find_nth<T: Ord + Clone>(elems: &[T], n: usize) -> T {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0596]: cannot borrow `*elems` as mutable, as it is behind a `&` reference
@@ -52,11 +52,11 @@ error[E0596]: cannot borrow `*elems` as mutable, as it is behind a `&` reference
   |     ^^^^^^^^^^^^ `elems` is a `&` reference, so the data it refers to cannot be borrowed as mutable
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (se presente) dei seguenti programmi
+(1) supererebbe la compilazione, e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
-answer.answer = ["None of these programs"]
+answer.answer = ["Nessuno di questi programmi"]
 prompt.distractors = [
 """
 ```
@@ -81,12 +81,12 @@ println!("{}", n);
 """,
 ]
 context = """
-This program is technically memory-safe because `slice::sort` is only capable of moving
-elements around, not freeing them. For instance, `&v[0]` is guaranteed to point to 
-*some* number after calling `find_nth`, even if it is not the *original* number.
+Questo programma è tecnicamente memory-safe perché `slice::sort` è in grado solo di spostare
+gli elementi, non di liberarli. Ad esempio, `&v[0]` è garantito che punti a
+*un* numero qualsiasi dopo la chiamata a `find_nth`, anche se non è il numero *originale*.
 
-Note that `find_nth(&v, 10)` does not cause undefined behavior because Rust performs checks
-on array accesses, so evaluating `&v[10]` will panic.
+Nota che `find_nth(&v, 10)` non causa un comportamento indefinito perché Rust esegue controlli
+sugli accessi agli array, quindi valutare `&v[10]` causerà un panic.
 """
 
 
@@ -94,7 +94,7 @@ on array accesses, so evaluating `&v[10]` will panic.
 id = "d070eb9e-4527-453a-8c9b-698739a3dd6a"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Returns the n-th largest element in a slice
@@ -105,10 +105,10 @@ fn find_nth<T: Ord + Clone>(elems: &[T], n: usize) -> T {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera la compilazione Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -151,20 +151,21 @@ fn find_nth<`[T: Ord]`>(`[mut elems: Vec<T>]`, n: usize) -> T {
 """,
 ]
 context = """
-A function like `find_nth` is clearly intended to be a read-only function, i.e. to
-extract some property of the input sequence. Any solution which mutates or drops the input therefore does not preserve the original function's intention, even if
-it is more efficient than creating an auxiliary vector. 
+Una funzione come `find_nth` è chiaramente intesa come una funzione di sola lettura, cioè per
+estrarre una certa proprietà della sequenza di input. Qualsiasi soluzione che modifichi o scarti l'input
+non preserva quindi l'intenzione della funzione originale, anche se
+è più efficiente della creazione di un vettore ausiliario.
 
-Creating a `Vec<&T>` is preferable to creating a `Vec<T>`, since if `T` is large, then
-`elems.to_vec()` could be expensive. However, if we knew that `T: Copy`, then `to_vec`
-would be preferable to reduce the number of pointer dereferences within `elems.sort()`.
+Creare un `Vec<&T>` è preferibile rispetto a creare un `Vec<T>`, poiché se `T` è grande, allora
+`elems.to_vec()` potrebbe essere costoso. Tuttavia, se sapessimo che `T: Copy`, allora `to_vec`
+sarebbe preferibile per ridurre il numero di dereferenziazioni di puntatori all'interno di `elems.sort()`.
 """
 
 [[questions]]
 id = "95979d75-5823-4059-a1cf-7e0eba69b41a"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 struct TestResult {
@@ -191,19 +192,19 @@ impl TestResult {
 }
 ```
 
-If you tried to compile this program, which of the following best describes the compiler error you would get?
+Se provassi a compilare questo programma, quale delle seguenti descrive meglio l'errore del compilatore che otterresti?
 """
-answer.answer = "in `apply_curve`, cannot borrow `self.scores` as mutable for `iter_mut`"
+answer.answer = "in `apply_curve`, non è possibile prendere in prestito `self.scores` come mutabile per `iter_mut`"
 prompt.distractors = [
-  "in `get_curve`, cannot return a reference to a local variable `self.curve`",
-  "in `apply_curve`, cannot borrow `self` as immutable for `get_curve`",
-  "in `apply_curve`, `*score` cannot be mutated"
+  "in `get_curve`, non è possibile restituire un riferimento a una variabile locale `self.curve`",
+  "in `apply_curve`, non è possibile prendere in prestito `self` come immutabile per `get_curve`",
+  "in `apply_curve`, `*score` non può essere modificato"
 ]
 context = """
-Due to lifetime elision, the function `get_curve` has the type signature `get_curve<'a>(&'a self) -> &'a Option<usize>`. 
-This means that a call to `self.get_curve()` extends the entire borrow on `self`, not just on `self.curve`.
-Therefore `self` is immutably borrowed inside the scope of `let Some(curve) = ...`, and `self.scores.iter_mut()`
-cannot be called.
+A causa dell'elisione dei lifetime, la funzione `get_curve` ha la firma di tipo `get_curve<'a>(&'a self) -> &'a Option<usize>`. 
+Questo significa che una chiamata a `self.get_curve()` estende l'intero prestito su `self`, non solo su `self.curve`.
+Pertanto `self` è preso in prestito in modo immutabile all'interno dell'ambito (scope) di `let Some(curve) = ...`, e `self.scores.iter_mut()`
+non può essere chiamata.
 """
 
 
@@ -211,7 +212,7 @@ cannot be called.
 id = "dcb42a15-d9b7-437d-95ec-f000b64ce277"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 struct TestResult {
@@ -238,7 +239,7 @@ impl TestResult {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0502]: cannot borrow `self.scores` as mutable because it is also borrowed as immutable
@@ -252,11 +253,11 @@ error[E0502]: cannot borrow `self.scores` as mutable because it is also borrowed
    |                           ------ immutable borrow later used here
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (se presente) dei seguenti programmi
+(1) supererebbe la compilazione, e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
-answer.answer = ["None of these programs"]
+answer.answer = ["Nessuno di questi programmi"]
 prompt.distractors = [
 """
 ```
@@ -290,16 +291,16 @@ println!("{:?}", result.scores);
 """,
 ]
 context = """
-This program is actually safe as written. It is a limitation of the borrow checker to not understand that `get_curve`
-only borrows `curve`, and doesn't affect `scores`. However, in theory if `get_curve` were changed to return a reference
-to something with `self.scores`, then memory safety could potentially be violated.
+Questo programma è effettivamente sicuro così com'è scritto. È una limitazione del borrow checker non capire che `get_curve`
+prende in prestito solo `curve`, e non influisce su `scores`. Tuttavia, in teoria, se `get_curve` fosse modificata per restituire un riferimento
+a qualcosa che contiene `self.scores`, la sicurezza della memoria potrebbe potenzialmente essere violata.
 """
 
 [[questions]]
 id = "aa93c497-9864-4799-b69b-7de42c158f2a"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 struct TestResult {
@@ -326,10 +327,10 @@ impl TestResult {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera la compilazione Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -378,9 +379,9 @@ pub fn apply_curve(&mut self) {
 """,
 ]
 context = """
-By inlining the definition of `get_curve` into `apply_curve`, the borrow checker understands that `self.curve` is not `self.scores`,
-so it allows the function to compile. This is a common workaround for this type of borrow checker limitation.
+Inserendo inline la definizione di `get_curve` dentro `apply_curve`, il borrow checker capisce che `self.curve` non è `self.scores`,
+quindi permette alla funzione di compilare. Questo è un workaround comune per questo tipo di limitazione del borrow checker.
 
-Another option is to leverage the fact that `self.curve` is cheap to copy and use [`Option::copied`](https://doc.rust-lang.org/std/option/enum.Option.html#method.copied), 
-which would release the borrow on `self` as soon as `.copied()` is called.
+Un'altra opzione è sfruttare il fatto che `self.curve` è economico da copiare e usare [`Option::copied`](https://doc.rust-lang.org/std/option/enum.Option.html#method.copied), 
+il quale rilascerebbe il prestito su `self` non appena `.copied()` viene chiamato.
 """

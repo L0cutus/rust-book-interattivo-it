@@ -25,17 +25,17 @@ fn area(rectangle: Rectangle) -> u32 {
 answer.doesCompile = false
 answer.lineNumber = 14
 context = """ 
-The `area` function takes ownership of its argument `rectangle`. Calling `area(rect1)` therefore
-moves `rect1`, meaning it cannot be used on the next line.
+La funzione `area` acquisisce l'ownership del suo argomento `rectangle`. Chiamare `area(rect1)`
+sposta quindi `rect1`, il che significa che non può essere usato sulla riga successiva.
 """
 
 [[questions]]
 id = "9ce4156e-4112-4101-a2c7-51758ceca639"
 type = "MultipleChoice"
-prompt.prompt = "Which statement best describes a difference between the `Display` and `Debug` traits?"
-answer.answer = "`Display` is for presenting values to an end-user, while `Debug` is for developers' internal use"
+prompt.prompt = "Quale affermazione descrive meglio una differenza tra i trait `Display` e `Debug`?"
+answer.answer = "`Display` serve per presentare i valori a un utente finale, mentre `Debug` è per l'uso interno degli sviluppatori"
 prompt.distractors = [
-  "`Display` is for printing values to the console, while `Debug` is for viewing values in a debugger",
-  "`Display` cannot be implemented for structs, while `Debug` can be implemented for structs",
-  "There is no difference, `Display` and `Debug` are aliases for the same trait."
+  "`Display` serve per stampare i valori sulla console, mentre `Debug` serve per visualizzare i valori in un debugger",
+  "`Display` non può essere implementato per gli struct, mentre `Debug` può essere implementato per gli struct",
+  "Non c'è alcuna differenza, `Display` e `Debug` sono alias dello stesso trait."
 ]

@@ -2,7 +2,8 @@
 # in `nostarch/book.toml`!
 
 [book]
-title = "The Rust Programming Language"
+title = "Il linguaggio di programmazione Rust (traduzione automatica)"
+language = "it"
 authors = ["Steve Klabnik", "Carol Nichols", "Contributions from the Rust Community"]
 
 [output.html]
@@ -17,12 +18,13 @@ additional-css = [
 ]
 additional-js = [
   "ferris.js",
+  "avviso-traduzione.js",
   # "js-extensions/packages/telemetry/dist/index.js",
   # "js-extensions/packages/consent-form/dist/index.js",
   # "js-extensions/packages/feedback/dist/index.js",  # tolto: copia locale
 ]
 
-git-repository-url = "https://github.com/cognitive-engineering-lab/rust-book"
+git-repository-url = "https://github.com/L0cutus/rust-book-interattivo-it"
 
 [preprocessor.quiz]
 fullscreen = true

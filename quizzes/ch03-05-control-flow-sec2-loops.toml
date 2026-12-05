@@ -2,7 +2,7 @@
 id = "c5b27431-c318-4243-9621-cadacb737f5a"
 type = "MultipleChoice"
 prompt.prompt = """
-True/false: this code will terminate (that is, it will not loop forever).
+Vero/falso: questo codice terminerà (ovvero non andrà in loop all'infinito).
 
 ```
 fn main() {
@@ -21,10 +21,10 @@ fn main() {
 }
 ```
 """
-answer.answer = "True"
-prompt.distractors = [ "False" ]
+answer.answer = "Vero"
+prompt.distractors = [ "Falso" ]
 context = """
-It will in fact terminate after the first iteration of the loop.
+In realtà terminerà dopo la prima iterazione del ciclo.
 """
 
 [[questions]]
@@ -43,5 +43,5 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "50"
 context = """
-The array `a` has the element `5` repeated 10 times, therefore its sum is `50`. The answer is not `15` --- note that the syntax `[5; 10]` is different from `[5, 10]`.
+L'array `a` contiene l'elemento `5` ripetuto 10 volte, quindi la sua somma è `50`. La risposta non è `15` --- nota che la sintassi `[5; 10]` è diversa da `[5, 10]`.
 """

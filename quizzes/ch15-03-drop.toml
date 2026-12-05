@@ -18,14 +18,14 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 11
 context = """
-An owned value cannot be dropped twice, so it is a compiler error to call a drop the second time.
+Un valore di proprietà non può essere eliminato due volte, quindi chiamare `drop` una seconda volta è un errore del compilatore.
 """
 
 [[questions]]
 id = "b9121273-1c1e-4e99-9cff-a23f845aaeeb"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider this snippet that allocates a string:
+Considera questo frammento che alloca una stringa:
 
 ```rust
 fn main() {
@@ -34,13 +34,12 @@ fn main() {
 }
 ```
 
-Which of the following are valid operations to fill in the underscore that would cause `s` to be dropped?
+Quale delle seguenti è un'operazione valida da inserire al posto del trattino basso che causerebbe l'eliminazione di `s`?
 """
 answer.answer = ["`drop(s);`", "`(|_| ())(s);`", "`{ s };`"]
 prompt.distractors = [
     "`s.drop();`",    
 ]
 context = """
-Any use of `s` that moves it and discards the result will cause `s` to be dropped. However, `s.drop()` cannot be
-called directly.
+Qualsiasi utilizzo di `s` che ne sposti la proprietà e scarti il risultato causerà l'eliminazione di `s`. Tuttavia, `s.drop()` non può essere chiamato direttamente.
 """

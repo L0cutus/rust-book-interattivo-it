@@ -13,8 +13,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 5
 context = """
-Data inside an `Rc` cannot be mutated without the use of interior mutability (seen next section). `Rc` enforces this property
-by implementing the `Deref` trait, but not implementing the `DerefMut` trait.
+I dati all'interno di un `Rc` non possono essere modificati senza l'uso della mutabilità interna (vista nella prossima sezione). `Rc` impone questa proprietà implementando il trait `Deref`, ma non implementando il trait `DerefMut`.
 """
 
 [[questions]]
@@ -46,7 +45,7 @@ drop
 C
 """
 context = """
-The value inside a reference-counted pointer is only ever dropped once, so "drop" is only printed once.
-The initial `drop(x)` decrements the reference count, but does not drop the value because `y` is still live.
-Then dropping `y` finds that the reference count is 0, and drops `Example`.
+Il valore all'interno di un puntatore con conteggio dei riferimenti viene eliminato (dropped) solo una volta, quindi "drop" viene stampato solo una volta.
+La prima chiamata `drop(x)` decrementa il conteggio dei riferimenti, ma non elimina il valore perché `y` è ancora attivo.
+Successivamente, eliminando `y`, si scopre che il conteggio dei riferimenti è 0, e quindi viene eliminato `Example`.
 """

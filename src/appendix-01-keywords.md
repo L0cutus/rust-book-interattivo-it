@@ -1,70 +1,58 @@
-## Appendix A: Keywords
+## Appendice A: Parole chiave
 
-The following lists contain keywords that are reserved for current or future
-use by the Rust language. As such, they cannot be used as identifiers (except
-as raw identifiers, as we discuss in the [“Raw
-Identifiers”][raw-identifiers]<!-- ignore --> section). _Identifiers_ are names
-of functions, variables, parameters, struct fields, modules, crates, constants,
-macros, static values, attributes, types, traits, or lifetimes.
+I seguenti elenchi contengono parole chiave riservate per l'uso attuale o futuro da parte del linguaggio Rust. Di conseguenza, non possono essere utilizzate come identificatori (tranne che come identificatori raw, come discusso nella sezione [“Identificatori Raw”][raw-identifiers]<!-- ignore -->). Gli _identificatori_ sono i nomi di funzioni, variabili, parametri, campi di struct, moduli, crate, costanti, macro, valori statici, attributi, tipi, trait o lifetime.
 
 [raw-identifiers]: #raw-identifiers
 
-### Keywords Currently in Use
+### Parole chiave attualmente in uso
 
-The following is a list of keywords currently in use, with their functionality
-described.
+Di seguito è riportato un elenco delle parole chiave attualmente in uso, con la descrizione della loro funzionalità.
 
-- **`as`**: Perform primitive casting, disambiguate the specific trait
-  containing an item, or rename items in `use` statements.
-- **`async`**: Return a `Future` instead of blocking the current thread.
-- **`await`**: Suspend execution until the result of a `Future` is ready.
-- **`break`**: Exit a loop immediately.
-- **`const`**: Define constant items or constant raw pointers.
-- **`continue`**: Continue to the next loop iteration.
-- **`crate`**: In a module path, refers to the crate root.
-- **`dyn`**: Dynamic dispatch to a trait object.
-- **`else`**: Fallback for `if` and `if let` control flow constructs.
-- **`enum`**: Define an enumeration.
-- **`extern`**: Link an external function or variable.
-- **`false`**: Boolean false literal.
-- **`fn`**: Define a function or the function pointer type.
-- **`for`**: Loop over items from an iterator, implement a trait, or specify a
-  higher ranked lifetime.
-- **`if`**: Branch based on the result of a conditional expression.
-- **`impl`**: Implement inherent or trait functionality.
-- **`in`**: Part of `for` loop syntax.
-- **`let`**: Bind a variable.
-- **`loop`**: Loop unconditionally.
-- **`match`**: Match a value to patterns.
-- **`mod`**: Define a module.
-- **`move`**: Make a closure take ownership of all its captures.
-- **`mut`**: Denote mutability in references, raw pointers, or pattern bindings.
-- **`pub`**: Denote public visibility in struct fields, `impl` blocks, or
-  modules.
-- **`ref`**: Bind by reference.
-- **`return`**: Return from function.
-- **`Self`**: A type alias for the type we are defining or implementing.
-- **`self`**: Method subject or current module.
-- **`static`**: Global variable or lifetime lasting the entire program
-  execution.
-- **`struct`**: Define a structure.
-- **`super`**: Parent module of the current module.
-- **`trait`**: Define a trait.
-- **`true`**: Boolean true literal.
-- **`type`**: Define a type alias or associated type.
-- **`union`**: Define a [union][union]<!-- ignore -->; is a keyword only when
-  used in a union declaration.
-- **`unsafe`**: Denote unsafe code, functions, traits, or implementations.
-- **`use`**: Bring symbols into scope.
-- **`where`**: Denote clauses that constrain a type.
-- **`while`**: Loop conditionally based on the result of an expression.
+- **`as`**: Esegue un cast primitivo, disambigua il trait specifico che contiene un elemento o rinomina gli elementi nelle istruzioni `use`.
+- **`async`**: Restituisce un `Future` invece di bloccare il thread corrente.
+- **`await`**: Sospende l'esecuzione finché il risultato di un `Future` non è pronto.
+- **`break`**: Esce immediatamente da un ciclo.
+- **`const`**: Definisce elementi costanti o puntatori raw costanti.
+- **`continue`**: Passa all'iterazione successiva del ciclo.
+- **`crate`**: In un percorso di modulo, si riferisce alla radice della crate.
+- **`dyn`**: Dispatch dinamico verso un trait object.
+- **`else`**: Fallback per le costrutti di controllo del flusso `if` e `if let`.
+- **`enum`**: Definisce un'enumerazione.
+- **`extern`**: Collega una funzione o una variabile esterna.
+- **`false`**: Letterale booleano falso.
+- **`fn`**: Definisce una funzione o il tipo di puntatore a funzione.
+- **`for`**: Itera sugli elementi di un iteratore, implementa un trait o specifica un lifetime di ordine superiore.
+- **`if`**: Esegue un branch in base al risultato di un'espressione condizionale.
+- **`impl`**: Implementa funzionalità intrinseche o di trait.
+- **`in`**: Parte della sintassi del ciclo `for`.
+- **`let`**: Associa una variabile.
+- **`loop`**: Esegue un ciclo incondizionato.
+- **`match`**: Confronta un valore con dei pattern.
+- **`mod`**: Definisce un modulo.
+- **`move`**: Fa sì che una closure acquisisca l'ownership di tutte le sue catture.
+- **`mut`**: Indica la mutabilità nei riferimenti, nei puntatori raw o nelle associazioni di pattern.
+- **`pub`**: Indica la visibilità pubblica nei campi di struct, nei blocchi `impl` o nei moduli.
+- **`ref`**: Associa per riferimento.
+- **`return`**: Ritorna da una funzione.
+- **`Self`**: Un alias di tipo per il tipo che stiamo definendo o implementando.
+- **`self`**: Soggetto del metodo o modulo corrente.
+- **`static`**: Variabile globale o lifetime che dura per l'intera esecuzione del programma.
+- **`struct`**: Definisce una struttura.
+- **`super`**: Modulo genitore del modulo corrente.
+- **`trait`**: Definisce un trait.
+- **`true`**: Letterale booleano vero.
+- **`type`**: Definisce un alias di tipo o un tipo associato.
+- **`union`**: Definisce una [union][union]<!-- ignore -->; è una parola chiave solo quando usata in una dichiarazione di union.
+- **`unsafe`**: Indica codice, funzioni, trait o implementazioni non sicuri.
+- **`use`**: Porta i simboli nell'ambito (scope).
+- **`where`**: Indica clausole che vincolano un tipo.
+- **`while`**: Esegue un ciclo condizionato in base al risultato di un'espressione.
 
 [union]: https://doc.rust-lang.org/reference/items/unions.html
 
-### Keywords Reserved for Future Use
+### Parole chiave riservate per uso futuro
 
-The following keywords do not yet have any functionality but are reserved by
-Rust for potential future use:
+Le seguenti parole chiave non hanno ancora alcuna funzionalità ma sono riservate da Rust per un potenziale uso futuro:
 
 - `abstract`
 - `become`
@@ -81,13 +69,11 @@ Rust for potential future use:
 - `virtual`
 - `yield`
 
-### Raw Identifiers
+### Identificatori Raw
 
-_Raw identifiers_ are the syntax that lets you use keywords where they wouldn’t
-normally be allowed. You use a raw identifier by prefixing a keyword with `r#`.
+Gli _identificatori raw_ sono la sintassi che ti consente di usare le parole chiave dove normalmente non sarebbero ammesse. Si usa un identificatore raw anteponendo `r#` a una parola chiave.
 
-For example, `match` is a keyword. If you try to compile the following function
-that uses `match` as its name:
+Ad esempio, `match` è una parola chiave. Se provi a compilare la seguente funzione che usa `match` come nome:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -97,7 +83,7 @@ fn match(needle: &str, haystack: &str) -> bool {
 }
 ```
 
-you’ll get this error:
+otterrai questo errore:
 
 ```text
 error: expected identifier, found keyword `match`
@@ -107,9 +93,7 @@ error: expected identifier, found keyword `match`
   |    ^^^^^ expected identifier, found keyword
 ```
 
-The error shows that you can’t use the keyword `match` as the function
-identifier. To use `match` as a function name, you need to use the raw
-identifier syntax, like this:
+L'errore mostra che non puoi usare la parola chiave `match` come identificatore di funzione. Per usare `match` come nome di funzione, devi usare la sintassi degli identificatori raw, in questo modo:
 
 <span class="filename">Filename: src/main.rs</span>
 
@@ -123,18 +107,8 @@ fn main() {
 }
 ```
 
-This code will compile without any errors. Note the `r#` prefix on the function
-name in its definition as well as where the function is called in `main`.
+Questo codice verrà compilato senza errori. Nota il prefisso `r#` nel nome della funzione nella sua definizione, così come nel punto in cui la funzione viene chiamata in `main`.
 
-Raw identifiers allow you to use any word you choose as an identifier, even if
-that word happens to be a reserved keyword. This gives us more freedom to choose
-identifier names, as well as lets us integrate with programs written in a
-language where these words aren’t keywords. In addition, raw identifiers allow
-you to use libraries written in a different Rust edition than your crate uses.
-For example, `try` isn’t a keyword in the 2015 edition but is in the 2018, 2021,
-and 2024 editions. If you depend on a library that is written using the 2015
-edition and has a `try` function, you’ll need to use the raw identifier syntax,
-`r#try` in this case, to call that function from your code on later editions.
-See [Appendix E][appendix-e]<!-- ignore --> for more information on editions.
+Gli identificatori raw ti permettono di usare qualsiasi parola tu scelga come identificatore, anche se quella parola è una parola chiave riservata. Questo ci dà più libertà nella scelta dei nomi degli identificatori, oltre a permetterci di integrarci con programmi scritti in un linguaggio in cui queste parole non sono parole chiave. Inoltre, gli identificatori raw ti permettono di usare librerie scritte in un'edizione Rust diversa da quella usata dalla tua crate. Ad esempio, `try` non è una parola chiave nell'edizione 2015, ma lo è nelle edizioni 2018, 2021 e 2024. Se dipendi da una libreria scritta usando l'edizione 2015 che ha una funzione `try`, dovrai usare la sintassi degli identificatori raw, `r#try` in questo caso, per chiamare quella funzione dal tuo codice nelle edizioni successive. Vedi [Appendice E][appendix-e]<!-- ignore --> per maggiori informazioni sulle edizioni.
 
 [appendix-e]: appendix-05-editions.html

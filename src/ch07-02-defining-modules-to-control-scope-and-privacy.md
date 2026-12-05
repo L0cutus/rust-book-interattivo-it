@@ -2,57 +2,28 @@
 
 <a id="defining-modules-to-control-scope-and-privacy"></a>
 
-## Control Scope and Privacy with Modules
+## Controllo dell'ambito (scope) e della privacy con i moduli
 
-In this section, we’ll talk about modules and other parts of the module system,
-namely _paths_, which allow you to name items; the `use` keyword that brings a
-path into scope; and the `pub` keyword to make items public. We’ll also discuss
-the `as` keyword, external packages, and the glob operator.
+In questa sezione parleremo dei moduli e di altre parti del sistema dei moduli, ovvero i _percorsi_ (paths), che ti permettono di nominare gli elementi; la parola chiave `use` che porta un percorso nell'ambito (scope); e la parola chiave `pub` per rendere pubblici gli elementi. Discuteremo anche la parola chiave `as`, i pacchetti esterni e l'operatore glob.
 
-### Modules Cheat Sheet
+### Foglio di riferimento rapido sui moduli
 
-Before we get to the details of modules and paths, here we provide a quick
-reference on how modules, paths, the `use` keyword, and the `pub` keyword work
-in the compiler, and how most developers organize their code. We’ll be going
-through examples of each of these rules throughout this chapter, but this is a
-great place to refer to as a reminder of how modules work.
+Prima di entrare nei dettagli di moduli e percorsi, forniamo un rapido riferimento su come funzionano nel compilatore i moduli, i percorsi, la parola chiave `use` e la parola chiave `pub`, e su come la maggior parte degli sviluppatori organizza il proprio codice. Attraverseremo esempi di ciascuna di queste regole nel corso di questo capitolo, ma questo è un ottimo punto di riferimento per ricordare come funzionano i moduli.
 
-- **Start from the crate root**: When compiling a crate, the compiler first
-  looks in the crate root file (usually _src/lib.rs_ for a library crate and
-  _src/main.rs_ for a binary crate) for code to compile.
-- **Declaring modules**: In the crate root file, you can declare new modules;
-  say you declare a “garden” module with `mod garden;`. The compiler will look
-  for the module’s code in these places:
-  - Inline, within curly brackets that replace the semicolon following `mod
-    garden`
-  - In the file _src/garden.rs_
-  - In the file _src/garden/mod.rs_
-- **Declaring submodules**: In any file other than the crate root, you can
-  declare submodules. For example, you might declare `mod vegetables;` in
-  _src/garden.rs_. The compiler will look for the submodule’s code within the
-  directory named for the parent module in these places:
-  - Inline, directly following `mod vegetables`, within curly brackets instead
-    of the semicolon
-  - In the file _src/garden/vegetables.rs_
-  - In the file _src/garden/vegetables/mod.rs_
-- **Paths to code in modules**: Once a module is part of your crate, you can
-  refer to code in that module from anywhere else in that same crate, as long
-  as the privacy rules allow, using the path to the code. For example, an
-  `Asparagus` type in the garden vegetables module would be found at
-  `crate::garden::vegetables::Asparagus`.
-- **Private vs. public**: Code within a module is private from its parent
-  modules by default. To make a module public, declare it with `pub mod`
-  instead of `mod`. To make items within a public module public as well, use
-  `pub` before their declarations.
-- **The `use` keyword**: Within a scope, the `use` keyword creates shortcuts to
-  items to reduce repetition of long paths. In any scope that can refer to
-  `crate::garden::vegetables::Asparagus`, you can create a shortcut with `use
-  crate::garden::vegetables::Asparagus;`, and from then on you only need to
-  write `Asparagus` to make use of that type in the scope.
+- **Inizia dalla radice della crate**: quando compila una crate, il compilatore cerca prima nel file radice della crate (solitamente _src/lib.rs_ per una crate libreria e _src/main.rs_ per una crate binaria) il codice da compilare.
+- **Dichiarazione dei moduli**: nel file radice della crate, puoi dichiarare nuovi moduli; ad esempio, se dichiari un modulo "garden" con `mod garden;`, il compilatore cercherà il codice del modulo in questi posti:
+  - In linea, all'interno di parentesi graffe che sostituiscono il punto e virgola dopo `mod garden`
+  - Nel file _src/garden.rs_
+  - Nel file _src/garden/mod.rs_
+- **Dichiarazione dei sottomoduli**: in qualsiasi file diverso dalla radice della crate, puoi dichiarare sottomoduli. Ad esempio, potresti dichiarare `mod vegetables;` in _src/garden.rs_. Il compilatore cercherà il codice del sottomodulo nella directory con il nome del modulo padre in questi posti:
+  - In linea, direttamente dopo `mod vegetables`, all'interno di parentesi graffe invece del punto e virgola
+  - Nel file _src/garden/vegetables.rs_
+  - Nel file _src/garden/vegetables/mod.rs_
+- **Percorsi al codice nei moduli**: una volta che un modulo fa parte della tua crate, puoi riferirti al codice in quel modulo da qualsiasi altra parte della stessa crate, purché le regole di privacy lo consentano, utilizzando il percorso al codice. Ad esempio, un tipo `Asparagus` nel modulo garden vegetables si troverebbe in `crate::garden::vegetables::Asparagus`.
+- **Privato vs. pubblico**: il codice all'interno di un modulo è privato dai suoi moduli padre per impostazione predefinita. Per rendere pubblico un modulo, dichiaralo con `pub mod` invece di `mod`. Per rendere pubblici anche gli elementi all'interno di un modulo pubblico, usa `pub` prima delle loro dichiarazioni.
+- **La parola chiave `use`**: all'interno di un ambito, la parola chiave `use` crea scorciatoie agli elementi per ridurre la ripetizione di percorsi lunghi. In qualsiasi ambito che possa riferirsi a `crate::garden::vegetables::Asparagus`, puoi creare una scorciatoia con `use crate::garden::vegetables::Asparagus;`, e da quel momento in poi dovrai scrivere solo `Asparagus` per utilizzare quel tipo nell'ambito.
 
-Here, we create a binary crate named `backyard` that illustrates these rules.
-The crate’s directory, also named _backyard_, contains these files and
-directories:
+Qui, creiamo una crate binaria chiamata `backyard` che illustra queste regole. La directory della crate, anch'essa chiamata _backyard_, contiene questi file e directory:
 
 ```text
 backyard
@@ -65,7 +36,7 @@ backyard
     └── main.rs
 ```
 
-The crate root file in this case is _src/main.rs_, and it contains:
+Il file radice della crate in questo caso è _src/main.rs_, e contiene:
 
 <Listing file-name="src/main.rs">
 
@@ -75,8 +46,7 @@ The crate root file in this case is _src/main.rs_, and it contains:
 
 </Listing>
 
-The `pub mod garden;` line tells the compiler to include the code it finds in
-_src/garden.rs_, which is:
+La riga `pub mod garden;` dice al compilatore di includere il codice che trova in _src/garden.rs_, che è:
 
 <Listing file-name="src/garden.rs">
 
@@ -86,43 +56,25 @@ _src/garden.rs_, which is:
 
 </Listing>
 
-Here, `pub mod vegetables;` means the code in _src/garden/vegetables.rs_ is
-included too. That code is:
+Qui, `pub mod vegetables;` significa che anche il codice in _src/garden/vegetables.rs_ è incluso. Quel codice è:
 
 ```rust,noplayground,ignore
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/quick-reference-example/src/garden/vegetables.rs}}
 ```
 
-Now let’s get into the details of these rules and demonstrate them in action!
+Ora entriamo nei dettagli di queste regole e dimostriamole in azione!
 
-### Grouping Related Code in Modules
+### Raggruppare codice correlato nei moduli
 
-_Modules_ let us organize code within a crate for readability and easy reuse.
-Modules also allow us to control the _privacy_ of items because code within a
-module is private by default. Private items are internal implementation details
-not available for outside use. We can choose to make modules and the items
-within them public, which exposes them to allow external code to use and depend
-on them.
+I _moduli_ ci permettono di organizzare il codice all'interno di una crate per una migliore leggibilità e un facile riutilizzo. I moduli ci permettono anche di controllare la _privacy_ degli elementi perché il codice all'interno di un modulo è privato per impostazione predefinita. Gli elementi privati sono dettagli di implementazione interni non disponibili per l'uso esterno. Possiamo scegliere di rendere pubblici i moduli e gli elementi al loro interno, esponendoli per consentire al codice esterno di utilizzarli e dipenderne.
 
-As an example, let’s write a library crate that provides the functionality of a
-restaurant. We’ll define the signatures of functions but leave their bodies
-empty to concentrate on the organization of the code rather than the
-implementation of a restaurant.
+Come esempio, scriviamo una crate libreria che fornisce la funzionalità di un ristorante. Definiremo le firme delle funzioni ma lasceremo i loro corpi vuoti per concentrarci sull'organizzazione del codice piuttosto che sull'implementazione di un ristorante.
 
-In the restaurant industry, some parts of a restaurant are referred to as front
-of house and others as back of house. _Front of house_ is where customers are;
-this encompasses where the hosts seat customers, servers take orders and
-payment, and bartenders make drinks. _Back of house_ is where the chefs and
-cooks work in the kitchen, dishwashers clean up, and managers do administrative
-work.
+Nel settore della ristorazione, alcune parti di un ristorante sono chiamate "front of house" (sala) e altre "back of house" (cucina). La _front of house_ è dove si trovano i clienti; questo comprende dove gli hostess fanno accomodare i clienti, i camerieri prendono gli ordini e i pagamenti, e i baristi preparano le bevande. La _back of house_ è dove chef e cuochi lavorano in cucina, i lavapiatti puliscono e i manager svolgono il lavoro amministrativo.
 
-To structure our crate in this way, we can organize its functions into nested
-modules. Create a new library named `restaurant` by running `cargo new
-restaurant --lib`. Then, enter the code in Listing 7-1 into _src/lib.rs_ to
-define some modules and function signatures; this code is the front of house
-section.
+Per strutturare la nostra crate in questo modo, possiamo organizzare le sue funzioni in moduli annidati. Crea una nuova libreria chiamata `restaurant` eseguendo `cargo new restaurant --lib`. Quindi, inserisci il codice nella Listing 7-1 in _src/lib.rs_ per definire alcuni moduli e firme di funzioni; questo codice è la sezione front of house.
 
-<Listing number="7-1" file-name="src/lib.rs" caption="A `front_of_house` module containing other modules that then contain functions">
+<Listing number="7-1" file-name="src/lib.rs" caption="Un modulo `front_of_house` contenente altri moduli che a loro volta contengono funzioni">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-01/src/lib.rs}}
@@ -130,27 +82,15 @@ section.
 
 </Listing>
 
-We define a module with the `mod` keyword followed by the name of the module
-(in this case, `front_of_house`). The body of the module then goes inside curly
-brackets. Inside modules, we can place other modules, as in this case with the
-modules `hosting` and `serving`. Modules can also hold definitions for other
-items, such as structs, enums, constants, traits, and as in Listing 7-1,
-functions.
+Definiamo un modulo con la parola chiave `mod` seguita dal nome del modulo (in questo caso, `front_of_house`). Il corpo del modulo va poi all'interno delle parentesi graffe. All'interno dei moduli, possiamo inserire altri moduli, come in questo caso con i moduli `hosting` e `serving`. I moduli possono anche contenere definizioni per altri elementi, come struct, enum, costanti, trait e, come nella Listing 7-1, funzioni.
 
-By using modules, we can group related definitions together and name why
-they’re related. Programmers using this code can navigate the code based on the
-groups rather than having to read through all the definitions, making it easier
-to find the definitions relevant to them. Programmers adding new functionality
-to this code would know where to place the code to keep the program organized.
+Utilizzando i moduli, possiamo raggruppare definizioni correlate insieme e nominare il motivo della loro correlazione. I programmatori che utilizzano questo codice possono navigare nel codice in base ai gruppi piuttosto che dover leggere tutte le definizioni, rendendo più facile trovare le definizioni rilevanti per loro. I programmatori che aggiungono nuove funzionalità a questo codice sapranno dove posizionare il codice per mantenere il programma organizzato.
 
-Earlier, we mentioned that _src/main.rs_ and _src/lib.rs_ are called _crate
-roots_. The reason for their name is that the contents of either of these two
-files form a module named `crate` at the root of the crate’s module structure,
-known as the _module tree_.
+In precedenza, abbiamo menzionato che _src/main.rs_ e _src/lib.rs_ sono chiamati _radici della crate_. Il motivo del loro nome è che i contenuti di uno di questi due file formano un modulo chiamato `crate` alla radice della struttura dei moduli della crate, noto come _albero dei moduli_.
 
-Listing 7-2 shows the module tree for the structure in Listing 7-1.
+La Listing 7-2 mostra l'albero dei moduli per la struttura nella Listing 7-1.
 
-<Listing number="7-2" caption="The module tree for the code in Listing 7-1">
+<Listing number="7-2" caption="L'albero dei moduli per il codice nella Listing 7-1">
 
 ```text
 crate
@@ -166,17 +106,8 @@ crate
 
 </Listing>
 
-This tree shows how some of the modules nest inside other modules; for example,
-`hosting` nests inside `front_of_house`. The tree also shows that some modules
-are _siblings_, meaning they’re defined in the same module; `hosting` and
-`serving` are siblings defined within `front_of_house`. If module A is
-contained inside module B, we say that module A is the _child_ of module B and
-that module B is the _parent_ of module A. Notice that the entire module tree
-is rooted under the implicit module named `crate`.
+Questo albero mostra come alcuni moduli sono annidati all'interno di altri moduli; ad esempio, `hosting` è annidato dentro `front_of_house`. L'albero mostra anche che alcuni moduli sono _fratelli_, il che significa che sono definiti nello stesso modulo; `hosting` e `serving` sono fratelli definiti all'interno di `front_of_house`. Se il modulo A è contenuto nel modulo B, diciamo che il modulo A è il _figlio_ del modulo B e che il modulo B è il _genitore_ del modulo A. Nota che l'intero albero dei moduli ha la sua radice sotto il modulo implicito chiamato `crate`.
 
-The module tree might remind you of the filesystem’s directory tree on your
-computer; this is a very apt comparison! Just like directories in a filesystem,
-you use modules to organize your code. And just like files in a directory, we
-need a way to find our modules.
+L'albero dei moduli potrebbe ricordarti l'albero delle directory del filesystem sul tuo computer; questo è un paragone molto appropriato! Proprio come le directory in un filesystem, usi i moduli per organizzare il tuo codice. E proprio come i file in una directory, abbiamo bisogno di un modo per trovare i nostri moduli.
 
 {{#quiz ../quizzes/ch07-02-modules.toml}}

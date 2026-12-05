@@ -1,22 +1,21 @@
-## Separating Modules into Different Files
+## Separare i moduli in file diversi
 
-So far, all the examples in this chapter defined multiple modules in one file.
-When modules get large, you might want to move their definitions to a separate
-file to make the code easier to navigate.
+Finora, tutti gli esempi in questo capitolo hanno definito più moduli in un unico file.
+Quando i moduli diventano grandi, potresti voler spostare le loro definizioni in un file
+separato per rendere il codice più facile da navigare.
 
-For example, let’s start from the code in Listing 7-17 that had multiple
-restaurant modules. We’ll extract modules into files instead of having all the
-modules defined in the crate root file. In this case, the crate root file is
-_src/lib.rs_, but this procedure also works with binary crates whose crate root
-file is _src/main.rs_.
+Ad esempio, partiamo dal codice della Lista 7-17 che aveva più moduli `restaurant`.
+Estrarremo i moduli in file invece di avere tutti i moduli definiti nel file radice della
+crate. In questo caso, il file radice della crate è _src/lib.rs_, ma questa procedura
+funziona anche con le crate binarie il cui file radice è _src/main.rs_.
 
-First, we’ll extract the `front_of_house` module to its own file. Remove the
-code inside the curly brackets for the `front_of_house` module, leaving only
-the `mod front_of_house;` declaration, so that _src/lib.rs_ contains the code
-shown in Listing 7-21. Note that this won’t compile until we create the
-_src/front_of_house.rs_ file in Listing 7-22.
+Per prima cosa, estrarremo il modulo `front_of_house` nel proprio file. Rimuovi il
+codice all'interno delle parentesi graffe per il modulo `front_of_house`, lasciando solo
+la dichiarazione `mod front_of_house;`, in modo che _src/lib.rs_ contenga il codice
+mostrato nella Lista 7-21. Nota che questo non verrà compilato finché non creeremo il
+file _src/front_of_house.rs_ nella Lista 7-22.
 
-<Listing number="7-21" file-name="src/lib.rs" caption="Declaring the `front_of_house` module whose body will be in *src/front_of_house.rs*">
+<Listing number="7-21" file-name="src/lib.rs" caption="Dichiarazione del modulo `front_of_house` il cui corpo sarà in *src/front_of_house.rs*">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-21-and-22/src/lib.rs}}
@@ -24,12 +23,12 @@ _src/front_of_house.rs_ file in Listing 7-22.
 
 </Listing>
 
-Next, place the code that was in the curly brackets into a new file named
-_src/front_of_house.rs_, as shown in Listing 7-22. The compiler knows to look
-in this file because it came across the module declaration in the crate root
-with the name `front_of_house`.
+Successivamente, posiziona il codice che era nelle parentesi graffe in un nuovo file
+chiamato _src/front_of_house.rs_, come mostrato nella Lista 7-22. Il compiler sa di
+cercare in questo file perché ha incontrato la dichiarazione del modulo nel radice della
+crate con il nome `front_of_house`.
 
-<Listing number="7-22" file-name="src/front_of_house.rs" caption="Definitions inside the `front_of_house` module in *src/front_of_house.rs*">
+<Listing number="7-22" file-name="src/front_of_house.rs" caption="Definizioni all'interno del modulo `front_of_house` in *src/front_of_house.rs*">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-21-and-22/src/front_of_house.rs}}
@@ -37,22 +36,22 @@ with the name `front_of_house`.
 
 </Listing>
 
-Note that you only need to load a file using a `mod` declaration _once_ in your
-module tree. Once the compiler knows the file is part of the project (and knows
-where in the module tree the code resides because of where you’ve put the `mod`
-statement), other files in your project should refer to the loaded file’s code
-using a path to where it was declared, as covered in the [“Paths for Referring
-to an Item in the Module Tree”][paths]<!-- ignore --> section. In other words,
-`mod` is _not_ an “include” operation that you may have seen in other
-programming languages.
+Nota che devi caricare un file utilizzando una dichiarazione `mod` _una sola volta_
+nell'albero dei moduli. Una volta che il compiler sa che il file fa parte del progetto
+(e sa dove risiede il codice nell'albero dei moduli a causa di dove hai messo
+l'istruzione `mod`), gli altri file nel tuo progetto dovrebbero fare riferimento al
+codice del file caricato utilizzando un percorso verso dove è stato dichiarato, come
+trattato nella sezione ["Percorsi per riferirsi a un elemento nell'albero dei moduli"][paths]<!-- ignore -->.
+In altre parole, `mod` _non_ è un'operazione di "include" che potresti aver visto in
+altri linguaggi di programmazione.
 
-Next, we’ll extract the `hosting` module to its own file. The process is a bit
-different because `hosting` is a child module of `front_of_house`, not of the
-root module. We’ll place the file for `hosting` in a new directory that will be
-named for its ancestors in the module tree, in this case _src/front_of_house_.
+Successivamente, estrarremo il modulo `hosting` nel proprio file. Il processo è un po'
+diverso perché `hosting` è un modulo figlio di `front_of_house`, non del modulo radice.
+Posizioneremo il file per `hosting` in una nuova directory che sarà nominata per i suoi
+antenati nell'albero dei moduli, in questo caso _src/front_of_house_.
 
-To start moving `hosting`, we change _src/front_of_house.rs_ to contain only
-the declaration of the `hosting` module:
+Per iniziare a spostare `hosting`, modifichiamo _src/front_of_house.rs_ per contenere
+solo la dichiarazione del modulo `hosting`:
 
 <Listing file-name="src/front_of_house.rs">
 
@@ -62,8 +61,8 @@ the declaration of the `hosting` module:
 
 </Listing>
 
-Then, we create a _src/front_of_house_ directory and a _hosting.rs_ file to
-contain the definitions made in the `hosting` module:
+Quindi, creiamo una directory _src/front_of_house_ e un file _hosting.rs_ per contenere
+le definizioni fatte nel modulo `hosting`:
 
 <Listing file-name="src/front_of_house/hosting.rs">
 
@@ -73,59 +72,58 @@ contain the definitions made in the `hosting` module:
 
 </Listing>
 
-If we instead put _hosting.rs_ in the _src_ directory, the compiler would
-expect the _hosting.rs_ code to be in a `hosting` module declared in the crate
-root and not declared as a child of the `front_of_house` module. The
-compiler’s rules for which files to check for which modules’ code mean the
-directories and files more closely match the module tree.
+Se invece avessimo messo _hosting.rs_ nella directory _src_, il compiler si aspetterebbe
+che il codice in _hosting.rs_ fosse in un modulo `hosting` dichiarato nella radice della
+crate e non dichiarato come figlio del modulo `front_of_house`. Le regole del compiler
+su quali file controllare per il codice di quali moduli significano che le directory e i
+file corrispondono più strettamente all'albero dei moduli.
 
-> ### Alternate File Paths
+> ### Percorsi dei file alternativi
 >
-> So far we’ve covered the most idiomatic file paths the Rust compiler uses,
-> but Rust also supports an older style of file path. For a module named
-> `front_of_house` declared in the crate root, the compiler will look for the
-> module’s code in:
+> Finora abbiamo trattato i percorsi dei file più idiomatici utilizzati dal compiler Rust,
+> ma Rust supporta anche uno stile più vecchio di percorso dei file. Per un modulo chiamato
+> `front_of_house` dichiarato nella radice della crate, il compiler cercherà il codice del
+> modulo in:
 >
-> - _src/front_of_house.rs_ (what we covered)
-> - _src/front_of_house/mod.rs_ (older style, still supported path)
+> - _src/front_of_house.rs_ (quello che abbiamo trattato)
+> - _src/front_of_house/mod.rs_ (stile più vecchio, percorso ancora supportato)
 >
-> For a module named `hosting` that is a submodule of `front_of_house`, the
-> compiler will look for the module’s code in:
+> Per un modulo chiamato `hosting` che è un sotto-modulo di `front_of_house`, il compiler
+> cercherà il codice del modulo in:
 >
-> - _src/front_of_house/hosting.rs_ (what we covered)
-> - _src/front_of_house/hosting/mod.rs_ (older style, still supported path)
+> - _src/front_of_house/hosting.rs_ (quello che abbiamo trattato)
+> - _src/front_of_house/hosting/mod.rs_ (stile più vecchio, percorso ancora supportato)
 >
-> If you use both styles for the same module, you’ll get a compiler error.
-> Using a mix of both styles for different modules in the same project is
-> allowed but might be confusing for people navigating your project.
+> Se usi entrambi gli stili per lo stesso modulo, otterrai un errore del compiler. Usare
+> un mix di entrambi gli stili per moduli diversi nello stesso progetto è permesso ma
+> potrebbe essere confuso per le persone che navigano nel tuo progetto.
 >
-> The main downside to the style that uses files named _mod.rs_ is that your
-> project can end up with many files named _mod.rs_, which can get confusing
-> when you have them open in your editor at the same time.
+> Il principale svantaggio dello stile che utilizza file chiamati _mod.rs_ è che il tuo
+> progetto può finire con molti file chiamati _mod.rs_, il che può diventare confuso quando
+> li hai aperti nel tuo editor allo stesso tempo.
 
-We’ve moved each module’s code to a separate file, and the module tree remains
-the same. The function calls in `eat_at_restaurant` will work without any
-modification, even though the definitions live in different files. This
-technique lets you move modules to new files as they grow in size.
+Abbiamo spostato il codice di ogni modulo in un file separato, e l'albero dei moduli
+rimane lo stesso. Le chiamate alle funzioni in `eat_at_restaurant` funzioneranno senza
+alcuna modifica, anche se le definizioni risiedono in file diversi. Questa tecnica ti
+permette di spostare i moduli in nuovi file man mano che crescono in dimensione.
 
-Note that the `pub use crate::front_of_house::hosting` statement in
-_src/lib.rs_ also hasn’t changed, nor does `use` have any impact on what files
-are compiled as part of the crate. The `mod` keyword declares modules, and Rust
-looks in a file with the same name as the module for the code that goes into
-that module.
+Nota che anche l'istruzione `pub use crate::front_of_house::hosting` in _src/lib.rs_
+non è cambiata, né `use` ha alcun impatto su quali file vengono compilati come parte
+della crate. La parola chiave `mod` dichiara i moduli, e Rust cerca in un file con lo
+stesso nome del modulo il codice che va in quel modulo.
 
 {{#quiz ../quizzes/ch07-05-files.toml}}
 
-## Summary
+## Riepilogo
 
-Rust lets you split a package into multiple crates and a crate into modules so
-that you can refer to items defined in one module from another module. You can
-do this by specifying absolute or relative paths. These paths can be brought
-into scope with a `use` statement so that you can use a shorter path for
-multiple uses of the item in that scope. Module code is private by default, but
-you can make definitions public by adding the `pub` keyword.
+Rust ti permette di dividere un package in più crate e una crate in moduli in modo da
+poter fare riferimento agli elementi definiti in un modulo da un altro modulo. Puoi farlo
+specificando percorsi assoluti o relativi. Questi percorsi possono essere portati
+nell'ambito (scope) con un'istruzione `use` in modo da poter usare un percorso più breve
+per usi multipli dell'elemento in quell'ambito. Il codice del modulo è privato per
+default, ma puoi rendere pubbliche le definizioni aggiungendo la parola chiave `pub`.
 
-In the next chapter, we’ll look at some collection data structures in the
-standard library that you can use in your neatly organized code.
+Nel prossimo capitolo, esamineremo alcune strutture dati di raccolta nella libreria
+standard che puoi usare nel tuo codice ordinato.
 
 [paths]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html

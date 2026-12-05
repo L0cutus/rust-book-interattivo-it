@@ -12,7 +12,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 5
 context = """
-`add_suffix` mutably borrows `s` between its definition and use, so the `println` (a read of `s`) is invalid.
+`add_suffix` effettua un prestito mutabile di `s` tra la sua definizione e il suo utilizzo, quindi la `println` (una lettura di `s`) non è valida.
 """
 
 [[questions]]
@@ -29,17 +29,17 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "Hello"
 context = """
-Because `add_suffix` does not capture `s`, it is fine to read `s` before mutating it with `add_suffix`.
+Poiché `add_suffix` non cattura `s`, è possibile leggere `s` prima di modificarlo con `add_suffix`.
 """
 
 [[questions]]
 id = "0f298680-d870-47a1-962c-1c668f75cb68"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the following API:
+Considera la seguente API:
 
 ```rust
-/// Executes a function with a mutable reference to each element of a vector
+/// Esegue una funzione con un riferimento mutabile a ogni elemento di un vettore
 fn for_each_mut<T, F: ___(&mut T)>(v: &mut Vec<T>, mut f: F) {
     for x in v.iter_mut() {
         f(x);
@@ -47,12 +47,12 @@ fn for_each_mut<T, F: ___(&mut T)>(v: &mut Vec<T>, mut f: F) {
 }
 ```
 
-Which of the following function traits is most appropriate to fill in the blank?
+Quale delle seguenti trait di funzione è più appropriata per riempire lo spazio vuoto?
 """
 answer.answer = "`FnMut`"
 prompt.distractors = ["`Fn`", "`FnOnce`"]
 context = """
-`f` is called multiple times so `FnOnce` is not appropriate. Both `Fn` and `FnMut` can work, and `FnMut` is less restrictive, so `FnMut` is most appropriate.
+`f` viene chiamata più volte, quindi `FnOnce` non è appropriata. Sia `Fn` che `FnMut` funzionano, ma `FnMut` è meno restrittiva, quindi `FnMut` è la scelta più appropriata.
 """
 
 
@@ -60,7 +60,7 @@ context = """
 id = "65f574b1-b418-4abe-852e-8b14d88368a7"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the following API:
+Considera la seguente API:
 
 ```rust
 pub struct Analyzer<F> {
@@ -76,12 +76,12 @@ impl<F: ___(i32) -> i32> Analyzer<F> {
 }
 ```
 
-Which of the following function traits is most appropriate to fill in the blank?
+Quale delle seguenti trait di funzione è più appropriata per riempire lo spazio vuoto?
 """
 answer.answer = "`Fn`"
 prompt.distractors = ["`FnMut`", "`FnOnce`"]
 context = """
-`pipeline` could be called multiple times, so `FnOnce` is not appropriate.
-`pipeline` takes an immutable reference to `self`, if `postprocess` were `FnMut`, it could not be called within `pipeline`.
-Therefore `Fn` is most appropriate here.
+`pipeline` potrebbe essere chiamata più volte, quindi `FnOnce` non è appropriata.
+`pipeline` accetta un riferimento immutabile a `self`; se `postprocess` fosse `FnMut`, non potrebbe essere chiamata all'interno di `pipeline`.
+Pertanto, `Fn` è la scelta più appropriata in questo caso.
 """

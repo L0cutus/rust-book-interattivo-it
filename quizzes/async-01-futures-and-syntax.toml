@@ -1,22 +1,22 @@
 [[questions]]
 type = "MultipleChoice"
-prompt.prompt = "If you want to wait on a future in non-async code, you should do which of the following?"
+prompt.prompt = "Se vuoi attendere una future in codice non-async, quale delle seguenti azioni dovresti intraprendere?"
 prompt.distractors = [
-  "Put an `.await` directly after the future",
-  "Give the future to Rust's built-in async runtime",
-  "Wrap the future in an `async` block and `.await` the block",  
+  "Mettere un `.await` direttamente dopo la future",
+  "Dare la future al runtime async integrato di Rust",
+  "Avvolgere la future in un blocco `async` e usare `.await` sul blocco",  
 ]
-answer.answer = "Give the future to a third-party async runtime" 
+answer.answer = "Dare la future a un runtime async di terze parti" 
 context = """
-Rust does not let you use `.await` outside of `async` blocks or functions. Rust also does not have a built-in async runtime.
-You should use a third-party async runtime like `tokio` or `trpl`. 
+Rust non consente di usare `.await` al di fuori di blocchi o funzioni `async`. Rust non ha nemmeno un runtime async integrato.
+Dovresti usare un runtime async di terze parti come `tokio` o `trpl`. 
 """
 id = "de2a5023-dd5c-412e-8425-c8ed638f18f0"
 
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-The async function below desugars into which type signature?
+La funzione async qui sotto viene desuggerata in quale firma di tipo?
 
 ```rust
 async fn calculate(nums: &[i32]) -> i32 {
@@ -47,9 +47,9 @@ fn calculate<'a>(nums: &'a [i32]) -> impl Future<Output = i32> + 'a;
 ```
 """
 context = """
-An async function returns an anonymous type that implements the `Future` trait whose output is the function's return type. 
-So here, that is represented as `impl Future<Output = i32>`. The future captures any lifetimes in the function's arguments.
-Therefore the returned type has the bound `+ 'a` and the input slice has the type `&'a [i32]`. This indicates that the slice 
-must live at least as long as the future which captures it.
+Una funzione async restituisce un tipo anonimo che implementa il trait `Future` il cui output è il tipo di ritorno della funzione.
+Quindi, qui, è rappresentato come `impl Future<Output = i32>`. La future cattura eventuali lifetime negli argomenti della funzione.
+Pertanto, il tipo restituito ha il vincolo `+ 'a` e la slice di input ha il tipo `&'a [i32]`. Questo indica che la slice
+deve vivere almeno tanto quanto la future che la cattura.
 """
 id = "9c000322-464b-4d34-9e30-55591f9283d2"

@@ -2,25 +2,25 @@
 id = "5d774a01-8604-4386-8d81-498496ccd96c"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following best describes the difference between the stack and the heap?
+Quale delle seguenti affermazioni descrive meglio la differenza tra stack e heap?
 """
-answer.answer = "The stack holds data associated with a specific function, while the heap holds data that can outlive a function"
+answer.answer = "Lo stack contiene i dati associati a una funzione specifica, mentre l'heap contiene dati che possono sopravvivere alla funzione"
 prompt.distractors = [ 
-  "The stack can hold pointers to data stored on the heap, while the heap only holds data without pointers",
-  "The stack holds immutable data, while the heap holds mutable data.",
-  "The stack holds copyable data, while the heap holds uncopyable data."
+  "Lo stack può contenere puntatori a dati memorizzati nell'heap, mentre l'heap contiene solo dati senza puntatori",
+  "Lo stack contiene dati immutabili, mentre l'heap contiene dati mutabili.",
+  "Lo stack contiene dati copiabili, mentre l'heap contiene dati non copiabili."
 ]
 context = """
-Frames in the stack are associated with a specific function, and are deallocated when the function returns.
-Data on the heap can live indefinitely. Note that both stack and heap data can be mutable and can be copyable. The heap is allowed to
-contain pointers (even to the stack, as we will see later).
+I frame nello stack sono associati a una funzione specifica e vengono deallocati quando la funzione termina.
+I dati nell'heap possono vivere indefinitamente. Nota che sia i dati nello stack che quelli nell'heap possono essere mutabili e copiabili. L'heap può
+contenere puntatori (anche allo stack, come vedremo in seguito).
 """
 
 [[questions]]
 id = "4c953b2d-65bf-4dab-bbbb-14c9b15a690e"
 type = "ShortAnswer"
 prompt.prompt = """
-Consider the execution of the following snippet, with the final state shown:
+Considera l'esecuzione del seguente frammento, con lo stato finale mostrato:
 
 ```aquascope,interpreter
 #fn main() {
@@ -30,9 +30,9 @@ let c = Box::new(15);`[]`
 #}
 ```
 
-In the final state, how many copies of the number `15` live anywhere in memory? Write your answer as a digit, such as 0 or 1.
+Nello stato finale, quante copie del numero `15` risiedono in memoria? Scrivi la risposta come una cifra, ad esempio 0 o 1.
 """
 answer.answer = "2"
 context = """
-The two boxes contain the two copies of the number 15. The assignment `let b = a` copies the heap pointer, but not the number on the heap.
+I due box contengono le due copie del numero 15. L'assegnazione `let b = a` copia il puntatore all'heap, ma non il numero nell'heap.
 """

@@ -1,49 +1,16 @@
-# Fearless Concurrency
+# Concorrenza senza paura
 
-Handling concurrent programming safely and efficiently is another of Rust’s
-major goals. _Concurrent programming_, in which different parts of a program
-execute independently, and _parallel programming_, in which different parts of
-a program execute at the same time, are becoming increasingly important as more
-computers take advantage of their multiple processors. Historically,
-programming in these contexts has been difficult and error-prone. Rust hopes to
-change that.
+Gestire la programmazione concorrente in modo sicuro ed efficiente è un altro degli obiettivi principali di Rust. La _programmazione concorrente_, in cui diverse parti di un programma vengono eseguite in modo indipendente, e la _programmazione parallela_, in cui diverse parti di un programma vengono eseguite contemporaneamente, stanno diventando sempre più importanti man mano che un numero crescente di computer sfrutta i propri processori multipli. Storicamente, programmare in questi contesti è stato difficile e soggetto a errori. Rust spera di cambiare questa situazione.
 
-Initially, the Rust team thought that ensuring memory safety and preventing
-concurrency problems were two separate challenges to be solved with different
-methods. Over time, the team discovered that the ownership and type systems are
-a powerful set of tools to help manage memory safety _and_ concurrency
-problems! By leveraging ownership and type checking, many concurrency errors
-are compile-time errors in Rust rather than runtime errors. Therefore, rather
-than making you spend lots of time trying to reproduce the exact circumstances
-under which a runtime concurrency bug occurs, incorrect code will refuse to
-compile and present an error explaining the problem. As a result, you can fix
-your code while you’re working on it rather than potentially after it has been
-shipped to production. We’ve nicknamed this aspect of Rust _fearless
-concurrency_. Fearless concurrency allows you to write code that is free of
-subtle bugs and is easy to refactor without introducing new bugs.
+Inizialmente, il team di Rust riteneva che garantire la sicurezza della memoria e prevenire i problemi di concorrenza fossero due sfide separate, da risolvere con metodi diversi. Nel tempo, il team ha scoperto che i sistemi di ownership e di tipi sono un potente insieme di strumenti per gestire sia la sicurezza della memoria _che_ i problemi di concorrenza! Sfruttando l'ownership e il controllo dei tipi, molti errori di concorrenza diventano errori in fase di compilazione in Rust anziché errori in fase di esecuzione. Di conseguenza, invece di farti perdere molto tempo nel tentativo di riprodurre le circostanze esatte in cui si verifica un bug di concorrenza in fase di esecuzione, il codice errato rifiuterà di compilarsi e presenterà un errore che spiega il problema. In questo modo, puoi correggere il tuo codice mentre ci stai lavorando, anziché potenzialmente dopo che è stato distribuito in produzione. Abbiamo soprannominato questo aspetto di Rust _concorrenza senza paura_. La concorrenza senza paura ti consente di scrivere codice privo di bug sottili e facile da rifattorizzare senza introdurre nuovi bug.
 
-> Note: For simplicity’s sake, we’ll refer to many of the problems as
-> _concurrent_ rather than being more precise by saying _concurrent and/or
-> parallel_. For this chapter, please mentally substitute _concurrent and/or
-> parallel_ whenever we use _concurrent_. In the next chapter, where the
-> distinction matters more, we’ll be more specific.
+> Nota: Per semplicità, ci riferiremo a molti dei problemi come _concorrenti_ anziché essere più precisi dicendo _concorrenti e/o paralleli_. Per questo capitolo, sostituisci mentalmente _concorrenti e/o paralleli_ ogni volta che usiamo _concorrenti_. Nel capitolo successivo, dove la distinzione è più importante, saremo più specifici.
 
-Many languages are dogmatic about the solutions they offer for handling
-concurrent problems. For example, Erlang has elegant functionality for
-message-passing concurrency but has only obscure ways to share state between
-threads. Supporting only a subset of possible solutions is a reasonable
-strategy for higher-level languages because a higher-level language promises
-benefits from giving up some control to gain abstractions. However, lower-level
-languages are expected to provide the solution with the best performance in any
-given situation and have fewer abstractions over the hardware. Therefore, Rust
-offers a variety of tools for modeling problems in whatever way is appropriate
-for your situation and requirements.
+Molti linguaggi sono dogmatici riguardo alle soluzioni che offrono per gestire i problemi di concorrenza. Ad esempio, Erlang ha funzionalità eleganti per la concorrenza tramite passaggio di messaggi, ma offre solo modi oscuri per condividere lo stato tra i thread. Supportare solo un sottoinsieme delle soluzioni possibili è una strategia ragionevole per i linguaggi di alto livello, perché un linguaggio di alto livello promette benefici in cambio della rinuncia a un certo controllo per ottenere astrazioni. Tuttavia, ci si aspetta che i linguaggi di basso livello forniscano la soluzione con le migliori prestazioni in qualsiasi situazione data e abbiano meno astrazioni sull'hardware. Pertanto, Rust offre una varietà di strumenti per modellare i problemi nel modo più appropriato per la tua situazione e i tuoi requisiti.
 
-Here are the topics we’ll cover in this chapter:
+Ecco gli argomenti che tratteremo in questo capitolo:
 
-- How to create threads to run multiple pieces of code at the same time
-- _Message-passing_ concurrency, where channels send messages between threads
-- _Shared-state_ concurrency, where multiple threads have access to some piece
-  of data
-- The `Sync` and `Send` traits, which extend Rust’s concurrency guarantees to
-  user-defined types as well as types provided by the standard library
+- Come creare thread per eseguire più parti di codice contemporaneamente
+- Concorrenza tramite _passaggio di messaggi_, dove i canali inviano messaggi tra i thread
+- Concorrenza tramite _stato condiviso_, dove più thread hanno accesso a una certa porzione di dati
+- I trait `Sync` e `Send`, che estendono le garanzie di concorrenza di Rust anche ai tipi definiti dall'utente oltre che ai tipi forniti dalla libreria standard

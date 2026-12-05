@@ -1,45 +1,24 @@
-# An I/O Project: Building a Command Line Program
+# Un progetto I/O: creare un programma da riga di comando
 
-This chapter is a recap of the many skills you’ve learned so far and an
-exploration of a few more standard library features. We’ll build a command line
-tool that interacts with file and command line input/output to practice some of
-the Rust concepts you now have under your belt.
+Questo capitolo è un riepilogo delle molte competenze acquisite finora e un'esplorazione di alcune altre funzionalità della libreria standard. Costruiremo uno strumento da riga di comando che interagisce con l'input/output dei file e della riga di comando per mettere in pratica alcuni dei concetti di Rust che ormai padroneggi.
 
-> **Note:** there are no quizzes in this chapter, since it is just supposed to be a hands-on walkthrough.
+> **Nota:** in questo capitolo non ci sono quiz, poiché si tratta semplicemente di una guida pratica passo dopo passo.
 
-Rust’s speed, safety, single binary output, and cross-platform support make it
-an ideal language for creating command line tools, so for our project, we’ll
-make our own version of the classic command line search tool `grep`
-(**g**lobally search a **r**egular **e**xpression and **p**rint). In the
-simplest use case, `grep` searches a specified file for a specified string. To
-do so, `grep` takes as its arguments a file path and a string. Then, it reads
-the file, finds lines in that file that contain the string argument, and prints
-those lines.
+La velocità, la sicurezza, l'output in un singolo binario e il supporto multipiattaforma di Rust lo rendono un linguaggio ideale per creare strumenti da riga di comando; per il nostro progetto, quindi, creeremo una nostra versione del classico strumento di ricerca da riga di comando `grep` (**g**lobally search a **r**egular **e**xpression and **p**rint). Nel caso d'uso più semplice, `grep` cerca una stringa specificata in un file specificato. Per farlo, `grep` accetta come argomenti un percorso di file e una stringa. Quindi, legge il file, trova le righe che contengono la stringa argomento e le stampa.
 
-Along the way, we’ll show how to make our command line tool use the terminal
-features that many other command line tools use. We’ll read the value of an
-environment variable to allow the user to configure the behavior of our tool.
-We’ll also print error messages to the standard error console stream (`stderr`)
-instead of standard output (`stdout`) so that, for example, the user can
-redirect successful output to a file while still seeing error messages onscreen.
+Lungo il percorso, mostreremo come far sì che il nostro strumento da riga di comando utilizzi le funzionalità del terminale che molti altri strumenti da riga di comando impiegano. Leggeremo il valore di una variabile d'ambiente per consentire all'utente di configurare il comportamento del nostro strumento. Stamperemo anche i messaggi di errore sul flusso di console di errore standard (`stderr`) invece che sull'output standard (`stdout`), in modo che, ad esempio, l'utente possa reindirizzare l'output corretto a un file continuando a vedere i messaggi di errore sullo schermo.
 
-One Rust community member, Andrew Gallant, has already created a fully
-featured, very fast version of `grep`, called `ripgrep`. By comparison, our
-version will be fairly simple, but this chapter will give you some of the
-background knowledge you need to understand a real-world project such as
-`ripgrep`.
+Un membro della community di Rust, Andrew Gallant, ha già creato una versione completa e molto veloce di `grep`, chiamata `ripgrep`. Per confronto, la nostra versione sarà piuttosto semplice, ma questo capitolo ti fornirà alcune delle conoscenze di base necessarie per comprendere un progetto reale come `ripgrep`.
 
-Our `grep` project will combine a number of concepts you’ve learned so far:
+Il nostro progetto `grep` combinerà una serie di concetti che hai imparato finora:
 
-- Organizing code ([Chapter 7][ch7]<!-- ignore -->)
-- Using vectors and strings ([Chapter 8][ch8]<!-- ignore -->)
-- Handling errors ([Chapter 9][ch9]<!-- ignore -->)
-- Using traits and lifetimes where appropriate ([Chapter 10][ch10]<!-- ignore -->)
-- Writing tests ([Chapter 11][ch11]<!-- ignore -->)
+- Organizzazione del codice ([Capitolo 7][ch7]<!-- ignore -->)
+- Utilizzo di vettori e stringhe ([Capitolo 8][ch8]<!-- ignore -->)
+- Gestione degli errori ([Capitolo 9][ch9]<!-- ignore -->)
+- Utilizzo di trait e lifetime dove appropriato ([Capitolo 10][ch10]<!-- ignore -->)
+- Scrittura di test ([Capitolo 11][ch11]<!-- ignore -->)
 
-We’ll also briefly introduce closures, iterators, and trait objects, which
-[Chapter 13][ch13]<!-- ignore --> and [Chapter 18][ch18]<!-- ignore --> will
-cover in detail.
+Introdurremo brevemente anche le closure, gli iteratori e gli oggetti trait, che il [Capitolo 13][ch13]<!-- ignore --> e il [Capitolo 18][ch18]<!-- ignore --> tratteranno in dettaglio.
 
 [ch7]: ch07-00-managing-growing-projects-with-packages-crates-and-modules.html
 [ch8]: ch08-00-common-collections.html

@@ -15,7 +15,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 6
 context = """
-`h` cannot be mutated (`h.insert("k2", 1)`) while an immutable reference (`v1`) to it is live.
+`h` non può essere modificato (`h.insert("k2", 1)`) mentre un riferimento immutabile (`v1`) ad esso è ancora attivo.
 """
 
 [[questions]]
@@ -38,6 +38,6 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "5"
 context = """
-This program stores a vector of indexes for each occurrence of a given letter into a hashmap. 
-Then it sums all the indexes for the letter 'l', which occurs at indexes 2 and 3 in the string `"hello!"`.
+Questo programma memorizza un vettore di indici per ogni occorrenza di una determinata lettera in una hashmap.
+Quindi somma tutti gli indici per la lettera 'l', che si trova agli indici 2 e 3 nella stringa `"hello!"`.
 """

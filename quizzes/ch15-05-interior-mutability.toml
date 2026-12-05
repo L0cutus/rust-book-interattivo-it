@@ -2,24 +2,24 @@
 id = "01904807-74c7-41ad-8d8b-cfb30e5ce10c"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following best describes the concept of *interior mutability* in Rust?
+Quale delle seguenti descrizioni meglio rappresenta il concetto di *mutabilità interna* in Rust?
 """
-answer.answer = "Allowing data to be mutated through an immutable reference"
+answer.answer = "Permettere la mutazione dei dati tramite un riferimento immutabile"
 prompt.distractors = [
-    "Wrapping `unsafe` code in a safe API",
-    "Allowing data on the inside of a data structure to be mutated",
-    "Using the borrow checker to enforce memory safety at runtime"
+    "Incapsulare codice `unsafe` in un'API sicura",
+    "Permettere la mutazione dei dati all'interno di una struttura dati",
+    "Usare il borrow checker per imporre la sicurezza della memoria a runtime"
 ]
 context = """
-The main idea of interior mutability is taking a value of type `&T` and being able to 
-safely mutate data within `T`.
+L'idea principale della mutabilità interna è prendere un valore di tipo `&T` ed essere in grado di
+mutare in modo sicuro i dati all'interno di `T`.
 """
 
 [[questions]]
 id = "380cd865-76c5-419c-8961-af4c59d2ab71"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider an API that tracks the number of calls to a particular method:
+Considera un'API che tiene traccia del numero di chiamate a un particolare metodo:
 
 ```
 struct Api {
@@ -34,27 +34,27 @@ impl Api {
 }
 ```
 
-Say the count is represented as a `usize`. Which of the following would be the most appropriate wrapper type
-to use for this situation?
+Supponiamo che il conteggio sia rappresentato da un `usize`. Quale dei seguenti sarebbe il tipo wrapper più appropriato
+da usare in questa situazione?
 """
 answer.answer = "`RefCell<usize>`"
 prompt.distractors = [
     "`Rc<usize>`",
     "`Box<usize>`",
-    "None, `usize` is fine"
+    "Nessuno, `usize` va bene così"
 ]
 context = """
-Here a `RefCell` is useful to mutate an internal field even though `some_method` takes
-an immutable reference as input. If the internal field is just an integer, an even better choice of type
-would be `Cell<usize>` or `AtomicUsize`.
+Qui un `RefCell` è utile per mutare un campo interno anche se `some_method` accetta
+un riferimento immutabile come input. Se il campo interno è solo un intero, una scelta di tipo
+ancora migliore sarebbe `Cell<usize>` o `AtomicUsize`.
 """
 
 [[questions]]
 id = "d4ae1b8e-79a7-4485-828f-fb30cdeb29d5"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the following incorrect implementation of a `RefCell` that does not check
-whether the interior value is borrowed:
+Considera la seguente implementazione errata di un `RefCell` che non verifica
+se il valore interno è in prestito:
 
 ```
 use std::cell::UnsafeCell;
@@ -66,13 +66,13 @@ impl<T> BadRefCell<T> {
 }
 ```
 
-Now say we have a `BadRefCell` like this:
+Supponiamo ora di avere un `BadRefCell` come questo:
 
 ```
 let v = BadRefCell(UnsafeCell::new(vec![1, 2, 3]));
 ```
 
-Which of the following snippets would violate memory safety using this API?
+Quale dei seguenti snippet violerebbe la sicurezza della memoria usando questa API?
 """
 answer.answer = """
 ```
@@ -106,6 +106,6 @@ println!("{n}");
 """
 ]
 context = """
-The `BadRefCell` allows us to have two mutable references to the underlying data at the same time,
-which permits a memory safety violation like reallocating a vector while holding a reference to its contents.
+Il `BadRefCell` ci permette di avere due riferimenti mutabili ai dati sottostanti contemporaneamente,
+il che consente una violazione della sicurezza della memoria come la riallocazione di un vettore mentre si mantiene un riferimento ai suoi contenuti.
 """

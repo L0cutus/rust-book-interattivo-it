@@ -1,24 +1,24 @@
 [[questions]]
 type = "MultipleChoice"
-prompt.prompt = "Given a future `f`, which of the following best describes how `f.await` works?"
+prompt.prompt = "Dato un future `f`, quale delle seguenti descrizioni meglio spiega come funziona `f.await`?"
 prompt.distractors = [
-  "It calls `f.poll()` once, which blocks in-place until `f` is ready",
-  "It calls `f.poll()` in a loop, exiting if `f` is ready, or immediately polling again if `f` is not ready",
-  "It calls `f.push(...)` once, which executes a callback containing the remaining code after `f.await` once `f` is ready"
+  "Chiama `f.poll()` una sola volta, bloccando in loco fino a quando `f` non è pronto",
+  "Chiama `f.poll()` in un ciclo, uscendo se `f` è pronto, o riprovando immediatamente a fare il poll se `f` non è pronto",
+  "Chiama `f.push(...)` una sola volta, che esegue un callback contenente il codice restante dopo `f.await` quando `f` è pronto"
 ]
-answer.answer = "It calls `f.poll()` in a loop, exiting if `f` is ready, or returning control to the async runtime if `f` is not ready"
+answer.answer = "Chiama `f.poll()` in un ciclo, uscendo se `f` è pronto, o restituendo il controllo all'async runtime se `f` non è pronto"
 context = """
-Rust uses a poll-based model for future execution. An await point desugars into a loop which repeatedly calls `.poll()`, 
-and cedes control to the async runtime after each unsuccessful poll to allow other async code to run. The runtime can later
-"wake up" the `f.await` code to poll `f` again.
+Rust utilizza un modello basato sul poll per l'esecuzione dei future. Un punto di await viene trasformato (desugared) in un ciclo che chiama ripetutamente `.poll()`,
+e cede il controllo all'async runtime dopo ogni poll non riuscito per permettere ad altro codice async di essere eseguito. Il runtime può successivamente
+"svegliare" il codice di `f.await` per fare di nuovo il poll su `f`.
 """
 id = "c4d90f3c-7286-4272-921c-241b266e9f91"
 
 [[questions]]
 type = "MultipleChoice"
 prompt.prompt = """
-Imagine Rust did not require that futures were pinned in order to be polled. 
-Which of the following async functions could potentially cause undefined behavior if not pinned?
+Immagina che Rust non richiedesse che i future fossero pinned per poter essere sottoposti a poll.
+Quale delle seguenti funzioni async potrebbe potenzialmente causare un comportamento indefinito se non fosse pinned?
 """
 prompt.distractors = [
 """
@@ -57,8 +57,8 @@ async fn example(x: i32) -> i32 {
 ```
 """
 context = """
-The core problem addressed by pinning is self-reference, or a future which contains a pointer to itself. 
-This happens when an async block contains a local variable that refers to another local variable in the future.
-Here, that would be `y = &x`.
+Il problema principale affrontato dal pinning è l'auto-riferimento, ovvero un future che contiene un puntatore a se stesso.
+Questo accade quando un blocco async contiene una variabile locale che fa riferimento a un'altra variabile locale all'interno del future.
+In questo caso, sarebbe `y = &x`.
 """
 id = "bc8b4acb-d111-4fec-b89a-e5d1bc77c8f2"

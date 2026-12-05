@@ -2,7 +2,7 @@
 id = "0b8dbb4f-7c56-4b6e-8358-95c7b46f90c3"
 type = "ShortAnswer"
 prompt.prompt = """
-Consider the following program, showing the state of memory after the last line:
+Considera il seguente programma, che mostra lo stato della memoria dopo l'ultima riga:
 ```aquascope,interpreter
 #fn main() {
 let x = Box::new(0);
@@ -10,20 +10,19 @@ let y = Box::new(&x);`[]`
 #}
 ```
 
-If you wanted to copy out the number `0` through `y`, how many dereferences would you need to use? 
-Write your answer as a digit. For example, if the correct expression is `*y`, then the answer is 1. 
+Se volessi copiare il numero `0` tramite `y`, quante dereferenziazioni dovresti usare?
+Scrivi la risposta come una cifra. Ad esempio, se l'espressione corretta è `*y`, la risposta è 1.
 """
 answer.answer = "3"
 context = """
-`***y` is the correct expression. `y` has the type `Box<&Box<i32>>`. It is a heap pointer to a stack reference 
-to a heap pointer. Therefore `y` must be dereferenced three times, once for each layer of indirection.
+`***y` è l'espressione corretta. `y` ha il tipo `Box<&Box<i32>>`. È un puntatore heap a un riferimento stack a un puntatore heap. Pertanto `y` deve essere dereferenziato tre volte, una per ogni livello di indirezione.
 """
 
 [[questions]]
 id = "7cf19153-3647-4afc-953a-f9392ddb96fb"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider the following program, showing the state of memory after the last line:
+Considera il seguente programma, che mostra lo stato della memoria dopo l'ultima riga:
  
 ```aquascope,interpreter
 fn get_first(vr: &Vec<i32>) -> i32 {
@@ -37,15 +36,15 @@ fn main() {
 }
 ```
 
-Which of the following best explains why `v` is not deallocated after calling `get_first`?
+Quale delle seguenti opzioni spiega meglio perché `v` non viene deallocato dopo la chiamata a `get_first`?
 """
-answer.answer = "`vr` is a reference which does not own the vector it points to"
+answer.answer = "`vr` è un riferimento che non possiede il vettore a cui punta"
 prompt.distractors = [
-  "`vr` is not mutated within `get_first`",
-  "`get_first` returns a value of type `i32`, not the vector itself",
-  "`v` is used after calling `get_first` in the `println`"
+  "`vr` non viene modificato all'interno di `get_first`",
+  "`get_first` restituisce un valore di tipo `i32`, non il vettore stesso",
+  "`v` viene utilizzato dopo la chiamata a `get_first` nella `println`"
 ]
 context = """
-References are non-owning pointers. Therefore passing `&v` to `get_first` does not move ownership of `v` into `get_first`,
-and subsequently `v` is not deallocated after `get_first` ends.
+I riferimenti sono puntatori non proprietari. Pertanto, passare `&v` a `get_first` non trasferisce l'ownership di `v` in `get_first`,
+e di conseguenza `v` non viene deallocato alla fine di `get_first`.
 """

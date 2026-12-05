@@ -14,14 +14,14 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 6
 context = """ 
-Rust does not have null pointers, so the `null` keyword does not exist. An Option type should be used to represent the possibility of an object being null.
+Rust non ha puntatori nulli, quindi la parola chiave `null` non esiste. Per rappresentare la possibilità che un oggetto sia nullo, si dovrebbe usare il tipo Option.
 """
 
 [[questions]]
 id = "6226be11-31c3-4cac-b97c-515514a70af2"
 type = "MultipleChoice"
 prompt.prompt = """
-Consider these two representations of a `Result` type that contains a value `T` if a computation succeeds, or an error `E` if it fails.
+Considera queste due rappresentazioni di un tipo `Result` che contiene un valore `T` se un calcolo ha successo, o un errore `E` se fallisce.
 
 ```
 struct Result1<T, E> {
@@ -35,19 +35,17 @@ enum Result2<T, E> {
 }
 ```
 
-The enum `Result2` is considered more idiomatic than the struct `Result1` in Rust. 
-Which statement below is **NOT** a valid reason why?
+In Rust, l'enum `Result2` è considerato più idiomatico rispetto alla struct `Result1`. 
+Quale delle affermazioni seguenti **NON** è una ragione valida?
 """
-answer.answer = "The struct contains `Option` types, which are only intended to wrap structs"
+answer.answer = "La struct contiene tipi `Option`, che sono destinati solo a incapsulare struct"
 prompt.distractors = [
-  "The struct uses more space in memory at runtime than the enum",
-  "The struct could have `ok` and `err` both be `None`, while the enum must have at least one of them",
-  "The struct is more syntactically verbose to construct than the enum"
+  "La struct utilizza più spazio in memoria a runtime rispetto all'enum",
+  "Nella struct sia `ok` che `err` potrebbero essere `None`, mentre nell'enum almeno uno dei due deve essere presente",
+  "La struct è sintatticamente più prolissa da costruire rispetto all'enum"
 ]
 context = """
-It's perfectly fine to have structs contain `Option` types as fields (the question asked for which is **NOT** a valid reason).
-But if your data structure has invariants like "exactly one of two optional fields should be `Some`",
-then that invariant is better ensured by use of an enum.
+È perfettamente legittimo avere struct che contengono tipi `Option` come campi (la domanda chiedeva quale affermazione **NON** fosse una ragione valida).
+Tuttavia, se la tua struttura dati ha invarianti come "esattamente uno dei due campi opzionali deve essere `Some`",
+è meglio garantire tale invariante utilizzando un enum.
 """
-
-

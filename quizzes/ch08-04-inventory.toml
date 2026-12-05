@@ -2,7 +2,7 @@
 id = "867e5d29-c1eb-44b3-99e3-bb2325b74e44"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Removes all the zeros in-place from a vector of integers.
@@ -16,17 +16,17 @@ fn remove_zeros(v: &mut Vec<i32>) {
 }
 ```
 
-If you tried to compile this function, which of the following best describes the compiler error you would get?
+Se provassi a compilare questa funzione, quale delle seguenti descrive meglio l'errore del compilatore che otterresti?
 """
-answer.answer = "`v.remove(i)` cannot borrow `v` as mutable"
+answer.answer = "`v.remove(i)` non può prendere in prestito `v` come mutabile"
 prompt.distractors = [
-  "`v` does not live long enough to call `v.remove(i)`",
-  "`t` cannot be dereferenced while `i` is live",
-  "`v.iter()` cannot be called on a mutable reference"
+  "`v` non vive abbastanza a lungo per chiamare `v.remove(i)`",
+  "`t` non può essere dereferenziato mentre `i` è attivo",
+  "`v.iter()` non può essere chiamato su un riferimento mutabile"
 ]
 context = """
-The function `v.iter()` immutably borrows a vector `v` for the duration of the for-loop. However, `v.remove(i)` requires a mutable
-reference to `v`. Therefore `v.remove(i)` cannot borrow `v` as mutable, since that would conflict with the iterator.
+La funzione `v.iter()` prende in prestito immutabilmente il vettore `v` per la durata del ciclo for. Tuttavia, `v.remove(i)` richiede un
+riferimento mutabile a `v`. Pertanto `v.remove(i)` non può prendere in prestito `v` come mutabile, poiché ciò entrerebbe in conflitto con l'iteratore.
 """
 
 
@@ -34,7 +34,7 @@ reference to `v`. Therefore `v.remove(i)` cannot borrow `v` as mutable, since th
 id = "dd1bd092-ef8d-4293-a4d6-6a59b5887e98"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Removes all the zeros in-place from a vector of integers.
@@ -48,7 +48,7 @@ fn remove_zeros(v: &mut Vec<i32>) {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0502]: cannot borrow `*v` as mutable because it is also borrowed as immutable
@@ -64,9 +64,9 @@ error[E0502]: cannot borrow `*v` as mutable because it is also borrowed as immut
   |             ^^^^^^^^^^^ mutable borrow occurs here
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (o quali) dei seguenti programmi
+(1) supererebbe la compilazione e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
 answer.answer = [
 """
@@ -90,20 +90,20 @@ let mut v = vec![1; 100];
 remove_zeros(&mut v);
 ```
 """,
-"None of these programs",
+"Nessuno di questi programmi",
 ]
 context = """
-To violate memory safety, `remove_zeros` must be called with a vector that contains a zero after the first element.
-The call to `v.shrink_to_fit()` will deallocate memory owned by the vector (due to resizing), which will invalidate the
-iterator `v.iter()` which contains a pointer to the old data. Note that reading the vector `v` after calling `remove_zeros`
-is not essential to the safety violation, since the issue is internal to `remove_zeros`.
+Per violare la sicurezza della memoria, `remove_zeros` deve essere chiamato con un vettore che contiene uno zero dopo il primo elemento.
+La chiamata a `v.shrink_to_fit()` dealloccherà la memoria posseduta dal vettore (a causa del ridimensionamento), il che invaliderà
+l'iteratore `v.iter()` che contiene un puntatore ai vecchi dati. Nota che leggere il vettore `v` dopo aver chiamato `remove_zeros`
+non è essenziale per la violazione della sicurezza, poiché il problema è interno a `remove_zeros`.
 """
 
 [[questions]]
 id = "c7e7e1e1-2788-4dd9-9c18-436bc95b405f"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 1:**
+**Programma 1:**
 
 ```ide
 /// Removes all the zeros in-place from a vector of integers.
@@ -117,10 +117,10 @@ fn remove_zeros(v: &mut Vec<i32>) {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera il compilatore Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -174,20 +174,20 @@ fn remove_zeros(v: `[Vec<i32>]`) {
 """,
 ]
 context = """
-Any strategy that requires allocating a new vector, either via `Vec::clone` or `Vec::new`, requires unnecessary additional allocation.
-Therefore the simplest strategy that works is to only iterate over the indices `0 .. v.len()` which does not borrow `v`. We do this
-in reverse order to avoid removing missing indexes.
+Qualsiasi strategia che richieda l'allocazione di un nuovo vettore, sia tramite `Vec::clone` che `Vec::new`, richiede un'allocazione aggiuntiva non necessaria.
+Pertanto, la strategia più semplice che funziona è iterare solo sugli indici `0 .. v.len()`, il che non prende in prestito `v`. Lo facciamo
+in ordine inverso per evitare di rimuovere indici mancanti.
 
-Like with Problem 1, the most idiomatic strategy is actually to use a built-in function we haven't discussed,
-[`Vec::retain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain). This function keeps only elements in a vector
-that pass a predicate, but does so with more memory-efficiency.
+Come nel Problema 1, la strategia più idiomatica è in realtà usare una funzione integrata che non abbiamo ancora discusso,
+[`Vec::retain`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.retain). Questa funzione mantiene solo gli elementi in un vettore
+che superano un predicato, ma lo fa con una maggiore efficienza di memoria.
 """
 
 [[questions]]
 id = "fb0e3080-7cc8-4338-948e-fae693d137c8"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 /// Reverses the elements of a vector in-place
@@ -199,17 +199,17 @@ fn reverse(v: &mut Vec<String>) {
 }
 ```
 
-If you tried to compile this program, which of the following best describes the compiler error you would get?
+Se provassi a compilare questo programma, quale delle seguenti descrive meglio l'errore del compilatore che otterresti?
 """
-answer.answer = "cannot borrow `v` as mutable twice for `v[i]` and `v[n - i - 1]`"
+answer.answer = "non è possibile prendere in prestito `v` come mutabile due volte per `v[i]` e `v[n - i - 1]`"
 prompt.distractors = [
-  "cannot borrow `v` as immutable for `v.len()` when `v` is a mutable borrow",
-  "cannot mutably borrow an element `v[i]` of a mutable vector"
+  "non è possibile prendere in prestito `v` come immutabile per `v.len()` quando `v` è un prestito mutabile",
+  "non è possibile prendere in prestito mutabilmente un elemento `v[i]` di un vettore mutabile"
 ]
 context = """
-The compiler does not consider the specific value of the indexes used to access an array, so `&mut v[i]`
-and `&mut v[n - i - 1]` are assumed to possibly refer to the same element. Therefore we get an error
-where `v` cannot be mutably borrowed twice.
+Il compilatore non considera il valore specifico degli indici utilizzati per accedere a un array, quindi `&mut v[i]`
+e `&mut v[n - i - 1]` sono considerati potenzialmente riferiti allo stesso elemento. Pertanto otteniamo un errore
+in cui `v` non può essere preso in prestito mutabilmente due volte.
 """
 
 
@@ -217,7 +217,7 @@ where `v` cannot be mutably borrowed twice.
 id = "4c703871-3cc3-483f-beb5-876bdbcd223b"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 /// Reverses the elements of a vector in-place
@@ -229,7 +229,7 @@ fn reverse(v: &mut Vec<String>) {
 }
 ```
 
-Normally if you try to compile this function, the compiler returns the following error:
+Normalmente, se provi a compilare questa funzione, il compilatore restituisce il seguente errore:
 
 ```text
 error[E0499]: cannot borrow `*v` as mutable more than once at a time
@@ -242,11 +242,11 @@ error[E0499]: cannot borrow `*v` as mutable more than once at a time
   |         first borrow later used by call
 ```
 
-Assume that the compiler did NOT reject this function. Which (if any) of the following programs would
-(1) pass the compiler, and (2) possibly cause undefined behavior if executed?
-Check each program that satisfies both criteria, OR check "None of these programs" if none are satisfying.
+Supponi che il compilatore NON abbia rifiutato questa funzione. Quale (o quali) dei seguenti programmi
+(1) supererebbe la compilazione e (2) potrebbe causare un comportamento indefinito se eseguito?
+Seleziona ogni programma che soddisfa entrambi i criteri, OPPURE seleziona "Nessuno di questi programmi" se nessuno li soddisfa.
 """
-answer.answer = ["None of these programs"]
+answer.answer = ["Nessuno di questi programmi"]
 prompt.distractors = [
 """
 ```
@@ -271,16 +271,16 @@ println!("{:?}", v);
 """,
 ]
 context = """
-This function cannot cause a memory safety violation because `i != n - i - 1` for all `i`, so the two
-mutable references always refer to different elements. Note that the `let x = &v[0]` program would not
-compile, as Rust's borrow checker would not allow `reverse` to be called while `x` is live.
+Questa funzione non può causare una violazione della sicurezza della memoria perché `i != n - i - 1` per ogni `i`, quindi i due
+riferimenti mutabili si riferiscono sempre a elementi diversi. Nota che il programma con `let x = &v[0]` non verrebbe compilato,
+poiché il borrow checker di Rust non consentirebbe di chiamare `reverse` mentre `x` è attivo.
 """
 
 [[questions]]
 id = "380fc77f-190d-4386-9e0e-f9360bbbfd98"
 type = "MultipleChoice"
 prompt.prompt = """
-**Program 2:**
+**Programma 2:**
 
 ```ide
 /// Reverses the elements of a vector in-place
@@ -292,10 +292,10 @@ fn reverse(v: &mut Vec<String>) {
 }
 ```
 
-Of the following fixes (highlighted in yellow), which fix best satisfies these three criteria:
-1. The fixed function passes the Rust compiler,
-2. The fixed function preserves the intention of the original code, and
-3. The fixed function does not introduce unnecessary inefficiencies
+Tra le seguenti correzioni (evidenziate in giallo), quale soddisfa meglio questi tre criteri:
+1. La funzione corretta supera il compilatore Rust,
+2. La funzione corretta preserva l'intenzione del codice originale, e
+3. La funzione corretta non introduce inefficienze inutili
 """
 answer.answer = """
 ```ide
@@ -348,9 +348,9 @@ fn reverse(v: &mut Vec<String>) {
 """,
 ]
 context = """
-In a situation where the borrow checker rejects an operation that is actually safe and has no workaround, then
-unsafe code is sometimes acceptable if it's critical to avoid allocations. 
-In this specific case, you should actually use [`Vec::swap`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap), which is internally implemented
-with heavily-tested `unsafe` code similar to the code above. 
-But in general, if the standard library doesn't happen to support your use case, then `unsafe` can be acceptable if used correctly.
+In una situazione in cui il borrow checker rifiuta un'operazione che è effettivamente sicura e non ha alternative, allora
+il codice unsafe è talvolta accettabile se è critico evitare allocazioni.
+In questo caso specifico, dovresti in realtà usare [`Vec::swap`](https://doc.rust-lang.org/std/vec/struct.Vec.html#method.swap), che è implementata internamente
+con codice `unsafe` ampiamente testato simile a quello sopra.
+Ma in generale, se la libreria standard non supporta il tuo caso d'uso, allora `unsafe` può essere accettabile se usato correttamente.
 """

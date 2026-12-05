@@ -1,15 +1,15 @@
 [[questions]]
 id = "8b7f93c3-efb0-44e2-a0ca-b45e35620b30"
 type = "MultipleChoice"
-prompt.prompt = "Which kind of programming error is a lifetime supposed to prevent?"
-answer.answer = "Using a reference to an object after its memory has been freed"
+prompt.prompt = "Quale tipo di errore di programmazione dovrebbe prevenire un lifetime?"
+answer.answer = "Usare un riferimento a un oggetto dopo che la sua memoria è stata liberata"
 prompt.distractors = [
-  "Using the result of a fallible computation before checking for the possibility of error",
-  "Indexing past the bounds of an array (buffer overflow)",
-  "Not allocating enough memory for an object"
+  "Usare il risultato di un calcolo fallibile prima di verificare la possibilità di un errore",
+  "Indicizzare oltre i limiti di un array (buffer overflow)",
+  "Non allocare abbastanza memoria per un oggetto"
 ]
 context = """
-Lifetimes help identify how long an object is "live", and whether references to that object outlive the object itself. 
+I lifetime aiutano a identificare per quanto tempo un oggetto è "vivo" e se i riferimenti a quell'oggetto sopravvivono all'oggetto stesso.
 """
 
 [[questions]]
@@ -31,6 +31,6 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 5
 context = """
-If the type signature says that the function must return a reference with lifetime `'a`, then it would be invalid to return
-a reference with a different lifetime '`b`, i.e. `y` here.
+Se la firma del tipo indica che la funzione deve restituire un riferimento con lifetime `'a`, sarebbe invalido restituire
+un riferimento con un lifetime diverso `'b`, cioè `y` in questo caso.
 """

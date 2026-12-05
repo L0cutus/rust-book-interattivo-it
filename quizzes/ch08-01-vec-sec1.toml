@@ -2,7 +2,7 @@
 id = "1665d1ef-961f-4451-a988-ec46121531f9"
 type = "MultipleChoice"
 prompt.prompt = """
-Which call to this `find_until` function will cause a runtime panic?
+Quale chiamata a questa funzione `find_until` causerà un panic a runtime?
 
 ```
 fn find_until(v: &Vec<i32>, n: i32, til: usize) -> Option<usize> {
@@ -22,8 +22,8 @@ prompt.distractors = [
   "`find_until(&vec![1, 2, 3], 1, 4)`"
 ]
 context = """
-If `til = 4`, then for a vector of length 3, the for-loop will attempt to index the vector with `i = 3`, which is out of bounds.
-This function does not panic if `n = 1` because it returns before reaching the out-of-bounds index.
+Se `til = 4`, per un vettore di lunghezza 3, il ciclo for tenterà di indicizzare il vettore con `i = 3`, che è fuori dai limiti.
+Questa funzione non va in panic se `n = 1` perché ritorna prima di raggiungere l'indice fuori dai limiti.
 """
 
 [[questions]]
@@ -42,7 +42,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 6
 context = """
-`Vec::push` moves its argument, so `s` is not usable after calling `v.push(s)`. Therefore calling `println!("original: {}", s)` is not ownership-safe.
+`Vec::push` sposta il suo argomento, quindi `s` non è più utilizzabile dopo la chiamata a `v.push(s)`. Pertanto, chiamare `println!("original: {}", s)` non è sicuro per l'ownership.
 """
 
 [[questions]]
@@ -59,7 +59,7 @@ fn main() {
 answer.doesCompile = false
 answer.lineNumber = 3
 context = """
-Non-copyable types cannot be moved out of a vector by indexing. Only methods such as `Vec::remove` permit moving out of a vector. See Section 4.3 
+I tipi non copiabili non possono essere spostati fuori da un vettore tramite l'indicizzazione. Solo metodi come `Vec::remove` permettono di spostare elementi fuori da un vettore. Vedi la Sezione 4.3 
 ["Copying vs. Moving Out of a Collection"](ch04-03-fixing-ownership-errors.html#fixing-an-unsafe-program-copying-vs-moving-out-of-a-collection)
-for a deeper explanation of why.
+per una spiegazione più approfondita del motivo.
 """

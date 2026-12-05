@@ -1,35 +1,22 @@
-## Pattern Syntax
+## Sintassi dei pattern
 
-In this section, we gather all the syntax that is valid in patterns and discuss
-why and when you might want to use each one.
+In questa sezione, raccogliamo tutta la sintassi valida nei pattern e discutiamo perché e quando potresti voler usare ciascuno di essi.
 
-### Matching Literals
+### Corrispondenza con i letterali
 
-As you saw in Chapter 6, you can match patterns against literals directly. The
-following code gives some examples:
+Come hai visto nel Capitolo 6, puoi confrontare i pattern direttamente con i letterali. Il seguente codice fornisce alcuni esempi:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-01-literals/src/main.rs:here}}
 ```
 
-This code prints `one` because the value in `x` is `1`. This syntax is useful
-when you want your code to take an action if it gets a particular concrete
-value.
+Questo codice stampa `one` perché il valore in `x` è `1`. Questa sintassi è utile quando vuoi che il tuo codice esegua un'azione se riceve un particolare valore concreto.
 
-### Matching Named Variables
+### Corrispondenza con variabili nominate
 
-Named variables are irrefutable patterns that match any value, and we’ve used
-them many times in this book. However, there is a complication when you use
-named variables in `match`, `if let`, or `while let` expressions. Because each
-of these kinds of expressions starts a new scope, variables declared as part of
-a pattern inside these expressions will shadow those with the same name outside
-the constructs, as is the case with all variables. In Listing 19-11, we declare
-a variable named `x` with the value `Some(5)` and a variable `y` with the value
-`10`. We then create a `match` expression on the value `x`. Look at the
-patterns in the match arms and `println!` at the end, and try to figure out
-what the code will print before running this code or reading further.
+Le variabili nominate sono pattern irrefutabili che corrispondono a qualsiasi valore, e le abbiamo usate molte volte in questo libro. Tuttavia, c'è una complicazione quando si usano variabili nominate nelle espressioni `match`, `if let` o `while let`. Poiché ciascuno di questi tipi di espressioni inizia un nuovo ambito (scope), le variabili dichiarate come parte di un pattern all'interno di queste espressioni oscureranno (shadowing) quelle con lo stesso nome all'esterno delle costruzioni, come accade con tutte le variabili. Nella Lista 19-11, dichiariamo una variabile chiamata `x` con il valore `Some(5)` e una variabile `y` con il valore `10`. Creiamo quindi un'espressione `match` sul valore `x`. Guarda i pattern nei rami del match e la `println!` alla fine, e cerca di capire cosa stamperà il codice prima di eseguirlo o di leggere oltre.
 
-<Listing number="19-11" file-name="src/main.rs" caption="A `match` expression with an arm that introduces a new variable which shadows an existing variable `y`">
+<Listing number="19-11" file-name="src/main.rs" caption="Un'espressione `match` con un ramo che introduce una nuova variabile che oscura una variabile esistente `y`">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-11/src/main.rs:here}}
@@ -37,96 +24,63 @@ what the code will print before running this code or reading further.
 
 </Listing>
 
-Let’s walk through what happens when the `match` expression runs. The pattern
-in the first match arm doesn’t match the defined value of `x`, so the code
-continues.
+Analizziamo cosa succede quando l'espressione `match` viene eseguita. Il pattern nel primo ramo del match non corrisponde al valore definito di `x`, quindi il codice continua.
 
-The pattern in the second match arm introduces a new variable named `y` that
-will match any value inside a `Some` value. Because we’re in a new scope inside
-the `match` expression, this is a new `y` variable, not the `y` we declared at
-the beginning with the value `10`. This new `y` binding will match any value
-inside a `Some`, which is what we have in `x`. Therefore, this new `y` binds to
-the inner value of the `Some` in `x`. That value is `5`, so the expression for
-that arm executes and prints `Matched, y = 5`.
+Il pattern nel secondo ramo del match introduce una nuova variabile chiamata `y` che corrisponderà a qualsiasi valore all'interno di un valore `Some`. Poiché ci troviamo in un nuovo ambito all'interno dell'espressione `match`, questa è una nuova variabile `y`, non la `y` che abbiamo dichiarato all'inizio con il valore `10`. Questo nuovo binding `y` corrisponderà a qualsiasi valore all'interno di un `Some`, che è ciò che abbiamo in `x`. Pertanto, questa nuova `y` si lega al valore interno del `Some` in `x`. Quel valore è `5`, quindi l'espressione per quel ramo viene eseguita e stampa `Matched, y = 5`.
 
-If `x` had been a `None` value instead of `Some(5)`, the patterns in the first
-two arms wouldn’t have matched, so the value would have matched to the
-underscore. We didn’t introduce the `x` variable in the pattern of the
-underscore arm, so the `x` in the expression is still the outer `x` that hasn’t
-been shadowed. In this hypothetical case, the `match` would print `Default case,
-x = None`.
+Se `x` fosse stato un valore `None` invece di `Some(5)`, i pattern nei primi due rami non avrebbero corrisposto, quindi il valore avrebbe corrisposto al trattino basso. Non abbiamo introdotto la variabile `x` nel pattern del ramo con il trattino basso, quindi la `x` nell'espressione è ancora la `x` esterna che non è stata oscurata. In questo caso ipotetico, il `match` stamperebbe `Default case, x = None`.
 
-When the `match` expression is done, its scope ends, and so does the scope of
-the inner `y`. The last `println!` produces `at the end: x = Some(5), y = 10`.
+Quando l'espressione `match` è terminata, il suo ambito finisce, e così anche l'ambito della `y` interna. L'ultima `println!` produce `at the end: x = Some(5), y = 10`.
 
-To create a `match` expression that compares the values of the outer `x` and
-`y`, rather than introducing a new variable that shadows the existing `y`
-variable, we would need to use a match guard conditional instead. We’ll talk
-about match guards later in the [“Adding Conditionals with Match
-Guards”](#adding-conditionals-with-match-guards)<!-- ignore --> section.
+Per creare un'espressione `match` che confronti i valori della `x` e della `y` esterne, invece di introdurre una nuova variabile che oscura la variabile `y` esistente, dovremmo usare invece una condizione di guardia del match (match guard). Parleremo delle guardie del match più avanti nella sezione ["Aggiungere condizioni con le guardie del match"](#adding-conditionals-with-match-guards)<!-- ignore -->.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="multiple-patterns"></a>
 
-### Matching Multiple Patterns
+### Corrispondenza con più pattern
 
-In `match` expressions, you can match multiple patterns using the `|` syntax,
-which is the pattern _or_ operator. For example, in the following code, we match
-the value of `x` against the match arms, the first of which has an _or_ option,
-meaning if the value of `x` matches either of the values in that arm, that
-arm’s code will run:
+Nelle espressioni `match`, puoi confrontare più pattern usando la sintassi `|`, che è l'operatore _or_ dei pattern. Ad esempio, nel seguente codice, confrontiamo il valore di `x` con i rami del match, il primo dei quali ha un'opzione _or_, il che significa che se il valore di `x` corrisponde a uno dei valori in quel ramo, il codice di quel ramo verrà eseguito:
 
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-02-multiple-patterns/src/main.rs:here}}
 ```
 
-This code prints `one or two`.
+Questo codice stampa `one or two`.
 
-### Matching Ranges of Values with `..=`
+### Corrispondenza con intervalli di valori con `..=`
 
-The `..=` syntax allows us to match to an inclusive range of values. In the
-following code, when a pattern matches any of the values within the given
-range, that arm will execute:
+La sintassi `..=` ci permette di corrispondere a un intervallo inclusivo di valori. Nel seguente codice, quando un pattern corrisponde a uno qualsiasi dei valori all'interno dell'intervallo dato, quel ramo verrà eseguito:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-03-ranges/src/main.rs:here}}
 ```
 
-If `x` is `1`, `2`, `3`, `4`, or `5`, the first arm will match. This syntax is
-more convenient for multiple match values than using the `|` operator to
-express the same idea; if we were to use `|`, we would have to specify `1 | 2 |
-3 | 4 | 5`. Specifying a range is much shorter, especially if we want to match,
-say, any number between 1 and 1,000!
+Se `x` è `1`, `2`, `3`, `4` o `5`, il primo ramo corrisponderà. Questa sintassi è più comoda per più valori di match rispetto all'uso dell'operatore `|` per esprimere la stessa idea; se dovessimo usare `|`, dovremmo specificare `1 | 2 | 3 | 4 | 5`. Specificare un intervallo è molto più breve, soprattutto se vogliamo corrispondere, ad esempio, a qualsiasi numero tra 1 e 1.000!
 
-The compiler checks that the range isn’t empty at compile time, and because the
-only types for which Rust can tell if a range is empty or not are `char` and
-numeric values, ranges are only allowed with numeric or `char` values.
+Il compilatore verifica che l'intervallo non sia vuoto al momento della compilazione, e poiché gli unici tipi per i quali Rust può determinare se un intervallo è vuoto o meno sono `char` e i valori numerici, gli intervalli sono consentiti solo con valori numerici o `char`.
 
-Here is an example using ranges of `char` values:
+Ecco un esempio che utilizza intervalli di valori `char`:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-04-ranges-of-char/src/main.rs:here}}
 ```
 
-Rust can tell that `'c'` is within the first pattern’s range and prints `early
-ASCII letter`.
+Rust può stabilire che `'c'` è all'interno dell'intervallo del primo pattern e stampa `early ASCII letter`.
 
-### Destructuring to Break Apart Values
+### Destrutturazione per scomporre i valori
 
-We can also use patterns to destructure structs, enums, and tuples to use
-different parts of these values. Let’s walk through each value.
+Possiamo anche usare i pattern per destrutturare struct, enum e tuple per usare diverse parti di questi valori. Analizziamo ogni valore.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-structs"></a>
 
-#### Structs
+#### Struct
 
-Listing 19-12 shows a `Point` struct with two fields, `x` and `y`, that we can
-break apart using a pattern with a `let` statement.
+La Lista 19-12 mostra una struct `Point` con due campi, `x` e `y`, che possiamo scomporre usando un pattern con un'istruzione `let`.
 
-<Listing number="19-12" file-name="src/main.rs" caption="Destructuring a struct’s fields into separate variables">
+<Listing number="19-12" file-name="src/main.rs" caption="Destrutturare i campi di una struct in variabili separate">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-12/src/main.rs}}
@@ -134,19 +88,9 @@ break apart using a pattern with a `let` statement.
 
 </Listing>
 
-This code creates the variables `a` and `b` that match the values of the `x`
-and `y` fields of the `p` struct. This example shows that the names of the
-variables in the pattern don’t have to match the field names of the struct.
-However, it’s common to match the variable names to the field names to make it
-easier to remember which variables came from which fields. Because of this
-common usage, and because writing `let Point { x: x, y: y } = p;` contains a
-lot of duplication, Rust has a shorthand for patterns that match struct fields:
-You only need to list the name of the struct field, and the variables created
-from the pattern will have the same names. Listing 19-13 behaves in the same
-way as the code in Listing 19-12, but the variables created in the `let`
-pattern are `x` and `y` instead of `a` and `b`.
+Questo codice crea le variabili `a` e `b` che corrispondono ai valori dei campi `x` e `y` della struct `p`. Questo esempio mostra che i nomi delle variabili nel pattern non devono necessariamente corrispondere ai nomi dei campi della struct. Tuttavia, è comune far corrispondere i nomi delle variabili ai nomi dei campi per ricordare più facilmente quali variabili provenivano da quali campi. A causa di questo uso comune, e perché scrivere `let Point { x: x, y: y } = p;` contiene molta duplicazione, Rust ha una scorciatoia per i pattern che corrispondono ai campi della struct: devi solo elencare il nome del campo della struct, e le variabili create dal pattern avranno gli stessi nomi. La Lista 19-13 si comporta allo stesso modo del codice nella Lista 19-12, ma le variabili create nel pattern `let` sono `x` e `y` invece di `a` e `b`.
 
-<Listing number="19-13" file-name="src/main.rs" caption="Destructuring struct fields using struct field shorthand">
+<Listing number="19-13" file-name="src/main.rs" caption="Destrutturare i campi della struct usando la scorciatoia dei campi della struct">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-13/src/main.rs}}
@@ -154,20 +98,13 @@ pattern are `x` and `y` instead of `a` and `b`.
 
 </Listing>
 
-This code creates the variables `x` and `y` that match the `x` and `y` fields
-of the `p` variable. The outcome is that the variables `x` and `y` contain the
-values from the `p` struct.
+Questo codice crea le variabili `x` e `y` che corrispondono ai campi `x` e `y` della variabile `p`. Il risultato è che le variabili `x` e `y` contengono i valori dalla struct `p`.
 
-We can also destructure with literal values as part of the struct pattern
-rather than creating variables for all the fields. Doing so allows us to test
-some of the fields for particular values while creating variables to
-destructure the other fields.
+Possiamo anche destrutturare con valori letterali come parte del pattern della struct piuttosto che creare variabili per tutti i campi. Facendo ciò, ci permette di testare alcuni dei campi per valori particolari mentre creiamo variabili per destrutturare gli altri campi.
 
-In Listing 19-14, we have a `match` expression that separates `Point` values
-into three cases: points that lie directly on the `x` axis (which is true when
-`y = 0`), on the `y` axis (`x = 0`), or on neither axis.
+Nella Lista 19-14, abbiamo un'espressione `match` che separa i valori `Point` in tre casi: punti che giacciono direttamente sull'asse `x` (vero quando `y = 0`), sull'asse `y` (`x = 0`), o su nessuno degli assi.
 
-<Listing number="19-14" file-name="src/main.rs" caption="Destructuring and matching literal values in one pattern">
+<Listing number="19-14" file-name="src/main.rs" caption="Destrutturare e corrispondere a valori letterali in un unico pattern">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-14/src/main.rs:here}}
@@ -175,35 +112,23 @@ into three cases: points that lie directly on the `x` axis (which is true when
 
 </Listing>
 
-The first arm will match any point that lies on the `x` axis by specifying that
-the `y` field matches if its value matches the literal `0`. The pattern still
-creates an `x` variable that we can use in the code for this arm.
+Il primo ramo corrisponderà a qualsiasi punto che giace sull'asse `x` specificando che il campo `y` corrisponde se il suo valore corrisponde al letterale `0`. Il pattern crea comunque una variabile `x` che possiamo usare nel codice per questo ramo.
 
-Similarly, the second arm matches any point on the `y` axis by specifying that
-the `x` field matches if its value is `0` and creates a variable `y` for the
-value of the `y` field. The third arm doesn’t specify any literals, so it
-matches any other `Point` and creates variables for both the `x` and `y` fields.
+Allo stesso modo, il secondo ramo corrisponde a qualsiasi punto sull'asse `y` specificando che il campo `x` corrisponde se il suo valore è `0` e crea una variabile `y` per il valore del campo `y`. Il terzo ramo non specifica alcun letterale, quindi corrisponde a qualsiasi altra `Point` e crea variabili per entrambi i campi `x` e `y`.
 
-In this example, the value `p` matches the second arm by virtue of `x`
-containing a `0`, so this code will print `On the y axis at 7`.
+In questo esempio, il valore `p` corrisponde al secondo ramo in virtù del fatto che `x` contiene uno `0`, quindi questo codice stamperà `On the y axis at 7`.
 
-Remember that a `match` expression stops checking arms once it has found the
-first matching pattern, so even though `Point { x: 0, y: 0 }` is on the `x` axis
-and the `y` axis, this code would only print `On the x axis at 0`.
+Ricorda che un'espressione `match` smette di controllare i rami una volta trovato il primo pattern corrispondente, quindi anche se `Point { x: 0, y: 0 }` è sull'asse `x` e sull'asse `y`, questo codice stamperebbe solo `On the x axis at 0`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-enums"></a>
 
-#### Enums
+#### Enum
 
-We’ve destructured enums in this book (for example, Listing 6-5 in Chapter 6),
-but we haven’t yet explicitly discussed that the pattern to destructure an enum
-corresponds to the way the data stored within the enum is defined. As an
-example, in Listing 19-15, we use the `Message` enum from Listing 6-2 and write
-a `match` with patterns that will destructure each inner value.
+Abbiamo destrutturato gli enum in questo libro (ad esempio, la Lista 6-5 nel Capitolo 6), ma non abbiamo ancora discusso esplicitamente che il pattern per destrutturare un enum corrisponde al modo in cui i dati memorizzati all'interno dell'enum sono definiti. Come esempio, nella Lista 19-15, usiamo l'enum `Message` dalla Lista 6-2 e scriviamo un `match` con pattern che destruttureranno ogni valore interno.
 
-<Listing number="19-15" file-name="src/main.rs" caption="Destructuring enum variants that hold different kinds of values">
+<Listing number="19-15" file-name="src/main.rs" caption="Destrutturare varianti di enum che contengono diversi tipi di valori">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-15/src/main.rs}}
@@ -211,37 +136,23 @@ a `match` with patterns that will destructure each inner value.
 
 </Listing>
 
-This code will print `Change color to red 0, green 160, and blue 255`. Try
-changing the value of `msg` to see the code from the other arms run.
+Questo codice stamperà `Change color to red 0, green 160, and blue 255`. Prova a cambiare il valore di `msg` per vedere il codice degli altri rami eseguito.
 
-For enum variants without any data, like `Message::Quit`, we can’t destructure
-the value any further. We can only match on the literal `Message::Quit` value,
-and no variables are in that pattern.
+Per le varianti di enum senza dati, come `Message::Quit`, non possiamo destrutturare ulteriormente il valore. Possiamo solo corrispondere al valore letterale `Message::Quit`, e non ci sono variabili in quel pattern.
 
-For struct-like enum variants, such as `Message::Move`, we can use a pattern
-similar to the pattern we specify to match structs. After the variant name, we
-place curly brackets and then list the fields with variables so that we break
-apart the pieces to use in the code for this arm. Here we use the shorthand
-form as we did in Listing 19-13.
+Per le varianti di enum simili a struct, come `Message::Move`, possiamo usare un pattern simile al pattern che specifichiamo per corrispondere alle struct. Dopo il nome della variante, mettiamo le parentesi graffe e poi elenchiamo i campi con variabili in modo da scomporre i pezzi da usare nel codice per questo ramo. Qui usiamo la forma abbreviata come abbiamo fatto nella Lista 19-13.
 
-For tuple-like enum variants, like `Message::Write` that holds a tuple with one
-element and `Message::ChangeColor` that holds a tuple with three elements, the
-pattern is similar to the pattern we specify to match tuples. The number of
-variables in the pattern must match the number of elements in the variant we’re
-matching.
+Per le varianti di enum simili a tuple, come `Message::Write` che contiene una tupla con un elemento e `Message::ChangeColor` che contiene una tupla con tre elementi, il pattern è simile al pattern che specifichiamo per corrispondere alle tuple. Il numero di variabili nel pattern deve corrispondere al numero di elementi nella variante che stiamo corrispondendo.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-nested-structs-and-enums"></a>
 
-#### Nested Structs and Enums
+#### Struct ed enum annidati
 
-So far, our examples have all been matching structs or enums one level deep,
-but matching can work on nested items too! For example, we can refactor the
-code in Listing 19-15 to support RGB and HSV colors in the `ChangeColor`
-message, as shown in Listing 19-16.
+Finora, i nostri esempi hanno tutti corrisposto a struct o enum di un livello di profondità, ma la corrispondenza può funzionare anche su elementi annidati! Ad esempio, possiamo rifattorizzare il codice nella Lista 19-15 per supportare i colori RGB e HSV nel messaggio `ChangeColor`, come mostrato nella Lista 19-16.
 
-<Listing number="19-16" caption="Matching on nested enums">
+<Listing number="19-16" caption="Corrispondenza con enum annidati">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-16/src/main.rs}}
@@ -249,55 +160,37 @@ message, as shown in Listing 19-16.
 
 </Listing>
 
-The pattern of the first arm in the `match` expression matches a
-`Message::ChangeColor` enum variant that contains a `Color::Rgb` variant; then,
-the pattern binds to the three inner `i32` values. The pattern of the second
-arm also matches a `Message::ChangeColor` enum variant, but the inner enum
-matches `Color::Hsv` instead. We can specify these complex conditions in one
-`match` expression, even though two enums are involved.
+Il pattern del primo ramo nell'espressione `match` corrisponde a una variante di enum `Message::ChangeColor` che contiene una variante `Color::Rgb`; poi, il pattern si lega ai tre valori `i32` interni. Il pattern del secondo ramo corrisponde anche a una variante di enum `Message::ChangeColor`, ma l'enum interno corrisponde a `Color::Hsv` invece. Possiamo specificare queste condizioni complesse in un'unica espressione `match`, anche se sono coinvolti due enum.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="destructuring-structs-and-tuples"></a>
 
-#### Structs and Tuples
+#### Struct e tuple
 
-We can mix, match, and nest destructuring patterns in even more complex ways.
-The following example shows a complicated destructure where we nest structs and
-tuples inside a tuple and destructure all the primitive values out:
+Possiamo mescolare, confrontare e annidare i pattern di destrutturazione in modi ancora più complessi. Il seguente esempio mostra una destrutturazione complicata in cui annidiamo struct e tuple dentro una tupla e destrutturiamo tutti i valori primitivi:
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/no-listing-05-destructuring-structs-and-tuples/src/main.rs:here}}
 ```
 
-This code lets us break complex types into their component parts so that we can
-use the values we’re interested in separately.
+Questo codice ci permette di scomporre tipi complessi nelle loro parti componenti in modo da poter usare i valori che ci interessano separatamente.
 
-Destructuring with patterns is a convenient way to use pieces of values, such
-as the value from each field in a struct, separately from each other.
+La destrutturazione con i pattern è un modo comodo per usare pezzi di valori, come il valore da ogni campo in una struct, separatamente l'uno dall'altro.
 
-### Ignoring Values in a Pattern
+### Ignorare i valori in un pattern
 
-You’ve seen that it’s sometimes useful to ignore values in a pattern, such as
-in the last arm of a `match`, to get a catch-all that doesn’t actually do
-anything but does account for all remaining possible values. There are a few
-ways to ignore entire values or parts of values in a pattern: using the `_`
-pattern (which you’ve seen), using the `_` pattern within another pattern,
-using a name that starts with an underscore, or using `..` to ignore remaining
-parts of a value. Let’s explore how and why to use each of these patterns.
+Hai visto che a volte è utile ignorare i valori in un pattern, come nell'ultimo ramo di un `match`, per ottenere un catch-all che non fa effettivamente nulla ma tiene conto di tutti i valori rimanenti possibili. Ci sono alcuni modi per ignorare interi valori o parti di valori in un pattern: usando il pattern `_` (che hai visto), usando il pattern `_` all'interno di un altro pattern, usando un nome che inizia con un trattino basso, o usando `..` per ignorare le parti rimanenti di un valore. Esploriamo come e perché usare ciascuno di questi pattern.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-an-entire-value-with-_"></a>
 
-#### An Entire Value with `_`
+#### Un intero valore con `_`
 
-We’ve used the underscore as a wildcard pattern that will match any value but
-not bind to the value. This is especially useful as the last arm in a `match`
-expression, but we can also use it in any pattern, including function
-parameters, as shown in Listing 19-17.
+Abbiamo usato il trattino basso come pattern jolly che corrisponderà a qualsiasi valore ma non si legherà al valore. Questo è particolarmente utile come ultimo ramo in un'espressione `match`, ma possiamo anche usarlo in qualsiasi pattern, inclusi i parametri della funzione, come mostrato nella Lista 19-17.
 
-<Listing number="19-17" file-name="src/main.rs" caption="Using `_` in a function signature">
+<Listing number="19-17" file-name="src/main.rs" caption="Usare `_` nella firma di una funzione">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-17/src/main.rs}}
@@ -305,31 +198,19 @@ parameters, as shown in Listing 19-17.
 
 </Listing>
 
-This code will completely ignore the value `3` passed as the first argument,
-and will print `This code only uses the y parameter: 4`.
+Questo codice ignorerà completamente il valore `3` passato come primo argomento, e stamperà `This code only uses the y parameter: 4`.
 
-In most cases when you no longer need a particular function parameter, you
-would change the signature so that it doesn’t include the unused parameter.
-Ignoring a function parameter can be especially useful in cases when, for
-example, you’re implementing a trait when you need a certain type signature but
-the function body in your implementation doesn’t need one of the parameters.
-You then avoid getting a compiler warning about unused function parameters, as
-you would if you used a name instead.
+Nella maggior parte dei casi, quando non hai più bisogno di un particolare parametro della funzione, cambieresti la firma in modo che non includa il parametro inutilizzato. Ignorare un parametro della funzione può essere particolarmente utile nei casi in cui, ad esempio, stai implementando un trait quando hai bisogno di una certa firma di tipo ma il corpo della funzione nella tua implementazione non ha bisogno di uno dei parametri. Eviti così di ottenere un avvertimento del compilatore sui parametri della funzione inutilizzati, come accadrebbe se usassi un nome invece.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-parts-of-a-value-with-a-nested-_"></a>
 
-#### Parts of a Value with a Nested `_`
+#### Parti di un valore con un `_` annidato
 
-We can also use `_` inside another pattern to ignore just part of a value, for
-example, when we want to test for only part of a value but have no use for the
-other parts in the corresponding code we want to run. Listing 19-18 shows code
-responsible for managing a setting’s value. The business requirements are that
-the user should not be allowed to overwrite an existing customization of a
-setting but can unset the setting and give it a value if it is currently unset.
+Possiamo anche usare `_` all'interno di un altro pattern per ignorare solo una parte di un valore, ad esempio, quando vogliamo testare solo una parte di un valore ma non abbiamo uso per le altre parti nel codice corrispondente che vogliamo eseguire. La Lista 19-18 mostra il codice responsabile della gestione del valore di un'impostazione. I requisiti aziendali sono che l'utente non dovrebbe essere autorizzato a sovrascrivere una personalizzazione esistente di un'impostazione, ma può annullare l'impostazione e darle un valore se è attualmente annullata.
 
-<Listing number="19-18" caption="Using an underscore within patterns that match `Some` variants when we don’t need to use the value inside the `Some`">
+<Listing number="19-18" caption="Usare un trattino basso nei pattern che corrispondono alle varianti `Some` quando non abbiamo bisogno di usare il valore dentro il `Some`">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-18/src/main.rs:here}}
@@ -337,22 +218,13 @@ setting but can unset the setting and give it a value if it is currently unset.
 
 </Listing>
 
-This code will print `Can't overwrite an existing customized value` and then
-`setting is Some(5)`. In the first match arm, we don’t need to match on or use
-the values inside either `Some` variant, but we do need to test for the case
-when `setting_value` and `new_setting_value` are the `Some` variant. In that
-case, we print the reason for not changing `setting_value`, and it doesn’t get
-changed.
+Questo codice stamperà `Can't overwrite an existing customized value` e poi `setting is Some(5)`. Nel primo ramo del match, non abbiamo bisogno di corrispondere o usare i valori dentro entrambe le varianti `Some`, ma abbiamo bisogno di testare il caso in cui `setting_value` e `new_setting_value` sono la variante `Some`. In quel caso, stampiamo la ragione per non cambiare `setting_value`, e questo non viene cambiato.
 
-In all other cases (if either `setting_value` or `new_setting_value` is `None`)
-expressed by the `_` pattern in the second arm, we want to allow
-`setting_value` to be set to `new_setting_value`.
+In tutti gli altri casi (se `setting_value` o `new_setting_value` è `None`) espressi dal pattern `_` nel secondo ramo, vogliamo permettere che `setting_value` venga impostato su `new_setting_value`.
 
-We can also use underscores in multiple places within one pattern to ignore
-particular values. Listing 19-19 shows an example of ignoring the second and
-fourth values in a tuple of five items.
+Possiamo anche usare i trattini bassi in più punti all'interno di un pattern per ignorare valori particolari. La Lista 19-19 mostra un esempio di ignorare il secondo e il quarto valore in una tupla di cinque elementi.
 
-<Listing number="19-19" caption="Ignoring multiple parts of a tuple">
+<Listing number="19-19" caption="Ignorare più parti di una tupla">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-19/src/main.rs:here}}
@@ -360,24 +232,17 @@ fourth values in a tuple of five items.
 
 </Listing>
 
-This code will print `Some numbers: 2, 8, 32`, and the values `4` and `16` will
-be ignored.
+Questo codice stamperà `Some numbers: 2, 8, 32`, e i valori `4` e `16` verranno ignorati.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a>
 
-#### An Unused Variable by Starting Its Name with `_`
+#### Una variabile inutilizzata iniziando il suo nome con `_`
 
-If you create a variable but don’t use it anywhere, Rust will usually issue a
-warning because an unused variable could be a bug. However, sometimes it’s
-useful to be able to create a variable you won’t use yet, such as when you’re
-prototyping or just starting a project. In this situation, you can tell Rust
-not to warn you about the unused variable by starting the name of the variable
-with an underscore. In Listing 19-20, we create two unused variables, but when
-we compile this code, we should only get a warning about one of them.
+Se crei una variabile ma non la usi da nessuna parte, Rust di solito emetterà un avvertimento perché una variabile inutilizzata potrebbe essere un bug. Tuttavia, a volte è utile poter creare una variabile che non userai ancora, ad esempio quando stai facendo un prototipo o stai appena iniziando un progetto. In questa situazione, puoi dire a Rust di non avvisarti sulla variabile inutilizzata iniziando il nome della variabile con un trattino basso. Nella Lista 19-20, creiamo due variabili inutilizzate, ma quando compiliamo questo codice, dovremmo ottenere un avvertimento solo su una di esse.
 
-<Listing number="19-20" file-name="src/main.rs" caption="Starting a variable name with an underscore to avoid getting unused variable warnings">
+<Listing number="19-20" file-name="src/main.rs" caption="Iniziare il nome di una variabile con un trattino basso per evitare avvertimenti di variabili inutilizzate">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-20/src/main.rs}}
@@ -385,15 +250,11 @@ we compile this code, we should only get a warning about one of them.
 
 </Listing>
 
-Here, we get a warning about not using the variable `y`, but we don’t get a
-warning about not using `_x`.
+Qui, otteniamo un avvertimento sul non usare la variabile `y`, ma non otteniamo un avvertimento sul non usare `_x`.
 
-Note that there is a subtle difference between using only `_` and using a name
-that starts with an underscore. The syntax `_x` still binds the value to the
-variable, whereas `_` doesn’t bind at all. To show a case where this
-distinction matters, Listing 19-21 will provide us with an error.
+Nota che c'è una sottile differenza tra usare solo `_` e usare un nome che inizia con un trattino basso. La sintassi `_x` lega comunque il valore alla variabile, mentre `_` non lega affatto. Per mostrare un caso in cui questa distinzione conta, la Lista 19-21 ci fornirà un errore.
 
-<Listing number="19-21" caption="An unused variable starting with an underscore still binds the value, which might take ownership of the value.">
+<Listing number="19-21" caption="Una variabile inutilizzata che inizia con un trattino basso lega comunque il valore, il che potrebbe prendere l'ownership del valore.">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-21/src/main.rs:here}}
@@ -401,12 +262,9 @@ distinction matters, Listing 19-21 will provide us with an error.
 
 </Listing>
 
-We’ll receive an error because the `s` value will still be moved into `_s`,
-which prevents us from using `s` again. However, using the underscore by itself
-doesn’t ever bind to the value. Listing 19-22 will compile without any errors
-because `s` doesn’t get moved into `_`.
+Riceveremo un errore perché il valore `s` sarà comunque spostato in `_s`, il che ci impedisce di usare `s` di nuovo. Tuttavia, usare il trattino basso da solo non si lega mai al valore. La Lista 19-22 compilerà senza errori perché `s` non viene spostato in `_`.
 
-<Listing number="19-22" caption="Using an underscore does not bind the value.">
+<Listing number="19-22" caption="Usare un trattino basso non lega il valore.">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-22/src/main.rs:here}}
@@ -414,21 +272,15 @@ because `s` doesn’t get moved into `_`.
 
 </Listing>
 
-This code works just fine because we never bind `s` to anything; it isn’t moved.
+Questo codice funziona perfettamente perché non leghiamo mai `s` a nulla; non viene spostato.
 
 <a id="ignoring-remaining-parts-of-a-value-with-"></a>
 
-#### Remaining Parts of a Value with `..`
+#### Parti rimanenti di un valore con `..`
 
-With values that have many parts, we can use the `..` syntax to use specific
-parts and ignore the rest, avoiding the need to list underscores for each
-ignored value. The `..` pattern ignores any parts of a value that we haven’t
-explicitly matched in the rest of the pattern. In Listing 19-23, we have a
-`Point` struct that holds a coordinate in three-dimensional space. In the
-`match` expression, we want to operate only on the `x` coordinate and ignore
-the values in the `y` and `z` fields.
+Con valori che hanno molte parti, possiamo usare la sintassi `..` per usare parti specifiche e ignorare il resto, evitando la necessità di elencare trattini bassi per ogni valore ignorato. Il pattern `..` ignora qualsiasi parte di un valore che non abbiamo esplicitamente corrisposto nel resto del pattern. Nella Lista 19-23, abbiamo una struct `Point` che contiene una coordinata nello spazio tridimensionale. Nell'espressione `match`, vogliamo operare solo sulla coordinata `x` e ignorare i valori nei campi `y` e `z`.
 
-<Listing number="19-23" caption="Ignoring all fields of a `Point` except for `x` by using `..`">
+<Listing number="19-23" caption="Ignorare tutti i campi di una `Point` tranne `x` usando `..`">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-23/src/main.rs:here}}
@@ -436,15 +288,11 @@ the values in the `y` and `z` fields.
 
 </Listing>
 
-We list the `x` value and then just include the `..` pattern. This is quicker
-than having to list `y: _` and `z: _`, particularly when we’re working with
-structs that have lots of fields in situations where only one or two fields are
-relevant.
+Elenciamo il valore `x` e poi includiamo semplicemente il pattern `..`. Questo è più veloce che dover elencare `y: _` e `z: _`, particolarmente quando lavoriamo con struct che hanno molti campi in situazioni in cui solo uno o due campi sono rilevanti.
 
-The syntax `..` will expand to as many values as it needs to be. Listing 19-24
-shows how to use `..` with a tuple.
+La sintassi `..` si espanderà a quanti valori sono necessari. La Lista 19-24 mostra come usare `..` con una tupla.
 
-<Listing number="19-24" file-name="src/main.rs" caption="Matching only the first and last values in a tuple and ignoring all other values">
+<Listing number="19-24" file-name="src/main.rs" caption="Corrispondere solo al primo e all'ultimo valore in una tupla e ignorare tutti gli altri valori">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-24/src/main.rs}}
@@ -452,15 +300,11 @@ shows how to use `..` with a tuple.
 
 </Listing>
 
-In this code, the first and last values are matched with `first` and `last`.
-The `..` will match and ignore everything in the middle.
+In questo codice, il primo e l'ultimo valore sono corrisposti con `first` e `last`. Il `..` corrisponderà e ignorerà tutto nel mezzo.
 
-However, using `..` must be unambiguous. If it is unclear which values are
-intended for matching and which should be ignored, Rust will give us an error.
-Listing 19-25 shows an example of using `..` ambiguously, so it will not
-compile.
+Tuttavia, usare `..` deve essere non ambiguo. Se non è chiaro quali valori sono destinati alla corrispondenza e quali dovrebbero essere ignorati, Rust ci darà un errore. La Lista 19-25 mostra un esempio di uso ambiguo di `..`, quindi non compilerà.
 
-<Listing number="19-25" file-name="src/main.rs" caption="An attempt to use `..` in an ambiguous way">
+<Listing number="19-25" file-name="src/main.rs" caption="Un tentativo di usare `..` in modo ambiguo">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-25/src/main.rs}}
@@ -468,37 +312,25 @@ compile.
 
 </Listing>
 
-When we compile this example, we get this error:
+Quando compiliamo questo esempio, otteniamo questo errore:
 
 ```console
 {{#include ../listings/ch19-patterns-and-matching/listing-19-25/output.txt}}
 ```
 
-It’s impossible for Rust to determine how many values in the tuple to ignore
-before matching a value with `second` and then how many further values to
-ignore thereafter. This code could mean that we want to ignore `2`, bind
-`second` to `4`, and then ignore `8`, `16`, and `32`; or that we want to ignore
-`2` and `4`, bind `second` to `8`, and then ignore `16` and `32`; and so forth.
-The variable name `second` doesn’t mean anything special to Rust, so we get a
-compiler error because using `..` in two places like this is ambiguous.
+È impossibile per Rust determinare quanti valori nella tupla ignorare prima di corrispondere un valore con `second` e poi quanti ulteriori valori ignorare successivamente. Questo codice potrebbe significare che vogliamo ignorare `2`, legare `second` a `4`, e poi ignorare `8`, `16` e `32`; oppure che vogliamo ignorare `2` e `4`, legare `second` a `8`, e poi ignorare `16` e `32`; e così via. Il nome della variabile `second` non ha nulla di speciale per Rust, quindi otteniamo un errore del compilatore perché usare `..` in due posti come questo è ambiguo.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="extra-conditionals-with-match-guards"></a>
 
-### Adding Conditionals with Match Guards
+### Aggiungere condizioni con le guardie del match
 
-A _match guard_ is an additional `if` condition, specified after the pattern in
-a `match` arm, that must also match for that arm to be chosen. Match guards are
-useful for expressing more complex ideas than a pattern alone allows. Note,
-however, that they are only available in `match` expressions, not `if let` or
-`while let` expressions.
+Una _guardia del match_ (match guard) è una condizione `if` aggiuntiva, specificata dopo il pattern in un ramo `match`, che deve anche corrispondere affinché quel ramo venga scelto. Le guardie del match sono utili per esprimere idee più complesse di quanto un pattern da solo permetta. Nota, tuttavia, che sono disponibili solo nelle espressioni `match`, non nelle espressioni `if let` o `while let`.
 
-The condition can use variables created in the pattern. Listing 19-26 shows a
-`match` where the first arm has the pattern `Some(x)` and also has a match
-guard of `if x % 2 == 0` (which will be `true` if the number is even).
+La condizione può usare variabili create nel pattern. La Lista 19-26 mostra un `match` dove il primo ramo ha il pattern `Some(x)` e ha anche una guardia del match di `if x % 2 == 0` (che sarà `true` se il numero è pari).
 
-<Listing number="19-26" caption="Adding a match guard to a pattern">
+<Listing number="19-26" caption="Aggiungere una guardia del match a un pattern">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-26/src/main.rs:here}}
@@ -506,29 +338,15 @@ guard of `if x % 2 == 0` (which will be `true` if the number is even).
 
 </Listing>
 
-This example will print `The number 4 is even`. When `num` is compared to the
-pattern in the first arm, it matches because `Some(4)` matches `Some(x)`. Then,
-the match guard checks whether the remainder of dividing `x` by 2 is equal to
-0, and because it is, the first arm is selected.
+Questo esempio stamperà `The number 4 is even`. Quando `num` viene confrontato con il pattern nel primo ramo, corrisponde perché `Some(4)` corrisponde a `Some(x)`. Poi, la guardia del match controlla se il resto della divisione di `x` per 2 è uguale a 0, e poiché lo è, il primo ramo viene selezionato.
 
-If `num` had been `Some(5)` instead, the match guard in the first arm would
-have been `false` because the remainder of 5 divided by 2 is 1, which is not
-equal to 0. Rust would then go to the second arm, which would match because the
-second arm doesn’t have a match guard and therefore matches any `Some` variant.
+Se `num` fosse stato `Some(5)` invece, la guardia del match nel primo ramo sarebbe stata `false` perché il resto di 5 diviso per 2 è 1, che non è uguale a 0. Rust andrebbe poi al secondo ramo, che corrisponderebbe perché il secondo ramo non ha una guardia del match e quindi corrisponde a qualsiasi variante `Some`.
 
-There is no way to express the `if x % 2 == 0` condition within a pattern, so
-the match guard gives us the ability to express this logic. The downside of
-this additional expressiveness is that the compiler doesn’t try to check for
-exhaustiveness when match guard expressions are involved.
+Non c'è modo di esprimere la condizione `if x % 2 == 0` all'interno di un pattern, quindi la guardia del match ci dà la possibilità di esprimere questa logica. Lo svantaggio di questa espressività aggiuntiva è che il compilatore non cerca di verificare l'esaurimento quando sono coinvolte espressioni di guardia del match.
 
-When discussing Listing 19-11, we mentioned that we could use match guards to
-solve our pattern-shadowing problem. Recall that we created a new variable
-inside the pattern in the `match` expression instead of using the variable
-outside the `match`. That new variable meant we couldn’t test against the value
-of the outer variable. Listing 19-27 shows how we can use a match guard to fix
-this problem.
+Quando abbiamo discusso la Lista 19-11, abbiamo menzionato che potremmo usare le guardie del match per risolvere il nostro problema di oscuramento del pattern. Ricorda che abbiamo creato una nuova variabile all'interno del pattern nell'espressione `match` invece di usare la variabile all'esterno del `match`. Quella nuova variabile significava che non potevamo testare contro il valore della variabile esterna. La Lista 19-27 mostra come possiamo usare una guardia del match per risolvere questo problema.
 
-<Listing number="19-27" file-name="src/main.rs" caption="Using a match guard to test for equality with an outer variable">
+<Listing number="19-27" file-name="src/main.rs" caption="Usare una guardia del match per testare l'uguaglianza con una variabile esterna">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-27/src/main.rs}}
@@ -536,26 +354,13 @@ this problem.
 
 </Listing>
 
-This code will now print `Default case, x = Some(5)`. The pattern in the second
-match arm doesn’t introduce a new variable `y` that would shadow the outer `y`,
-meaning we can use the outer `y` in the match guard. Instead of specifying the
-pattern as `Some(y)`, which would have shadowed the outer `y`, we specify
-`Some(n)`. This creates a new variable `n` that doesn’t shadow anything because
-there is no `n` variable outside the `match`.
+Questo codice ora stamperà `Default case, x = Some(5)`. Il pattern nel secondo ramo del match non introduce una nuova variabile `y` che oscurerebbe la `y` esterna, il che significa che possiamo usare la `y` esterna nella guardia del match. Invece di specificare il pattern come `Some(y)`, che avrebbe oscurato la `y` esterna, specifichiamo `Some(n)`. Questo crea una nuova variabile `n` che non oscura nulla perché non c'è una variabile `n` all'esterno del `match`.
 
-The match guard `if n == y` is not a pattern and therefore doesn’t introduce new
-variables. This `y` _is_ the outer `y` rather than a new `y` shadowing it, and
-we can look for a value that has the same value as the outer `y` by comparing
-`n` to `y`.
+La guardia del match `if n == y` non è un pattern e quindi non introduce nuove variabili. Questa `y` _è_ la `y` esterna piuttosto che una nuova `y` che la oscura, e possiamo cercare un valore che ha lo stesso valore della `y` esterna confrontando `n` con `y`.
 
-You can also use the _or_ operator `|` in a match guard to specify multiple
-patterns; the match guard condition will apply to all the patterns. Listing
-19-28 shows the precedence when combining a pattern that uses `|` with a match
-guard. The important part of this example is that the `if y` match guard
-applies to `4`, `5`, _and_ `6`, even though it might look like `if y` only
-applies to `6`.
+Puoi anche usare l'operatore _or_ `|` in una guardia del match per specificare più pattern; la condizione della guardia del match si applicherà a tutti i pattern. La Lista 19-28 mostra la precedenza quando si combina un pattern che usa `|` con una guardia del match. La parte importante di questo esempio è che la guardia del match `if y` si applica a `4`, `5` _e_ `6`, anche se potrebbe sembrare che `if y` si applichi solo a `6`.
 
-<Listing number="19-28" caption="Combining multiple patterns with a match guard">
+<Listing number="19-28" caption="Combinare più pattern con una guardia del match">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-28/src/main.rs:here}}
@@ -563,43 +368,29 @@ applies to `6`.
 
 </Listing>
 
-The match condition states that the arm only matches if the value of `x` is
-equal to `4`, `5`, or `6` _and_ if `y` is `true`. When this code runs, the
-pattern of the first arm matches because `x` is `4`, but the match guard `if y`
-is `false`, so the first arm is not chosen. The code moves on to the second
-arm, which does match, and this program prints `no`. The reason is that the
-`if` condition applies to the whole pattern `4 | 5 | 6`, not just to the last
-value `6`. In other words, the precedence of a match guard in relation to a
-pattern behaves like this:
+La condizione del match afferma che il ramo corrisponde solo se il valore di `x` è uguale a `4`, `5` o `6` _e_ se `y` è `true`. Quando questo codice viene eseguito, il pattern del primo ramo corrisponde perché `x` è `4`, ma la guardia del match `if y` è `false`, quindi il primo ramo non viene scelto. Il codice passa al secondo ramo, che corrisponde, e questo programma stampa `no`. La ragione è che la condizione `if` si applica all'intero pattern `4 | 5 | 6`, non solo all'ultimo valore `6`. In altre parole, la precedenza di una guardia del match rispetto a un pattern si comporta così:
 
 ```text
 (4 | 5 | 6) if y => ...
 ```
 
-rather than this:
+invece di così:
 
 ```text
 4 | 5 | (6 if y) => ...
 ```
 
-After running the code, the precedence behavior is evident: If the match guard
-were applied only to the final value in the list of values specified using the
-`|` operator, the arm would have matched, and the program would have printed
-`yes`.
+Dopo aver eseguito il codice, il comportamento della precedenza è evidente: se la guardia del match fosse applicata solo all'ultimo valore nell'elenco dei valori specificati usando l'operatore `|`, il ramo avrebbe corrisposto, e il programma avrebbe stampato `yes`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="-bindings"></a>
 
-### Using `@` Bindings
+### Usare i binding `@`
 
-The _at_ operator `@` lets us create a variable that holds a value at the same
-time we’re testing that value for a pattern match. In Listing 19-29, we want to
-test that a `Message::Hello` `id` field is within the range `3..=7`. We also
-want to bind the value to the variable `id` so that we can use it in the code
-associated with the arm.
+L'operatore _at_ `@` ci permette di creare una variabile che contiene un valore nello stesso momento in cui testiamo quel valore per una corrispondenza di pattern. Nella Lista 19-29, vogliamo testare che un campo `id` di `Message::Hello` sia nell'intervallo `3..=7`. Vogliamo anche legare il valore alla variabile `id` in modo da poterlo usare nel codice associato al ramo.
 
-<Listing number="19-29" caption="Using `@` to bind to a value in a pattern while also testing it">
+<Listing number="19-29" caption="Usare `@` per legare a un valore in un pattern mentre lo si testa anche">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-29/src/main.rs:here}}
@@ -607,35 +398,18 @@ associated with the arm.
 
 </Listing>
 
-This example will print `Found an id in range: 5`. By specifying `id @` before
-the range `3..=7`, we’re capturing whatever value matched the range in a
-variable named `id` while also testing that the value matched the range pattern.
+Questo esempio stamperà `Found an id in range: 5`. Specificando `id @` prima dell'intervallo `3..=7`, catturiamo qualsiasi valore che corrisponda all'intervallo in una variabile chiamata `id` testando anche che il valore corrisponda al pattern dell'intervallo.
 
-In the second arm, where we only have a range specified in the pattern, the code
-associated with the arm doesn’t have a variable that contains the actual value
-of the `id` field. The `id` field’s value could have been 10, 11, or 12, but
-the code that goes with that pattern doesn’t know which it is. The pattern code
-isn’t able to use the value from the `id` field because we haven’t saved the
-`id` value in a variable.
+Nel secondo ramo, dove abbiamo solo un intervallo specificato nel pattern, il codice associato al ramo non ha una variabile che contiene il valore effettivo del campo `id`. Il valore del campo `id` potrebbe essere stato 10, 11 o 12, ma il codice che va con quel pattern non sa quale sia. Il codice del pattern non è in grado di usare il valore dal campo `id` perché non abbiamo salvato il valore `id` in una variabile.
 
-In the last arm, where we’ve specified a variable without a range, we do have
-the value available to use in the arm’s code in a variable named `id`. The
-reason is that we’ve used the struct field shorthand syntax. But we haven’t
-applied any test to the value in the `id` field in this arm, as we did with the
-first two arms: Any value would match this pattern.
+Nell'ultimo ramo, dove abbiamo specificato una variabile senza un intervallo, abbiamo il valore disponibile per l'uso nel codice del ramo in una variabile chiamata `id`. La ragione è che abbiamo usato la sintassi abbreviata dei campi della struct. Ma non abbiamo applicato alcun test al valore nel campo `id` in questo ramo, come abbiamo fatto con i primi due rami: qualsiasi valore corrisponderebbe a questo pattern.
 
-Using `@` lets us test a value and save it in a variable within one pattern.
+Usare `@` ci permette di testare un valore e salvarlo in una variabile all'interno di un unico pattern.
 
 {{#quiz ../quizzes/ch18-03-pattern-syntax.toml}}
 
-## Summary
+## Riepilogo
 
-Rust’s patterns are very useful in distinguishing between different kinds of
-data. When used in `match` expressions, Rust ensures that your patterns cover
-every possible value, or your program won’t compile. Patterns in `let`
-statements and function parameters make those constructs more useful, enabling
-the destructuring of values into smaller parts and assigning those parts to
-variables. We can create simple or complex patterns to suit our needs.
+I pattern di Rust sono molto utili nel distinguere tra diversi tipi di dati. Quando usati nelle espressioni `match`, Rust assicura che i tuoi pattern coprano ogni possibile valore, altrimenti il tuo programma non compilerà. I pattern nelle istruzioni `let` e nei parametri della funzione rendono quelle costruzioni più utili, permettendo la destrutturazione dei valori in parti più piccole e l'assegnazione di quelle parti alle variabili. Possiamo creare pattern semplici o complessi per adattarsi alle nostre esigenze.
 
-Next, for the penultimate chapter of the book, we’ll look at some advanced
-aspects of a variety of Rust’s features.
+Successivamente, per il penultimo capitolo del libro, esamineremo alcuni aspetti avanzati di una varietà di funzionalità di Rust.

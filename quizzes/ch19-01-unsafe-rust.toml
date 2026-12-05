@@ -2,20 +2,20 @@
 id = "05a7959b-4fe7-4ee6-9c25-bfa9a4e72535"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following are "superpowers" that Rust enables inside an `unsafe` block?
+Quali delle seguenti sono "superpoteri" che Rust abilita all'interno di un blocco `unsafe`?
 """
 answer.answer = [
-    "Dereferencing a raw pointer",
-    "Calling a function marked as `unsafe`",
+    "Dereferenziare un raw pointer",
+    "Chiamare una funzione marcata come `unsafe`",
 ]
 prompt.distractors = [
-    "Disabling the borrow checker",
-    "Converting a reference to a raw pointer",
+    "Disabilitare il borrow checker",
+    "Convertire un riferimento in un raw pointer",
 ]
 context = """
-`unsafe` blocks enable you to dereference raw pointers and call `unsafe` functions. However,
-`unsafe` does not disable the borrow checker (operations on safe references are still checked).
-A reference can be converted to a raw pointer in normal safe code.
+I blocchi `unsafe` ti permettono di dereferenziare i raw pointer e chiamare funzioni `unsafe`. Tuttavia,
+`unsafe` non disabilita il borrow checker (le operazioni sui riferimenti sicuri sono comunque controllate).
+Un riferimento può essere convertito in un raw pointer nel normale codice sicuro.
 """
 
 
@@ -36,35 +36,35 @@ fn main() {
 answer.doesCompile = true
 answer.stdout = "0"
 context = """
-This program is dangerous! It compiles correctly and executes without issue
-because `Vec` has enough capacity such that `v.push(4)` does not resize it. However,
-if the capacity were 3, then `n` would point to deallocated memory.
+Questo programma è pericoloso! Compila correttamente ed esegue senza problemi
+perché `Vec` ha una capacità sufficiente affinché `v.push(4)` non ne modifichi le dimensioni. Tuttavia,
+se la capacità fosse stata 3, allora `n` punterebbe a memoria deallocata.
 """
 
 [[questions]]
 id = "015941ed-d375-4070-a8dc-2f368584b302"
 type = "MultipleChoice"
 prompt.prompt = """
-Which of the following are situations where using `unsafe` code (or a safe wrapper around `unsafe` code) 
-is an idiomatic method for working around the borrow checker?
+Quali delle seguenti sono situazioni in cui l'uso di codice `unsafe` (o di un wrapper sicuro attorno a codice `unsafe`)
+è un metodo idiomatico per aggirare il borrow checker?
 """
 answer.answer = [    
-    "Getting two mutable references to disjoint indices in an array",
-    "Allowing values to be uninitialized when they are not being read",
-    "Having a reference to one field of a struct sit in another field of the same struct"
+    "Ottenere due riferimenti mutabili a indici disgiunti in un array",
+    "Permettere che i valori non siano inizializzati quando non vengono letti",
+    "Avere un riferimento a un campo di una struct che risiede in un altro campo della stessa struct"
 ]
 prompt.distractors = [
-    "Returning a pointer to a stack-allocated variable out of a function",    
+    "Restituire un puntatore a una variabile allocata sullo stack fuori da una funzione",    
 ]
 context = """
-Two mutable references to disjoint indices is reasonable because the borrow checker doesn't understand when indices are disjoint. See: [`slice::split_at_mut`](https://doc.rust-lang.org/stable/std/primitive.slice.html#method.split_at_mut).
+Ottenere due riferimenti mutabili a indici disgiunti è ragionevole perché il borrow checker non capisce quando gli indici sono disgiunti. Vedi: [`slice::split_at_mut`](https://doc.rust-lang.org/stable/std/primitive.slice.html#method.split_at_mut).
 
-Allowing values to be uninitialized is reasonable because the borrow checker adopts a conservative policy that values must be always initialized, but it's sometimes useful to work with uninitialized values. See [`MaybeUninit`](https://doc.rust-lang.org/stable/std/mem/union.MaybeUninit.html) and the [`take_mut`](https://docs.rs/take_mut/0.2.2/take_mut/index.html) crate.
+Permettere che i valori non siano inizializzati è ragionevole perché il borrow checker adotta una politica conservativa secondo cui i valori devono essere sempre inizializzati, ma a volte è utile lavorare con valori non inizializzati. Vedi [`MaybeUninit`](https://doc.rust-lang.org/stable/std/mem/union.MaybeUninit.html) e la crate [`take_mut`](https://docs.rs/take_mut/0.2.2/take_mut/index.html).
 
-Having a struct hold a reference to itself is reasonable because the borrow checker cannot
-reason about the lifetime of self-references. See the [`std::pin`](https://doc.rust-lang.org/stable/std/pin/index.html) module.
+Far sì che una struct contenga un riferimento a se stessa è ragionevole perché il borrow checker non può
+dedurre il lifetime dei riferimenti a se stessi. Vedi il modulo [`std::pin`](https://doc.rust-lang.org/stable/std/pin/index.html).
 
-However, returning a pointer to a stack-allocated variable is *never* valid to do with unsafe
-code. The only appropriate workaround is to use garbage collection, e.g. returning an `Rc<T>`
-instead of `&T`.
+Tuttavia, restituire un puntatore a una variabile allocata sullo stack *non* è mai valido da fare con codice unsafe.
+L'unico workaround appropriato è usare la garbage collection, ad esempio restituendo un `Rc<T>`
+invece di un `&T`.
 """

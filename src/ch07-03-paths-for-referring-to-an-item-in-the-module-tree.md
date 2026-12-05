@@ -1,34 +1,21 @@
-## Paths for Referring to an Item in the Module Tree
+## Percorsi per fare riferimento a un elemento nell'albero dei moduli
 
-To show Rust where to find an item in a module tree, we use a path in the same
-way we use a path when navigating a filesystem. To call a function, we need to
-know its path.
+Per indicare a Rust dove trovare un elemento nell'albero dei moduli, usiamo un percorso nello stesso modo in cui usiamo un percorso quando navighiamo nel filesystem. Per chiamare una funzione, dobbiamo conoscerne il percorso.
 
-A path can take two forms:
+Un percorso può assumere due forme:
 
-- An _absolute path_ is the full path starting from a crate root; for code
-  from an external crate, the absolute path begins with the crate name, and for
-  code from the current crate, it starts with the literal `crate`.
-- A _relative path_ starts from the current module and uses `self`, `super`, or
-  an identifier in the current module.
+- Un _percorso assoluto_ è il percorso completo che inizia dalla radice della crate; per il codice proveniente da una crate esterna, il percorso assoluto inizia con il nome della crate, mentre per il codice della crate corrente, inizia con la parola letterale `crate`.
+- Un _percorso relativo_ inizia dal modulo corrente e usa `self`, `super` o un identificatore nel modulo corrente.
 
-Both absolute and relative paths are followed by one or more identifiers
-separated by double colons (`::`).
+Sia i percorsi assoluti che quelli relativi sono seguiti da uno o più identificatori separati da due punti doppi (`::`).
 
-Returning to Listing 7-1, say we want to call the `add_to_waitlist` function.
-This is the same as asking: What’s the path of the `add_to_waitlist` function?
-Listing 7-3 contains Listing 7-1 with some of the modules and functions removed.
+Tornando alla Listing 7-1, supponiamo di voler chiamare la funzione `add_to_waitlist`. Questo equivale a chiedere: qual è il percorso della funzione `add_to_waitlist`? La Listing 7-3 contiene la Listing 7-1 con alcuni moduli e funzioni rimossi.
 
-We’ll show two ways to call the `add_to_waitlist` function from a new function,
-`eat_at_restaurant`, defined in the crate root. These paths are correct, but
-there’s another problem remaining that will prevent this example from compiling
-as is. We’ll explain why in a bit.
+Mostreremo due modi per chiamare la funzione `add_to_waitlist` da una nuova funzione, `eat_at_restaurant`, definita nella radice della crate. Questi percorsi sono corretti, ma c'è un altro problema rimanente che impedirà a questo esempio di compilare così com'è. Spiegheremo perché tra poco.
 
-The `eat_at_restaurant` function is part of our library crate’s public API, so
-we mark it with the `pub` keyword. In the [“Exposing Paths with the `pub`
-Keyword”][pub]<!-- ignore --> section, we’ll go into more detail about `pub`.
+La funzione `eat_at_restaurant` fa parte dell'API pubblica della nostra crate libreria, quindi la contrassegniamo con la parola chiave `pub`. Nella sezione ["Esporre i percorsi con la parola chiave `pub`"][pub]<!-- ignore -->, entreremo più nel dettaglio su `pub`.
 
-<Listing number="7-3" file-name="src/lib.rs" caption="Calling the `add_to_waitlist` function using absolute and relative paths">
+<Listing number="7-3" file-name="src/lib.rs" caption="Chiamare la funzione `add_to_waitlist` usando percorsi assoluti e relativi">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-03/src/lib.rs}}
@@ -36,39 +23,15 @@ Keyword”][pub]<!-- ignore --> section, we’ll go into more detail about `pub`
 
 </Listing>
 
-The first time we call the `add_to_waitlist` function in `eat_at_restaurant`,
-we use an absolute path. The `add_to_waitlist` function is defined in the same
-crate as `eat_at_restaurant`, which means we can use the `crate` keyword to
-start an absolute path. We then include each of the successive modules until we
-make our way to `add_to_waitlist`. You can imagine a filesystem with the same
-structure: We’d specify the path `/front_of_house/hosting/add_to_waitlist` to
-run the `add_to_waitlist` program; using the `crate` name to start from the
-crate root is like using `/` to start from the filesystem root in your shell.
+La prima volta che chiamiamo la funzione `add_to_waitlist` in `eat_at_restaurant`, usiamo un percorso assoluto. La funzione `add_to_waitlist` è definita nella stessa crate di `eat_at_restaurant`, il che significa che possiamo usare la parola chiave `crate` per iniziare un percorso assoluto. Includiamo quindi ciascuno dei moduli successivi fino a raggiungere `add_to_waitlist`. Puoi immaginare un filesystem con la stessa struttura: specificheremmo il percorso `/front_of_house/hosting/add_to_waitlist` per eseguire il programma `add_to_waitlist`; usare il nome `crate` per iniziare dalla radice della crate è come usare `/` per iniziare dalla radice del filesystem nella tua shell.
 
-The second time we call `add_to_waitlist` in `eat_at_restaurant`, we use a
-relative path. The path starts with `front_of_house`, the name of the module
-defined at the same level of the module tree as `eat_at_restaurant`. Here the
-filesystem equivalent would be using the path
-`front_of_house/hosting/add_to_waitlist`. Starting with a module name means
-that the path is relative.
+La seconda volta che chiamiamo `add_to_waitlist` in `eat_at_restaurant`, usiamo un percorso relativo. Il percorso inizia con `front_of_house`, il nome del modulo definito allo stesso livello dell'albero dei moduli di `eat_at_restaurant`. Qui l'equivalente nel filesystem sarebbe usare il percorso `front_of_house/hosting/add_to_waitlist`. Iniziare con un nome di modulo significa che il percorso è relativo.
 
-Choosing whether to use a relative or absolute path is a decision you’ll make
-based on your project, and it depends on whether you’re more likely to move
-item definition code separately from or together with the code that uses the
-item. For example, if we moved the `front_of_house` module and the
-`eat_at_restaurant` function into a module named `customer_experience`, we’d
-need to update the absolute path to `add_to_waitlist`, but the relative path
-would still be valid. However, if we moved the `eat_at_restaurant` function
-separately into a module named `dining`, the absolute path to the
-`add_to_waitlist` call would stay the same, but the relative path would need to
-be updated. Our preference in general is to specify absolute paths because it’s
-more likely we’ll want to move code definitions and item calls independently of
-each other.
+Scegliere se usare un percorso relativo o assoluto è una decisione che prenderai in base al tuo progetto, e dipende dal fatto che tu sia più propenso a spostare il codice di definizione degli elementi separatamente o insieme al codice che utilizza l'elemento. Ad esempio, se spostassimo il modulo `front_of_house` e la funzione `eat_at_restaurant` in un modulo chiamato `customer_experience`, dovremmo aggiornare il percorso assoluto per `add_to_waitlist`, ma il percorso relativo sarebbe ancora valido. Tuttavia, se spostassimo la funzione `eat_at_restaurant` separatamente in un modulo chiamato `dining`, il percorso assoluto per la chiamata a `add_to_waitlist` rimarrebbe lo stesso, ma il percorso relativo dovrebbe essere aggiornato. La nostra preferenza generale è specificare percorsi assoluti perché è più probabile che vorremo spostare le definizioni di codice e le chiamate agli elementi indipendentemente l'una dall'altra.
 
-Let’s try to compile Listing 7-3 and find out why it won’t compile yet! The
-errors we get are shown in Listing 7-4.
+Proviamo a compilare la Listing 7-3 e scopriamo perché non compila ancora! Gli errori che riceviamo sono mostrati nella Listing 7-4.
 
-<Listing number="7-4" caption="Compiler errors from building the code in Listing 7-3">
+<Listing number="7-4" caption="Errori del compilatore durante la compilazione del codice nella Listing 7-3">
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-03/output.txt}}
@@ -76,35 +39,17 @@ errors we get are shown in Listing 7-4.
 
 </Listing>
 
-The error messages say that module `hosting` is private. In other words, we
-have the correct paths for the `hosting` module and the `add_to_waitlist`
-function, but Rust won’t let us use them because it doesn’t have access to the
-private sections. In Rust, all items (functions, methods, structs, enums,
-modules, and constants) are private to parent modules by default. If you want
-to make an item like a function or struct private, you put it in a module.
+I messaggi di errore dicono che il modulo `hosting` è privato. In altre parole, abbiamo i percorsi corretti per il modulo `hosting` e la funzione `add_to_waitlist`, ma Rust non ci permette di usarli perché non ha accesso alle sezioni private. In Rust, tutti gli elementi (funzioni, metodi, struct, enum, moduli e costanti) sono privati per i moduli genitori per impostazione predefinita. Se vuoi rendere privato un elemento come una funzione o una struct, lo metti in un modulo.
 
-Items in a parent module can’t use the private items inside child modules, but
-items in child modules can use the items in their ancestor modules. This is
-because child modules wrap and hide their implementation details, but the child
-modules can see the context in which they’re defined. To continue with our
-metaphor, think of the privacy rules as being like the back office of a
-restaurant: What goes on in there is private to restaurant customers, but
-office managers can see and do everything in the restaurant they operate.
+Gli elementi in un modulo genitore non possono usare gli elementi privati all'interno dei moduli figli, ma gli elementi nei moduli figli possono usare gli elementi nei loro moduli antenati. Questo perché i moduli figli racchiudono e nascondono i loro dettagli di implementazione, ma i moduli figli possono vedere il contesto in cui sono definiti. Continuando con la nostra metafora, pensa alle regole sulla privacy come se fossero simili al retrobottega di un ristorante: ciò che accade lì è privato per i clienti del ristorante, ma i manager dell'ufficio possono vedere e fare tutto nel ristorante che gestiscono.
 
-Rust chose to have the module system function this way so that hiding inner
-implementation details is the default. That way, you know which parts of the
-inner code you can change without breaking the outer code. However, Rust does
-give you the option to expose inner parts of child modules’ code to outer
-ancestor modules by using the `pub` keyword to make an item public.
+Rust ha scelto di far funzionare il sistema dei moduli in questo modo affinché nascondere i dettagli di implementazione interni sia il comportamento predefinito. In questo modo, sai quali parti del codice interno puoi modificare senza rompere il codice esterno. Tuttavia, Rust ti dà la possibilità di esporre le parti interne del codice dei moduli figli ai moduli antenati esterni usando la parola chiave `pub` per rendere pubblico un elemento.
 
-### Exposing Paths with the `pub` Keyword
+### Esporre i percorsi con la parola chiave `pub`
 
-Let’s return to the error in Listing 7-4 that told us the `hosting` module is
-private. We want the `eat_at_restaurant` function in the parent module to have
-access to the `add_to_waitlist` function in the child module, so we mark the
-`hosting` module with the `pub` keyword, as shown in Listing 7-5.
+Torniamo all'errore nella Listing 7-4 che ci diceva che il modulo `hosting` è privato. Vogliamo che la funzione `eat_at_restaurant` nel modulo genitore abbia accesso alla funzione `add_to_waitlist` nel modulo figlio, quindi contrassegniamo il modulo `hosting` con la parola chiave `pub`, come mostrato nella Listing 7-5.
 
-<Listing number="7-5" file-name="src/lib.rs" caption="Declaring the `hosting` module as `pub` to use it from `eat_at_restaurant`">
+<Listing number="7-5" file-name="src/lib.rs" caption="Dichiarare il modulo `hosting` come `pub` per usarlo da `eat_at_restaurant`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-05/src/lib.rs:here}}
@@ -112,10 +57,9 @@ access to the `add_to_waitlist` function in the child module, so we mark the
 
 </Listing>
 
-Unfortunately, the code in Listing 7-5 still results in compiler errors, as
-shown in Listing 7-6.
+Sfortunatamente, il codice nella Listing 7-5 produce ancora errori del compilatore, come mostrato nella Listing 7-6.
 
-<Listing number="7-6" caption="Compiler errors from building the code in Listing 7-5">
+<Listing number="7-6" caption="Errori del compilatore durante la compilazione del codice nella Listing 7-5">
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-05/output.txt}}
@@ -123,23 +67,13 @@ shown in Listing 7-6.
 
 </Listing>
 
-What happened? Adding the `pub` keyword in front of `mod hosting` makes the
-module public. With this change, if we can access `front_of_house`, we can
-access `hosting`. But the _contents_ of `hosting` are still private; making the
-module public doesn’t make its contents public. The `pub` keyword on a module
-only lets code in its ancestor modules refer to it, not access its inner code.
-Because modules are containers, there’s not much we can do by only making the
-module public; we need to go further and choose to make one or more of the
-items within the module public as well.
+Cosa è successo? Aggiungere la parola chiave `pub` davanti a `mod hosting` rende il modulo pubblico. Con questa modifica, se possiamo accedere a `front_of_house`, possiamo accedere a `hosting`. Ma i _contenuti_ di `hosting` sono ancora privati; rendere pubblico il modulo non rende pubblici i suoi contenuti. La parola chiave `pub` su un modulo permette solo al codice nei suoi moduli antenati di riferirsi ad esso, non di accedere al suo codice interno. Poiché i moduli sono contenitori, non c'è molto che possiamo fare rendendo pubblico solo il modulo; dobbiamo andare oltre e scegliere di rendere pubblici anche uno o più degli elementi all'interno del modulo.
 
-The errors in Listing 7-6 say that the `add_to_waitlist` function is private.
-The privacy rules apply to structs, enums, functions, and methods as well as
-modules.
+Gli errori nella Listing 7-6 dicono che la funzione `add_to_waitlist` è privata. Le regole sulla privacy si applicano a struct, enum, funzioni e metodi così come ai moduli.
 
-Let’s also make the `add_to_waitlist` function public by adding the `pub`
-keyword before its definition, as in Listing 7-7.
+Rendiamo pubblica anche la funzione `add_to_waitlist` aggiungendo la parola chiave `pub` prima della sua definizione, come nella Listing 7-7.
 
-<Listing number="7-7" file-name="src/lib.rs" caption="Adding the `pub` keyword to `mod hosting` and `fn add_to_waitlist` lets us call the function from `eat_at_restaurant`.">
+<Listing number="7-7" file-name="src/lib.rs" caption="Aggiungere la parola chiave `pub` a `mod hosting` e `fn add_to_waitlist` ci permette di chiamare la funzione da `eat_at_restaurant`.">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-07/src/lib.rs:here}}
@@ -147,75 +81,31 @@ keyword before its definition, as in Listing 7-7.
 
 </Listing>
 
-Now the code will compile! To see why adding the `pub` keyword lets us use
-these paths in `eat_at_restaurant` with respect to the privacy rules, let’s
-look at the absolute and the relative paths.
+Ora il codice compilerà! Per vedere perché aggiungere la parola chiave `pub` ci permette di usare questi percorsi in `eat_at_restaurant` rispetto alle regole sulla privacy, diamo un'occhiata ai percorsi assoluti e relativi.
 
-In the absolute path, we start with `crate`, the root of our crate’s module
-tree. The `front_of_house` module is defined in the crate root. While
-`front_of_house` isn’t public, because the `eat_at_restaurant` function is
-defined in the same module as `front_of_house` (that is, `eat_at_restaurant`
-and `front_of_house` are siblings), we can refer to `front_of_house` from
-`eat_at_restaurant`. Next is the `hosting` module marked with `pub`. We can
-access the parent module of `hosting`, so we can access `hosting`. Finally, the
-`add_to_waitlist` function is marked with `pub`, and we can access its parent
-module, so this function call works!
+Nel percorso assoluto, iniziamo con `crate`, la radice dell'albero dei moduli della nostra crate. Il modulo `front_of_house` è definito nella radice della crate. Sebbene `front_of_house` non sia pubblico, poiché la funzione `eat_at_restaurant` è definita nello stesso modulo di `front_of_house` (cioè, `eat_at_restaurant` e `front_of_house` sono fratelli), possiamo riferirci a `front_of_house` da `eat_at_restaurant`. Poi c'è il modulo `hosting` contrassegnato con `pub`. Possiamo accedere al modulo genitore di `hosting`, quindi possiamo accedere a `hosting`. Infine, la funzione `add_to_waitlist` è contrassegnata con `pub`, e possiamo accedere al suo modulo genitore, quindi questa chiamata di funzione funziona!
 
-In the relative path, the logic is the same as the absolute path except for the
-first step: Rather than starting from the crate root, the path starts from
-`front_of_house`. The `front_of_house` module is defined within the same module
-as `eat_at_restaurant`, so the relative path starting from the module in which
-`eat_at_restaurant` is defined works. Then, because `hosting` and
-`add_to_waitlist` are marked with `pub`, the rest of the path works, and this
-function call is valid!
+Nel percorso relativo, la logica è la stessa del percorso assoluto tranne che per il primo passo: piuttosto che iniziare dalla radice della crate, il percorso inizia da `front_of_house`. Il modulo `front_of_house` è definito all'interno dello stesso modulo di `eat_at_restaurant`, quindi il percorso relativo che inizia dal modulo in cui è definito `eat_at_restaurant` funziona. Poi, poiché `hosting` e `add_to_waitlist` sono contrassegnati con `pub`, il resto del percorso funziona, e questa chiamata di funzione è valida!
 
-If you plan to share your library crate so that other projects can use your
-code, your public API is your contract with users of your crate that determines
-how they can interact with your code. There are many considerations around
-managing changes to your public API to make it easier for people to depend on
-your crate. These considerations are beyond the scope of this book; if you’re
-interested in this topic, see [the Rust API Guidelines][api-guidelines].
+Se prevedi di condividere la tua crate libreria in modo che altri progetti possano usare il tuo codice, la tua API pubblica è il tuo contratto con gli utenti della tua crate che determina come possono interagire con il tuo codice. Ci sono molte considerazioni sulla gestione delle modifiche alla tua API pubblica per rendere più facile per le persone dipendere dalla tua crate. Queste considerazioni sono oltre l'ambito di questo libro; se sei interessato a questo argomento, vedi [le Linee Guida per l'API di Rust][api-guidelines].
 
-> #### Best Practices for Packages with a Binary and a Library
+> #### Buone pratiche per pacchetti con un binario e una libreria
 >
-> We mentioned that a package can contain both a _src/main.rs_ binary crate
-> root as well as a _src/lib.rs_ library crate root, and both crates will have
-> the package name by default. Typically, packages with this pattern of
-> containing both a library and a binary crate will have just enough code in the
-> binary crate to start an executable that calls code defined in the library
-> crate. This lets other projects benefit from the most functionality that the
-> package provides because the library crate’s code can be shared.
+> Abbiamo menzionato che un pacchetto può contenere sia una radice della crate binaria _src/main.rs_ sia una radice della crate libreria _src/lib.rs_, e entrambe le crate avranno il nome del pacchetto per impostazione predefinita. Tipicamente, i pacchetti con questo modello di contenimento sia di una libreria che di una crate binaria avranno solo abbastanza codice nella crate binaria per avviare un eseguibile che chiama il codice definito nella crate libreria. Questo permette ad altri progetti di beneficiare della maggior parte delle funzionalità che il pacchetto fornisce perché il codice della crate libreria può essere condiviso.
 >
-> The module tree should be defined in _src/lib.rs_. Then, any public items can
-> be used in the binary crate by starting paths with the name of the package.
-> The binary crate becomes a user of the library crate just like a completely
-> external crate would use the library crate: It can only use the public API.
-> This helps you design a good API; not only are you the author, but you’re
-> also a client!
+> L'albero dei moduli dovrebbe essere definito in _src/lib.rs_. Poi, qualsiasi elemento pubblico può essere usato nella crate binaria iniziando i percorsi con il nome del pacchetto. La crate binaria diventa un utente della crate libreria proprio come una crate completamente esterna userebbe la crate libreria: può usare solo l'API pubblica. Questo ti aiuta a progettare una buona API; non solo sei l'autore, ma sei anche un cliente!
 >
-> In [Chapter 12][ch12]<!-- ignore -->, we’ll demonstrate this organizational
-> practice with a command line program that will contain both a binary crate
-> and a library crate.
+> Nel [Capitolo 12][ch12]<!-- ignore -->, dimostreremo questa pratica organizzativa con un programma a riga di comando che conterrà sia una crate binaria che una crate libreria.
 
 {{#quiz ../quizzes/ch07-03-paths-sec1.toml}}
 
-### Starting Relative Paths with `super`
+### Iniziare i percorsi relativi con `super`
 
-We can construct relative paths that begin in the parent module, rather than
-the current module or the crate root, by using `super` at the start of the
-path. This is like starting a filesystem path with the `..` syntax that means
-to go to the parent directory. Using `super` allows us to reference an item
-that we know is in the parent module, which can make rearranging the module
-tree easier when the module is closely related to the parent but the parent
-might be moved elsewhere in the module tree someday.
+Possiamo costruire percorsi relativi che iniziano nel modulo genitore, piuttosto che nel modulo corrente o nella radice della crate, usando `super` all'inizio del percorso. Questo è come iniziare un percorso nel filesystem con la sintassi `..` che significa andare alla directory genitore. Usare `super` ci permette di riferirci a un elemento che sappiamo essere nel modulo genitore, il che può rendere più facile riorganizzare l'albero dei moduli quando il modulo è strettamente correlato al genitore ma il genitore potrebbe essere spostato altrove nell'albero dei moduli un giorno.
 
-Consider the code in Listing 7-8 that models the situation in which a chef
-fixes an incorrect order and personally brings it out to the customer. The
-function `fix_incorrect_order` defined in the `back_of_house` module calls the
-function `deliver_order` defined in the parent module by specifying the path to
-`deliver_order`, starting with `super`.
+Considera il codice nella Listing 7-8 che modella la situazione in cui uno chef corregge un ordine errato e lo porta personalmente al cliente. La funzione `fix_incorrect_order` definita nel modulo `back_of_house` chiama la funzione `deliver_order` definita nel modulo genitore specificando il percorso per `deliver_order`, iniziando con `super`.
 
-<Listing number="7-8" file-name="src/lib.rs" caption="Calling a function using a relative path starting with `super`">
+<Listing number="7-8" file-name="src/lib.rs" caption="Chiamare una funzione usando un percorso relativo che inizia con `super`">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-08/src/lib.rs}}
@@ -223,29 +113,13 @@ function `deliver_order` defined in the parent module by specifying the path to
 
 </Listing>
 
-The `fix_incorrect_order` function is in the `back_of_house` module, so we can
-use `super` to go to the parent module of `back_of_house`, which in this case
-is `crate`, the root. From there, we look for `deliver_order` and find it.
-Success! We think the `back_of_house` module and the `deliver_order` function
-are likely to stay in the same relationship to each other and get moved
-together should we decide to reorganize the crate’s module tree. Therefore, we
-used `super` so that we’ll have fewer places to update code in the future if
-this code gets moved to a different module.
+La funzione `fix_incorrect_order` è nel modulo `back_of_house`, quindi possiamo usare `super` per andare al modulo genitore di `back_of_house`, che in questo caso è `crate`, la radice. Da lì, cerchiamo `deliver_order` e lo troviamo. Successo! Pensiamo che il modulo `back_of_house` e la funzione `deliver_order` siano probabilmente destinati a mantenere la stessa relazione reciproca e a essere spostati insieme se decidessimo di riorganizzare l'albero dei moduli della crate. Pertanto, abbiamo usato `super` così che avremo meno posti da aggiornare in futuro se questo codice viene spostato in un modulo diverso.
 
-### Making Structs and Enums Public
+### Rendere pubblici Struct ed Enum
 
-We can also use `pub` to designate structs and enums as public, but there are a
-few extra details to the usage of `pub` with structs and enums. If we use `pub`
-before a struct definition, we make the struct public, but the struct’s fields
-will still be private. We can make each field public or not on a case-by-case
-basis. In Listing 7-9, we’ve defined a public `back_of_house::Breakfast` struct
-with a public `toast` field but a private `seasonal_fruit` field. This models
-the case in a restaurant where the customer can pick the type of bread that
-comes with a meal, but the chef decides which fruit accompanies the meal based
-on what’s in season and in stock. The available fruit changes quickly, so
-customers can’t choose the fruit or even see which fruit they’ll get.
+Possiamo anche usare `pub` per designare struct ed enum come pubblici, ma ci sono alcuni dettagli aggiuntivi nell'uso di `pub` con struct ed enum. Se usiamo `pub` prima di una definizione di struct, rendiamo pubblica la struct, ma i campi della struct saranno ancora privati. Possiamo rendere pubblici ogni campo o meno caso per caso. Nella Listing 7-9, abbiamo definito una struct pubblica `back_of_house::Breakfast` con un campo pubblico `toast` ma un campo privato `seasonal_fruit`. Questo modella il caso in un ristorante dove il cliente può scegliere il tipo di pane che accompagna un pasto, ma lo chef decide quale frutta accompagna il pasto in base a ciò che è di stagione e disponibile. La frutta disponibile cambia rapidamente, quindi i clienti non possono scegliere la frutta o nemmeno vedere quale frutta riceveranno.
 
-<Listing number="7-9" file-name="src/lib.rs" caption="A struct with some public fields and some private fields">
+<Listing number="7-9" file-name="src/lib.rs" caption="Una struct con alcuni campi pubblici e alcuni campi privati">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-09/src/lib.rs}}
@@ -253,23 +127,13 @@ customers can’t choose the fruit or even see which fruit they’ll get.
 
 </Listing>
 
-Because the `toast` field in the `back_of_house::Breakfast` struct is public,
-in `eat_at_restaurant` we can write and read to the `toast` field using dot
-notation. Notice that we can’t use the `seasonal_fruit` field in
-`eat_at_restaurant`, because `seasonal_fruit` is private. Try uncommenting the
-line modifying the `seasonal_fruit` field value to see what error you get!
+Poiché il campo `toast` nella struct `back_of_house::Breakfast` è pubblico, in `eat_at_restaurant` possiamo scrivere e leggere nel campo `toast` usando la notazione a punto. Nota che non possiamo usare il campo `seasonal_fruit` in `eat_at_restaurant`, perché `seasonal_fruit` è privato. Prova a rimuovere il commento dalla riga che modifica il valore del campo `seasonal_fruit` per vedere quale errore ottieni!
 
-Also, note that because `back_of_house::Breakfast` has a private field, the
-struct needs to provide a public associated function that constructs an
-instance of `Breakfast` (we’ve named it `summer` here). If `Breakfast` didn’t
-have such a function, we couldn’t create an instance of `Breakfast` in
-`eat_at_restaurant`, because we couldn’t set the value of the private
-`seasonal_fruit` field in `eat_at_restaurant`.
+Inoltre, nota che poiché `back_of_house::Breakfast` ha un campo privato, la struct deve fornire una funzione associata pubblica che costruisce un'istanza di `Breakfast` (l'abbiamo chiamata `summer` qui). Se `Breakfast` non avesse una tale funzione, non potremmo creare un'istanza di `Breakfast` in `eat_at_restaurant`, perché non potremmo impostare il valore del campo privato `seasonal_fruit` in `eat_at_restaurant`.
 
-In contrast, if we make an enum public, all of its variants are then public. We
-only need the `pub` before the `enum` keyword, as shown in Listing 7-10.
+Al contrario, se rendiamo pubblico un enum, tutte le sue varianti diventano pubbliche. Abbiamo solo bisogno del `pub` prima della parola chiave `enum`, come mostrato nella Listing 7-10.
 
-<Listing number="7-10" file-name="src/lib.rs" caption="Designating an enum as public makes all its variants public.">
+<Listing number="7-10" file-name="src/lib.rs" caption="Designare un enum come pubblico rende pubbliche tutte le sue varianti.">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-10/src/lib.rs}}
@@ -277,18 +141,11 @@ only need the `pub` before the `enum` keyword, as shown in Listing 7-10.
 
 </Listing>
 
-Because we made the `Appetizer` enum public, we can use the `Soup` and `Salad`
-variants in `eat_at_restaurant`.
+Poiché abbiamo reso pubblico l'enum `Appetizer`, possiamo usare le varianti `Soup` e `Salad` in `eat_at_restaurant`.
 
-Enums aren’t very useful unless their variants are public; it would be annoying
-to have to annotate all enum variants with `pub` in every case, so the default
-for enum variants is to be public. Structs are often useful without their
-fields being public, so struct fields follow the general rule of everything
-being private by default unless annotated with `pub`.
+Gli enum non sono molto utili a meno che le loro varianti non siano pubbliche; sarebbe fastidioso dover annotare tutte le varianti di enum con `pub` in ogni caso, quindi il comportamento predefinito per le varianti di enum è essere pubbliche. Le struct sono spesso utili senza che i loro campi siano pubblici, quindi i campi delle struct seguono la regola generale che tutto è privato per impostazione predefinita a meno che non sia annotato con `pub`.
 
-There’s one more situation involving `pub` that we haven’t covered, and that is
-our last module system feature: the `use` keyword. We’ll cover `use` by itself
-first, and then we’ll show how to combine `pub` and `use`.
+C'è un'altra situazione che coinvolge `pub` che non abbiamo ancora trattato, ed è l'ultima funzionalità del nostro sistema dei moduli: la parola chiave `use`. Tratteremo `use` da sola per prima, e poi mostreremo come combinare `pub` e `use`.
 
 {{#quiz ../quizzes/ch07-03-paths-sec2.toml}}
 
