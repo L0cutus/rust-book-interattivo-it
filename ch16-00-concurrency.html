@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="concorrenza-senza-paura"><a class="header" href="#concorrenza-senza-paura">Concorrenza senza paura</a></h1>
+                        <h1 id="fearless-concurrency"><a class="header" href="#fearless-concurrency">Concorrenza senza paura</a></h1>
 <p>Gestire la programmazione concorrente in modo sicuro ed efficiente è un altro degli obiettivi principali di Rust. La <em>programmazione concorrente</em>, in cui diverse parti di un programma vengono eseguite in modo indipendente, e la <em>programmazione parallela</em>, in cui diverse parti di un programma vengono eseguite contemporaneamente, stanno diventando sempre più importanti man mano che un numero crescente di computer sfrutta i propri processori multipli. Storicamente, programmare in questi contesti è stato difficile e soggetto a errori. Rust spera di cambiare questa situazione.</p>
 <p>Inizialmente, il team di Rust riteneva che garantire la sicurezza della memoria e prevenire i problemi di concorrenza fossero due sfide separate, da risolvere con metodi diversi. Nel tempo, il team ha scoperto che i sistemi di ownership e di tipi sono un potente insieme di strumenti per gestire sia la sicurezza della memoria <em>che</em> i problemi di concorrenza! Sfruttando l’ownership e il controllo dei tipi, molti errori di concorrenza diventano errori in fase di compilazione in Rust anziché errori in fase di esecuzione. Di conseguenza, invece di farti perdere molto tempo nel tentativo di riprodurre le circostanze esatte in cui si verifica un bug di concorrenza in fase di esecuzione, il codice errato rifiuterà di compilarsi e presenterà un errore che spiega il problema. In questo modo, puoi correggere il tuo codice mentre ci stai lavorando, anziché potenzialmente dopo che è stato distribuito in produzione. Abbiamo soprannominato questo aspetto di Rust <em>concorrenza senza paura</em>. La concorrenza senza paura ti consente di scrivere codice privo di bug sottili e facile da rifattorizzare senza introdurre nuovi bug.</p>
 <blockquote>

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,17 +181,17 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="installazione"><a class="header" href="#installazione">Installazione</a></h2>
+                        <h2 id="installation"><a class="header" href="#installation">Installazione</a></h2>
 <p>Il primo passo è installare Rust. Scaricheremo Rust tramite <code>rustup</code>, uno strumento da riga di comando per gestire le versioni di Rust e gli strumenti associati. Avrai bisogno di una connessione a Internet per il download.</p>
 <blockquote>
 <p>Nota: se per qualche motivo preferisci non usare <code>rustup</code>, consulta la pagina <a href="https://forge.rust-lang.org/infra/other-installation-methods.html">Other Rust Installation Methods page</a> per altre opzioni.</p>
 </blockquote>
 <p>I passaggi seguenti installano l’ultima versione stabile del compilatore Rust. Le garanzie di stabilità di Rust assicurano che tutti gli esempi nel libro che compilano continueranno a compilare con le versioni più recenti di Rust. L’output potrebbe variare leggermente tra le versioni perché Rust migliora spesso i messaggi di errore e gli avvisi. In altre parole, qualsiasi versione stabile più recente di Rust che installi seguendo questi passaggi dovrebbe funzionare come previsto con i contenuti di questo libro.</p>
 <section class="note" aria-role="note">
-<h3 id="notazione-della-riga-di-comando"><a class="header" href="#notazione-della-riga-di-comando">Notazione della riga di comando</a></h3>
+<h3 id="command-line-notation"><a class="header" href="#command-line-notation">Notazione della riga di comando</a></h3>
 <p>In questo capitolo e in tutto il libro, mostreremo alcuni comandi usati nel terminale. Le righe che devi inserire in un terminale iniziano tutte con <code>$</code>. Non devi digitare il carattere <code>$</code>; è il prompt della riga di comando mostrato per indicare l’inizio di ogni comando. Le righe che non iniziano con <code>$</code> mostrano tipicamente l’output del comando precedente. Inoltre, gli esempi specifici per PowerShell useranno <code>&gt;</code> invece di <code>$</code>.</p>
 </section>
-<h3 id="installare-rustup-su-linux-o-macos"><a class="header" href="#installare-rustup-su-linux-o-macos">Installare <code>rustup</code> su Linux o macOS</a></h3>
+<h3 id="installing-rustup-on-linux-or-macos"><a class="header" href="#installing-rustup-on-linux-or-macos">Installare <code>rustup</code> su Linux o macOS</a></h3>
 <p>Se usi Linux o macOS, apri un terminale e inserisci il seguente comando:</p>
 <pre><code class="language-console">$ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
 </code></pre>
@@ -203,13 +203,13 @@
 <pre><code class="language-console">$ xcode-select --install
 </code></pre>
 <p>Gli utenti Linux dovrebbero generalmente installare GCC o Clang, secondo la documentazione della loro distribuzione. Ad esempio, se usi Ubuntu, puoi installare il pacchetto <code>build-essential</code>.</p>
-<h3 id="installare-rustup-su-windows"><a class="header" href="#installare-rustup-su-windows">Installare <code>rustup</code> su Windows</a></h3>
+<h3 id="installing-rustup-on-windows"><a class="header" href="#installing-rustup-on-windows">Installare <code>rustup</code> su Windows</a></h3>
 <p>Su Windows, vai su <a href="https://www.rust-lang.org/tools/install">https://www.rust-lang.org/tools/install</a><!-- ignore
 --> e segui le istruzioni per installare Rust. In un certo punto dell’installazione, ti verrà chiesto di installare Visual Studio. Questo fornisce un linker e le librerie native necessarie per compilare i programmi. Se hai bisogno di ulteriore aiuto in questo passaggio, consulta
 <a href="https://rust-lang.github.io/rustup/installation/windows-msvc.html">https://rust-lang.github.io/rustup/installation/windows-msvc.html</a><!--
 ignore -->.</p>
 <p>Il resto del libro usa comandi che funzionano sia in <em>cmd.exe</em> che in PowerShell. Se ci sono differenze specifiche, spiegheremo quale usare.</p>
-<h3 id="risoluzione-dei-problemi"><a class="header" href="#risoluzione-dei-problemi">Risoluzione dei problemi</a></h3>
+<h3 id="troubleshooting"><a class="header" href="#troubleshooting">Risoluzione dei problemi</a></h3>
 <p>Per verificare se hai installato Rust correttamente, apri una shell e inserisci questa riga:</p>
 <pre><code class="language-console">$ rustc --version
 </code></pre>
@@ -227,7 +227,7 @@ ignore -->.</p>
 <pre><code class="language-console">$ echo $PATH
 </code></pre>
 <p>Se tutto è corretto e Rust ancora non funziona, ci sono diversi posti dove puoi ottenere aiuto. Scopri come contattare altri Rustacean (un soprannome buffo che ci diamo) sulla <a href="https://www.rust-lang.org/community">the community page</a>.</p>
-<h3 id="aggiornamento-e-disinstallazione"><a class="header" href="#aggiornamento-e-disinstallazione">Aggiornamento e disinstallazione</a></h3>
+<h3 id="updating-and-uninstalling"><a class="header" href="#updating-and-uninstalling">Aggiornamento e disinstallazione</a></h3>
 <p>Una volta che Rust è installato tramite <code>rustup</code>, aggiornare a una versione appena rilasciata è facile. Dalla tua shell, esegui il seguente script di aggiornamento:</p>
 <pre><code class="language-console">$ rustup update
 </code></pre>
@@ -236,14 +236,14 @@ ignore -->.</p>
 </code></pre>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="local-documentation"></a></p>
-<h3 id="leggere-la-documentazione-locale"><a class="header" href="#leggere-la-documentazione-locale">Leggere la documentazione locale</a></h3>
+<h3 id="reading-the-local-documentation"><a class="header" href="#reading-the-local-documentation">Leggere la documentazione locale</a></h3>
 <p>L’installazione di Rust include anche una copia locale della documentazione così puoi leggerla offline. Esegui <code>rustup doc</code> per aprire la documentazione locale nel tuo browser.</p>
 <p>Ogni volta che un tipo o una funzione è fornita dalla libreria standard e non sei sicuro di cosa faccia o come usarla, usa la documentazione dell’interfaccia di programmazione delle applicazioni (API) per scoprirlo!</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="text-editors-and-integrated-development-environments"></a></p>
-<h3 id="usare-editor-di-testo-e-ide"><a class="header" href="#usare-editor-di-testo-e-ide">Usare editor di testo e IDE</a></h3>
+<h3 id="using-text-editors-and-ides"><a class="header" href="#using-text-editors-and-ides">Usare editor di testo e IDE</a></h3>
 <p>Questo libro non fa assunzioni sugli strumenti che usi per scrivere codice Rust. Quasi qualsiasi editor di testo farà il lavoro! Tuttavia, molti editor di testo e ambienti di sviluppo integrati (IDE) hanno supporto integrato per Rust. Puoi sempre trovare un elenco abbastanza aggiornato di molti editor e IDE sulla <a href="https://www.rust-lang.org/tools">the tools page</a> sul sito web di Rust.</p>
-<h3 id="lavorare-offline-con-questo-libro"><a class="header" href="#lavorare-offline-con-questo-libro">Lavorare offline con questo libro</a></h3>
+<h3 id="working-offline-with-this-book"><a class="header" href="#working-offline-with-this-book">Lavorare offline con questo libro</a></h3>
 <p>In diversi esempi, useremo pacchetti Rust oltre alla libreria standard. Per lavorare attraverso quegli esempi, avrai bisogno di una connessione a Internet o di aver scaricato quelle dipendenze in anticipo. Per scaricare le dipendenze in anticipo, puoi eseguire i seguenti comandi. (Spiegheremo cos’è <code>cargo</code> e cosa fa ciascuno di questi comandi in dettaglio più tardi.)</p>
 <pre><code class="language-console">$ cargo new get-dependencies
 $ cd get-dependencies

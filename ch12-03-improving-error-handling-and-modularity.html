@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="refactoring-per-migliorare-la-modularità-e-la-gestione-degli-errori"><a class="header" href="#refactoring-per-migliorare-la-modularità-e-la-gestione-degli-errori">Refactoring per migliorare la modularità e la gestione degli errori</a></h2>
+                        <h2 id="refactoring-to-improve-modularity-and-error-handling"><a class="header" href="#refactoring-to-improve-modularity-and-error-handling">Refactoring per migliorare la modularità e la gestione degli errori</a></h2>
 <p>Per migliorare il nostro programma, correggeremo quattro problemi relativi alla struttura del programma e al modo in cui gestisce i potenziali errori. In primo luogo, la nostra funzione <code>main</code> ora svolge due compiti: analizza gli argomenti e legge i file. Man mano che il nostro programma cresce, aumenterà il numero di compiti separati che la funzione <code>main</code> gestisce. Quando una funzione acquisisce più responsabilità, diventa più difficile da ragionare, più difficile da testare e più difficile da modificare senza rompere una delle sue parti. È meglio separare le funzionalità in modo che ogni funzione sia responsabile di un solo compito.</p>
 <p>Questo problema si collega anche al secondo problema: sebbene <code>query</code> e <code>file_path</code> siano variabili di configurazione per il nostro programma, variabili come <code>contents</code> vengono utilizzate per eseguire la logica del programma. Più <code>main</code> diventa lunga, più variabili dovremo portare nell’ambito (scope); più variabili abbiamo nell’ambito, più sarà difficile tenere traccia dello scopo di ciascuna. È meglio raggruppare le variabili di configurazione in una sola struttura per renderne chiaro lo scopo.</p>
 <p>Il terzo problema è che abbiamo usato <code>expect</code> per stampare un messaggio di errore quando la lettura del file fallisce, ma il messaggio di errore stampa semplicemente <code>Should have been able to read the file</code>. La lettura di un file può fallire in diversi modi: ad esempio, il file potrebbe essere mancante, oppure potremmo non avere il permesso di aprirlo. Attualmente, indipendentemente dalla situazione, stamperemmo lo stesso messaggio di errore per tutto, il che non darebbe all’utente alcuna informazione!</p>
@@ -189,7 +189,7 @@
 <p>Affrontiamo questi quattro problemi rifattorizzando il nostro progetto.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="separation-of-concerns-for-binary-projects"></a></p>
-<h3 id="separare-le-preoccupazioni-nei-progetti-binari"><a class="header" href="#separare-le-preoccupazioni-nei-progetti-binari">Separare le preoccupazioni nei progetti binari</a></h3>
+<h3 id="separating-concerns-in-binary-projects"><a class="header" href="#separating-concerns-in-binary-projects">Separare le preoccupazioni nei progetti binari</a></h3>
 <p>Il problema organizzativo di assegnare la responsabilità di più compiti alla funzione <code>main</code> è comune a molti progetti binari. Di conseguenza, molti programmatori Rust trovano utile dividere le diverse preoccupazioni di un programma binario quando la funzione <code>main</code> inizia a diventare grande. Questo processo prevede i seguenti passaggi:</p>
 <ul>
 <li>Dividi il tuo programma in un file <em>main.rs</em> e un file <em>lib.rs</em> e sposta la logica del tuo programma in <em>lib.rs</em>.</li>
@@ -204,7 +204,7 @@
 <li>Gestire l’errore se <code>run</code> restituisce un errore</li>
 </ul>
 <p>Questo modello riguarda la separazione delle preoccupazioni: <em>main.rs</em> gestisce l’esecuzione del programma e <em>lib.rs</em> gestisce tutta la logica del compito in questione. Poiché non puoi testare direttamente la funzione <code>main</code>, questa struttura ti permette di testare tutta la logica del tuo programma spostandola fuori dalla funzione <code>main</code>. Il codice che rimane nella funzione <code>main</code> sarà abbastanza piccolo da verificarne la correttezza leggendolo. Rielaboriamo il nostro programma seguendo questo processo.</p>
-<h4 id="estrarre-lanalizzatore-di-argomenti"><a class="header" href="#estrarre-lanalizzatore-di-argomenti">Estrarre l’analizzatore di argomenti</a></h4>
+<h4 id="extracting-the-argument-parser"><a class="header" href="#extracting-the-argument-parser">Estrarre l’analizzatore di argomenti</a></h4>
 <p>Estrarremo la funzionalità per l’analisi degli argomenti in una funzione che <code>main</code> chiamerà. La Lista 12-5 mostra il nuovo inizio della funzione <code>main</code> che chiama una nuova funzione <code>parse_config</code>, che definiremo in <em>src/main.rs</em>.</p>
 <figure class="listing" id="listing-12-5">
 <span class="file-name">Filename: src/main.rs</span>
@@ -237,7 +237,7 @@ fn parse_config(args: &amp;[String]) -&gt; (&amp;str, &amp;str) {
 </figure>
 <p>Stiamo ancora raccogliendo gli argomenti della riga di comando in un vettore, ma invece di assegnare il valore dell’argomento all’indice 1 alla variabile <code>query</code> e il valore dell’argomento all’indice 2 alla variabile <code>file_path</code> all’interno della funzione <code>main</code>, passiamo l’intero vettore alla funzione <code>parse_config</code>. La funzione <code>parse_config</code> contiene quindi la logica che determina quale argomento va in quale variabile e restituisce i valori a <code>main</code>. Creiamo ancora le variabili <code>query</code> e <code>file_path</code> in <code>main</code>, ma <code>main</code> non ha più la responsabilità di determinare come gli argomenti della riga di comando e le variabili corrispondono.</p>
 <p>Questa rielaborazione potrebbe sembrare eccessiva per il nostro piccolo programma, ma stiamo rifattorizzando in piccoli passi incrementali. Dopo aver apportato questa modifica, esegui di nuovo il programma per verificare che l’analisi degli argomenti funzioni ancora. È bene controllare spesso i progressi, per aiutare a identificare la causa dei problemi quando si verificano.</p>
-<h4 id="raggruppare-i-valori-di-configurazione"><a class="header" href="#raggruppare-i-valori-di-configurazione">Raggruppare i valori di configurazione</a></h4>
+<h4 id="grouping-configuration-values"><a class="header" href="#grouping-configuration-values">Raggruppare i valori di configurazione</a></h4>
 <p>Possiamo fare un altro piccolo passo per migliorare ulteriormente la funzione <code>parse_config</code>. Al momento, restituiamo una tupla, ma poi la rompiamo immediatamente di nuovo in parti individuali. Questo è un segno che forse non abbiamo ancora l’astrazione giusta.</p>
 <p>Un altro indicatore che mostra che c’è spazio per miglioramenti è la parte <code>config</code> di <code>parse_config</code>, che implica che i due valori che restituiamo sono correlati e fanno entrambi parte di un singolo valore di configurazione. Attualmente non stiamo trasmettendo questo significato nella struttura dei dati se non raggruppando i due valori in una tupla; invece, metteremo i due valori in una struct e daremo a ciascun campo della struct un nome significativo. Questo renderà più facile per i futuri manutentori di questo codice capire come i diversi valori si relazionano tra loro e qual è il loro scopo.</p>
 <p>La Lista 12-6 mostra i miglioramenti alla funzione <code>parse_config</code>.</p>
@@ -278,12 +278,12 @@ fn parse_config(args: &amp;[String]) -&gt; Config {
 <p>Abbiamo aggiunto una struct chiamata <code>Config</code> definita per avere campi chiamati <code>query</code> e <code>file_path</code>. La firma di <code>parse_config</code> ora indica che restituisce un valore <code>Config</code>. Nel corpo di <code>parse_config</code>, dove prima restituivamo slice di stringhe che facevano riferimento a valori <code>String</code> in <code>args</code>, ora definiamo <code>Config</code> per contenere valori <code>String</code> posseduti. La variabile <code>args</code> in <code>main</code> è il proprietario dei valori degli argomenti e lascia solo che la funzione <code>parse_config</code> li prenda in prestito (borrow), il che significa che violeremmo le regole del borrow checker di Rust se <code>Config</code> cercasse di assumere la proprietà dei valori in <code>args</code>.</p>
 <p>Ci sono diversi modi in cui potremmo gestire i dati <code>String</code>; la strada più semplice, sebbene alquanto inefficiente, è chiamare il metodo <code>clone</code> sui valori. Questo farà una copia completa dei dati per l’istanza <code>Config</code> da possedere, il che richiede più tempo e memoria rispetto all’archiviazione di un riferimento ai dati della stringa. Tuttavia, clonare i dati rende anche il nostro codice molto semplice perché non dobbiamo gestire i lifetime dei riferimenti; in questa circostanza, rinunciare a un po’ di prestazioni per guadagnare in semplicità è un compromesso valido.</p>
 <section class="note" aria-role="note">
-<h3 id="i-compromessi-delluso-di-clone"><a class="header" href="#i-compromessi-delluso-di-clone">I compromessi dell’uso di <code>clone</code></a></h3>
+<h3 id="the-trade-offs-of-using-clone"><a class="header" href="#the-trade-offs-of-using-clone">I compromessi dell’uso di <code>clone</code></a></h3>
 <p>C’è una tendenza tra molti Rustacean a evitare di usare <code>clone</code> per risolvere i problemi di ownership a causa del suo costo in fase di esecuzione. Nel <a href="ch13-00-functional-features.html">Capitolo 13</a><!-- ignore -->, imparerai come usare metodi più efficienti in questo tipo di situazione. Ma per ora, va bene copiare alcune stringhe per continuare a fare progressi perché farai queste copie solo una volta e il tuo percorso del file e la stringa della query sono molto piccoli. È meglio avere un programma funzionante che è un po’ inefficiente piuttosto che cercare di iperoptimizzare il codice al primo tentativo. Man mano che diventi più esperto con Rust, sarà più facile iniziare con la soluzione più efficiente, ma per ora, è perfettamente accettabile chiamare <code>clone</code>.</p>
 </section>
 <p>Abbiamo aggiornato <code>main</code> in modo che metta l’istanza di <code>Config</code> restituita da <code>parse_config</code> in una variabile chiamata <code>config</code>, e abbiamo aggiornato il codice che precedentemente usava le variabili separate <code>query</code> e <code>file_path</code> in modo che ora usi i campi sulla struct <code>Config</code> invece.</p>
 <p>Ora il nostro codice trasmette più chiaramente che <code>query</code> e <code>file_path</code> sono correlati e che il loro scopo è configurare come funzionerà il programma. Qualsiasi codice che usa questi valori sa di trovarli nell’istanza <code>config</code> nei campi nominati per il loro scopo.</p>
-<h4 id="creare-un-costruttore-per-config"><a class="header" href="#creare-un-costruttore-per-config">Creare un costruttore per <code>Config</code></a></h4>
+<h4 id="creating-a-constructor-for-config"><a class="header" href="#creating-a-constructor-for-config">Creare un costruttore per <code>Config</code></a></h4>
 <p>Finora, abbiamo estratto la logica responsabile dell’analisi degli argomenti della riga di comando da <code>main</code> e l’abbiamo messa nella funzione <code>parse_config</code>. Questo ci ha aiutato a vedere che i valori <code>query</code> e <code>file_path</code> erano correlati, e che questa relazione dovrebbe essere trasmessa nel nostro codice. Abbiamo poi aggiunto una struct <code>Config</code> per nominare lo scopo correlato di <code>query</code> e <code>file_path</code> e per essere in grado di restituire i nomi dei valori come nomi dei campi della struct dalla funzione <code>parse_config</code>.</p>
 <p>Quindi, ora che lo scopo della funzione <code>parse_config</code> è creare un’istanza di <code>Config</code>, possiamo cambiare <code>parse_config</code> da una funzione semplice a una funzione chiamata <code>new</code> che è associata alla struct <code>Config</code>. Apportare questa modifica renderà il codice più idiomatico. Possiamo creare istanze di tipi nella libreria standard, come <code>String</code>, chiamando <code>String::new</code>. Allo stesso modo, cambiando <code>parse_config</code> in una funzione <code>new</code> associata a <code>Config</code>, saremo in grado di creare istanze di <code>Config</code> chiamando <code>Config::new</code>. La Lista 12-7 mostra le modifiche che dobbiamo apportare.</p>
 <figure class="listing" id="listing-12-7">
@@ -325,7 +325,7 @@ fn parse_config(args: &amp;[String]) -&gt; Config {
 <figcaption><a href="#listing-12-7">Listing 12-7</a>: Cambiare <code>parse_config</code> in <code>Config::new</code></figcaption>
 </figure>
 <p>Abbiamo aggiornato <code>main</code> dove stavamo chiamando <code>parse_config</code> per chiamare invece <code>Config::new</code>. Abbiamo cambiato il nome di <code>parse_config</code> in <code>new</code> e l’abbiamo spostata all’interno di un blocco <code>impl</code>, che associa la funzione <code>new</code> a <code>Config</code>. Prova a compilare di nuovo questo codice per assicurarti che funzioni.</p>
-<h3 id="correggere-la-gestione-degli-errori"><a class="header" href="#correggere-la-gestione-degli-errori">Correggere la gestione degli errori</a></h3>
+<h3 id="fixing-the-error-handling"><a class="header" href="#fixing-the-error-handling">Correggere la gestione degli errori</a></h3>
 <p>Ora lavoreremo sulla correzione della nostra gestione degli errori. Ricorda che tentare di accedere ai valori nel vettore <code>args</code> all’indice 1 o all’indice 2 causerà un panic del programma se il vettore contiene meno di tre elementi. Prova a eseguire il programma senza alcun argomento; sembrerà così:</p>
 <pre><code class="language-console">$ cargo run
    Compiling minigrep v0.1.0 (file:///projects/minigrep)
@@ -337,7 +337,7 @@ index out of bounds: the len is 1 but the index is 1
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre>
 <p>La riga <code>index out of bounds: the len is 1 but the index is 1</code> è un messaggio di errore destinato ai programmatori. Non aiuterà i nostri utenti finali a capire cosa dovrebbero fare invece. Correggiamolo ora.</p>
-<h4 id="migliorare-il-messaggio-di-errore"><a class="header" href="#migliorare-il-messaggio-di-errore">Migliorare il messaggio di errore</a></h4>
+<h4 id="improving-the-error-message"><a class="header" href="#improving-the-error-message">Migliorare il messaggio di errore</a></h4>
 <p>Nella Lista 12-8, aggiungiamo un controllo nella funzione <code>new</code> che verificherà che la slice sia abbastanza lunga prima di accedere all’indice 1 e all’indice 2. Se la slice non è abbastanza lunga, il programma va in panic e visualizza un messaggio di errore migliore.</p>
 <figure class="listing" id="listing-12-8">
 <span class="file-name">Filename: src/main.rs</span>
@@ -393,7 +393,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p>Questa uscita è migliore: ora abbiamo un messaggio di errore ragionevole. Tuttavia, abbiamo anche informazioni estranee che non vogliamo dare ai nostri utenti. Forse la tecnica che abbiamo usato nella Lista 9-13 non è la migliore da usare qui: una chiamata a <code>panic!</code> è più appropriata per un problema di programmazione che per un problema di utilizzo, <a href="ch09-03-to-panic-or-not-to-panic.html#guidelines-for-error-handling">come discusso nel Capitolo 9</a><!-- ignore -->. Invece, useremo l’altra tecnica che hai imparato nel Capitolo 9—<a href="ch09-02-recoverable-errors-with-result.html">restituendo un <code>Result</code></a><!-- ignore --> che indica successo o errore.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="returning-a-result-from-new-instead-of-calling-panic"></a></p>
-<h4 id="restituire-un-result-invece-di-chiamare-panic"><a class="header" href="#restituire-un-result-invece-di-chiamare-panic">Restituire un <code>Result</code> invece di chiamare <code>panic!</code></a></h4>
+<h4 id="returning-a-result-instead-of-calling-panic"><a class="header" href="#returning-a-result-instead-of-calling-panic">Restituire un <code>Result</code> invece di chiamare <code>panic!</code></a></h4>
 <p>Possiamo invece restituire un valore <code>Result</code> che conterrà un’istanza di <code>Config</code> nel caso di successo e descriverà il problema nel caso di errore. Cambieremo anche il nome della funzione da <code>new</code> a <code>build</code> perché molti programmatori si aspettano che le funzioni <code>new</code> non falliscano mai. Quando <code>Config::build</code> comunica con <code>main</code>, possiamo usare il tipo <code>Result</code> per segnalare che c’è stato un problema. Poi, possiamo cambiare <code>main</code> per convertire una variante <code>Err</code> in un errore più pratico per i nostri utenti senza il testo circostante su <code>thread 'main'</code> e <code>RUST_BACKTRACE</code> che una chiamata a <code>panic!</code> causa.</p>
 <p>La Lista 12-9 mostra le modifiche che dobbiamo apportare al valore restituito della funzione che ora chiamiamo <code>Config::build</code> e al corpo della funzione necessario per restituire un <code>Result</code>. Nota che questo non compilerà finché non aggiorneremo anche <code>main</code>, cosa che faremo nella prossima lista.</p>
 <figure class="listing" id="listing-12-9">
@@ -439,7 +439,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p>Restituire un valore <code>Err</code> da <code>Config::build</code> consente alla funzione <code>main</code> di gestire il valore <code>Result</code> restituito dalla funzione <code>build</code> e uscire dal processo in modo più pulito nel caso di errore.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="calling-confignew-and-handling-errors"></a></p>
-<h4 id="chiamare-configbuild-e-gestire-gli-errori"><a class="header" href="#chiamare-configbuild-e-gestire-gli-errori">Chiamare <code>Config::build</code> e gestire gli errori</a></h4>
+<h4 id="calling-configbuild-and-handling-errors"><a class="header" href="#calling-configbuild-and-handling-errors">Chiamare <code>Config::build</code> e gestire gli errori</a></h4>
 <p>Per gestire il caso di errore e stampare un messaggio amichevole per l’utente, dobbiamo aggiornare <code>main</code> per gestire il <code>Result</code> restituito da <code>Config::build</code>, come mostrato nella Lista 12-10. Assumeremo anche la responsabilità di uscire dallo strumento della riga di comando con un codice di errore diverso da zero, allontanandola da <code>panic!</code> e implementandola invece a mano. Uno stato di uscita diverso da zero è una convenzione per segnalare al processo che ha chiamato il nostro programma che il programma è uscito con uno stato di errore.</p>
 <figure class="listing" id="listing-12-10">
 <span class="file-name">Filename: src/main.rs</span>
@@ -496,7 +496,7 @@ Problem parsing arguments: not enough arguments
 <p>Fantastico! Questa uscita è molto più amichevole per i nostri utenti.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="extracting-logic-from-the-main-function"></a></p>
-<h3 id="estrarre-la-logica-da-main"><a class="header" href="#estrarre-la-logica-da-main">Estrarre la logica da <code>main</code></a></h3>
+<h3 id="extracting-logic-from-main"><a class="header" href="#extracting-logic-from-main">Estrarre la logica da <code>main</code></a></h3>
 <p>Ora che abbiamo finito di rifattorizzare l’analisi della configurazione, passiamo alla logica del programma. Come abbiamo affermato in <a href="#separation-of-concerns-for-binary-projects">“Separare le preoccupazioni nei progetti binari”</a><!-- ignore -->, estrarremo una funzione chiamata <code>run</code> che conterrà tutta la logica attualmente nella funzione <code>main</code> che non è coinvolta nella configurazione o nella gestione degli errori. Quando avremo finito, la funzione <code>main</code> sarà concisa e facile da verificare per ispezione, e saremo in grado di scrivere test per tutta l’altra logica.</p>
 <p>La Lista 12-11 mostra il piccolo miglioramento incrementale dell’estrazione di una funzione <code>run</code>.</p>
 <figure class="listing" id="listing-12-11">
@@ -552,7 +552,7 @@ fn run(config: Config) {
 <p>La funzione <code>run</code> ora contiene tutta la logica rimanente da <code>main</code>, a partire dalla lettura del file. La funzione <code>run</code> prende l’istanza di <code>Config</code> come argomento.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="returning-errors-from-the-run-function"></a></p>
-<h4 id="restituire-errori-da-run"><a class="header" href="#restituire-errori-da-run">Restituire errori da <code>run</code></a></h4>
+<h4 id="returning-errors-from-run"><a class="header" href="#returning-errors-from-run">Restituire errori da <code>run</code></a></h4>
 <p>Con la logica rimanente del programma separata nella funzione <code>run</code>, possiamo migliorare la gestione degli errori, come abbiamo fatto con <code>Config::build</code> nella Lista 12-9. Invece di permettere al programma di andare in panic chiamando <code>expect</code>, la funzione <code>run</code> restituirà un <code>Result&lt;T, E&gt;</code> quando qualcosa va storto. Questo ci permetterà di consolidare ulteriormente la logica attorno alla gestione degli errori in <code>main</code> in modo amichevole per l’utente. La Lista 12-12 mostra le modifiche che dobbiamo apportare alla firma e al corpo di <code>run</code>.</p>
 <figure class="listing" id="listing-12-12">
 <span class="file-name">Filename: src/main.rs</span>
@@ -643,7 +643,7 @@ To an admiring bog!
 
 </code></pre>
 <p>Rust ci dice che il nostro codice ha ignorato il valore <code>Result</code> e che il valore <code>Result</code> potrebbe indicare che si è verificato un errore. Ma non stiamo controllando se c’è stato o meno un errore, e il compilatore ci ricorda che probabilmente intendevamo avere del codice di gestione degli errori qui! Correggiamo quel problema ora.</p>
-<h4 id="gestire-gli-errori-restituiti-da-run-in-main"><a class="header" href="#gestire-gli-errori-restituiti-da-run-in-main">Gestire gli errori restituiti da <code>run</code> in <code>main</code></a></h4>
+<h4 id="handling-errors-returned-from-run-in-main"><a class="header" href="#handling-errors-returned-from-run-in-main">Gestire gli errori restituiti da <code>run</code> in <code>main</code></a></h4>
 <p>Controlleremo gli errori e li gestiremo usando una tecnica simile a quella che abbiamo usato con <code>Config::build</code> nella Lista 12-10, ma con una leggera differenza:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre><code class="language-rust ignore"><span class="boring">use std::env;
@@ -697,7 +697,7 @@ To an admiring bog!
 </span><span class="boring">}</span></code></pre>
 <p>Usiamo <code>if let</code> invece di <code>unwrap_or_else</code> per controllare se <code>run</code> restituisce un valore <code>Err</code> e per chiamare <code>process::exit(1)</code> se lo fa. La funzione <code>run</code> non restituisce un valore che vogliamo <code>unwrap</code> nello stesso modo in cui <code>Config::build</code> restituisce l’istanza di <code>Config</code>. Poiché <code>run</code> restituisce <code>()</code> nel caso di successo, ci interessa solo rilevare un errore, quindi non abbiamo bisogno che <code>unwrap_or_else</code> restituisca il valore scartato, che sarebbe solo <code>()</code>.</p>
 <p>I corpi delle funzioni <code>if let</code> e <code>unwrap_or_else</code> sono gli stessi in entrambi i casi: stampiamo l’errore e usciamo.</p>
-<h3 id="dividere-il-codice-in-una-crate-libreria"><a class="header" href="#dividere-il-codice-in-una-crate-libreria">Dividere il codice in una crate libreria</a></h3>
+<h3 id="splitting-code-into-a-library-crate"><a class="header" href="#splitting-code-into-a-library-crate">Dividere il codice in una crate libreria</a></h3>
 <p>Il nostro progetto <code>minigrep</code> sembra buono finora! Ora divideremo il file <em>src/main.rs</em> e metteremo del codice nel file <em>src/lib.rs</em>. In questo modo, possiamo testare il codice e avere un file <em>src/main.rs</em> con meno responsabilità.</p>
 <p>Definiamo il codice responsabile della ricerca del testo in <em>src/lib.rs</em> piuttosto che in <em>src/main.rs</em>, il che ci permetterà (o a chiunque altro usi la nostra libreria <code>minigrep</code>) di chiamare la funzione di ricerca da più contesti rispetto al nostro binario <code>minigrep</code>.</p>
 <p>Prima, definiamo la firma della funzione <code>search</code> in <em>src/lib.rs</em> come mostrato nella Lista 12-13, con un corpo che chiama la macro <code>unimplemented!</code>. Spiegheremo la firma in modo più dettagliato quando riempiremo l’implementazione.</p>

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,12 +181,12 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="appendice-g---come-viene-creato-rust-e-nightly-rust"><a class="header" href="#appendice-g---come-viene-creato-rust-e-nightly-rust">Appendice G - Come viene creato Rust e “Nightly Rust”</a></h2>
+                        <h2 id="appendix-g---how-rust-is-made-and-nightly-rust"><a class="header" href="#appendix-g---how-rust-is-made-and-nightly-rust">Appendice G - Come viene creato Rust e “Nightly Rust”</a></h2>
 <p>Questo appendice riguarda il modo in cui Rust viene creato e come ciò influisce su di te come sviluppatore Rust.</p>
-<h3 id="stabilità-senza-stagnazione"><a class="header" href="#stabilità-senza-stagnazione">Stabilità senza stagnazione</a></h3>
+<h3 id="stability-without-stagnation"><a class="header" href="#stability-without-stagnation">Stabilità senza stagnazione</a></h3>
 <p>Come linguaggio, Rust tiene molto alla stabilità del tuo codice. Vogliamo che Rust sia una base solida su cui costruire, e se le cose cambiassero costantemente, ciò sarebbe impossibile. Allo stesso tempo, se non potessimo sperimentare con nuove funzionalità, potremmo non scoprire difetti importanti fino al loro rilascio, quando non possiamo più apportare modifiche.</p>
 <p>La nostra soluzione a questo problema è ciò che chiamiamo “stabilità senza stagnazione”, e il nostro principio guida è questo: non dovresti mai temere di aggiornare a una nuova versione di Rust stabile. Ogni aggiornamento dovrebbe essere indolore, ma dovrebbe anche portarti nuove funzionalità, meno bug e tempi di compilazione più rapidi.</p>
-<h3 id="choo-choo-canali-di-rilascio-e-salire-sui-treni"><a class="header" href="#choo-choo-canali-di-rilascio-e-salire-sui-treni">Choo, Choo! Canali di rilascio e salire sui treni</a></h3>
+<h3 id="choo-choo-release-channels-and-riding-the-trains"><a class="header" href="#choo-choo-release-channels-and-riding-the-trains">Choo, Choo! Canali di rilascio e salire sui treni</a></h3>
 <p>Lo sviluppo di Rust opera secondo un <em>orario dei treni</em>. Cioè, tutto lo sviluppo viene effettuato nel ramo principale del repository di Rust. I rilasci seguono un modello di treno di rilascio software, utilizzato da Cisco IOS e da altri progetti software. Esistono tre <em>canali di rilascio</em> per Rust:</p>
 <ul>
 <li>Nightly</li>
@@ -229,13 +229,13 @@ stable:                                *
 <p>Questo è chiamato “modello a treno” perché ogni sei settimane, un rilascio “lascia la stazione”, ma deve ancora intraprendere un viaggio attraverso il canale beta prima di arrivare come rilascio stable.</p>
 <p>Rust viene rilasciato ogni sei settimane, come un orologio. Se conosci la data di un rilascio di Rust, puoi conoscere la data del successivo: è sei settimane dopo. Un aspetto positivo dell’avere rilasci programmati ogni sei settimane è che il prossimo treno sta arrivando presto. Se una funzionalità capita di perdere un particolare rilascio, non c’è bisogno di preoccuparsi: un altro sta arrivando in poco tempo! Questo aiuta a ridurre la pressione per introdurre funzionalità forse non rifinite vicino alla scadenza del rilascio.</p>
 <p>Grazie a questo processo, puoi sempre controllare la prossima build di Rust e verificare tu stesso che è facile aggiornare: se un rilascio beta non funziona come previsto, puoi segnalarlo al team e farlo correggere prima che avvenga il prossimo rilascio stable! Le rotture in un rilascio beta sono relativamente rare, ma <code>rustc</code> è ancora un software, e i bug esistono.</p>
-<h3 id="tempo-di-manutenzione"><a class="header" href="#tempo-di-manutenzione">Tempo di manutenzione</a></h3>
+<h3 id="maintenance-time"><a class="header" href="#maintenance-time">Tempo di manutenzione</a></h3>
 <p>Il progetto Rust supporta la versione stable più recente. Quando viene rilasciata una nuova versione stable, la vecchia versione raggiunge la fine del suo ciclo di vita (EOL). Ciò significa che ogni versione è supportata per sei settimane.</p>
-<h3 id="funzionalità-instabili"><a class="header" href="#funzionalità-instabili">Funzionalità instabili</a></h3>
+<h3 id="unstable-features"><a class="header" href="#unstable-features">Funzionalità instabili</a></h3>
 <p>C’è un’altra insidia con questo modello di rilascio: le funzionalità instabili. Rust usa una tecnica chiamata “feature flag” per determinare quali funzionalità sono abilitate in un dato rilascio. Se una nuova funzionalità è in fase di sviluppo attivo, arriva nel ramo principale e quindi in nightly, ma dietro un <em>feature flag</em>. Se tu, come utente, desideri provare la funzionalità in corso d’opera, puoi farlo, ma devi usare una release nightly di Rust e annotare il tuo codice sorgente con il flag appropriato per optare.</p>
 <p>Se stai usando una release beta o stable di Rust, non puoi usare alcun feature flag. Questa è la chiave che ci permette di ottenere un uso pratico delle nuove funzionalità prima di dichiararle stabili per sempre. Coloro che desiderano optare per la frontiera più avanzata possono farlo, e coloro che vogliono un’esperienza solida possono restare su stable e sapere che il loro codice non si romperà. Stabilità senza stagnazione.</p>
 <p>Questo libro contiene solo informazioni sulle funzionalità stable, poiché le funzionalità in corso d’opera stanno ancora cambiando, e sicuramente saranno diverse tra quando questo libro è stato scritto e quando verranno abilitate nelle build stable. Puoi trovare la documentazione per le funzionalità solo-nightly online.</p>
-<h3 id="rustup-e-il-ruolo-di-rust-nightly"><a class="header" href="#rustup-e-il-ruolo-di-rust-nightly">Rustup e il ruolo di Rust Nightly</a></h3>
+<h3 id="rustup-and-the-role-of-rust-nightly"><a class="header" href="#rustup-and-the-role-of-rust-nightly">Rustup e il ruolo di Rust Nightly</a></h3>
 <p>Rustup rende facile passare tra i diversi canali di rilascio di Rust, a livello globale o per progetto. Per impostazione predefinita, avrai Rust stable installato. Per installare nightly, ad esempio:</p>
 <pre><code class="language-console">$ rustup toolchain install nightly
 </code></pre>
@@ -250,7 +250,7 @@ nightly-x86_64-pc-windows-msvc
 $ rustup override set nightly
 </code></pre>
 <p>Ora, ogni volta che chiami <code>rustc</code> o <code>cargo</code> dentro <em>~/projects/needs-nightly</em>, <code>rustup</code> si assicurerà che stai usando Rust nightly, piuttosto che il tuo default di Rust stable. Questo torna utile quando hai molti progetti Rust!</p>
-<h3 id="il-processo-rfc-e-i-team"><a class="header" href="#il-processo-rfc-e-i-team">Il processo RFC e i team</a></h3>
+<h3 id="the-rfc-process-and-teams"><a class="header" href="#the-rfc-process-and-teams">Il processo RFC e i team</a></h3>
 <p>Come fai a venire a conoscenza di queste nuove funzionalità? Il modello di sviluppo di Rust segue un <em>processo Request For Comments (RFC)</em>. Se desideri un miglioramento in Rust, puoi scrivere una proposta, chiamata RFC.</p>
 <p>Chiunque può scrivere RFC per migliorare Rust, e le proposte vengono revisionate e discusse dal team Rust, che è composto da molti sottotemi tematici. C’è un elenco completo dei team <a href="https://www.rust-lang.org/governance">sul sito web di Rust</a>, che include team per ogni area del progetto: progettazione del linguaggio, implementazione del compilatore, infrastruttura, documentazione e altro ancora. Il team appropriato legge la proposta e i commenti, scrive alcuni commenti propri e, alla fine, c’è un consenso per accettare o rifiutare la funzionalità.</p>
 <p>Se la funzionalità viene accettata, viene aperta una issue nel repository di Rust, e qualcuno può implementarla. La persona che la implementa potrebbe molto probabilmente non essere la stessa persona che ha proposto la funzionalità in primo luogo! Quando l’implementazione è pronta, arriva nel ramo principale dietro un feature gate, come abbiamo discusso nella sezione <a href="#unstable-features">“Funzionalità instabili”</a><!-- ignore -->.</p>

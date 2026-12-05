@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,15 +181,15 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="appendice-d-strumenti-di-sviluppo-utili"><a class="header" href="#appendice-d-strumenti-di-sviluppo-utili">Appendice D: Strumenti di sviluppo utili</a></h2>
+                        <h2 id="appendix-d-useful-development-tools"><a class="header" href="#appendix-d-useful-development-tools">Appendice D: Strumenti di sviluppo utili</a></h2>
 <p>In questo appendice parleremo di alcuni utili strumenti di sviluppo forniti dal progetto Rust. Esamineremo la formattazione automatica, i modi rapidi per applicare le correzioni degli avvisi, un linter e l’integrazione con gli IDE.</p>
-<h3 id="formattazione-automatica-con-rustfmt"><a class="header" href="#formattazione-automatica-con-rustfmt">Formattazione automatica con <code>rustfmt</code></a></h3>
+<h3 id="automatic-formatting-with-rustfmt"><a class="header" href="#automatic-formatting-with-rustfmt">Formattazione automatica con <code>rustfmt</code></a></h3>
 <p>Lo strumento <code>rustfmt</code> riformatta il tuo codice secondo lo stile di codice della community. Molti progetti collaborativi utilizzano <code>rustfmt</code> per evitare discussioni sullo stile da usare quando si scrive in Rust: tutti formattano il proprio codice utilizzando questo strumento.</p>
 <p>Le installazioni di Rust includono <code>rustfmt</code> per impostazione predefinita, quindi dovresti già avere i programmi <code>rustfmt</code> e <code>cargo-fmt</code> sul tuo sistema. Questi due comandi sono analoghi a <code>rustc</code> e <code>cargo</code> nel senso che <code>rustfmt</code> consente un controllo più granulare, mentre <code>cargo-fmt</code> comprende le convenzioni di un progetto che utilizza Cargo. Per formattare qualsiasi progetto Cargo, inserisci il seguente comando:</p>
 <pre><code class="language-console">$ cargo fmt
 </code></pre>
 <p>L’esecuzione di questo comando riformatta tutto il codice Rust nel crate corrente. Dovrebbe cambiare solo lo stile del codice, non la sua semantica. Per maggiori informazioni su <code>rustfmt</code>, consulta la <a href="https://github.com/rust-lang/rustfmt">sua documentazione</a>.</p>
-<h3 id="correggi-il-tuo-codice-con-rustfix"><a class="header" href="#correggi-il-tuo-codice-con-rustfix">Correggi il tuo codice con <code>rustfix</code></a></h3>
+<h3 id="fix-your-code-with-rustfix"><a class="header" href="#fix-your-code-with-rustfix">Correggi il tuo codice con <code>rustfix</code></a></h3>
 <p>Lo strumento <code>rustfix</code> è incluso nelle installazioni di Rust e può correggere automaticamente gli avvisi del compilatore che hanno un modo chiaro per risolvere il problema, che è probabilmente quello che vuoi. Probabilmente hai già visto avvisi del compilatore in passato. Ad esempio, considera questo codice:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -223,7 +223,7 @@ warning: variable does not need to be mutable
 }</code></pre>
 <p>La variabile <code>x</code> è ora immutabile e l’avviso non appare più.</p>
 <p>Puoi anche usare il comando <code>cargo fix</code> per transizionare il tuo codice tra diverse edizioni di Rust. Le edizioni sono trattate nell’<a href="appendix-05-editions.html">Appendice E</a><!-- ignore -->.</p>
-<h3 id="ulteriori-lint-con-clippy"><a class="header" href="#ulteriori-lint-con-clippy">Ulteriori lint con Clippy</a></h3>
+<h3 id="more-lints-with-clippy"><a class="header" href="#more-lints-with-clippy">Ulteriori lint con Clippy</a></h3>
 <p>Lo strumento Clippy è una raccolta di lint per analizzare il tuo codice in modo da poter individuare errori comuni e migliorare il tuo codice Rust. Clippy è incluso nelle installazioni standard di Rust.</p>
 <p>Per eseguire i lint di Clippy su qualsiasi progetto Cargo, inserisci il seguente comando:</p>
 <pre><code class="language-console">$ cargo clippy
@@ -259,7 +259,7 @@ warning: variable does not need to be mutable
 }</code></pre>
 </figure>
 <p>Per maggiori informazioni su Clippy, consulta la <a href="https://github.com/rust-lang/rust-clippy">sua documentazione</a>.</p>
-<h3 id="integrazione-ide-utilizzando-rust-analyzer"><a class="header" href="#integrazione-ide-utilizzando-rust-analyzer">Integrazione IDE utilizzando <code>rust-analyzer</code></a></h3>
+<h3 id="ide-integration-using-rust-analyzer"><a class="header" href="#ide-integration-using-rust-analyzer">Integrazione IDE utilizzando <code>rust-analyzer</code></a></h3>
 <p>Per facilitare l’integrazione con gli IDE, la community di Rust raccomanda l’uso di <a href="https://rust-analyzer.github.io"><code>rust-analyzer</code></a><!-- ignore -->. Questo strumento è un insieme di utility incentrate sul compilatore che parlano il <a href="http://langserver.org/">Language Server Protocol</a><!-- ignore -->, che è una specifica per gli IDE e i linguaggi di programmazione per comunicare tra loro. Diversi client possono usare <code>rust-analyzer</code>, come ad esempio <a href="https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer">il plug-in Rust analyzer per Visual Studio Code</a>.</p>
 <p>Visita la <a href="https://rust-analyzer.github.io">pagina principale</a><!-- ignore --> del progetto <code>rust-analyzer</code> per le istruzioni di installazione, quindi installa il supporto per il language server nel tuo IDE specifico. Il tuo IDE acquisirà funzionalità come il completamento automatico, il salto alla definizione e gli errori in linea.</p>
 

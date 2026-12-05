@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,11 +183,11 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="digging-into-the-traits-for-async"></a></p>
-<h2 id="unanalisi-più-approfondita-dei-trait-per-lasync"><a class="header" href="#unanalisi-più-approfondita-dei-trait-per-lasync">Un’analisi più approfondita dei trait per l’async</a></h2>
+<h2 id="a-closer-look-at-the-traits-for-async"><a class="header" href="#a-closer-look-at-the-traits-for-async">Un’analisi più approfondita dei trait per l’async</a></h2>
 <p>Nel corso del capitolo, abbiamo utilizzato i trait <code>Future</code>, <code>Stream</code> e <code>StreamExt</code> in vari modi. Finora, tuttavia, abbiamo evitato di addentrarci troppo nei dettagli su come funzionano o su come si integrano tra loro, il che va bene per la maggior parte del lavoro quotidiano in Rust. A volte, però, ti capiteranno situazioni in cui dovrai comprendere alcuni dettagli aggiuntivi di questi trait, insieme al tipo <code>Pin</code> e al trait <code>Unpin</code>. In questa sezione, approfondiremo quanto basta per aiutarti in quegli scenari, lasciando l’analisi <em>davvero</em> approfondita ad altra documentazione.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="future"></a></p>
-<h3 id="il-trait-future"><a class="header" href="#il-trait-future">Il trait <code>Future</code></a></h3>
+<h3 id="the-future-trait"><a class="header" href="#the-future-trait">Il trait <code>Future</code></a></h3>
 <p>Iniziamo dando un’occhiata più attenta a come funziona il trait <code>Future</code>. Ecco come Rust lo definisce:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -242,7 +242,7 @@ loop {
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="pinning-and-the-pin-and-unpin-traits"></a>
 <a id="the-pin-and-unpin-traits"></a></p>
-<h3 id="il-tipo-pin-e-il-trait-unpin"><a class="header" href="#il-tipo-pin-e-il-trait-unpin">Il tipo <code>Pin</code> e il trait <code>Unpin</code></a></h3>
+<h3 id="the-pin-type-and-the-unpin-trait"><a class="header" href="#the-pin-type-and-the-unpin-trait">Il tipo <code>Pin</code> e il trait <code>Unpin</code></a></h3>
 <p>Nella Lista 17-13, abbiamo usato la macro <code>trpl::join!</code> per attendere tre future. Tuttavia, è comune avere una collezione, come un vettore, contenente un certo numero di future che non saranno noti fino al runtime. Modifichiamo la Lista 17-13 nel codice della Lista 17-23 che mette i tre future in un vettore e chiama la funzione <code>trpl::join_all</code> invece, che non compila ancora.</p>
 <figure class="listing" id="listing-17-23">
 <span class="file-name">Filename: src/main.rs</span>
@@ -457,7 +457,7 @@ pub trait Future {
 <p>I dettagli su come funzionano <code>Pin</code> e <code>Unpin</code>, e le regole che devono mantenere, sono trattati estesamente nella documentazione API di <code>std::pin</code>, quindi se sei interessato ad approfondire, è un ottimo punto di partenza.</p>
 <p>Se vuoi capire come funzionano le cose sotto il cofano in ancora più dettaglio, vedi i Capitoli <a href="https://rust-lang.github.io/async-book/02_execution/01_chapter.html">2</a><!-- ignore --> e <a href="https://rust-lang.github.io/async-book/04_pinning/01_chapter.html">4</a><!-- ignore --> di <a href="https://rust-lang.github.io/async-book/"><em>Asynchronous Programming in Rust</em></a>.</p>
 </blockquote>
-<h3 id="il-trait-stream"><a class="header" href="#il-trait-stream">Il trait <code>Stream</code></a></h3>
+<h3 id="the-stream-trait"><a class="header" href="#the-stream-trait">Il trait <code>Stream</code></a></h3>
 <p>Ora che hai una comprensione più profonda dei trait <code>Future</code>, <code>Pin</code> e <code>Unpin</code>, possiamo rivolgere la nostra attenzione al trait <code>Stream</code>. Come hai imparato prima nel capitolo, gli stream sono simili agli iteratori asincroni. A differenza di <code>Iterator</code> e <code>Future</code>, tuttavia, <code>Stream</code> non ha una definizione nella libreria standard al momento della stesura, ma <em>c’è</em> una definizione molto comune dal crate <code>futures</code> usata in tutto l’ecosistema.</p>
 <p>Rivediamo le definizioni dei trait <code>Iterator</code> e <code>Future</code> prima di guardare come un trait <code>Stream</code> potrebbe unirli. Da <code>Iterator</code>, abbiamo l’idea di una sequenza: il suo metodo <code>next</code> fornisce un <code>Option&lt;Self::Item&gt;</code>. Da <code>Future</code>, abbiamo l’idea di prontezza nel tempo: il suo metodo <code>poll</code> fornisce un <code>Poll&lt;Self::Output&gt;</code>. Per rappresentare una sequenza di elementi che diventano pronti nel tempo, definiamo un trait <code>Stream</code> che mette insieme quelle caratteristiche:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]

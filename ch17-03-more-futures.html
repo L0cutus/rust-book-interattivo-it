@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="yielding"></a></p>
-<h3 id="cedere-il-controllo-al-runtime"><a class="header" href="#cedere-il-controllo-al-runtime">Cedere il controllo al runtime</a></h3>
+<h3 id="yielding-control-to-the-runtime"><a class="header" href="#yielding-control-to-the-runtime">Cedere il controllo al runtime</a></h3>
 <p>Ricorda dalla sezione <a href="ch17-01-futures-and-syntax.html#our-first-async-program">“Il nostro primo programma async”</a><!-- ignore --> che a ogni punto di await, Rust dà al runtime la possibilità di mettere in pausa il task e passare a un altro se il future atteso non è pronto. Il contrario è anche vero: Rust mette in pausa i blocchi async e restituisce il controllo al runtime <em>solo</em> in corrispondenza di un punto di await. Tutto ciò che si trova tra i punti di await è sincrono.</p>
 <p>Ciò significa che se esegui una grande quantità di lavoro in un blocco async senza un punto di await, quel future bloccherà qualsiasi altro future dal fare progressi. A volte sentirai riferirti a questo fenomeno come un future che <em>affama</em> gli altri future. In alcuni casi, potrebbe non essere un grosso problema. Tuttavia, se stai eseguendo un’operazione di configurazione costosa o un lavoro di lunga durata, o se hai un future che continuerà a svolgere un’attività specifica indefinitamente, dovrai pensare a quando e dove restituire il controllo al runtime.</p>
 <p>Simuliamo un’operazione di lunga durata per illustrare il problema dell’affamamento, quindi esploriamo come risolverlo. La Listing 17-14 introduce una funzione <code>slow</code>.</p>
@@ -370,7 +370,7 @@ copy just the output
 <p>Questo codice è più chiaro riguardo all’intento effettivo e può essere significativamente più veloce dell’uso di <code>sleep</code>, perché i timer come quello usato da <code>sleep</code> spesso hanno limiti su quanto possono essere granulari. La versione di <code>sleep</code> che stiamo usando, ad esempio, dormirà sempre per almeno un millisecondo, anche se le passiamo un <code>Duration</code> di un nanosecondo. Ancora una volta, i computer moderni sono <em>veloci</em>: possono fare molto in un millisecondo!</p>
 <p>Ciò significa che l’async può essere utile anche per i task legati al calcolo, a seconda di cosa altro sta facendo il tuo programma, perché fornisce un utile strumento per strutturare le relazioni tra le diverse parti del programma (ma a costo dell’overhead della macchina a stati async). Questa è una forma di <em>multitasking cooperativo</em>, in cui ogni future ha il potere di determinare quando cede il controllo tramite i punti di await. Ogni future ha quindi anche la responsabilità di evitare di bloccarsi per troppo tempo. In alcuni sistemi operativi embedded basati su Rust, questo è l’<em>unico</em> tipo di multitasking!</p>
 <p>Nel codice del mondo reale, ovviamente, non alternerai solitamente chiamate a funzioni con punti di await su ogni singola riga. Sebbene cedere il controllo in questo modo sia relativamente economico, non è gratuito. In molti casi, cercare di suddividere un task legato al calcolo potrebbe renderlo significativamente più lento, quindi a volte è meglio per le prestazioni <em>globali</em> lasciare che un’operazione si blocchi brevemente. Misura sempre per vedere quali sono gli effettivi colli di bottiglia delle prestazioni del tuo codice. Tuttavia, è importante tenere a mente la dinamica sottostante, se <em>stai</em> vedendo molto lavoro che avviene in serie quando ti aspettavi che avvenisse in parallelo!</p>
-<h3 id="costruire-le-nostre-astrazioni-async"><a class="header" href="#costruire-le-nostre-astrazioni-async">Costruire le nostre astrazioni async</a></h3>
+<h3 id="building-our-own-async-abstractions"><a class="header" href="#building-our-own-async-abstractions">Costruire le nostre astrazioni async</a></h3>
 <p>Possiamo anche comporre future insieme per creare nuovi pattern. Ad esempio, possiamo costruire una funzione <code>timeout</code> con blocchi da costruzione async che abbiamo già. Una volta terminato, il risultato sarà un altro blocco da costruzione che potremmo usare per creare ancora più astrazioni async.</p>
 <p>La Listing 17-18 mostra come ci aspetteremmo che questo <code>timeout</code> funzioni con un future lento.</p>
 <figure class="listing" id="listing-17-18">

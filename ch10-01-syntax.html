@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="tipi-di-dati-generici"><a class="header" href="#tipi-di-dati-generici">Tipi di dati generici</a></h2>
+                        <h2 id="generic-data-types"><a class="header" href="#generic-data-types">Tipi di dati generici</a></h2>
 <p>Usiamo i generici per creare definizioni per elementi come le firme delle funzioni o gli struct, che possiamo poi usare con molti diversi tipi di dati concreti. Diamo prima un’occhiata a come definire funzioni, struct, enum e metodi usando i generici. Poi, discuteremo come i generici influenzano le prestazioni del codice.</p>
-<h3 id="nelle-definizioni-di-funzioni"><a class="header" href="#nelle-definizioni-di-funzioni">Nelle definizioni di funzioni</a></h3>
+<h3 id="in-function-definitions"><a class="header" href="#in-function-definitions">Nelle definizioni di funzioni</a></h3>
 <p>Quando definiamo una funzione che usa i generici, inseriamo i generici nella firma della funzione dove di solito specifichiamo i tipi di dati dei parametri e del valore di ritorno. Facendo così, rendiamo il nostro codice più flessibile e forniamo più funzionalità a chi chiama la nostra funzione, evitando al contempo la duplicazione del codice.</p>
 <p>Continuando con la nostra funzione <code>largest</code>, la Lista 10-4 mostra due funzioni che trovano entrambe il valore più grande in una slice. Le combineremo poi in una singola funzione che usa i generici.</p>
 <figure class="listing" id="listing-10-4">
@@ -284,7 +284,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 <p>In un linguaggio come C++ con i <a href="https://en.cppreference.com/w/cpp/language/templates">template</a>, il compilatore non si lamenterebbe dell’implementazione di <code>largest</code>, ma invece si lamenterebbe del tentativo di chiamare <code>largest</code> su, ad esempio, una slice di file <code>&amp;[File]</code>. Rust invece richiede che tu dichiari in anticipo le capacità previste dei tipi generici. Se <code>T</code> deve essere confrontabile, allora <code>largest</code> deve dichiararlo. Pertanto, questo errore del compilatore dice che <code>largest</code> non compilerà finché <code>T</code> non sarà limitato.</p>
 <p>Inoltre, a differenza di linguaggi come Java dove tutti gli oggetti hanno un insieme di metodi core come <a href="https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#toString()"><code>Object.toString()</code></a>, non ci sono metodi core in Rust. Senza limitazioni, un tipo generico <code>T</code> non ha capacità: non può essere stampato, clonato o mutato (anche se può essere rilasciato).</p>
 <!-- END INTERVENTION -->
-<h3 id="nelle-definizioni-di-struct"><a class="header" href="#nelle-definizioni-di-struct">Nelle definizioni di struct</a></h3>
+<h3 id="in-struct-definitions"><a class="header" href="#in-struct-definitions">Nelle definizioni di struct</a></h3>
 <p>Possiamo anche definire struct che usano un parametro di tipo generico in uno o più campi usando la sintassi <code>&lt;&gt;</code>. La Lista 10-6 definisce uno struct <code>Point&lt;T&gt;</code> per contenere i valori delle coordinate <code>x</code> e <code>y</code> di qualsiasi tipo.</p>
 <figure class="listing" id="listing-10-6">
 <span class="file-name">Filename: src/main.rs</span>
@@ -341,7 +341,7 @@ fn main() {
 <figcaption><a href="#listing-10-8">Listing 10-8</a>: A <code>Point&lt;T, U&gt;</code> generico rispetto a due tipi in modo che <code>x</code> e <code>y</code> possano essere valori di tipi diversi</figcaption>
 </figure>
 <p>Ora tutte le istanze di <code>Point</code> mostrate sono consentite! Puoi usare quanti parametri di tipo generico vuoi in una definizione, ma usarne più di pochi rende il tuo codice difficile da leggere. Se ti accorgi di aver bisogno di molti tipi generici nel tuo codice, potrebbe indicare che il tuo codice ha bisogno di essere ristrutturato in parti più piccole.</p>
-<h3 id="nelle-definizioni-di-enum"><a class="header" href="#nelle-definizioni-di-enum">Nelle definizioni di enum</a></h3>
+<h3 id="in-enum-definitions"><a class="header" href="#in-enum-definitions">Nelle definizioni di enum</a></h3>
 <p>Come abbiamo fatto con gli struct, possiamo definire enum per contenere tipi di dati generici nelle loro varianti. Diamo un’altra occhiata all’enum <code>Option&lt;T&gt;</code> che la libreria standard fornisce, che abbiamo usato nel Capitolo 6:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -361,7 +361,7 @@ fn main() {
 <span class="boring">}</span></code></pre>
 <p>L’enum <code>Result</code> è generico rispetto a due tipi, <code>T</code> e <code>E</code>, e ha due varianti: <code>Ok</code>, che contiene un valore di tipo <code>T</code>, e <code>Err</code>, che contiene un valore di tipo <code>E</code>. Questa definizione rende comodo usare l’enum <code>Result</code> ovunque abbiamo un’operazione che potrebbe avere successo (restituire un valore di un certo tipo <code>T</code>) o fallire (restituire un errore di un certo tipo <code>E</code>). In effetti, questo è ciò che abbiamo usato per aprire un file nella Lista 9-3, dove <code>T</code> è stato riempito con il tipo <code>std::fs::File</code> quando il file è stato aperto con successo e <code>E</code> è stato riempito con il tipo <code>std::io::Error</code> quando c’erano problemi nell’apertura del file.</p>
 <p>Quando riconosci situazioni nel tuo codice con multiple definizioni di struct o enum che differiscono solo nei tipi dei valori che contengono, puoi evitare la duplicazione usando tipi generici invece.</p>
-<h3 id="nelle-definizioni-di-metodi"><a class="header" href="#nelle-definizioni-di-metodi">Nelle definizioni di metodi</a></h3>
+<h3 id="in-method-definitions"><a class="header" href="#in-method-definitions">Nelle definizioni di metodi</a></h3>
 <p>Possiamo implementare metodi su struct ed enum (come abbiamo fatto nel Capitolo 5) e usare tipi generici nelle loro definizioni anche. La Lista 10-9 mostra lo struct <code>Point&lt;T&gt;</code> che abbiamo definito nella Lista 10-6 con un metodo chiamato <code>x</code> implementato su di esso.</p>
 <figure class="listing" id="listing-10-9">
 <span class="file-name">Filename: src/main.rs</span>
@@ -445,7 +445,7 @@ fn main() {
 </figure>
 <p>In <code>main</code>, abbiamo definito un <code>Point</code> che ha un <code>i32</code> per <code>x</code> (con valore <code>5</code>) e un <code>f64</code> per <code>y</code> (con valore <code>10.4</code>). La variabile <code>p2</code> è uno struct <code>Point</code> che ha una slice di stringa per <code>x</code> (con valore <code>"Hello"</code>) e un <code>char</code> per <code>y</code> (con valore <code>c</code>). Chiamare <code>mixup</code> su <code>p1</code> con l’argomento <code>p2</code> ci dà <code>p3</code>, che avrà un <code>i32</code> per <code>x</code> perché <code>x</code> proveniva da <code>p1</code>. La variabile <code>p3</code> avrà un <code>char</code> per <code>y</code> perché <code>y</code> proveniva da <code>p2</code>. La chiamata alla macro <code>println!</code> stamperà <code>p3.x = 5, p3.y = c</code>.</p>
 <p>Lo scopo di questo esempio è dimostrare una situazione in cui alcuni parametri generici sono dichiarati con <code>impl</code> e alcuni sono dichiarati con la definizione del metodo. Qui, i parametri generici <code>X1</code> e <code>Y1</code> sono dichiarati dopo <code>impl</code> perché appartengono alla definizione dello struct. I parametri generici <code>X2</code> e <code>Y2</code> sono dichiarati dopo <code>fn mixup</code> perché sono rilevanti solo per il metodo.</p>
-<h3 id="prestazioni-del-codice-che-usa-i-generici"><a class="header" href="#prestazioni-del-codice-che-usa-i-generici">Prestazioni del codice che usa i generici</a></h3>
+<h3 id="performance-of-code-using-generics"><a class="header" href="#performance-of-code-using-generics">Prestazioni del codice che usa i generici</a></h3>
 <p>Potresti chiederti se c’è un costo in fase di esecuzione quando si usano parametri di tipo generico. La buona notizia è che l’uso dei tipi generici non renderà il tuo programma più lento di quanto sarebbe con tipi concreti.</p>
 <p>Rust ottiene questo eseguendo la monomorfizzazione del codice che usa i generici in fase di compilazione. La <em>monomorfizzazione</em> è il processo di trasformazione del codice generico in codice specifico riempiendo i tipi concreti che vengono usati quando compilato. In questo processo, il compilatore fa l’opposto dei passaggi che abbiamo usato per creare la funzione generica nella Lista 10-5: il compilatore guarda tutti i posti dove il codice generico è chiamato e genera codice per i tipi concreti con cui il codice generico è chiamato.</p>
 <p>Diamo un’occhiata a come funziona questo usando l’enum generico <code>Option&lt;T&gt;</code> della libreria standard:</p>

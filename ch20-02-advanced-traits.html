@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,12 +181,12 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="trait-avanzati"><a class="header" href="#trait-avanzati">Trait avanzati</a></h2>
+                        <h2 id="advanced-traits"><a class="header" href="#advanced-traits">Trait avanzati</a></h2>
 <p>Abbiamo trattato i trait per la prima volta nella sezione <a href="ch10-02-traits.html">“Definire comportamenti condivisi con i trait”</a><!-- ignore --> del Capitolo 10, ma non abbiamo discusso i dettagli più avanzati. Ora che sai di più su Rust, possiamo addentrarci nei dettagli più complessi.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="specifying-placeholder-types-in-trait-definitions-with-associated-types"></a>
 <a id="associated-types"></a></p>
-<h3 id="definire-trait-con-tipi-associati"><a class="header" href="#definire-trait-con-tipi-associati">Definire trait con tipi associati</a></h3>
+<h3 id="defining-traits-with-associated-types"><a class="header" href="#defining-traits-with-associated-types">Definire trait con tipi associati</a></h3>
 <p>I <em>tipi associati</em> collegano un segnaposto di tipo a un trait in modo che le definizioni dei metodi del trait possano utilizzare questi segnaposto nelle loro firme. L’implementatore di un trait specificherà il tipo concreto da usare al posto del segnaposto per l’implementazione particolare. In questo modo, possiamo definire un trait che utilizza alcuni tipi senza dover sapere esattamente quali siano fino a quando il trait non viene implementato.</p>
 <p>Abbiamo descritto la maggior parte delle funzionalità avanzate in questo capitolo come raramente necessarie. I tipi associati sono una via di mezzo: vengono usati meno frequentemente delle funzionalità spiegate nel resto del libro, ma più comunemente rispetto a molte delle altre funzionalità discusse in questo capitolo.</p>
 <p>Un esempio di un trait con un tipo associato è il trait <code>Iterator</code> fornito dalla libreria standard. Il tipo associato si chiama <code>Item</code> e rappresenta il tipo dei valori su cui il tipo che implementa il trait <code>Iterator</code> sta iterando. La definizione del trait <code>Iterator</code> è mostrata nella Lista 20-13.</p>
@@ -238,7 +238,7 @@
 <p>I tipi associati diventano anche parte del contratto del trait: gli implementatori del trait devono fornire un tipo da usare al posto del segnaposto del tipo associato. I tipi associati spesso hanno un nome che descrive come verrà usato il tipo, e documentare il tipo associato nella documentazione dell’API è una buona pratica.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="default-generic-type-parameters-and-operator-overloading"></a></p>
-<h3 id="usare-parametri-di-tipo-generico-di-default-e-sovraccarico-degli-operatori"><a class="header" href="#usare-parametri-di-tipo-generico-di-default-e-sovraccarico-degli-operatori">Usare parametri di tipo generico di default e sovraccarico degli operatori</a></h3>
+<h3 id="using-default-generic-parameters-and-operator-overloading"><a class="header" href="#using-default-generic-parameters-and-operator-overloading">Usare parametri di tipo generico di default e sovraccarico degli operatori</a></h3>
 <p>Quando usiamo i parametri di tipo generico, possiamo specificare un tipo concreto di default per il tipo generico. Questo elimina la necessità per gli implementatori del trait di specificare un tipo concreto se il tipo di default funziona. Si specifica un tipo di default quando si dichiara un tipo generico con la sintassi <code>&lt;PlaceholderType=ConcreteType&gt;</code>.</p>
 <p>Un ottimo esempio di una situazione in cui questa tecnica è utile è con il <em>sovraccarico degli operatori</em>, in cui si personalizza il comportamento di un operatore (come <code>+</code>) in situazioni particolari.</p>
 <p>Rust non ti permette di creare i tuoi operatori o di sovraccaricare operatori arbitrari. Ma puoi sovraccaricare le operazioni e i trait corrispondenti elencati in <code>std::ops</code> implementando i trait associati all’operatore. Ad esempio, nella Lista 20-15, sovraccarichiamo l’operatore <code>+</code> per sommare due istanze di <code>Point</code>. Lo facciamo implementando il trait <code>Add</code> su una struct <code>Point</code>.</p>
@@ -311,7 +311,7 @@ impl Add&lt;Meters&gt; for Millimeters {
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"></a>
 <a id="disambiguating-between-methods-with-the-same-name"></a></p>
-<h3 id="disambiguare-tra-metodi-con-lo-stesso-nome"><a class="header" href="#disambiguare-tra-metodi-con-lo-stesso-nome">Disambiguare tra metodi con lo stesso nome</a></h3>
+<h3 id="disambiguating-between-identically-named-methods"><a class="header" href="#disambiguating-between-identically-named-methods">Disambiguare tra metodi con lo stesso nome</a></h3>
 <p>Niente in Rust impedisce a un trait di avere un metodo con lo stesso nome di un metodo di un altro trait, né Rust ti impedisce di implementare entrambi i trait su un tipo. È anche possibile implementare un metodo direttamente sul tipo con lo stesso nome dei metodi dei trait.</p>
 <p>Quando chiami metodi con lo stesso nome, dovrai dire a Rust quale vuoi usare. Considera il codice nella Lista 20-17 dove abbiamo definito due trait, <code>Pilot</code> e <code>Wizard</code>, che hanno entrambi un metodo chiamato <code>fly</code>. Poi implementiamo entrambi i trait su un tipo <code>Human</code> che ha già un metodo chiamato <code>fly</code> implementato su di esso. Ogni metodo <code>fly</code> fa qualcosa di diverso.</p>
 <figure class="listing" id="listing-20-17">
@@ -553,7 +553,7 @@ A baby dog is called a puppy
 <p>Per le funzioni associate che non sono metodi, non ci sarebbe un <code>receiver</code>: ci sarebbe solo l’elenco degli altri argomenti. Potresti usare la sintassi completamente qualificata ovunque tu chiami funzioni o metodi. Tuttavia, ti è permesso omettere qualsiasi parte di questa sintassi che Rust può capire da altre informazioni nel programma. Devi usare questa sintassi più verbosa solo nei casi in cui ci sono più implementazioni che usano lo stesso nome e Rust ha bisogno di aiuto per identificare quale implementazione vuoi chiamare.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-supertraits-to-require-one-traits-functionality-within-another-trait"></a></p>
-<h3 id="usare-i-supertrait"><a class="header" href="#usare-i-supertrait">Usare i supertrait</a></h3>
+<h3 id="using-supertraits"><a class="header" href="#using-supertraits">Usare i supertrait</a></h3>
 <p>A volte potresti scrivere una definizione di trait che dipende da un altro trait: per far sì che un tipo implementi il primo trait, vuoi richiedere che quel tipo implementi anche il secondo trait. Lo faresti così che la tua definizione di trait possa fare uso degli elementi associati del secondo trait. Il trait su cui la tua definizione di trait si basa è chiamato <em>supertrait</em> del tuo trait.</p>
 <p>Ad esempio, diciamo che vogliamo creare un trait <code>OutlinePrint</code> con un metodo <code>outline_print</code> che stamperà un dato valore formattato in modo che sia incorniciato da asterischi. Cioè, data una struct <code>Point</code> che implementa il trait <code>Display</code> della libreria standard per risultare in <code>(x, y)</code>, quando chiamiamo <code>outline_print</code> su un’istanza di <code>Point</code> che ha <code>1</code> per <code>x</code> e <code>3</code> per <code>y</code>, dovrebbe stampare quanto segue:</p>
 <pre><code class="language-text">**********
@@ -683,7 +683,7 @@ impl fmt::Display for Point {
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-the-newtype-pattern-to-implement-external-traits-on-external-types"></a>
 <a id="using-the-newtype-pattern-to-implement-external-traits"></a></p>
-<h3 id="implementare-trait-esterni-con-il-pattern-newtype"><a class="header" href="#implementare-trait-esterni-con-il-pattern-newtype">Implementare trait esterni con il pattern Newtype</a></h3>
+<h3 id="implementing-external-traits-with-the-newtype-pattern"><a class="header" href="#implementing-external-traits-with-the-newtype-pattern">Implementare trait esterni con il pattern Newtype</a></h3>
 <p>Nella sezione <a href="ch10-02-traits.html#implementing-a-trait-on-a-type">“Implementare un trait su un tipo”</a><!-- ignore --> del Capitolo 10, abbiamo menzionato la regola dell’orfano che afferma che ci è permesso implementare un trait su un tipo solo se il trait o il tipo, o entrambi, sono locali alla nostra crate. È possibile aggirare questa restrizione usando il pattern newtype, che comporta la creazione di un nuovo tipo in una tuple struct. (Abbiamo trattato le tuple struct nella sezione <a href="ch05-01-defining-structs.html#creating-different-types-with-tuple-structs">“Creare tipi diversi con le tuple struct”</a><!-- ignore --> del Capitolo 5.) La tuple struct avrà un campo e sarà un sottile involucro attorno al tipo per cui vogliamo implementare un trait. Poi, il tipo involucro è locale alla nostra crate, e possiamo implementare il trait sull’involucro. <em>Newtype</em> è un termine che ha origine dal linguaggio di programmazione Haskell. Non c’è penalità di prestazioni a runtime per l’uso di questo pattern, e il tipo involucro è eliso al momento della compilazione.</p>
 <p>Come esempio, diciamo che vogliamo implementare <code>Display</code> su <code>Vec&lt;T&gt;</code>, cosa che la regola dell’orfano ci impedisce di fare direttamente perché il trait <code>Display</code> e il tipo <code>Vec&lt;T&gt;</code> sono definiti fuori dalla nostra crate. Possiamo creare una struct <code>Wrapper</code> che contiene un’istanza di <code>Vec&lt;T&gt;</code>; poi, possiamo implementare <code>Display</code> su <code>Wrapper</code> e usare il valore <code>Vec&lt;T&gt;</code>, come mostrato nella Lista 20-24.</p>
 <figure class="listing" id="listing-20-24">

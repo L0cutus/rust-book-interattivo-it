@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,12 +181,12 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="organizzazione-dei-test"><a class="header" href="#organizzazione-dei-test">Organizzazione dei test</a></h2>
+                        <h2 id="test-organization"><a class="header" href="#test-organization">Organizzazione dei test</a></h2>
 <p>Come menzionato all’inizio del capitolo, il testing è una disciplina complessa e persone diverse utilizzano terminologia e organizzazione differenti. La community Rust pensa ai test in termini di due categorie principali: unit test e test di integrazione. Gli <em>unit test</em> sono piccoli e più mirati, testano un modulo in isolamento alla volta e possono testare interfacce private. I <em>test di integrazione</em> sono interamente esterni alla tua libreria e usano il tuo codice nello stesso modo in cui lo userebbe qualsiasi altro codice esterno, utilizzando solo l’interfaccia pubblica e potenzialmente esercitando più moduli per test.</p>
 <p>Scrivere entrambi i tipi di test è importante per garantire che le parti della tua libreria facciano ciò che ti aspetti, sia separatamente che insieme.</p>
-<h3 id="unit-test"><a class="header" href="#unit-test">Unit Test</a></h3>
+<h3 id="unit-tests"><a class="header" href="#unit-tests">Unit Test</a></h3>
 <p>Lo scopo degli unit test è testare ogni unità di codice in isolamento dal resto del codice per individuare rapidamente dove il codice funziona o non funziona come previsto. Metterai gli unit test nella directory <em>src</em> in ogni file con il codice che stanno testando. La convenzione è creare un modulo chiamato <code>tests</code> in ogni file per contenere le funzioni di test e annotare il modulo con <code>cfg(test)</code>.</p>
-<h4 id="il-modulo-tests-e-cfgtest"><a class="header" href="#il-modulo-tests-e-cfgtest">Il modulo <code>tests</code> e <code>#[cfg(test)]</code></a></h4>
+<h4 id="the-tests-module-and-cfgtest"><a class="header" href="#the-tests-module-and-cfgtest">Il modulo <code>tests</code> e <code>#[cfg(test)]</code></a></h4>
 <p>L’annotazione <code>#[cfg(test)]</code> sul modulo <code>tests</code> dice a Rust di compilare ed eseguire il codice di test solo quando esegui <code>cargo test</code>, non quando esegui <code>cargo build</code>. Questo fa risparmiare tempo di compilazione quando vuoi solo costruire la libreria e fa risparmiare spazio nell’artefatto compilato risultante perché i test non sono inclusi. Vedrai che poiché i test di integrazione vanno in una directory diversa, non hanno bisogno dell’annotazione <code>#[cfg(test)]</code>. Tuttavia, poiché gli unit test vanno negli stessi file del codice, userai <code>#[cfg(test)]</code> per specificare che non dovrebbero essere inclusi nel risultato compilato.</p>
 <p>Ricorda che quando abbiamo generato il nuovo progetto <code>adder</code> nella prima sezione di questo capitolo, Cargo ha generato questo codice per noi:</p>
 <p><span class="filename">Filename: src/lib.rs</span></p>
@@ -207,7 +207,7 @@ mod tests {
 <p>Sul modulo <code>tests</code> generato automaticamente, l’attributo <code>cfg</code> sta per <em>configuration</em> (configurazione) e dice a Rust che l’elemento seguente dovrebbe essere incluso solo data una certa opzione di configurazione. In questo caso, l’opzione di configurazione è <code>test</code>, che è fornita da Rust per compilare ed eseguire i test. Utilizzando l’attributo <code>cfg</code>, Cargo compila il nostro codice di test solo se eseguiamo attivamente i test con <code>cargo test</code>. Questo include eventuali funzioni di supporto che potrebbero essere all’interno di questo modulo, oltre alle funzioni annotate con <code>#[test]</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="testing-private-functions"></a></p>
-<h4 id="test-di-funzioni-private"><a class="header" href="#test-di-funzioni-private">Test di funzioni private</a></h4>
+<h4 id="private-function-tests"><a class="header" href="#private-function-tests">Test di funzioni private</a></h4>
 <p>C’è un dibattito all’interno della community del testing sul fatto che le funzioni private debbano o meno essere testate direttamente, e altri linguaggi rendono difficile o impossibile testare le funzioni private. Indipendentemente dall’ideologia di testing a cui aderisci, le regole di privacy di Rust ti permettono di testare le funzioni private. Considera il codice nella Listing 11-12 con la funzione privata <code>internal_adder</code>.</p>
 <figure class="listing" id="listing-11-12">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -232,9 +232,9 @@ mod tests {
 <figcaption><a href="#listing-11-12">Listing 11-12</a>: Testing a private function</figcaption>
 </figure>
 <p>Nota che la funzione <code>internal_adder</code> non è marcata come <code>pub</code>. I test sono solo codice Rust, e il modulo <code>tests</code> è solo un altro modulo. Come abbiamo discusso in <a href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html">“Percorsi per riferirsi a un elemento nell’albero dei moduli”</a><!-- ignore -->, gli elementi nei moduli figli possono usare gli elementi nei loro moduli antenati. In questo test, portiamo tutti gli elementi appartenenti al genitore del modulo <code>tests</code> nell’ambito (scope) con <code>use super::*</code>, e poi il test può chiamare <code>internal_adder</code>. Se non pensi che le funzioni private debbano essere testate, non c’è nulla in Rust che ti costringerà a farlo.</p>
-<h3 id="test-di-integrazione"><a class="header" href="#test-di-integrazione">Test di integrazione</a></h3>
+<h3 id="integration-tests"><a class="header" href="#integration-tests">Test di integrazione</a></h3>
 <p>In Rust, i test di integrazione sono interamente esterni alla tua libreria. Usano la tua libreria nello stesso modo in cui lo farebbe qualsiasi altro codice, il che significa che possono chiamare solo le funzioni che fanno parte dell’API pubblica della tua libreria. Il loro scopo è verificare che molte parti della tua libreria funzionino insieme correttamente. Unità di codice che funzionano correttamente da sole potrebbero avere problemi quando integrate, quindi la copertura dei test del codice integrato è importante anch’essa. Per creare test di integrazione, hai prima bisogno di una directory <em>tests</em>.</p>
-<h4 id="la-directory-tests"><a class="header" href="#la-directory-tests">La directory <em>tests</em></a></h4>
+<h4 id="the-tests-directory"><a class="header" href="#the-tests-directory">La directory <em>tests</em></a></h4>
 <p>Creiamo una directory <em>tests</em> al livello superiore della directory del nostro progetto, accanto a <em>src</em>. Cargo sa di cercare i file di test di integrazione in questa directory. Possiamo poi creare tutti i file di test che vogliamo, e Cargo compilerà ciascuno dei file come un crate individuale.</p>
 <p>Creiamo un test di integrazione. Con il codice nella Listing 11-12 ancora nel file <em>src/lib.rs</em>, crea una directory <em>tests</em> e crea un nuovo file chiamato <em>tests/integration_test.rs</em>. La tua struttura di directory dovrebbe essere simile a questa:</p>
 <pre><code class="language-text">adder
@@ -300,7 +300,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 </code></pre>
 <p>Questo comando esegue solo i test nel file <em>tests/integration_test.rs</em>.</p>
-<h4 id="sottomoduli-nei-test-di-integrazione"><a class="header" href="#sottomoduli-nei-test-di-integrazione">Sottomoduli nei test di integrazione</a></h4>
+<h4 id="submodules-in-integration-tests"><a class="header" href="#submodules-in-integration-tests">Sottomoduli nei test di integrazione</a></h4>
 <p>Man mano che aggiungi più test di integrazione, potresti voler creare più file nella directory <em>tests</em> per organizzarli; ad esempio, puoi raggruppare le funzioni di test in base alla funzionalità che stanno testando. Come menzionato in precedenza, ogni file nella directory <em>tests</em> è compilato come un proprio crate separato, il che è utile per creare ambiti (scope) separati per imitare più da vicino il modo in cui gli utenti finali useranno il tuo crate. Tuttavia, questo significa che i file nella directory <em>tests</em> non condividono lo stesso comportamento dei file in <em>src</em>, come hai imparato nel Capitolo 7 riguardo a come separare il codice in moduli e file.</p>
 <p>Il comportamento diverso dei file nella directory <em>tests</em> è più evidente quando hai un insieme di funzioni di supporto da usare in più file di test di integrazione, e provi a seguire i passaggi nella sezione <a href="ch07-05-separating-modules-into-different-files.html">“Separare i moduli in file diversi”</a><!-- ignore --> del Capitolo 7 per estrarle in un modulo comune. Ad esempio, se creiamo <em>tests/common.rs</em> e mettiamo una funzione chiamata <code>setup</code> in essa, possiamo aggiungere del codice a <code>setup</code> che vogliamo chiamare da più funzioni di test in più file di test:</p>
 <p><span class="filename">Filename: tests/common.rs</span></p>
@@ -363,10 +363,10 @@ fn it_adds_two() {
     assert_eq!(result, 4);
 }</code></pre>
 <p>Nota che la dichiarazione <code>mod common;</code> è la stessa della dichiarazione del modulo che abbiamo dimostrato nella Listing 7-21. Poi, nella funzione di test, possiamo chiamare la funzione <code>common::setup()</code>.</p>
-<h4 id="test-di-integrazione-per-crate-binari"><a class="header" href="#test-di-integrazione-per-crate-binari">Test di integrazione per crate binari</a></h4>
+<h4 id="integration-tests-for-binary-crates"><a class="header" href="#integration-tests-for-binary-crates">Test di integrazione per crate binari</a></h4>
 <p>Se il nostro progetto è un crate binario che contiene solo un file <em>src/main.rs</em> e non ha un file <em>src/lib.rs</em>, non possiamo creare test di integrazione nella directory <em>tests</em> e portare le funzioni definite nel file <em>src/main.rs</em> nell’ambito con un’istruzione <code>use</code>. Solo i crate libreria espongono funzioni che altri crate possono usare; i crate binari sono destinati a essere eseguiti da soli.</p>
 <p>Questo è uno dei motivi per cui i progetti Rust che forniscono un binario hanno un file <em>src/main.rs</em> semplice che chiama la logica che vive nel file <em>src/lib.rs</em>. Utilizzando quella struttura, i test di integrazione <em>possono</em> testare il crate libreria con <code>use</code> per rendere disponibile la funzionalità importante. Se la funzionalità importante funziona, la piccola quantità di codice nel file <em>src/main.rs</em> funzionerà altrettanto bene, e quella piccola quantità di codice non ha bisogno di essere testata.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Le funzionalità di testing di Rust forniscono un modo per specificare come il codice dovrebbe funzionare per garantire che continui a funzionare come ti aspetti, anche mentre apporti modifiche. Gli unit test esercitano diverse parti di una libreria separatamente e possono testare dettagli di implementazione privati. I test di integrazione verificano che molte parti della libreria funzionino insieme correttamente, e usano l’API pubblica della libreria per testare il codice nello stesso modo in cui lo userebbe il codice esterno. Anche se il sistema di tipi di Rust e le regole di ownership aiutano a prevenire alcuni tipi di bug, i test sono ancora importanti per ridurre i bug logici relativi a come ci si aspetta che il tuo codice si comporti.</p>
 <p>Combiniamo le conoscenze che hai appreso in questo capitolo e nei capitoli precedenti per lavorare su un progetto!</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch11-03-test-organization&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Tutti i test unitari in un dato file hanno accesso alle funzioni private di quel file, indipendentemente dal fatto che siano in un `mod tests` o meno.&#92;n&quot;,&quot;id&quot;:&quot;3da96b29-d975-4cd8-a8eb-b1a6bd9b5c0a&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Dà ai tuoi test accesso alle funzioni private&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Può ridurre la dimensione degli artefatti generati dal compilatore&quot;,&quot;Può migliorare i tempi di compilazione&quot;,&quot;Separa le funzioni di supporto per i test dal codice della libreria&quot;],&quot;prompt&quot;:&quot;Quale delle seguenti NON è una buona ragione per racchiudere i test unitari in `#[cfg(test)] mod tests { ... }`?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>

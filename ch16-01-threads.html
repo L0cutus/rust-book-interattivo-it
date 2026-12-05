@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="eseguire-codice-simultaneamente-con-i-thread"><a class="header" href="#eseguire-codice-simultaneamente-con-i-thread">Eseguire codice simultaneamente con i thread</a></h2>
+                        <h2 id="using-threads-to-run-code-simultaneously"><a class="header" href="#using-threads-to-run-code-simultaneously">Eseguire codice simultaneamente con i thread</a></h2>
 <p>Nella maggior parte dei sistemi operativi attuali, il codice di un programma eseguito viene eseguito in un <em>processo</em>, e il sistema operativo gestisce più processi contemporaneamente. All’interno di un programma, puoi anche avere parti indipendenti che vengono eseguite simultaneamente. Le funzionalità che eseguono queste parti indipendenti sono chiamate <em>thread</em>. Ad esempio, un server web potrebbe avere più thread in modo da poter rispondere a più di una richiesta contemporaneamente.</p>
 <p>Dividere il calcolo del tuo programma in più thread per eseguire più attività contemporaneamente può migliorare le prestazioni, ma aggiunge anche complessità. Poiché i thread possono essere eseguiti simultaneamente, non c’è alcuna garanzia intrinseca sull’ordine in cui le parti del tuo codice su thread diversi verranno eseguite. Questo può portare a problemi, come:</p>
 <ul>
@@ -191,7 +191,7 @@
 </ul>
 <p>Rust cerca di mitigare gli effetti negativi dell’uso dei thread, ma la programmazione in un contesto multithread richiede comunque un’attenta riflessione e richiede una struttura del codice diversa da quella dei programmi che vengono eseguiti in un singolo thread.</p>
 <p>I linguaggi di programmazione implementano i thread in diversi modi e molti sistemi operativi forniscono un’API che il linguaggio di programmazione può chiamare per creare nuovi thread. La libreria standard di Rust utilizza un modello di implementazione dei thread <em>1:1</em>, in cui un programma utilizza un thread del sistema operativo per ogni thread del linguaggio. Esistono crate che implementano altri modelli di threading che fanno diverse scelte di compromesso rispetto al modello 1:1. (Il sistema async di Rust, che vedremo nel prossimo capitolo, fornisce un altro approccio alla concorrenza.)</p>
-<h3 id="creare-un-nuovo-thread-con-spawn"><a class="header" href="#creare-un-nuovo-thread-con-spawn">Creare un nuovo thread con <code>spawn</code></a></h3>
+<h3 id="creating-a-new-thread-with-spawn"><a class="header" href="#creating-a-new-thread-with-spawn">Creare un nuovo thread con <code>spawn</code></a></h3>
 <p>Per creare un nuovo thread, chiamiamo la funzione <code>thread::spawn</code> e le passiamo una closure (abbiamo parlato delle closure nel Capitolo 13) contenente il codice che vogliamo eseguire nel nuovo thread. L’esempio nella Lista 16-1 stampa del testo dal thread principale e altro testo da un nuovo thread.</p>
 <figure class="listing" id="listing-16-1">
 <span class="file-name">Filename: src/main.rs</span>
@@ -231,7 +231,7 @@ hi number 5 from the spawned thread!
 <p>Se esegui questo codice e vedi solo l’output dal thread principale, o non vedi alcuna sovrapposizione, prova ad aumentare i numeri negli intervalli per creare più opportunità per il sistema operativo di passare da un thread all’altro.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="waiting-for-all-threads-to-finish-using-join-handles"></a></p>
-<h3 id="aspettare-che-tutti-i-thread-finiscano"><a class="header" href="#aspettare-che-tutti-i-thread-finiscano">Aspettare che tutti i thread finiscano</a></h3>
+<h3 id="waiting-for-all-threads-to-finish"><a class="header" href="#waiting-for-all-threads-to-finish">Aspettare che tutti i thread finiscano</a></h3>
 <p>Il codice nella Lista 16-1 non solo ferma prematuramente il thread generato la maggior parte delle volte a causa della fine del thread principale, ma poiché non c’è garanzia sull’ordine in cui i thread vengono eseguiti, non possiamo nemmeno garantire che il thread generato venga eseguito affatto!</p>
 <p>Possiamo risolvere il problema del thread generato che non viene eseguito o che termina prematuramente salvando il valore restituito di <code>thread::spawn</code> in una variabile. Il tipo restituito di <code>thread::spawn</code> è <code>JoinHandle&lt;T&gt;</code>. Un <code>JoinHandle&lt;T&gt;</code> è un valore posseduto che, quando chiamiamo il metodo <code>join</code> su di esso, attenderà che il suo thread finisca. La Lista 16-2 mostra come usare il <code>JoinHandle&lt;T&gt;</code> del thread che abbiamo creato nella Lista 16-1 e come chiamare <code>join</code> per assicurarci che il thread generato finisca prima che <code>main</code> esca.</p>
 <figure class="listing" id="listing-16-2">
@@ -316,7 +316,7 @@ hi number 3 from the main thread!
 hi number 4 from the main thread!
 </code></pre>
 <p>Piccoli dettagli, come dove viene chiamato <code>join</code>, possono influenzare se i tuoi thread vengono eseguiti o meno contemporaneamente.</p>
-<h3 id="usare-closure-move-con-i-thread"><a class="header" href="#usare-closure-move-con-i-thread">Usare closure <code>move</code> con i thread</a></h3>
+<h3 id="using-move-closures-with-threads"><a class="header" href="#using-move-closures-with-threads">Usare closure <code>move</code> con i thread</a></h3>
 <p>Useremo spesso la parola chiave <code>move</code> con le closure passate a <code>thread::spawn</code> perché la closure assumerà quindi l’ownership dei valori che usa dall’ambiente, trasferendo così l’ownership di quei valori da un thread a un altro. In <a href="ch13-01-closures.html#capturing-references-or-moving-ownership">“Catturare riferimenti o spostare l’ownership”</a><!-- ignore --> nel Capitolo 13, abbiamo discusso <code>move</code> nel contesto delle closure. Ora ci concentreremo di più sull’interazione tra <code>move</code> e <code>thread::spawn</code>.</p>
 <p>Nota nella Lista 16-1 che la closure che passiamo a <code>thread::spawn</code> non accetta argomenti: non stiamo usando alcun dato dal thread principale nel codice del thread generato. Per usare i dati del thread principale nel thread generato, la closure del thread generato deve catturare i valori di cui ha bisogno. La Lista 16-3 mostra un tentativo di creare un vettore nel thread principale e usarlo nel thread generato. Tuttavia, questo non funzionerà ancora, come vedrai tra un momento.</p>
 <figure class="listing" id="listing-16-3">

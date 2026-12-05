@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="variabili-e-mutabilità"><a class="header" href="#variabili-e-mutabilità">Variabili e mutabilità</a></h2>
+                        <h2 id="variables-and-mutability"><a class="header" href="#variables-and-mutability">Variabili e mutabilità</a></h2>
 <p>Come menzionato nella sezione <a href="ch02-00-guessing-game-tutorial.html#storing-values-with-variables">“Memorizzare valori con le variabili”</a><!-- ignore -->, per impostazione predefinita le variabili sono immutabili. Questo è uno dei tanti segnali che Rust ti dà per scrivere il tuo codice in modo da sfruttare la sicurezza e la facile concorrenza offerte da Rust. Tuttavia, hai comunque la possibilità di rendere le tue variabili mutabili. Esploriamo come e perché Rust ti incoraggia a preferire l’immutabilità e perché a volte potresti voler optare per il contrario.</p>
 <p>Quando una variabile è immutabile, una volta che un valore è associato a un nome, non puoi cambiare quel valore. Per illustrare questo, genera un nuovo progetto chiamato <em>variables</em> nella tua directory <em>projects</em> usando <code>cargo new variables</code>.</p>
 <p>Poi, nella tua nuova directory <em>variables</em>, apri <em>src/main.rs</em> e sostituisci il suo codice con il seguente codice, che per ora non compilerà:</p>
@@ -237,7 +237,7 @@ The value of x is: 6
 
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="constants"></a></p>
-<h3 id="dichiarare-costanti"><a class="header" href="#dichiarare-costanti">Dichiarare costanti</a></h3>
+<h3 id="declaring-constants"><a class="header" href="#declaring-constants">Dichiarare costanti</a></h3>
 <p>Come le variabili immutabili, le <em>costanti</em> sono valori associati a un nome a cui non è permesso cambiare, ma ci sono alcune differenze tra costanti e variabili.</p>
 <p>Innanzitutto, non ti è permesso usare <code>mut</code> con le costanti. Le costanti non sono solo immutabili per impostazione predefinita: sono sempre immutabili. Dichiarare le costanti usando la parola chiave <code>const</code> invece della parola chiave <code>let</code>, e il tipo del valore <em>deve</em> essere annotato. Tratteremo i tipi e le annotazioni di tipo nella prossima sezione, <a href="ch03-02-data-types.html#data-types">“Tipi di dati”</a><!-- ignore -->, quindi non preoccuparti dei dettagli per ora. Sappi solo che devi sempre annotare il tipo.</p>
 <p>Le costanti possono essere dichiarate in qualsiasi ambito (scope), incluso l’ambito globale, il che le rende utili per valori che molte parti del codice devono conoscere.</p>
@@ -253,7 +253,7 @@ The value of x is: 6
 <div class="quiz-placeholder" data-quiz-name="&quot;ch03-01-variables-and-mutability-sec2-constants&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;id&quot;:&quot;a48e524e-852c-400c-ae68-5c76a6761596&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`const` può essere usato nell&#39;ambito (scope) globale, mentre `let` può essere usato solo in una funzione&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Sono solo sintassi diverse per dichiarare variabili con la stessa semantica&quot;,&quot;Il compilatore genera un errore se il nome di una variabile `const` non usa `UPPER_SNAKE_CASE`&quot;,&quot;A una `const` si può assegnare solo un letterale, non un&#39;espressione che coinvolge calcoli&quot;],&quot;prompt&quot;:&quot;Quale delle seguenti affermazioni è corretta riguardo alla differenza tra l&#39;uso di `let` e `const` per dichiarare una variabile?&quot;}},{&quot;context&quot;:&quot;Le variabili `const` possono essere definite all&#39;esterno di una funzione ed eseguire forme limitate di calcolo.&#92;n&quot;,&quot;id&quot;:&quot;d209784f-cc52-4451-8049-ad204e89d587&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;2&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;const TWO: u32 = 1 + 1;&#92;nfn main() {&#92;n  println!(&#92;&quot;{TWO}&#92;&quot;);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
 <h3 id="shadowing"><a class="header" href="#shadowing">Shadowing</a></h3>
-<p>Come hai visto nel tutorial del gioco di indovinamento nel <a href="ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number">Capitolo 2</a><!-- ignore -->, puoi dichiarare una nuova variabile con lo stesso nome di una variabile precedente. I Rustacean dicono che la prima variabile è <em>oscurata</em> (shadowed) dalla seconda, il che significa che la seconda variabile è quella che il compilatore vedrà quando usi il nome della variabile. In effetti, la seconda variabile oscura la prima, prendendo a sé qualsiasi uso del nome della variabile finché non viene essa stessa oscurata o l’ambito non termina. Possiamo oscurare una variabile usando lo stesso nome della variabile e ripetendo l’uso della parola chiave <code>let</code> come segue:</p>
+<p>Come hai visto nel tutorial del gioco per indovinare il numero nel <a href="ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number">Capitolo 2</a><!-- ignore -->, puoi dichiarare una nuova variabile con lo stesso nome di una variabile precedente. I Rustacean dicono che la prima variabile è <em>oscurata</em> (shadowed) dalla seconda, il che significa che la seconda variabile è quella che il compilatore vedrà quando usi il nome della variabile. In effetti, la seconda variabile oscura la prima, prendendo a sé qualsiasi uso del nome della variabile finché non viene essa stessa oscurata o l’ambito non termina. Possiamo oscurare una variabile usando lo stesso nome della variabile e ripetendo l’uso della parola chiave <code>let</code> come segue:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     let x = 5;

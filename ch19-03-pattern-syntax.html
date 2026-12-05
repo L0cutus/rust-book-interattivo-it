@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="sintassi-dei-pattern"><a class="header" href="#sintassi-dei-pattern">Sintassi dei pattern</a></h2>
+                        <h2 id="pattern-syntax"><a class="header" href="#pattern-syntax">Sintassi dei pattern</a></h2>
 <p>In questa sezione, raccogliamo tutta la sintassi valida nei pattern e discutiamo perché e quando potresti voler usare ciascuno di essi.</p>
-<h3 id="corrispondenza-con-i-letterali"><a class="header" href="#corrispondenza-con-i-letterali">Corrispondenza con i letterali</a></h3>
+<h3 id="matching-literals"><a class="header" href="#matching-literals">Corrispondenza con i letterali</a></h3>
 <p>Come hai visto nel Capitolo 6, puoi confrontare i pattern direttamente con i letterali. Il seguente codice fornisce alcuni esempi:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span>    let x = 1;
@@ -196,7 +196,7 @@
     }
 <span class="boring">}</span></code></pre>
 <p>Questo codice stampa <code>one</code> perché il valore in <code>x</code> è <code>1</code>. Questa sintassi è utile quando vuoi che il tuo codice esegua un’azione se riceve un particolare valore concreto.</p>
-<h3 id="corrispondenza-con-variabili-nominate"><a class="header" href="#corrispondenza-con-variabili-nominate">Corrispondenza con variabili nominate</a></h3>
+<h3 id="matching-named-variables"><a class="header" href="#matching-named-variables">Corrispondenza con variabili nominate</a></h3>
 <p>Le variabili nominate sono pattern irrefutabili che corrispondono a qualsiasi valore, e le abbiamo usate molte volte in questo libro. Tuttavia, c’è una complicazione quando si usano variabili nominate nelle espressioni <code>match</code>, <code>if let</code> o <code>while let</code>. Poiché ciascuno di questi tipi di espressioni inizia un nuovo ambito (scope), le variabili dichiarate come parte di un pattern all’interno di queste espressioni oscureranno (shadowing) quelle con lo stesso nome all’esterno delle costruzioni, come accade con tutte le variabili. Nella Lista 19-11, dichiariamo una variabile chiamata <code>x</code> con il valore <code>Some(5)</code> e una variabile <code>y</code> con il valore <code>10</code>. Creiamo quindi un’espressione <code>match</code> sul valore <code>x</code>. Guarda i pattern nei rami del match e la <code>println!</code> alla fine, e cerca di capire cosa stamperà il codice prima di eseguirlo o di leggere oltre.</p>
 <figure class="listing" id="listing-19-11">
 <span class="file-name">Filename: src/main.rs</span>
@@ -221,7 +221,7 @@
 <p>Per creare un’espressione <code>match</code> che confronti i valori della <code>x</code> e della <code>y</code> esterne, invece di introdurre una nuova variabile che oscura la variabile <code>y</code> esistente, dovremmo usare invece una condizione di guardia del match (match guard). Parleremo delle guardie del match più avanti nella sezione <a href="#adding-conditionals-with-match-guards">“Aggiungere condizioni con le guardie del match”</a><!-- ignore -->.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="multiple-patterns"></a></p>
-<h3 id="corrispondenza-con-più-pattern"><a class="header" href="#corrispondenza-con-più-pattern">Corrispondenza con più pattern</a></h3>
+<h3 id="matching-multiple-patterns"><a class="header" href="#matching-multiple-patterns">Corrispondenza con più pattern</a></h3>
 <p>Nelle espressioni <code>match</code>, puoi confrontare più pattern usando la sintassi <code>|</code>, che è l’operatore <em>or</em> dei pattern. Ad esempio, nel seguente codice, confrontiamo il valore di <code>x</code> con i rami del match, il primo dei quali ha un’opzione <em>or</em>, il che significa che se il valore di <code>x</code> corrisponde a uno dei valori in quel ramo, il codice di quel ramo verrà eseguito:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span>    let x = 1;
@@ -233,7 +233,7 @@
     }
 <span class="boring">}</span></code></pre>
 <p>Questo codice stampa <code>one or two</code>.</p>
-<h3 id="corrispondenza-con-intervalli-di-valori-con-"><a class="header" href="#corrispondenza-con-intervalli-di-valori-con-">Corrispondenza con intervalli di valori con <code>..=</code></a></h3>
+<h3 id="matching-ranges-of-values-with-"><a class="header" href="#matching-ranges-of-values-with-">Corrispondenza con intervalli di valori con <code>..=</code></a></h3>
 <p>La sintassi <code>..=</code> ci permette di corrispondere a un intervallo inclusivo di valori. Nel seguente codice, quando un pattern corrisponde a uno qualsiasi dei valori all’interno dell’intervallo dato, quel ramo verrà eseguito:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span>    let x = 5;
@@ -256,11 +256,11 @@
     }
 <span class="boring">}</span></code></pre>
 <p>Rust può stabilire che <code>'c'</code> è all’interno dell’intervallo del primo pattern e stampa <code>early ASCII letter</code>.</p>
-<h3 id="destrutturazione-per-scomporre-i-valori"><a class="header" href="#destrutturazione-per-scomporre-i-valori">Destrutturazione per scomporre i valori</a></h3>
+<h3 id="destructuring-to-break-apart-values"><a class="header" href="#destructuring-to-break-apart-values">Destrutturazione per scomporre i valori</a></h3>
 <p>Possiamo anche usare i pattern per destrutturare struct, enum e tuple per usare diverse parti di questi valori. Analizziamo ogni valore.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="destructuring-structs"></a></p>
-<h4 id="struct"><a class="header" href="#struct">Struct</a></h4>
+<h4 id="structs"><a class="header" href="#structs">Struct</a></h4>
 <p>La Lista 19-12 mostra una struct <code>Point</code> con due campi, <code>x</code> e <code>y</code>, che possiamo scomporre usando un pattern con un’istruzione <code>let</code>.</p>
 <figure class="listing" id="listing-19-12">
 <span class="file-name">Filename: src/main.rs</span>
@@ -324,7 +324,7 @@ fn main() {
 <p>Ricorda che un’espressione <code>match</code> smette di controllare i rami una volta trovato il primo pattern corrispondente, quindi anche se <code>Point { x: 0, y: 0 }</code> è sull’asse <code>x</code> e sull’asse <code>y</code>, questo codice stamperebbe solo <code>On the x axis at 0</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="destructuring-enums"></a></p>
-<h4 id="enum"><a class="header" href="#enum">Enum</a></h4>
+<h4 id="enums"><a class="header" href="#enums">Enum</a></h4>
 <p>Abbiamo destrutturato gli enum in questo libro (ad esempio, la Lista 6-5 nel Capitolo 6), ma non abbiamo ancora discusso esplicitamente che il pattern per destrutturare un enum corrisponde al modo in cui i dati memorizzati all’interno dell’enum sono definiti. Come esempio, nella Lista 19-15, usiamo l’enum <code>Message</code> dalla Lista 6-2 e scriviamo un <code>match</code> con pattern che destruttureranno ogni valore interno.</p>
 <figure class="listing" id="listing-19-15">
 <span class="file-name">Filename: src/main.rs</span>
@@ -361,7 +361,7 @@ fn main() {
 <p>Per le varianti di enum simili a tuple, come <code>Message::Write</code> che contiene una tupla con un elemento e <code>Message::ChangeColor</code> che contiene una tupla con tre elementi, il pattern è simile al pattern che specifichiamo per corrispondere alle tuple. Il numero di variabili nel pattern deve corrispondere al numero di elementi nella variante che stiamo corrispondendo.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="destructuring-nested-structs-and-enums"></a></p>
-<h4 id="struct-ed-enum-annidati"><a class="header" href="#struct-ed-enum-annidati">Struct ed enum annidati</a></h4>
+<h4 id="nested-structs-and-enums"><a class="header" href="#nested-structs-and-enums">Struct ed enum annidati</a></h4>
 <p>Finora, i nostri esempi hanno tutti corrisposto a struct o enum di un livello di profondità, ma la corrispondenza può funzionare anche su elementi annidati! Ad esempio, possiamo rifattorizzare il codice nella Lista 19-15 per supportare i colori RGB e HSV nel messaggio <code>ChangeColor</code>, come mostrato nella Lista 19-16.</p>
 <figure class="listing" id="listing-19-16">
 <pre class="playground"><code class="language-rust edition2024">enum Color {
@@ -394,7 +394,7 @@ fn main() {
 <p>Il pattern del primo ramo nell’espressione <code>match</code> corrisponde a una variante di enum <code>Message::ChangeColor</code> che contiene una variante <code>Color::Rgb</code>; poi, il pattern si lega ai tre valori <code>i32</code> interni. Il pattern del secondo ramo corrisponde anche a una variante di enum <code>Message::ChangeColor</code>, ma l’enum interno corrisponde a <code>Color::Hsv</code> invece. Possiamo specificare queste condizioni complesse in un’unica espressione <code>match</code>, anche se sono coinvolti due enum.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="destructuring-structs-and-tuples"></a></p>
-<h4 id="struct-e-tuple"><a class="header" href="#struct-e-tuple">Struct e tuple</a></h4>
+<h4 id="structs-and-tuples"><a class="header" href="#structs-and-tuples">Struct e tuple</a></h4>
 <p>Possiamo mescolare, confrontare e annidare i pattern di destrutturazione in modi ancora più complessi. Il seguente esempio mostra una destrutturazione complicata in cui annidiamo struct e tuple dentro una tupla e destrutturiamo tutti i valori primitivi:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span><span class="boring">    struct Point {
@@ -406,11 +406,11 @@ fn main() {
 <span class="boring">}</span></code></pre>
 <p>Questo codice ci permette di scomporre tipi complessi nelle loro parti componenti in modo da poter usare i valori che ci interessano separatamente.</p>
 <p>La destrutturazione con i pattern è un modo comodo per usare pezzi di valori, come il valore da ogni campo in una struct, separatamente l’uno dall’altro.</p>
-<h3 id="ignorare-i-valori-in-un-pattern"><a class="header" href="#ignorare-i-valori-in-un-pattern">Ignorare i valori in un pattern</a></h3>
+<h3 id="ignoring-values-in-a-pattern"><a class="header" href="#ignoring-values-in-a-pattern">Ignorare i valori in un pattern</a></h3>
 <p>Hai visto che a volte è utile ignorare i valori in un pattern, come nell’ultimo ramo di un <code>match</code>, per ottenere un catch-all che non fa effettivamente nulla ma tiene conto di tutti i valori rimanenti possibili. Ci sono alcuni modi per ignorare interi valori o parti di valori in un pattern: usando il pattern <code>_</code> (che hai visto), usando il pattern <code>_</code> all’interno di un altro pattern, usando un nome che inizia con un trattino basso, o usando <code>..</code> per ignorare le parti rimanenti di un valore. Esploriamo come e perché usare ciascuno di questi pattern.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="ignoring-an-entire-value-with-_"></a></p>
-<h4 id="un-intero-valore-con-_"><a class="header" href="#un-intero-valore-con-_">Un intero valore con <code>_</code></a></h4>
+<h4 id="an-entire-value-with-_"><a class="header" href="#an-entire-value-with-_">Un intero valore con <code>_</code></a></h4>
 <p>Abbiamo usato il trattino basso come pattern jolly che corrisponderà a qualsiasi valore ma non si legherà al valore. Questo è particolarmente utile come ultimo ramo in un’espressione <code>match</code>, ma possiamo anche usarlo in qualsiasi pattern, inclusi i parametri della funzione, come mostrato nella Lista 19-17.</p>
 <figure class="listing" id="listing-19-17">
 <span class="file-name">Filename: src/main.rs</span>
@@ -427,7 +427,7 @@ fn main() {
 <p>Nella maggior parte dei casi, quando non hai più bisogno di un particolare parametro della funzione, cambieresti la firma in modo che non includa il parametro inutilizzato. Ignorare un parametro della funzione può essere particolarmente utile nei casi in cui, ad esempio, stai implementando un trait quando hai bisogno di una certa firma di tipo ma il corpo della funzione nella tua implementazione non ha bisogno di uno dei parametri. Eviti così di ottenere un avvertimento del compilatore sui parametri della funzione inutilizzati, come accadrebbe se usassi un nome invece.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="ignoring-parts-of-a-value-with-a-nested-_"></a></p>
-<h4 id="parti-di-un-valore-con-un-_-annidato"><a class="header" href="#parti-di-un-valore-con-un-_-annidato">Parti di un valore con un <code>_</code> annidato</a></h4>
+<h4 id="parts-of-a-value-with-a-nested-_"><a class="header" href="#parts-of-a-value-with-a-nested-_">Parti di un valore con un <code>_</code> annidato</a></h4>
 <p>Possiamo anche usare <code>_</code> all’interno di un altro pattern per ignorare solo una parte di un valore, ad esempio, quando vogliamo testare solo una parte di un valore ma non abbiamo uso per le altre parti nel codice corrispondente che vogliamo eseguire. La Lista 19-18 mostra il codice responsabile della gestione del valore di un’impostazione. I requisiti aziendali sono che l’utente non dovrebbe essere autorizzato a sovrascrivere una personalizzazione esistente di un’impostazione, ma può annullare l’impostazione e darle un valore se è attualmente annullata.</p>
 <figure class="listing" id="listing-19-18">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -465,7 +465,7 @@ fn main() {
 <p>Questo codice stamperà <code>Some numbers: 2, 8, 32</code>, e i valori <code>4</code> e <code>16</code> verranno ignorati.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a></p>
-<h4 id="una-variabile-inutilizzata-iniziando-il-suo-nome-con-_"><a class="header" href="#una-variabile-inutilizzata-iniziando-il-suo-nome-con-_">Una variabile inutilizzata iniziando il suo nome con <code>_</code></a></h4>
+<h4 id="an-unused-variable-by-starting-its-name-with-_"><a class="header" href="#an-unused-variable-by-starting-its-name-with-_">Una variabile inutilizzata iniziando il suo nome con <code>_</code></a></h4>
 <p>Se crei una variabile ma non la usi da nessuna parte, Rust di solito emetterà un avvertimento perché una variabile inutilizzata potrebbe essere un bug. Tuttavia, a volte è utile poter creare una variabile che non userai ancora, ad esempio quando stai facendo un prototipo o stai appena iniziando un progetto. In questa situazione, puoi dire a Rust di non avvisarti sulla variabile inutilizzata iniziando il nome della variabile con un trattino basso. Nella Lista 19-20, creiamo due variabili inutilizzate, ma quando compiliamo questo codice, dovremmo ottenere un avvertimento solo su una di esse.</p>
 <figure class="listing" id="listing-19-20">
 <span class="file-name">Filename: src/main.rs</span>
@@ -504,7 +504,7 @@ fn main() {
 </figure>
 <p>Questo codice funziona perfettamente perché non leghiamo mai <code>s</code> a nulla; non viene spostato.</p>
 <p><a id="ignoring-remaining-parts-of-a-value-with-"></a></p>
-<h4 id="parti-rimanenti-di-un-valore-con-"><a class="header" href="#parti-rimanenti-di-un-valore-con-">Parti rimanenti di un valore con <code>..</code></a></h4>
+<h4 id="remaining-parts-of-a-value-with-"><a class="header" href="#remaining-parts-of-a-value-with-">Parti rimanenti di un valore con <code>..</code></a></h4>
 <p>Con valori che hanno molte parti, possiamo usare la sintassi <code>..</code> per usare parti specifiche e ignorare il resto, evitando la necessità di elencare trattini bassi per ogni valore ignorato. Il pattern <code>..</code> ignora qualsiasi parte di un valore che non abbiamo esplicitamente corrisposto nel resto del pattern. Nella Lista 19-23, abbiamo una struct <code>Point</code> che contiene una coordinata nello spazio tridimensionale. Nell’espressione <code>match</code>, vogliamo operare solo sulla coordinata <code>x</code> e ignorare i valori nei campi <code>y</code> e <code>z</code>.</p>
 <figure class="listing" id="listing-19-23">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -568,7 +568,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 <p>È impossibile per Rust determinare quanti valori nella tupla ignorare prima di corrispondere un valore con <code>second</code> e poi quanti ulteriori valori ignorare successivamente. Questo codice potrebbe significare che vogliamo ignorare <code>2</code>, legare <code>second</code> a <code>4</code>, e poi ignorare <code>8</code>, <code>16</code> e <code>32</code>; oppure che vogliamo ignorare <code>2</code> e <code>4</code>, legare <code>second</code> a <code>8</code>, e poi ignorare <code>16</code> e <code>32</code>; e così via. Il nome della variabile <code>second</code> non ha nulla di speciale per Rust, quindi otteniamo un errore del compilatore perché usare <code>..</code> in due posti come questo è ambiguo.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="extra-conditionals-with-match-guards"></a></p>
-<h3 id="aggiungere-condizioni-con-le-guardie-del-match"><a class="header" href="#aggiungere-condizioni-con-le-guardie-del-match">Aggiungere condizioni con le guardie del match</a></h3>
+<h3 id="adding-conditionals-with-match-guards"><a class="header" href="#adding-conditionals-with-match-guards">Aggiungere condizioni con le guardie del match</a></h3>
 <p>Una <em>guardia del match</em> (match guard) è una condizione <code>if</code> aggiuntiva, specificata dopo il pattern in un ramo <code>match</code>, che deve anche corrispondere affinché quel ramo venga scelto. Le guardie del match sono utili per esprimere idee più complesse di quanto un pattern da solo permetta. Nota, tuttavia, che sono disponibili solo nelle espressioni <code>match</code>, non nelle espressioni <code>if let</code> o <code>while let</code>.</p>
 <p>La condizione può usare variabili create nel pattern. La Lista 19-26 mostra un <code>match</code> dove il primo ramo ha il pattern <code>Some(x)</code> e ha anche una guardia del match di <code>if x % 2 == 0</code> (che sarà <code>true</code> se il numero è pari).</p>
 <figure class="listing" id="listing-19-26">
@@ -627,7 +627,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 <p>Dopo aver eseguito il codice, il comportamento della precedenza è evidente: se la guardia del match fosse applicata solo all’ultimo valore nell’elenco dei valori specificati usando l’operatore <code>|</code>, il ramo avrebbe corrisposto, e il programma avrebbe stampato <code>yes</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="-bindings"></a></p>
-<h3 id="usare-i-binding-"><a class="header" href="#usare-i-binding-">Usare i binding <code>@</code></a></h3>
+<h3 id="using--bindings"><a class="header" href="#using--bindings">Usare i binding <code>@</code></a></h3>
 <p>L’operatore <em>at</em> <code>@</code> ci permette di creare una variabile che contiene un valore nello stesso momento in cui testiamo quel valore per una corrispondenza di pattern. Nella Lista 19-29, vogliamo testare che un campo <code>id</code> di <code>Message::Hello</code> sia nell’intervallo <code>3..=7</code>. Vogliamo anche legare il valore alla variabile <code>id</code> in modo da poterlo usare nel codice associato al ramo.</p>
 <figure class="listing" id="listing-19-29">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -655,7 +655,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 <p>Usare <code>@</code> ci permette di testare un valore e salvarlo in una variabile all’interno di un unico pattern.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch18-03-pattern-syntax&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Il primo ramo corrisponde a `y = 1`, il che significa che `y != 0`, quindi il pattern non corrisponde.&#92;nIl secondo ramo richiede che `x == 0`, il che è vero, quindi il pattern corrisponde.&#92;n&quot;,&quot;id&quot;:&quot;5dcd923f-13a4-4181-b252-4b580547249f&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;B&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n    let x = (0, 1);&#92;n    match x {&#92;n        (_, y) if y == 0 =&gt; println!(&#92;&quot;A&#92;&quot;),&#92;n        (0, _) =&gt; println!(&#92;&quot;B&#92;&quot;),&#92;n        _ =&gt; println!(&#92;&quot;C&#92;&quot;)&#92;n    }&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot; &#92;nIl pattern `(_, n)` non è valido perché `a` è un array di tuple, non una tupla stessa.&#92;n&quot;,&quot;id&quot;:&quot;ac0045c7-981a-46cb-baeb-adaa533804ad&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;`_`&quot;,&quot;`[(n, ..)]`&quot;,&quot;`[..]`&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`(_, n)`&quot;],&quot;prompt&quot;:&quot;Considera il seguente programma:&#92;n&#92;n```&#92;nlet a = [(0, 1)];&#92;nlet ?? = a;&#92;n```&#92;n&#92;nQuali dei seguenti sono pattern validi che potrebbero sostituire il segnaposto `??`?&#92;n&quot;}},{&quot;context&quot;:&quot;Non è valido usare `..` su entrambi i lati di un valore, poiché è ambiguo a quale elemento dell&#39;array si fa riferimento.&#92;n&quot;,&quot;id&quot;:&quot;0b0d90c3-c81b-4b81-9e1b-f8bd58a22c6c&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:4},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n    let x = Some(&amp;[0, 1]);&#92;n    match x {&#92;n        Some(&amp;[.., 1, ..]) =&gt; println!(&#92;&quot;A&#92;&quot;),&#92;n        Some(&amp;[0, 1]) | None =&gt; println!(&#92;&quot;B&#92;&quot;),&#92;n        _ =&gt; println!(&#92;&quot;C&#92;&quot;)&#92;n    }&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;Questo pattern specifica che `x` deve essere compreso tra 0 e 5 (inclusi) e che `x + y != 0`.&#92;nPertanto `(5, -4)` e `(0, 1)` sono validi, mentre `(-1, 2)` e `(3, -3)` non lo sono.&#92;n&quot;,&quot;id&quot;:&quot;a7d38ffa-66b2-472a-90a5-b026b28ad3df&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;`Point { x: 5, y: -4 }`&quot;,&quot;`Point { x: 0, y: 1 }`&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`Point { x: -1, y: 2 }`&quot;,&quot;`Point { x: 3, y: -3 }`&quot;],&quot;prompt&quot;:&quot;Supponiamo di avere un tipo `Point` con la seguente definizione:&#92;n&#92;n```&#92;nstruct Point {&#92;n    x: i32,&#92;n    y: i32&#92;n}&#92;n```&#92;n&#92;nDato il seguente pattern:&#92;n&#92;n```&#92;nPoint { x: x @ 0 ..= 5, y } if x + y != 0&#92;n```&#92;n&#92;nQuali dei seguenti valori corrisponderanno a questo pattern?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>I pattern di Rust sono molto utili nel distinguere tra diversi tipi di dati. Quando usati nelle espressioni <code>match</code>, Rust assicura che i tuoi pattern coprano ogni possibile valore, altrimenti il tuo programma non compilerà. I pattern nelle istruzioni <code>let</code> e nei parametri della funzione rendono quelle costruzioni più utili, permettendo la destrutturazione dei valori in parti più piccole e l’assegnazione di quelle parti alle variabili. Possiamo creare pattern semplici o complessi per adattarsi alle nostre esigenze.</p>
 <p>Successivamente, per il penultimo capitolo del libro, esamineremo alcuni aspetti avanzati di una varietà di funzionalità di Rust.</p>
 <script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">

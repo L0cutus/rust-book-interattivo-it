@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,13 +181,13 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="concorrenza-con-stato-condiviso"><a class="header" href="#concorrenza-con-stato-condiviso">Concorrenza con stato condiviso</a></h2>
+                        <h2 id="shared-state-concurrency"><a class="header" href="#shared-state-concurrency">Concorrenza con stato condiviso</a></h2>
 <p>Il passaggio di messaggi è un ottimo modo per gestire la concorrenza, ma non è l’unico. Un altro metodo consiste nel far accedere più thread agli stessi dati condivisi. Consideriamo di nuovo questa parte dello slogan della documentazione del linguaggio Go: “Non comunicare condividendo la memoria”.</p>
 <p>Come sarebbe comunicare condividendo la memoria? Inoltre, perché gli entusiasti del passaggio di messaggi sconsigliano di usare la condivisione della memoria?</p>
 <p>In un certo senso, i canali in qualsiasi linguaggio di programmazione sono simili all’ownership singola perché, una volta trasferito un valore attraverso un canale, non dovresti più usare quel valore. La concorrenza con memoria condivisa è simile all’ownership multipla: più thread possono accedere alla stessa posizione di memoria contemporaneamente. Come hai visto nel Capitolo 15, dove i puntatori intelligenti hanno reso possibile l’ownership multipla, l’ownership multipla può aggiungere complessità perché questi diversi proprietari devono essere gestiti. Il sistema di tipi di Rust e le regole di ownership aiutano notevolmente a gestire questa complessità in modo corretto. Per un esempio, diamo un’occhiata ai mutex, uno dei primitivi di concorrenza più comuni per la memoria condivisa.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="using-mutexes-to-allow-access-to-data-from-one-thread-at-a-time"></a></p>
-<h3 id="controllare-laccesso-con-i-mutex"><a class="header" href="#controllare-laccesso-con-i-mutex">Controllare l’accesso con i Mutex</a></h3>
+<h3 id="controlling-access-with-mutexes"><a class="header" href="#controlling-access-with-mutexes">Controllare l’accesso con i Mutex</a></h3>
 <p><em>Mutex</em> è un’abbreviazione per <em>mutual exclusion</em> (esclusione reciproca), nel senso che un mutex consente solo a un thread di accedere a certi dati in un dato momento. Per accedere ai dati in un mutex, un thread deve prima segnalare che desidera l’accesso chiedendo di acquisire il lock del mutex. Il <em>lock</em> è una struttura dati che fa parte del mutex e tiene traccia di chi ha attualmente l’accesso esclusivo ai dati. Pertanto, si dice che il mutex <em>protegge</em> i dati che contiene tramite il sistema di locking.</p>
 <p>I mutex hanno la reputazione di essere difficili da usare perché devi ricordare due regole:</p>
 <ol>
@@ -196,7 +196,7 @@
 </ol>
 <p>Per una metafora del mondo reale di un mutex, immagina un dibattito a una conferenza con un solo microfono. Prima che un membro del panel possa parlare, deve chiedere o segnalare che vuole usare il microfono. Quando ottiene il microfono, può parlare per tutto il tempo che desidera e poi passare il microfono al prossimo membro del panel che chiede di parlare. Se un membro del panel dimentica di passare il microfono quando ha finito, nessun altro potrà parlare. Se la gestione del microfono condiviso va storta, il panel non funzionerà come previsto!</p>
 <p>La gestione dei mutex può essere incredibilmente complicata da fare correttamente, ed è per questo che così tante persone sono entusiaste dei canali. Tuttavia, grazie al sistema di tipi di Rust e alle regole di ownership, non puoi sbagliare a bloccare e sbloccare.</p>
-<h4 id="lapi-di-mutext"><a class="header" href="#lapi-di-mutext">L’API di <code>Mutex&lt;T&gt;</code></a></h4>
+<h4 id="the-api-of-mutext"><a class="header" href="#the-api-of-mutext">L’API di <code>Mutex&lt;T&gt;</code></a></h4>
 <p>Come esempio di come usare un mutex, iniziamo usando un mutex in un contesto a thread singolo, come mostrato nella Lista 16-12.</p>
 <figure class="listing" id="listing-16-12">
 <span class="file-name">Filename: src/main.rs</span>
@@ -221,7 +221,7 @@ fn main() {
 <p>Dopo aver rilasciato il lock, possiamo stampare il valore del mutex e vedere che siamo stati in grado di cambiare l’<code>i32</code> interno a <code>6</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="sharing-a-mutext-between-multiple-threads"></a></p>
-<h4 id="accesso-condiviso-a-mutext"><a class="header" href="#accesso-condiviso-a-mutext">Accesso condiviso a <code>Mutex&lt;T&gt;</code></a></h4>
+<h4 id="shared-access-to-mutext"><a class="header" href="#shared-access-to-mutext">Accesso condiviso a <code>Mutex&lt;T&gt;</code></a></h4>
 <p>Ora proviamo a condividere un valore tra più thread usando <code>Mutex&lt;T&gt;</code>. Avvieremo 10 thread e faremo sì che ognuno incrementi un valore di contatore di 1, così il contatore passerà da 0 a 10. L’esempio nella Lista 16-13 avrà un errore del compilatore, e useremo quell’errore per imparare di più sull’uso di <code>Mutex&lt;T&gt;</code> e su come Rust ci aiuta a usarlo correttamente.</p>
 <figure class="listing" id="listing-16-13">
 <span class="file-name">Filename: src/main.rs</span>
@@ -280,7 +280,7 @@ For more information about this error, try `rustc --explain E0382`.
 error: could not compile `shared-state` (bin "shared-state") due to 1 previous error
 </code></pre>
 <p>Il messaggio di errore afferma che il valore <code>counter</code> è stato spostato nell’iterazione precedente del ciclo. Rust ci sta dicendo che non possiamo spostare l’ownership del lock <code>counter</code> in più thread. Correggiamo l’errore del compilatore con il metodo di ownership multipla discusso nel Capitolo 15.</p>
-<h4 id="ownership-multipla-con-più-thread"><a class="header" href="#ownership-multipla-con-più-thread">Ownership multipla con più thread</a></h4>
+<h4 id="multiple-ownership-with-multiple-threads"><a class="header" href="#multiple-ownership-with-multiple-threads">Ownership multipla con più thread</a></h4>
 <p>Nel Capitolo 15, abbiamo dato un valore a più proprietari usando il puntatore intelligente <code>Rc&lt;T&gt;</code> per creare un valore con conteggio dei riferimenti. Facciamo la stessa cosa qui e vediamo cosa succede. Avvolgeremo il <code>Mutex&lt;T&gt;</code> in un <code>Rc&lt;T&gt;</code> nella Lista 16-14 e cloneremo l’<code>Rc&lt;T&gt;</code> prima di spostare l’ownership nel thread.</p>
 <figure class="listing" id="listing-16-14">
 <span class="file-name">Filename: src/main.rs</span>
@@ -342,7 +342,7 @@ error: could not compile `shared-state` (bin "shared-state") due to 1 previous e
 </code></pre>
 <p>Wow, quel messaggio di errore è molto prolisso! Ecco la parte importante su cui concentrarsi: <code>`Rc&lt;Mutex&lt;i32&gt;&gt;` cannot be sent between threads safely</code>. Il compilatore ci sta anche dicendo la ragione per cui: <code>the trait `Send` is not implemented for `Rc&lt;Mutex&lt;i32&gt;&gt;`</code>. Parleremo di <code>Send</code> nella prossima sezione: è uno dei trait che assicura che i tipi che usiamo con i thread siano destinati all’uso in situazioni concorrenti.</p>
 <p>Sfortunatamente, <code>Rc&lt;T&gt;</code> non è sicuro da condividere tra thread. Quando <code>Rc&lt;T&gt;</code> gestisce il conteggio dei riferimenti, aggiunge al conteggio per ogni chiamata a <code>clone</code> e sottrae dal conteggio quando ogni clone viene rilasciato. Ma non usa alcun primitivo di concorrenza per assicurarsi che le modifiche al conteggio non possano essere interrotte da un altro thread. Questo potrebbe portare a conteggi errati—bug sottili che potrebbero a loro volta portare a perdite di memoria o a un valore che viene rilasciato prima che abbiamo finito di usarlo. Ciò di cui abbiamo bisogno è un tipo che sia esattamente come <code>Rc&lt;T&gt;</code>, ma che apporti modifiche al conteggio dei riferimenti in modo sicuro per i thread.</p>
-<h4 id="conteggio-atomico-dei-riferimenti-con-arct"><a class="header" href="#conteggio-atomico-dei-riferimenti-con-arct">Conteggio atomico dei riferimenti con <code>Arc&lt;T&gt;</code></a></h4>
+<h4 id="atomic-reference-counting-with-arct"><a class="header" href="#atomic-reference-counting-with-arct">Conteggio atomico dei riferimenti con <code>Arc&lt;T&gt;</code></a></h4>
 <p>Fortunatamente, <code>Arc&lt;T&gt;</code> <em>è</em> un tipo come <code>Rc&lt;T&gt;</code> che è sicuro da usare in situazioni concorrenti. La <em>a</em> sta per <em>atomic</em>, il che significa che è un tipo con <em>conteggio atomico dei riferimenti</em>. Gli atomici sono un’ulteriore categoria di primitivi di concorrenza che non tratteremo in dettaglio qui: consulta la documentazione della libreria standard per <a href="https://doc.rust-lang.org/std/sync/atomic/index.html"><code>std::sync::atomic</code></a><!-- ignore --> per maggiori dettagli. A questo punto, devi solo sapere che gli atomici funzionano come i tipi primitivi ma sono sicuri da condividere tra thread.</p>
 <p>Potresti allora chiederti perché tutti i tipi primitivi non siano atomici e perché i tipi della libreria standard non siano implementati per usare <code>Arc&lt;T&gt;</code> per impostazione predefinita. La ragione è che la sicurezza dei thread comporta una penalità di prestazioni che vuoi pagare solo quando ne hai davvero bisogno. Se stai semplicemente eseguendo operazioni sui valori all’interno di un singolo thread, il tuo codice può funzionare più velocemente se non deve imporre le garanzie fornite dagli atomici.</p>
 <p>Torniamo al nostro esempio: <code>Arc&lt;T&gt;</code> e <code>Rc&lt;T&gt;</code> hanno la stessa API, quindi correggiamo il nostro programma cambiando la riga <code>use</code>, la chiamata a <code>new</code> e la chiamata a <code>clone</code>. Il codice nella Lista 16-15 finalmente compilerà ed eseguirà.</p>
@@ -383,7 +383,7 @@ changes in the compiler -->
 <p>Nota che se stai facendo semplici operazioni numeriche, ci sono tipi più semplici dei tipi <code>Mutex&lt;T&gt;</code> forniti dal <a href="https://doc.rust-lang.org/std/sync/atomic/index.html">modulo <code>std::sync::atomic</code> della libreria standard</a><!-- ignore -->. Questi tipi forniscono un accesso atomico, sicuro e concorrente ai tipi primitivi. Abbiamo scelto di usare <code>Mutex&lt;T&gt;</code> con un tipo primitivo per questo esempio in modo da poterci concentrare su come funziona <code>Mutex&lt;T&gt;</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="similarities-between-refcelltrct-and-mutextarct"></a></p>
-<h3 id="confronto-tra-refcelltrct-e-mutextarct"><a class="header" href="#confronto-tra-refcelltrct-e-mutextarct">Confronto tra <code>RefCell&lt;T&gt;</code>/<code>Rc&lt;T&gt;</code> e <code>Mutex&lt;T&gt;</code>/<code>Arc&lt;T&gt;</code></a></h3>
+<h3 id="comparing-refcelltrct-and-mutextarct"><a class="header" href="#comparing-refcelltrct-and-mutextarct">Confronto tra <code>RefCell&lt;T&gt;</code>/<code>Rc&lt;T&gt;</code> e <code>Mutex&lt;T&gt;</code>/<code>Arc&lt;T&gt;</code></a></h3>
 <p>Potresti aver notato che <code>counter</code> è immutabile ma che potremmo ottenere un riferimento mutabile al valore al suo interno; questo significa che <code>Mutex&lt;T&gt;</code> fornisce mutabilità interna, come fa la famiglia <code>Cell</code>. Nello stesso modo in cui abbiamo usato <code>RefCell&lt;T&gt;</code> nel Capitolo 15 per permetterci di modificare i contenuti dentro un <code>Rc&lt;T&gt;</code>, usiamo <code>Mutex&lt;T&gt;</code> per modificare i contenuti dentro un <code>Arc&lt;T&gt;</code>.</p>
 <p>Un altro dettaglio da notare è che Rust non può proteggerti da tutti i tipi di errori logici quando usi <code>Mutex&lt;T&gt;</code>. Ricorda dal Capitolo 15 che usare <code>Rc&lt;T&gt;</code> comportava il rischio di creare cicli di riferimenti, dove due valori <code>Rc&lt;T&gt;</code> si riferiscono l’uno all’altro, causando perdite di memoria. Allo stesso modo, <code>Mutex&lt;T&gt;</code> comporta il rischio di creare <em>deadlock</em>. Questi si verificano quando un’operazione deve bloccare due risorse e due thread hanno acquisito ciascuno uno dei lock, facendoli aspettare l’uno l’altro per sempre. Se sei interessato ai deadlock, prova a creare un programma Rust che abbia un deadlock; poi, studia le strategie di mitigazione dei deadlock per i mutex in qualsiasi linguaggio e prova a implementarle in Rust. La documentazione dell’API della libreria standard per <code>Mutex&lt;T&gt;</code> e <code>MutexGuard</code> offre informazioni utili.</p>
 <p>Concluderemo questo capitolo parlando dei trait <code>Send</code> e <code>Sync</code> e di come possiamo usarli con tipi personalizzati.</p>

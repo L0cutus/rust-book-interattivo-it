@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="come-scrivere-test"><a class="header" href="#come-scrivere-test">Come scrivere test</a></h2>
+                        <h2 id="how-to-write-tests"><a class="header" href="#how-to-write-tests">Come scrivere test</a></h2>
 <p>I <em>test</em> sono funzioni Rust che verificano che il codice non di test funzioni nel modo previsto. I corpi delle funzioni di test in genere eseguono queste tre azioni:</p>
 <ul>
 <li>Configurano i dati o lo stato necessari.</li>
@@ -191,7 +191,7 @@
 <p>Diamo un’occhiata alle funzionalità che Rust fornisce specificamente per scrivere test che eseguono queste azioni, tra cui l’attributo <code>test</code>, alcune macro e l’attributo <code>should_panic</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="the-anatomy-of-a-test-function"></a></p>
-<h3 id="struttura-delle-funzioni-di-test"><a class="header" href="#struttura-delle-funzioni-di-test">Struttura delle funzioni di test</a></h3>
+<h3 id="structuring-test-functions"><a class="header" href="#structuring-test-functions">Struttura delle funzioni di test</a></h3>
 <p>Nella sua forma più semplice, un test in Rust è una funzione annotata con l’attributo <code>test</code>. Gli attributi sono metadati su parti di codice Rust; un esempio è l’attributo <code>derive</code> che abbiamo usato con gli struct nel Capitolo 5. Per trasformare una funzione in una funzione di test, aggiungi <code>#[test]</code> sulla riga prima di <code>fn</code>. Quando esegui i tuoi test con il comando <code>cargo test</code>, Rust compila un binario di esecuzione dei test che esegue le funzioni annotate e riporta se ogni funzione di test passa o fallisce.</p>
 <p>Ogni volta che creiamo un nuovo progetto di libreria con Cargo, viene generato automaticamente per noi un modulo di test contenente una funzione di test. Questo modulo ti fornisce un modello per scrivere i tuoi test, così non devi cercare ogni volta la struttura e la sintassi esatte quando inizi un nuovo progetto. Puoi aggiungere tutte le funzioni di test aggiuntive e tutti i moduli di test che desideri!</p>
 <p>Esploreremo alcuni aspetti del funzionamento dei test sperimentando il test modello prima di testare effettivamente qualsiasi codice. Poi, scriveremo alcuni test reali che chiamano codice che abbiamo scritto e affermano che il suo comportamento è corretto.</p>
@@ -353,7 +353,7 @@ check the line number of the panic matches the line number in the following para
 <p>Ora che hai visto come appaiono i risultati dei test in diversi scenari, diamo un’occhiata ad alcune macro diverse da <code>panic!</code> che sono utili nei test.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="checking-results-with-the-assert-macro"></a></p>
-<h3 id="verificare-i-risultati-con-assert"><a class="header" href="#verificare-i-risultati-con-assert">Verificare i risultati con <code>assert!</code></a></h3>
+<h3 id="checking-results-with-assert"><a class="header" href="#checking-results-with-assert">Verificare i risultati con <code>assert!</code></a></h3>
 <p>La macro <code>assert!</code>, fornita dalla libreria standard, è utile quando vuoi assicurarti che una certa condizione in un test valuti a <code>true</code>. Passiamo alla macro <code>assert!</code> un argomento che valuta a un Booleano. Se il valore è <code>true</code>, non succede nulla e il test passa. Se il valore è <code>false</code>, la macro <code>assert!</code> chiama <code>panic!</code> per causare il fallimento del test. Usare la macro <code>assert!</code> ci aiuta a verificare che il nostro codice funzioni nel modo in cui intendiamo.</p>
 <p>Nel Capitolo 5, Lista 5-15, abbiamo usato uno struct <code>Rectangle</code> e un metodo <code>can_hold</code>, che sono ripetuti qui nella Lista 11-5. Mettiamo questo codice nel file <em>src/lib.rs</em>, poi scriviamo alcuni test per esso usando la macro <code>assert!</code>.</p>
 <figure class="listing" id="listing-11-5">
@@ -566,7 +566,7 @@ error: test failed, to rerun pass `--lib`
 <p>I nostri test hanno individuato il bug! Poiché <code>larger.width</code> è <code>8</code> e <code>smaller.width</code> è <code>5</code>, il confronto delle larghezze in <code>can_hold</code> ora restituisce <code>false</code>: 8 non è minore di 5.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a></p>
-<h3 id="testare-luguaglianza-con-assert_eq-e-assert_ne"><a class="header" href="#testare-luguaglianza-con-assert_eq-e-assert_ne">Testare l’uguaglianza con <code>assert_eq!</code> e <code>assert_ne!</code></a></h3>
+<h3 id="testing-equality-with-assert_eq-and-assert_ne"><a class="header" href="#testing-equality-with-assert_eq-and-assert_ne">Testare l’uguaglianza con <code>assert_eq!</code> e <code>assert_ne!</code></a></h3>
 <p>Un modo comune per verificare la funzionalità è testare l’uguaglianza tra il risultato del codice sotto test e il valore che ti aspetti che il codice restituisca. Potresti farlo usando la macro <code>assert!</code> e passandole un’espressione che usa l’operatore <code>==</code>. Tuttavia, questo è un test così comune che la libreria standard fornisce una coppia di macro—<code>assert_eq!</code> e <code>assert_ne!</code>—per eseguire questo test in modo più conveniente. Queste macro confrontano due argomenti per uguaglianza o disuguaglianza, rispettivamente. Stamperanno anche i due valori se l’affermazione fallisce, il che rende più facile vedere <em>perché</em> il test è fallito; al contrario, la macro <code>assert!</code> indica solo che ha ottenuto un valore <code>false</code> per l’espressione <code>==</code>, senza stampare i valori che hanno portato al valore <code>false</code>.</p>
 <p>Nella Lista 11-7, scriviamo una funzione chiamata <code>add_two</code> che aggiunge <code>2</code> al suo parametro, e poi testiamo questa funzione usando la macro <code>assert_eq!</code>.</p>
 <figure class="listing" id="listing-11-7">
@@ -652,7 +652,7 @@ error: test failed, to rerun pass `--lib`
 <p>Nota che in alcuni linguaggi e framework di test, i parametri per le funzioni di affermazione di uguaglianza sono chiamati <code>expected</code> e <code>actual</code>, e l’ordine in cui specifichiamo gli argomenti conta. Tuttavia, in Rust, sono chiamati <code>left</code> e <code>right</code>, e l’ordine in cui specifichiamo il valore che ci aspettiamo e il valore che il codice produce non conta. Potremmo scrivere l’affermazione in questo test come <code>assert_eq!(4, result)</code>, il che risulterebbe nello stesso messaggio di fallimento che mostra <code>assertion `left == right` failed</code>.</p>
 <p>La macro <code>assert_ne!</code> passerà se i due valori che le diamo non sono uguali e fallirà se sono uguali. Questa macro è più utile nei casi in cui non siamo sicuri di quale sarà un valore, ma sappiamo cosa il valore <em>non</em> dovrebbe essere. Ad esempio, se stiamo testando una funzione che è garantita per cambiare il suo input in qualche modo, ma il modo in cui l’input viene cambiato dipende dal giorno della settimana in cui eseguiamo i nostri test, la cosa migliore da affermare potrebbe essere che l’output della funzione non è uguale all’input.</p>
 <p>Sotto la superficie, le macro <code>assert_eq!</code> e <code>assert_ne!</code> usano gli operatori <code>==</code> e <code>!=</code>, rispettivamente. Quando le affermazioni falliscono, queste macro stampano i loro argomenti usando la formattazione debug, il che significa che i valori confrontati devono implementare i trait <code>PartialEq</code> e <code>Debug</code>. Tutti i tipi primitivi e la maggior parte dei tipi della libreria standard implementano questi trait. Per gli struct e gli enum che definisci tu stesso, dovrai implementare <code>PartialEq</code> per affermare l’uguaglianza di quei tipi. Dovrai anche implementare <code>Debug</code> per stampare i valori quando l’affermazione fallisce. Poiché entrambi i trait sono derivabili, come menzionato nella Lista 5-12 nel Capitolo 5, questo è di solito semplice come aggiungere l’annotazione <code>#[derive(PartialEq, Debug)]</code> alla definizione del tuo struct o enum. Vedi l’Appendice C, <a href="appendix-03-derivable-traits.html">“Trait derivabili”</a><!-- ignore --> per maggiori dettagli su questi e altri trait derivabili.</p>
-<h3 id="aggiungere-messaggi-di-fallimento-personalizzati"><a class="header" href="#aggiungere-messaggi-di-fallimento-personalizzati">Aggiungere messaggi di fallimento personalizzati</a></h3>
+<h3 id="adding-custom-failure-messages"><a class="header" href="#adding-custom-failure-messages">Aggiungere messaggi di fallimento personalizzati</a></h3>
 <p>Puoi anche aggiungere un messaggio personalizzato da stampare con il messaggio di fallimento come argomenti opzionali alle macro <code>assert!</code>, <code>assert_eq!</code> e <code>assert_ne!</code>. Qualsiasi argomento specificato dopo gli argomenti obbligatori viene passato alla macro <code>format!</code> (discusso in <a href="ch08-02-strings.html#concatenating-with--or-format">“Concatenare con <code>+</code> o <code>format!</code>”</a><!-- ignore --> nel Capitolo 8), quindi puoi passare una stringa di formato che contiene segnaposto <code>{}</code> e valori da inserire in quei segnaposto. I messaggi personalizzati sono utili per documentare cosa significa un’affermazione; quando un test fallisce, avrai un’idea migliore di quale sia il problema con il codice.</p>
 <p>Ad esempio, supponiamo che abbiamo una funzione che saluta le persone per nome e vogliamo testare che il nome che passiamo alla funzione appaia nell’output:</p>
 <p><span class="filename">Filename: src/lib.rs</span></p>
@@ -755,7 +755,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 error: test failed, to rerun pass `--lib`
 </code></pre>
 <p>Possiamo vedere il valore che abbiamo effettivamente ottenuto nell’output del test, il che ci aiuterebbe a debuggare cosa è successo invece di cosa ci aspettavamo che succedesse.</p>
-<h3 id="verificare-i-panic-con-should_panic"><a class="header" href="#verificare-i-panic-con-should_panic">Verificare i panic con <code>should_panic</code></a></h3>
+<h3 id="checking-for-panics-with-should_panic"><a class="header" href="#checking-for-panics-with-should_panic">Verificare i panic con <code>should_panic</code></a></h3>
 <p>Oltre a verificare i valori restituiti, è importante verificare che il nostro codice gestisca le condizioni di errore come ci aspettiamo. Ad esempio, considera il tipo <code>Guess</code> che abbiamo creato nel Capitolo 9, Lista 9-13. Altro codice che usa <code>Guess</code> dipende dalla garanzia che le istanze di <code>Guess</code> conterranno solo valori tra 1 e 100. Possiamo scrivere un test che assicuri che tentare di creare un’istanza di <code>Guess</code> con un valore fuori da quell’intervallo vada in panic.</p>
 <p>Facciamo questo aggiungendo l’attributo <code>should_panic</code> alla nostra funzione di test. Il test passa se il codice all’interno della funzione va in panic; il test fallisce se il codice all’interno della funzione non va in panic.</p>
 <p>La Lista 11-8 mostra un test che verifica che le condizioni di errore di <code>Guess::new</code> accadano quando ci aspettiamo che accada.</p>
@@ -950,7 +950,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 error: test failed, to rerun pass `--lib`
 </code></pre>
 <p>Il messaggio di fallimento indica che questo test ha effettivamente fatto panic come ci aspettavamo, ma il messaggio di panic non includeva la stringa attesa <code>less than or equal to 100</code>. Il messaggio di panic che abbiamo ottenuto in questo caso era <code>Guess value must be greater than or equal to 1, got 200</code>. Ora possiamo iniziare a capire dove è il nostro bug!</p>
-<h3 id="usare-resultt-e-nei-test"><a class="header" href="#usare-resultt-e-nei-test">Usare <code>Result&lt;T, E&gt;</code> nei test</a></h3>
+<h3 id="using-resultt-e-in-tests"><a class="header" href="#using-resultt-e-in-tests">Usare <code>Result&lt;T, E&gt;</code> nei test</a></h3>
 <p>Tutti i nostri test finora vanno in panic quando falliscono. Possiamo anche scrivere test che usano <code>Result&lt;T, E&gt;</code>! Ecco il test dalla Lista 11-1, riscritto per usare <code>Result&lt;T, E&gt;</code> e restituire un <code>Err</code> invece di andare in panic:</p>
 <pre><code class="language-rust noplayground"><span class="boring">pub fn add(left: u64, right: u64) -&gt; u64 {
 </span><span class="boring">    left + right

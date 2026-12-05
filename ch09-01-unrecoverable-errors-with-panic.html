@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,10 +181,10 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="errori-irrecuperabili-con-panic"><a class="header" href="#errori-irrecuperabili-con-panic">Errori irrecuperabili con <code>panic!</code></a></h2>
+                        <h2 id="unrecoverable-errors-with-panic"><a class="header" href="#unrecoverable-errors-with-panic">Errori irrecuperabili con <code>panic!</code></a></h2>
 <p>A volte le cose vanno storte nel tuo codice e non c’è nulla che tu possa fare al riguardo. In questi casi, Rust mette a disposizione la macro <code>panic!</code>. Ci sono due modi per causare un panic in pratica: eseguendo un’azione che provoca un panic nel nostro codice (come accedere a un array oltre il suo limite) oppure chiamando esplicitamente la macro <code>panic!</code>. In entrambi i casi, causiamo un panic nel nostro programma. Per impostazione predefinita, questi panic stampano un messaggio di errore, eseguono l’unwinding, puliscono lo stack e terminano. Tramite una variabile d’ambiente, puoi anche fare in modo che Rust visualizzi lo stack trace quando si verifica un panic, per rendere più facile rintracciare la fonte del panic.</p>
 <section class="note" aria-role="note">
-<h3 id="unwinding-dello-stack-o-abort-in-risposta-a-un-panic"><a class="header" href="#unwinding-dello-stack-o-abort-in-risposta-a-un-panic">Unwinding dello Stack o Abort in Risposta a un Panic</a></h3>
+<h3 id="unwinding-the-stack-or-aborting-in-response-to-a-panic"><a class="header" href="#unwinding-the-stack-or-aborting-in-response-to-a-panic">Unwinding dello Stack o Abort in Risposta a un Panic</a></h3>
 <p>Per impostazione predefinita, quando si verifica un panic, il programma inizia l’<em>unwinding</em>, il che significa che Rust risale lo stack e pulisce i dati da ogni funzione che incontra. Tuttavia, risalire e pulire è un lavoro oneroso. Rust quindi ti permette di scegliere l’alternativa dell’<em>abort</em> immediato, che termina il programma senza pulizia.</p>
 <p>La memoria che il programma stava utilizzando dovrà quindi essere pulita dal sistema operativo. Se nel tuo progetto hai bisogno di rendere il binario risultante il più piccolo possibile, puoi passare dall’unwinding all’abort in caso di panic aggiungendo <code>panic = 'abort'</code> alle sezioni <code>[profile]</code> appropriate nel tuo file <em>Cargo.toml</em>. Ad esempio, se vuoi abortire in caso di panic in modalità release, aggiungi questo:</p>
 <pre><code class="language-toml">[profile.release]

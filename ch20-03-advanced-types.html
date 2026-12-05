@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,17 +181,17 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="tipi-avanzati"><a class="header" href="#tipi-avanzati">Tipi avanzati</a></h2>
+                        <h2 id="advanced-types"><a class="header" href="#advanced-types">Tipi avanzati</a></h2>
 <p>Il sistema di tipi di Rust possiede alcune funzionalità che abbiamo menzionato finora ma che non abbiamo ancora approfondito. Inizieremo discutendo in generale dei newtype, esaminando perché sono utili come tipi. Poi passeremo agli alias di tipo, una funzionalità simile ai newtype ma con una semantica leggermente diversa. Discuteremo anche il tipo <code>!</code> e i tipi a dimensione dinamica.</p>
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-the-newtype-pattern-for-type-safety-and-abstraction"></a></p>
-<h3 id="sicurezza-dei-tipi-e-astrazione-con-il-pattern-newtype"><a class="header" href="#sicurezza-dei-tipi-e-astrazione-con-il-pattern-newtype">Sicurezza dei tipi e astrazione con il pattern Newtype</a></h3>
+<h3 id="type-safety-and-abstraction-with-the-newtype-pattern"><a class="header" href="#type-safety-and-abstraction-with-the-newtype-pattern">Sicurezza dei tipi e astrazione con il pattern Newtype</a></h3>
 <p>Questa sezione presuppone che tu abbia letto la sezione precedente <a href="ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern">“Implementare trait esterni con il pattern Newtype”</a><!-- ignore -->. Il pattern newtype è utile anche per compiti oltre a quelli discussi finora, inclusi l’imposizione statica che i valori non vengano mai confusi e l’indicazione delle unità di un valore. Hai visto un esempio dell’uso dei newtype per indicare le unità nella Lista 20-16: ricorda che le struct <code>Millimeters</code> e <code>Meters</code> incapsulavano valori <code>u32</code> in un newtype. Se avessimo scritto una funzione con un parametro di tipo <code>Millimeters</code>, non saremmo stati in grado di compilare un programma che tentasse accidentalmente di chiamare quella funzione con un valore di tipo <code>Meters</code> o un semplice <code>u32</code>.</p>
 <p>Possiamo anche usare il pattern newtype per astrarre alcuni dettagli di implementazione di un tipo: il nuovo tipo può esporre un’API pubblica diversa dall’API del tipo interno privato.</p>
 <p>I newtype possono anche nascondere l’implementazione interna. Ad esempio, potremmo fornire un tipo <code>People</code> che incapsula un <code>HashMap&lt;i32, String&gt;</code> che memorizza l’ID di una persona associato al suo nome. Il codice che usa <code>People</code> interagirebbe solo con l’API pubblica che forniamo, come un metodo per aggiungere una stringa di nome alla collezione <code>People</code>; quel codice non avrebbe bisogno di sapere che assegniamo internamente un ID <code>i32</code> ai nomi. Il pattern newtype è un modo leggero per ottenere l’incapsulamento per nascondere i dettagli di implementazione, di cui abbiamo parlato nella sezione <a href="ch18-01-what-is-oo.html#encapsulation-that-hides-implementation-details">“Incapsulamento che nasconde i dettagli di implementazione”</a><!-- ignore --> nel Capitolo 18.</p>
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="creating-type-synonyms-with-type-aliases"></a></p>
-<h3 id="sinonimi-di-tipo-e-alias-di-tipo"><a class="header" href="#sinonimi-di-tipo-e-alias-di-tipo">Sinonimi di tipo e alias di tipo</a></h3>
+<h3 id="type-synonyms-and-type-aliases"><a class="header" href="#type-synonyms-and-type-aliases">Sinonimi di tipo e alias di tipo</a></h3>
 <p>Rust fornisce la possibilità di dichiarare un <em>alias di tipo</em> per dare a un tipo esistente un altro nome. Per questo usiamo la parola chiave <code>type</code>. Ad esempio, possiamo creare l’alias <code>Kilometers</code> per <code>i32</code> così:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span>    type Kilometers = i32;
@@ -284,14 +284,14 @@ pub trait Write {
     fn write_fmt(&amp;mut self, fmt: fmt::Arguments) -&gt; Result&lt;()&gt;;
 }</code></pre>
 <p>L’alias di tipo aiuta in due modi: rende il codice più facile da scrivere <em>e</em> ci fornisce un’interfaccia coerente in tutto <code>std::io</code>. Poiché è un alias, è solo un altro <code>Result&lt;T, E&gt;</code>, il che significa che possiamo usare qualsiasi metodo che funziona su <code>Result&lt;T, E&gt;</code> con esso, così come sintassi speciale come l’operatore <code>?</code>.</p>
-<h3 id="il-tipo-never-che-non-restituisce-mai"><a class="header" href="#il-tipo-never-che-non-restituisce-mai">Il tipo Never che non restituisce mai</a></h3>
+<h3 id="the-never-type-that-never-returns"><a class="header" href="#the-never-type-that-never-returns">Il tipo Never che non restituisce mai</a></h3>
 <p>Rust ha un tipo speciale chiamato <code>!</code> che è noto nel gergo della teoria dei tipi come <em>tipo vuoto</em> perché non ha valori. Preferiamo chiamarlo <em>tipo never</em> perché sta al posto del tipo di ritorno quando una funzione non restituirà mai. Ecco un esempio:</p>
 <pre><code class="language-rust noplayground">fn bar() -&gt; ! {
     // --snip--
 <span class="boring">    panic!();
 </span>}</code></pre>
 <p>Questo codice si legge come “la funzione <code>bar</code> restituisce never”. Le funzioni che restituiscono never sono chiamate <em>funzioni divergenti</em>. Non possiamo creare valori del tipo <code>!</code>, quindi <code>bar</code> non può mai restituire.</p>
-<p>Ma a cosa serve un tipo per cui non puoi mai creare valori? Ricorda il codice della Lista 2-5, parte del gioco di indovinare il numero; ne abbiamo riprodotto una parte qui nella Lista 20-27.</p>
+<p>Ma a cosa serve un tipo per cui non puoi mai creare valori? Ricorda il codice della Lista 2-5, parte del gioco per indovinare il numero; ne abbiamo riprodotto una parte qui nella Lista 20-27.</p>
 <figure class="listing" id="listing-20-27">
 <pre><code class="language-rust ignore"><span class="boring">use std::cmp::Ordering;
 </span><span class="boring">use std::io;
@@ -374,7 +374,7 @@ pub trait Write {
     }
 <span class="boring">}</span></code></pre>
 <p>Qui, il loop non finisce mai, quindi <code>!</code> è il valore dell’espressione. Tuttavia, questo non sarebbe vero se includessimo un <code>break</code>, perché il loop terminerebbe quando arrivasse al <code>break</code>.</p>
-<h3 id="tipi-a-dimensione-dinamica-e-il-trait-sized"><a class="header" href="#tipi-a-dimensione-dinamica-e-il-trait-sized">Tipi a dimensione dinamica e il trait <code>Sized</code></a></h3>
+<h3 id="dynamically-sized-types-and-the-sized-trait"><a class="header" href="#dynamically-sized-types-and-the-sized-trait">Tipi a dimensione dinamica e il trait <code>Sized</code></a></h3>
 <p>Rust deve conoscere alcuni dettagli sui suoi tipi, come quanto spazio allocare per un valore di un particolare tipo. Questo lascia un angolo del suo sistema di tipi un po’ confuso all’inizio: il concetto di <em>tipi a dimensione dinamica</em>. A volte indicati come <em>DST</em> o <em>tipi non dimensionati</em>, questi tipi ci permettono di scrivere codice usando valori la cui dimensione possiamo conoscere solo a runtime.</p>
 <p>Analizziamo i dettagli di un tipo a dimensione dinamica chiamato <code>str</code>, che abbiamo usato per tutto il libro. Esatto, non <code>&amp;str</code>, ma <code>str</code> da solo, è un DST. In molti casi, come quando si memorizza il testo inserito da un utente, non possiamo sapere quanto è lunga la stringa fino al runtime. Questo significa che non possiamo creare una variabile di tipo <code>str</code>, né possiamo accettare un argomento di tipo <code>str</code>. Considera il seguente codice, che non funziona:</p>
 <pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {

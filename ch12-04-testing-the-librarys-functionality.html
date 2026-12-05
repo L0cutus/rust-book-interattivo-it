@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="developing-the-librarys-functionality-with-test-driven-development"></a></p>
-<h2 id="aggiungere-funzionalità-con-lo-sviluppo-guidato-dai-test"><a class="header" href="#aggiungere-funzionalità-con-lo-sviluppo-guidato-dai-test">Aggiungere funzionalità con lo sviluppo guidato dai test</a></h2>
+<h2 id="adding-functionality-with-test-driven-development"><a class="header" href="#adding-functionality-with-test-driven-development">Aggiungere funzionalità con lo sviluppo guidato dai test</a></h2>
 <p>Ora che abbiamo la logica di ricerca in <em>src/lib.rs</em> separata dalla funzione
 <code>main</code>, è molto più facile scrivere test per la funzionalità principale del
 nostro codice. Possiamo chiamare le funzioni direttamente con vari argomenti e
@@ -208,7 +208,7 @@ processo.</p>
 la ricerca della stringa di query nel contenuto del file e produrrà un elenco
 di righe che corrispondono alla query. Aggiungeremo questa funzionalità in una
 funzione chiamata <code>search</code>.</p>
-<h3 id="scrivere-un-test-che-fallisce"><a class="header" href="#scrivere-un-test-che-fallisce">Scrivere un test che fallisce</a></h3>
+<h3 id="writing-a-failing-test"><a class="header" href="#writing-a-failing-test">Scrivere un test che fallisce</a></h3>
 <p>In <em>src/lib.rs</em>, aggiungeremo un modulo <code>tests</code> con una funzione di test, come
 abbiamo fatto nel <a href="ch11-01-writing-tests.html#the-anatomy-of-a-test-function">Capitolo 11</a><!-- ignore -->. La funzione di
 test specifica il comportamento che vogliamo che la funzione <code>search</code> abbia:
@@ -319,7 +319,7 @@ valori restituiti nella firma, ma questa pratica diventerà più facile col temp
 Potresti voler confrontare questo esempio con gli esempi nella sezione
 <a href="ch10-03-lifetime-syntax.html#validating-references-with-lifetimes">“Validare i riferimenti con i lifetime”</a><!-- ignore -->
 nel Capitolo 10.</p>
-<h3 id="scrivere-codice-per-far-passare-il-test"><a class="header" href="#scrivere-codice-per-far-passare-il-test">Scrivere codice per far passare il test</a></h3>
+<h3 id="writing-code-to-pass-the-test"><a class="header" href="#writing-code-to-pass-the-test">Scrivere codice per far passare il test</a></h3>
 <p>Attualmente, il nostro test fallisce perché restituiamo sempre un vettore vuoto.
 Per correggere questo e implementare <code>search</code>, il nostro programma deve seguire
 questi passaggi:</p>
@@ -331,7 +331,7 @@ questi passaggi:</p>
 <li>Restituire l’elenco dei risultati che corrispondono.</li>
 </ol>
 <p>Affrontiamo ogni passaggio, iniziando con l’iterazione attraverso le righe.</p>
-<h4 id="iterare-attraverso-le-righe-con-il-metodo-lines"><a class="header" href="#iterare-attraverso-le-righe-con-il-metodo-lines">Iterare attraverso le righe con il metodo <code>lines</code></a></h4>
+<h4 id="iterating-through-lines-with-the-lines-method"><a class="header" href="#iterating-through-lines-with-the-lines-method">Iterare attraverso le righe con il metodo <code>lines</code></a></h4>
 <p>Rust ha un metodo utile per gestire l’iterazione riga per riga delle stringhe,
 chiamato convenientemente <code>lines</code>, che funziona come mostrato nella Lista 12-17.
 Nota che questo non compilerà ancora.</p>
@@ -365,7 +365,7 @@ dettaglio nel <a href="ch13-02-iterators.html">Capitolo 13</a><!-- ignore -->. M
 visto questo modo di usare un iteratore nella <a href="ch03-05-control-flow.html#looping-through-a-collection-with-for">Lista 3-5</a><!-- ignore -->,
 dove abbiamo usato un ciclo <code>for</code> con un iteratore per eseguire del codice su
 ogni elemento in una collezione.</p>
-<h4 id="cercare-la-query-in-ogni-riga"><a class="header" href="#cercare-la-query-in-ogni-riga">Cercare la query in ogni riga</a></h4>
+<h4 id="searching-each-line-for-the-query"><a class="header" href="#searching-each-line-for-the-query">Cercare la query in ogni riga</a></h4>
 <p>Successivamente, controlleremo se la riga corrente contiene la nostra stringa
 di query. Fortunatamente, le stringhe hanno un metodo utile chiamato <code>contains</code>
 che fa questo per noi! Aggiungi una chiamata al metodo <code>contains</code> nella
@@ -401,7 +401,7 @@ compilerà.</p>
 <p>Al momento, stiamo costruendo la funzionalità. Per far compilare il codice,
 dobbiamo restituire un valore dal corpo come abbiamo indicato nella firma della
 funzione.</p>
-<h4 id="memorizzare-le-righe-corrispondenti"><a class="header" href="#memorizzare-le-righe-corrispondenti">Memorizzare le righe corrispondenti</a></h4>
+<h4 id="storing-matching-lines"><a class="header" href="#storing-matching-lines">Memorizzare le righe corrispondenti</a></h4>
 <p>Per finire questa funzione, abbiamo bisogno di un modo per memorizzare le righe
 corrispondenti che vogliamo restituire. Per questo, possiamo creare un vettore
 mutabile prima del ciclo <code>for</code> e chiamare il metodo <code>push</code> per memorizzare una

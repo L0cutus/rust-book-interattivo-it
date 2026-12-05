@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="streams"></a></p>
-<h2 id="stream-futures-in-sequenza"><a class="header" href="#stream-futures-in-sequenza">Stream: Futures in sequenza</a></h2>
+<h2 id="streams-futures-in-sequence"><a class="header" href="#streams-futures-in-sequence">Stream: Futures in sequenza</a></h2>
 <p>Ricorda come abbiamo usato il ricevitore per il nostro canale async all’inizio di questo capitolo nella sezione <a href="ch17-02-concurrency-with-async.html#message-passing">“Passaggio di messaggi”</a><!-- ignore -->. Il metodo async <code>recv</code> produce una sequenza di elementi nel tempo. Questo è un esempio di un pattern molto più generale noto come <em>stream</em>. Molti concetti sono rappresentati naturalmente come stream: elementi che diventano disponibili in una coda, blocchi di dati estratti incrementalmente dal filesystem quando l’insieme completo dei dati è troppo grande per la memoria del computer, o dati che arrivano sulla rete nel tempo. Poiché gli stream sono futures, possiamo usarli con qualsiasi altro tipo di future e combinarli in modi interessanti. Ad esempio, possiamo raggruppare gli eventi per evitare di attivare troppe chiamate di rete, impostare timeout su sequenze di operazioni a lunga esecuzione o limitare la frequenza degli eventi dell’interfaccia utente per evitare di eseguire lavori inutili.</p>
 <p>Abbiamo visto una sequenza di elementi nel Capitolo 13, quando abbiamo esaminato il trait Iterator nella sezione <a href="ch13-02-iterators.html#the-iterator-trait-and-the-next-method">“Il trait Iterator e il metodo <code>next</code>”</a><!-- ignore -->, ma ci sono due differenze tra gli iteratori e il ricevitore del canale async. La prima differenza riguarda il tempo: gli iteratori sono sincroni, mentre il ricevitore del canale è asincrono. La seconda differenza riguarda l’API. Quando lavoriamo direttamente con <code>Iterator</code>, chiamiamo il suo metodo sincrono <code>next</code>. Con lo stream <code>trpl::Receiver</code> in particolare, abbiamo chiamato invece un metodo asincrono <code>recv</code>. Per il resto, queste API sembrano molto simili, e questa somiglianza non è una coincidenza. Uno stream è come una forma asincrona di iterazione. Mentre <code>trpl::Receiver</code> aspetta specificamente di ricevere messaggi, l’API generale degli stream è molto più ampia: fornisce l’elemento successivo nel modo in cui fa <code>Iterator</code>, ma in modo asincrono.</p>
 <p>La somiglianza tra iteratori e stream in Rust significa che possiamo effettivamente creare uno stream da qualsiasi iteratore. Come con un iteratore, possiamo lavorare con uno stream chiamando il suo metodo <code>next</code> e poi attendendo l’output, come nella Lista 17-21, che non compila ancora.</p>

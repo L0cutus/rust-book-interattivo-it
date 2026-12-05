@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="portare-i-percorsi-nellambito-scope-con-la-parola-chiave-use"><a class="header" href="#portare-i-percorsi-nellambito-scope-con-la-parola-chiave-use">Portare i percorsi nell’ambito (scope) con la parola chiave <code>use</code></a></h2>
+                        <h2 id="bringing-paths-into-scope-with-the-use-keyword"><a class="header" href="#bringing-paths-into-scope-with-the-use-keyword">Portare i percorsi nell’ambito (scope) con la parola chiave <code>use</code></a></h2>
 <p>Scrivere per esteso i percorsi per chiamare le funzioni può risultare scomodo e ripetitivo. Nella Lista 7-7, indipendentemente dal fatto che avessimo scelto il percorso assoluto o relativo alla funzione <code>add_to_waitlist</code>, ogni volta che volevamo chiamare <code>add_to_waitlist</code> dovevamo specificare anche <code>front_of_house</code> e <code>hosting</code>. Fortunatamente, esiste un modo per semplificare questo processo: possiamo creare un’abbreviazione per un percorso con la parola chiave <code>use</code> una sola volta e poi usare il nome più breve ovunque nell’ambito.</p>
 <p>Nella Lista 7-11, portiamo il modulo <code>crate::front_of_house::hosting</code> nell’ambito della funzione <code>eat_at_restaurant</code> in modo da dover specificare solo <code>hosting::add_to_waitlist</code> per chiamare la funzione <code>add_to_waitlist</code> in <code>eat_at_restaurant</code>.</p>
 <figure class="listing" id="listing-7-11">
@@ -246,7 +246,7 @@ warning: `restaurant` (lib) generated 1 warning
 error: could not compile `restaurant` (lib) due to 1 previous error; 1 warning emitted
 </code></pre>
 <p>Nota che c’è anche un avvertimento che indica che l’istruzione <code>use</code> non è più utilizzata nel suo ambito! Per risolvere questo problema, sposta l’istruzione <code>use</code> anche all’interno del modulo <code>customer</code>, oppure fai riferimento all’abbreviazione nel modulo genitore usando <code>super::hosting</code> all’interno del modulo figlio <code>customer</code>.</p>
-<h3 id="creare-percorsi-use-idiomatici"><a class="header" href="#creare-percorsi-use-idiomatici">Creare percorsi <code>use</code> idiomatici</a></h3>
+<h3 id="creating-idiomatic-use-paths"><a class="header" href="#creating-idiomatic-use-paths">Creare percorsi <code>use</code> idiomatici</a></h3>
 <p>Nella Lista 7-11, potresti esserti chiesto perché abbiamo specificato <code>use crate::front_of_house::hosting</code> e poi chiamato <code>hosting::add_to_waitlist</code> in <code>eat_at_restaurant</code>, invece di specificare il percorso <code>use</code> fino alla funzione <code>add_to_waitlist</code> per ottenere lo stesso risultato, come nella Lista 7-13.</p>
 <figure class="listing" id="listing-7-13">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -294,7 +294,7 @@ fn function2() -&gt; io::Result&lt;()&gt; {
 <figcaption><a href="#listing-7-15">Listing 7-15</a>: Portare in ambito due tipi con lo stesso nome richiede l’uso dei loro moduli genitori.</figcaption>
 </figure>
 <p>Come puoi vedere, usare i moduli genitori distingue i due tipi <code>Result</code>. Se invece avessimo specificato <code>use std::fmt::Result</code> e <code>use std::io::Result</code>, avremmo due tipi <code>Result</code> nello stesso ambito, e Rust non saprebbe a quale dei due ci riferiamo quando usiamo <code>Result</code>.</p>
-<h3 id="fornire-nuovi-nomi-con-la-parola-chiave-as"><a class="header" href="#fornire-nuovi-nomi-con-la-parola-chiave-as">Fornire nuovi nomi con la parola chiave <code>as</code></a></h3>
+<h3 id="providing-new-names-with-the-as-keyword"><a class="header" href="#providing-new-names-with-the-as-keyword">Fornire nuovi nomi con la parola chiave <code>as</code></a></h3>
 <p>C’è un’altra soluzione al problema di portare in ambito due tipi con lo stesso nome con <code>use</code>: dopo il percorso, possiamo specificare <code>as</code> e un nuovo nome locale, o <em>alias</em>, per il tipo. La Lista 7-16 mostra un altro modo per scrivere il codice della Lista 7-15 rinominando uno dei due tipi <code>Result</code> usando <code>as</code>.</p>
 <figure class="listing" id="listing-7-16">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -313,7 +313,7 @@ fn function2() -&gt; IoResult&lt;()&gt; {
 <figcaption><a href="#listing-7-16">Listing 7-16</a>: Rinominare un tipo quando viene portato in ambito con la parola chiave <code>as</code></figcaption>
 </figure>
 <p>Nella seconda istruzione <code>use</code>, abbiamo scelto il nuovo nome <code>IoResult</code> per il tipo <code>std::io::Result</code>, che non entrerà in conflitto con il <code>Result</code> di <code>std::fmt</code> che abbiamo anche portato in ambito. La Lista 7-15 e la Lista 7-16 sono considerate idiomatiche, quindi la scelta spetta a te!</p>
-<h3 id="riesportare-nomi-con-pub-use"><a class="header" href="#riesportare-nomi-con-pub-use">Riesportare nomi con <code>pub use</code></a></h3>
+<h3 id="re-exporting-names-with-pub-use"><a class="header" href="#re-exporting-names-with-pub-use">Riesportare nomi con <code>pub use</code></a></h3>
 <p>Quando portiamo un nome in ambito con la parola chiave <code>use</code>, il nome è privato per l’ambito in cui l’abbiamo importato. Per consentire al codice esterno a quell’ambito di riferirsi a quel nome come se fosse stato definito in quell’ambito, possiamo combinare <code>pub</code> e <code>use</code>. Questa tecnica è chiamata <em>riesportazione</em> perché portiamo un elemento in ambito ma rendiamo anche quell’elemento disponibile affinché altri possano portarlo nei loro ambiti.</p>
 <p>La Lista 7-17 mostra il codice della Lista 7-11 con <code>use</code> nel modulo radice cambiato in <code>pub use</code>.</p>
 <figure class="listing" id="listing-7-17">
@@ -333,8 +333,8 @@ pub fn eat_at_restaurant() {
 </figure>
 <p>Prima di questa modifica, il codice esterno avrebbe dovuto chiamare la funzione <code>add_to_waitlist</code> usando il percorso <code>restaurant::front_of_house::hosting::add_to_waitlist()</code>, il che avrebbe anche richiesto che il modulo <code>front_of_house</code> fosse marcato come <code>pub</code>. Ora che questa <code>pub use</code> ha riesportato il modulo <code>hosting</code> dal modulo radice, il codice esterno può usare il percorso <code>restaurant::hosting::add_to_waitlist()</code> invece.</p>
 <p>La riesportazione è utile quando la struttura interna del tuo codice è diversa da come i programmatori che chiamano il tuo codice penserebbero al dominio. Ad esempio, in questa metafora del ristorante, le persone che gestiscono il ristorante pensano in termini di “sala” e “cucina”. Ma i clienti che visitano un ristorante probabilmente non penseranno alle parti del ristorante in questi termini. Con <code>pub use</code>, possiamo scrivere il nostro codice con una struttura ma esporne una diversa. Facendo ciò, rendiamo la nostra libreria ben organizzata sia per i programmatori che lavorano sulla libreria sia per i programmatori che la chiamano. Esamineremo un altro esempio di <code>pub use</code> e di come influisce sulla documentazione della tua crate in <a href="ch14-02-publishing-to-crates-io.html#exporting-a-convenient-public-api-with-pub-use">“Esportare un’API pubblica conveniente”</a><!-- ignore --> nel Capitolo 14.</p>
-<h3 id="utilizzare-pacchetti-esterni"><a class="header" href="#utilizzare-pacchetti-esterni">Utilizzare pacchetti esterni</a></h3>
-<p>Nel Capitolo 2, abbiamo programmato un progetto di gioco a indovinare che usava un pacchetto esterno chiamato <code>rand</code> per ottenere numeri casuali. Per usare <code>rand</code> nel nostro progetto, abbiamo aggiunto questa riga a <em>Cargo.toml</em>:</p>
+<h3 id="using-external-packages"><a class="header" href="#using-external-packages">Utilizzare pacchetti esterni</a></h3>
+<p>Nel Capitolo 2, abbiamo programmato il gioco per indovinare il numero che usava un pacchetto esterno chiamato <code>rand</code> per ottenere numeri casuali. Per usare <code>rand</code> nel nostro progetto, abbiamo aggiunto questa riga a <em>Cargo.toml</em>:</p>
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
 * ch02-00-guessing-game-tutorial.md
@@ -377,8 +377,8 @@ fn main() {
 <p>Questo è un percorso assoluto che inizia con <code>std</code>, il nome della crate della libreria standard.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="using-nested-paths-to-clean-up-large-use-lists"></a></p>
-<h3 id="utilizzare-percorsi-annidati-per-ripulire-le-liste-use"><a class="header" href="#utilizzare-percorsi-annidati-per-ripulire-le-liste-use">Utilizzare percorsi annidati per ripulire le liste <code>use</code></a></h3>
-<p>Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni <code>use</code> che avevamo nel gioco a indovinare nella Lista 2-4 portano elementi da <code>std</code> in ambito:</p>
+<h3 id="using-nested-paths-to-clean-up-use-lists"><a class="header" href="#using-nested-paths-to-clean-up-use-lists">Utilizzare percorsi annidati per ripulire le liste <code>use</code></a></h3>
+<p>Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni <code>use</code> che avevamo nel gioco per indovinare il numero nella Lista 2-4 portano elementi da <code>std</code> in ambito:</p>
 <figure class="listing">
 <span class="file-name">Filename: src/main.rs</span>
 <pre><code class="language-rust ignore"><span class="boring">use rand::Rng;
@@ -463,7 +463,7 @@ use std::io::Write;</code></pre>
 <p>Questa riga porta <code>std::io</code> e <code>std::io::Write</code> in ambito.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="the-glob-operator"></a></p>
-<h3 id="importare-elementi-con-loperatore-glob"><a class="header" href="#importare-elementi-con-loperatore-glob">Importare elementi con l’operatore glob</a></h3>
+<h3 id="importing-items-with-the-glob-operator"><a class="header" href="#importing-items-with-the-glob-operator">Importare elementi con l’operatore glob</a></h3>
 <p>Se vogliamo portare in ambito <em>tutti</em> gli elementi pubblici definiti in un percorso, possiamo specificare quel percorso seguito dall’operatore glob <code>*</code>:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {

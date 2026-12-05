@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="errori-recuperabili-con-result"><a class="header" href="#errori-recuperabili-con-result">Errori recuperabili con <code>Result</code></a></h2>
+                        <h2 id="recoverable-errors-with-result"><a class="header" href="#recoverable-errors-with-result">Errori recuperabili con <code>Result</code></a></h2>
 <p>La maggior parte degli errori non è abbastanza grave da richiedere l’arresto completo del programma. A volte, quando una funzione fallisce, lo fa per un motivo che puoi facilmente interpretare e gestire. Ad esempio, se provi ad aprire un file e l’operazione fallisce perché il file non esiste, potresti voler creare il file invece di terminare il processo.</p>
 <p>Ricorda da <a href="ch02-00-guessing-game-tutorial.html#handling-potential-failure-with-result">“Gestire i potenziali fallimenti con <code>Result</code>”</a><!--
 ignore --> nel Capitolo 2 che l’enum <code>Result</code> è definito come avente due
@@ -266,7 +266,7 @@ Problem opening the file: Os { code: 2, kind: NotFound, message: "No such file o
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre>
 <p>Come al solito, questo output ci dice esattamente cosa è andato storto.</p>
-<h3 id="corrispondere-a-errori-diversi"><a class="header" href="#corrispondere-a-errori-diversi">Corrispondere a Errori Diversi</a></h3>
+<h3 id="matching-on-different-errors"><a class="header" href="#matching-on-different-errors">Corrispondere a Errori Diversi</a></h3>
 <p>Il codice nella Lista 9-4 eseguirà <code>panic!</code> indipendentemente dal motivo per cui
 <code>File::open</code> è fallito. Tuttavia, vogliamo intraprendere azioni diverse per
 motivi di fallimento diversi. Se <code>File::open</code> è fallito perché il file non
@@ -318,7 +318,7 @@ stampato un messaggio di errore diverso. Il secondo ramo del <code>match</code> 
 rimane lo stesso, quindi il programma va in panic su qualsiasi errore diverso
 dall’errore di file mancante.</p>
 <section class="note" aria-role="note">
-<h4 id="alternative-alluso-di-match-con-resultt-e"><a class="header" href="#alternative-alluso-di-match-con-resultt-e">Alternative all’uso di <code>match</code> con <code>Result&lt;T, E&gt;</code></a></h4>
+<h4 id="alternatives-to-using-match-with-resultt-e"><a class="header" href="#alternatives-to-using-match-with-resultt-e">Alternative all’uso di <code>match</code> con <code>Result&lt;T, E&gt;</code></a></h4>
 <p>È un sacco di <code>match</code>! L’espressione <code>match</code> è molto utile ma è anche molto
 primitiva. Nel Capitolo 13, imparerai a conoscere le closure, che vengono
 usate con molti dei metodi definiti su <code>Result&lt;T, E&gt;</code>. Questi metodi possono
@@ -352,7 +352,7 @@ con gli errori.</p>
 
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="shortcuts-for-panic-on-error-unwrap-and-expect"></a></p>
-<h4 id="scorciatoie-per-il-panic-sugli-errori"><a class="header" href="#scorciatoie-per-il-panic-sugli-errori">Scorciatoie per il Panic sugli Errori</a></h4>
+<h4 id="shortcuts-for-panic-on-error"><a class="header" href="#shortcuts-for-panic-on-error">Scorciatoie per il Panic sugli Errori</a></h4>
 <p>Usare <code>match</code> funziona abbastanza bene, ma può essere un po’ verboso e non
 comunica sempre bene l’intento. Il tipo <code>Result&lt;T, E&gt;</code> ha molti metodi di
 aiuto definiti su di esso per svolgere vari compiti più specifici. Il metodo
@@ -408,7 +408,7 @@ hello.txt should be included in this project: Os { code: 2, kind: NotFound, mess
 <code>expect</code> piuttosto che <code>unwrap</code> e fornisce più contesto sul perché ci si aspetta
 che l’operazione abbia sempre successo. In questo modo, se le tue assunzioni
 dovessero mai rivelarsi errate, avrai più informazioni da usare nel debugging.</p>
-<h3 id="propagare-gli-errori"><a class="header" href="#propagare-gli-errori">Propagare gli Errori</a></h3>
+<h3 id="propagating-errors"><a class="header" href="#propagating-errors">Propagare gli Errori</a></h3>
 <p>Quando l’implementazione di una funzione chiama qualcosa che potrebbe fallire,
 invece di gestire l’errore all’interno della funzione stessa, puoi restituire
 l’errore al codice chiamante in modo che possa decidere cosa fare. Questo è
@@ -495,7 +495,7 @@ gestite in modo appropriato.</p>
 fornisce l’operatore punto interrogativo <code>?</code> per rendere questo più facile.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="a-shortcut-for-propagating-errors-the--operator"></a></p>
-<h4 id="la-scorciatoia-delloperatore-"><a class="header" href="#la-scorciatoia-delloperatore-">La Scorciatoia dell’Operatore <code>?</code></a></h4>
+<h4 id="the--operator-shortcut"><a class="header" href="#the--operator-shortcut">La Scorciatoia dell’Operatore <code>?</code></a></h4>
 <p>La Lista 9-7 mostra un’implementazione di <code>read_username_from_file</code> che ha la
 stessa funzionalità della Lista 9-6, ma questa implementazione usa l’operatore
 <code>?</code>.</p>
@@ -604,7 +604,7 @@ non ci dà l’opportunità di spiegare tutta la gestione degli errori, quindi
 l’abbiamo fatto nel modo più lungo prima.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="where-the--operator-can-be-used"></a></p>
-<h4 id="dove-usare-loperatore-"><a class="header" href="#dove-usare-loperatore-">Dove Usare l’Operatore <code>?</code></a></h4>
+<h4 id="where-to-use-the--operator"><a class="header" href="#where-to-use-the--operator">Dove Usare l’Operatore <code>?</code></a></h4>
 <p>L’operatore <code>?</code> può essere usato solo in funzioni il cui tipo di ritorno è
 compatibile con il valore su cui viene usato il <code>?</code>. Questo perché l’operatore
 <code>?</code> è definito per eseguire un ritorno anticipato di un valore fuori dalla

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="rct-il-puntatore-intelligente-con-conteggio-dei-riferimenti"><a class="header" href="#rct-il-puntatore-intelligente-con-conteggio-dei-riferimenti"><code>Rc&lt;T&gt;</code>, il puntatore intelligente con conteggio dei riferimenti</a></h2>
+                        <h2 id="rct-the-reference-counted-smart-pointer"><a class="header" href="#rct-the-reference-counted-smart-pointer"><code>Rc&lt;T&gt;</code>, il puntatore intelligente con conteggio dei riferimenti</a></h2>
 <p>Nella maggior parte dei casi, l’ownership è chiara: sai esattamente quale variabile possiede un dato valore. Tuttavia, ci sono casi in cui un singolo valore potrebbe avere più proprietari. Ad esempio, nelle strutture dati a grafo, più archi potrebbero puntare allo stesso nodo, e quel nodo è concettualmente posseduto da tutti gli archi che puntano ad esso. Un nodo non dovrebbe essere ripulito a meno che non abbia archi che puntano ad esso e quindi non abbia proprietari.</p>
 <p>Devi abilitare esplicitamente la proprietà multipla utilizzando il tipo Rust <code>Rc&lt;T&gt;</code>, che è un’abbreviazione per <em>reference counting</em> (conteggio dei riferimenti). Il tipo <code>Rc&lt;T&gt;</code> tiene traccia del numero di riferimenti a un valore per determinare se il valore è ancora in uso. Se ci sono zero riferimenti a un valore, il valore può essere ripulito senza che alcun riferimento diventi non valido.</p>
 <p>Immagina <code>Rc&lt;T&gt;</code> come una TV in un soggiorno. Quando una persona entra per guardare la TV, la accende. Altri possono entrare nella stanza e guardare la TV. Quando l’ultima persona lascia la stanza, spegne la TV perché non viene più utilizzata. Se qualcuno spegnesse la TV mentre altri la stanno ancora guardando, ci sarebbe un putiferio tra gli spettatori rimasti!</p>
@@ -189,7 +189,7 @@
 <p>Nota che <code>Rc&lt;T&gt;</code> è utilizzabile solo in scenari single-threaded. Quando discuteremo la concorrenza nel Capitolo 16, tratteremo come effettuare il conteggio dei riferimenti nei programmi multithreaded.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="using-rct-to-share-data"></a></p>
-<h3 id="condividere-i-dati"><a class="header" href="#condividere-i-dati">Condividere i dati</a></h3>
+<h3 id="sharing-data"><a class="header" href="#sharing-data">Condividere i dati</a></h3>
 <p>Torniamo all’esempio della lista cons in Listing 15-5. Ricorda che l’abbiamo definita usando <code>Box&lt;T&gt;</code>. Questa volta, creeremo due liste che condividono entrambe la proprietà di una terza lista. Concettualmente, questo è simile alla Figura 15-3.</p>
 <img alt="A linked list with the label &#39;a&#39; pointing to three elements. The first element contains the integer 5 and points to the second element. The second element contains the integer 10 and points to the third element. The third element contains the value &#39;Nil&#39; that signifies the end of the list; it does not point anywhere. A linked list with the label &#39;b&#39; points to an element that contains the integer 3 and points to the first element of list &#39;a&#39;. A linked list with the label &#39;c&#39; points to an element that contains the integer 4 and also points to the first element of list &#39;a&#39; so that the tails of lists &#39;b&#39; and &#39;c&#39; are both list &#39;a&#39;." src="img/trpl15-03.svg" class="center" />
 <p><span class="caption">Figura 15-3: Due liste, <code>b</code> e <code>c</code>, che condividono la proprietà di una terza lista, <code>a</code></span></p>
@@ -260,7 +260,7 @@ fn main() {
 <p>Avremmo potuto chiamare <code>a.clone()</code> invece di <code>Rc::clone(&amp;a)</code>, ma la convenzione di Rust è usare <code>Rc::clone</code> in questo caso. L’implementazione di <code>Rc::clone</code> non effettua una copia profonda di tutti i dati come fanno le implementazioni di <code>clone</code> della maggior parte dei tipi. La chiamata a <code>Rc::clone</code> incrementa solo il conteggio dei riferimenti, il che non richiede molto tempo. Le copie profonde dei dati possono richiedere molto tempo. Utilizzando <code>Rc::clone</code> per il conteggio dei riferimenti, possiamo distinguere visivamente tra i cloni che sono copie profonde e i cloni che aumentano il conteggio dei riferimenti. Quando cerchiamo problemi di prestazioni nel codice, dobbiamo considerare solo i cloni che sono copie profonde e possiamo ignorare le chiamate a <code>Rc::clone</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="cloning-an-rct-increases-the-reference-count"></a></p>
-<h3 id="clonare-per-aumentare-il-conteggio-dei-riferimenti"><a class="header" href="#clonare-per-aumentare-il-conteggio-dei-riferimenti">Clonare per aumentare il conteggio dei riferimenti</a></h3>
+<h3 id="cloning-to-increase-the-reference-count"><a class="header" href="#cloning-to-increase-the-reference-count">Clonare per aumentare il conteggio dei riferimenti</a></h3>
 <p>Modifichiamo il nostro esempio funzionante nel Listing 15-18 in modo da poter vedere i conteggi dei riferimenti cambiare mentre creiamo ed eliminiamo riferimenti all’<code>Rc&lt;List&gt;</code> in <code>a</code>.</p>
 <p>Nel Listing 15-19, modificheremo <code>main</code> in modo che abbia un ambito interno attorno alla lista <code>c</code>; così, possiamo vedere come cambia il conteggio dei riferimenti quando <code>c</code> esce dall’ambito.</p>
 <figure class="listing" id="listing-15-19">

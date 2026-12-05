@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,13 +181,13 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="refcellt-e-il-pattern-di-mutabilità-interna"><a class="header" href="#refcellt-e-il-pattern-di-mutabilità-interna"><code>RefCell&lt;T&gt;</code> e il pattern di mutabilità interna</a></h2>
+                        <h2 id="refcellt-and-the-interior-mutability-pattern"><a class="header" href="#refcellt-and-the-interior-mutability-pattern"><code>RefCell&lt;T&gt;</code> e il pattern di mutabilità interna</a></h2>
 <p>La <em>mutabilità interna</em> è un pattern di progettazione in Rust che consente di modificare i dati anche quando esistono riferimenti immutabili a quei dati; normalmente, questa azione è vietata dalle regole del prestito (borrowing). Per modificare i dati, il pattern utilizza codice <code>unsafe</code> all’interno di una struttura dati per aggirare le solite regole di Rust che governano la mutabilità e il prestito. Il codice unsafe indica al compilatore che stiamo controllando manualmente le regole invece di affidarci al compilatore affinché le controlli per noi; discuteremo il codice unsafe più approfonditamente nel Capitolo 20.</p>
 <p>Possiamo utilizzare tipi che impiegano il pattern di mutabilità interna solo quando possiamo garantire che le regole del prestito saranno rispettate a runtime, anche se il compilatore non può garantirlo. Il codice <code>unsafe</code> coinvolto viene quindi incapsulato in un’API sicura, e il tipo esterno rimane comunque immutabile.</p>
 <p>Esploriamo questo concetto esaminando il tipo <code>RefCell&lt;T&gt;</code> che segue il pattern di mutabilità interna.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="enforcing-borrowing-rules-at-runtime-with-refcellt"></a></p>
-<h3 id="applicare-le-regole-del-prestito-a-runtime"><a class="header" href="#applicare-le-regole-del-prestito-a-runtime">Applicare le regole del prestito a runtime</a></h3>
+<h3 id="enforcing-borrowing-rules-at-runtime"><a class="header" href="#enforcing-borrowing-rules-at-runtime">Applicare le regole del prestito a runtime</a></h3>
 <p>A differenza di <code>Rc&lt;T&gt;</code>, il tipo <code>RefCell&lt;T&gt;</code> rappresenta un’unica ownership sui dati che contiene. Quindi, cosa rende <code>RefCell&lt;T&gt;</code> diverso da un tipo come <code>Box&lt;T&gt;</code>? Ricorda le regole del prestito che hai imparato nel Capitolo 4:</p>
 <ul>
 <li>In qualsiasi momento, puoi avere <em>o</em> un riferimento mutabile o qualsiasi numero di riferimenti immutabili (ma non entrambi).</li>
@@ -207,7 +207,7 @@
 <p>Modificare il valore all’interno di un valore immutabile è il pattern di mutabilità interna. Vediamo una situazione in cui la mutabilità interna è utile ed esaminiamo come è possibile.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="interior-mutability-a-mutable-borrow-to-an-immutable-value"></a></p>
-<h3 id="utilizzare-la-mutabilità-interna"><a class="header" href="#utilizzare-la-mutabilità-interna">Utilizzare la mutabilità interna</a></h3>
+<h3 id="using-interior-mutability"><a class="header" href="#using-interior-mutability">Utilizzare la mutabilità interna</a></h3>
 <p>Una conseguenza delle regole del prestito è che quando hai un valore immutabile, non puoi prestarlo in modo mutabile. Ad esempio, questo codice non verrà compilato:</p>
 <pre><code class="language-rust ignore does_not_compile">fn main() {
     let x = 5;
@@ -234,7 +234,7 @@ error: could not compile `borrowing` (bin "borrowing") due to 1 previous error
 <p>Lavoriamo attraverso un esempio pratico in cui possiamo usare <code>RefCell&lt;T&gt;</code> per modificare un valore immutabile e vediamo perché è utile.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="a-use-case-for-interior-mutability-mock-objects"></a></p>
-<h4 id="testare-con-oggetti-mock"><a class="header" href="#testare-con-oggetti-mock">Testare con oggetti mock</a></h4>
+<h4 id="testing-with-mock-objects"><a class="header" href="#testing-with-mock-objects">Testare con oggetti mock</a></h4>
 <p>A volte durante i test, un programmatore utilizzerà un tipo al posto di un altro tipo, per osservare un comportamento particolare e affermare che è implementato correttamente. Questo tipo segnaposto è chiamato <em>test double</em>. Pensalo nel senso di una controfigura nel cinema, dove una persona sostituisce un attore per eseguire una scena particolarmente difficile. I test double sostituiscono altri tipi quando eseguiamo i test. Gli <em>oggetti mock</em> sono tipi specifici di test double che registrano cosa succede durante un test in modo da poter affermare che le azioni corrette sono state eseguite.</p>
 <p>Rust non ha oggetti nello stesso senso in cui altri linguaggi hanno oggetti, e Rust non ha la funzionalità di oggetto mock integrata nella libreria standard come alcuni altri linguaggi fanno. Tuttavia, puoi sicuramente creare una struct che servirà agli stessi scopi di un oggetto mock.</p>
 <p>Ecco lo scenario che testeremo: creeremo una libreria che tiene traccia di un valore rispetto a un valore massimo e invia messaggi basati su quanto il valore corrente è vicino al valore massimo. Questa libreria potrebbe essere usata per tenere traccia della quota di un utente per il numero di chiamate API che è autorizzato a fare, ad esempio.</p>
@@ -466,7 +466,7 @@ mod tests {
 <p>Ora che hai visto come usare <code>RefCell&lt;T&gt;</code>, approfondiamo come funziona!</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="keeping-track-of-borrows-at-runtime-with-refcellt"></a></p>
-<h4 id="tenere-traccia-dei-prestiti-a-runtime"><a class="header" href="#tenere-traccia-dei-prestiti-a-runtime">Tenere traccia dei prestiti a runtime</a></h4>
+<h4 id="tracking-borrows-at-runtime"><a class="header" href="#tracking-borrows-at-runtime">Tenere traccia dei prestiti a runtime</a></h4>
 <p>Quando creiamo riferimenti immutabili e mutabili, usiamo rispettivamente la sintassi <code>&amp;</code> e <code>&amp;mut</code>. Con <code>RefCell&lt;T&gt;</code>, usiamo i metodi <code>borrow</code> e <code>borrow_mut</code>, che fanno parte dell’API sicura che appartiene a <code>RefCell&lt;T&gt;</code>. Il metodo <code>borrow</code> restituisce il tipo di smart pointer <code>Ref&lt;T&gt;</code>, e <code>borrow_mut</code> restituisce il tipo di smart pointer <code>RefMut&lt;T&gt;</code>. Entrambi i tipi implementano <code>Deref</code>, quindi possiamo trattarli come riferimenti regolari.</p>
 <p>Il <code>RefCell&lt;T&gt;</code> tiene traccia di quanti smart pointer <code>Ref&lt;T&gt;</code> e <code>RefMut&lt;T&gt;</code> sono attualmente attivi. Ogni volta che chiamiamo <code>borrow</code>, il <code>RefCell&lt;T&gt;</code> aumenta il suo conteggio di quanti prestiti immutabili sono attivi. Quando un valore <code>Ref&lt;T&gt;</code> esce dall’ambito (scope), il conteggio dei prestiti immutabili diminuisce di 1. Proprio come le regole del prestito a tempo di compilazione, <code>RefCell&lt;T&gt;</code> ci consente di avere molti prestiti immutabili o un prestito mutabile in qualsiasi momento.</p>
 <p>Se proviamo a violare queste regole, invece di ottenere un errore del compilatore come faremmo con i riferimenti, l’implementazione di <code>RefCell&lt;T&gt;</code> andrà in panic a runtime. La Listing 15-23 mostra una modifica dell’implementazione di <code>send</code> nella Listing 15-22. Stiamo deliberatamente cercando di creare due prestiti mutabili attivi per lo stesso ambito per illustrare che <code>RefCell&lt;T&gt;</code> ci impedisce di farlo a runtime.</p>
@@ -580,7 +580,7 @@ error: test failed, to rerun pass `--lib`
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="having-multiple-owners-of-mutable-data-by-combining-rc-t-and-ref-cell-t"></a>
 <a id="allowing-multiple-owners-of-mutable-data-with-rct-and-refcellt"></a></p>
-<h3 id="consentire-più-proprietari-di-dati-mutabili"><a class="header" href="#consentire-più-proprietari-di-dati-mutabili">Consentire più proprietari di dati mutabili</a></h3>
+<h3 id="allowing-multiple-owners-of-mutable-data"><a class="header" href="#allowing-multiple-owners-of-mutable-data">Consentire più proprietari di dati mutabili</a></h3>
 <p>Un modo comune di usare <code>RefCell&lt;T&gt;</code> è in combinazione con <code>Rc&lt;T&gt;</code>. Ricorda che <code>Rc&lt;T&gt;</code> ti consente di avere più proprietari di alcuni dati, ma fornisce solo accesso immutabile a quei dati. Se hai un <code>Rc&lt;T&gt;</code> che contiene un <code>RefCell&lt;T&gt;</code>, puoi ottenere un valore che può avere più proprietari <em>e</em> che puoi modificare!</p>
 <p>Ad esempio, ricorda l’esempio della lista cons nella Listing 15-18 dove abbiamo usato <code>Rc&lt;T&gt;</code> per consentire a più liste di condividere l’ownership di un’altra lista. Poiché <code>Rc&lt;T&gt;</code> contiene solo valori immutabili, non possiamo cambiare nessuno dei valori nella lista una volta che li abbiamo creati. Aggiungiamo <code>RefCell&lt;T&gt;</code> per la sua capacità di cambiare i valori nelle liste. La Listing 15-24 mostra che usando un <code>RefCell&lt;T&gt;</code> nella definizione di <code>Cons</code>, possiamo modificare il valore memorizzato in tutte le liste.</p>
 <figure class="listing" id="listing-15-24">

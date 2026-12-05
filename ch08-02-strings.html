@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,15 +181,15 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="memorizzare-testo-codificato-in-utf-8-con-le-stringhe"><a class="header" href="#memorizzare-testo-codificato-in-utf-8-con-le-stringhe">Memorizzare testo codificato in UTF-8 con le stringhe</a></h2>
+                        <h2 id="storing-utf-8-encoded-text-with-strings"><a class="header" href="#storing-utf-8-encoded-text-with-strings">Memorizzare testo codificato in UTF-8 con le stringhe</a></h2>
 <p>Abbiamo parlato delle stringhe nel Capitolo 4, ma ora le esamineremo più in profondità. I nuovi Rustacean spesso si bloccano sulle stringhe per una combinazione di tre motivi: la propensione di Rust a esporre gli errori possibili, il fatto che le stringhe siano una struttura dati più complicata di quanto molti programmatori credano, e UTF-8. Questi fattori si combinano in un modo che può sembrare difficile quando si proviene da altri linguaggi di programmazione.</p>
 <p>Discutiamo delle stringhe nel contesto delle collezioni perché le stringhe sono implementate come una collezione di byte, più alcuni metodi per fornire funzionalità utili quando quei byte vengono interpretati come testo. In questa sezione, parleremo delle operazioni su <code>String</code> che ogni tipo di collezione possiede, come la creazione, l’aggiornamento e la lettura. Discuteremo anche i modi in cui <code>String</code> è diverso dalle altre collezioni, ovvero come l’indicizzazione in una <code>String</code> sia complicata dalle differenze tra come le persone e i computer interpretano i dati <code>String</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="what-is-a-string"></a></p>
-<h3 id="definire-le-stringhe"><a class="header" href="#definire-le-stringhe">Definire le stringhe</a></h3>
+<h3 id="defining-strings"><a class="header" href="#defining-strings">Definire le stringhe</a></h3>
 <p>Definiremo prima cosa intendiamo con il termine <em>stringa</em>. Rust ha solo un tipo di stringa nel linguaggio principale, che è la slice di stringa <code>str</code>, che di solito si vede nella sua forma presa in prestito, <code>&amp;str</code>. Nel Capitolo 4, abbiamo parlato delle slice di stringa, che sono riferimenti a dati di stringa codificati in UTF-8 memorizzati altrove. Le stringhe letterali, ad esempio, sono memorizzate nel binario del programma e sono quindi slice di stringa.</p>
 <p>Il tipo <code>String</code>, fornito dalla libreria standard di Rust piuttosto che codificato nel linguaggio principale, è un tipo di stringa codificata in UTF-8, espandibile, mutabile e di proprietà. Quando i Rustacean si riferiscono alle “stringhe” in Rust, potrebbero riferirsi sia al tipo <code>String</code> che al tipo slice di stringa <code>&amp;str</code>, non solo a uno di questi tipi. Sebbene questa sezione riguardi principalmente <code>String</code>, entrambi i tipi sono ampiamente utilizzati nella libreria standard di Rust, e sia <code>String</code> che le slice di stringa sono codificate in UTF-8.</p>
-<h3 id="creare-una-nuova-stringa"><a class="header" href="#creare-una-nuova-stringa">Creare una nuova Stringa</a></h3>
+<h3 id="creating-a-new-string"><a class="header" href="#creating-a-new-string">Creare una nuova Stringa</a></h3>
 <p>Molte delle stesse operazioni disponibili con <code>Vec&lt;T&gt;</code> sono disponibili anche con <code>String</code>, perché <code>String</code> è effettivamente implementato come un wrapper attorno a un vettore di byte con alcune garanzie, restrizioni e capacità aggiuntive. Un esempio di una funzione che funziona allo stesso modo con <code>Vec&lt;T&gt;</code> e <code>String</code> è la funzione <code>new</code> per creare un’istanza, mostrata nella Lista 8-11.</p>
 <figure class="listing" id="listing-8-11">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -236,11 +236,11 @@
 <figcaption><a href="#listing-8-14">Listing 8-14</a>: Memorizzazione di saluti in diverse lingue nelle stringhe</figcaption>
 </figure>
 <p>Tutti questi sono valori <code>String</code> validi.</p>
-<h3 id="aggiornare-una-stringa"><a class="header" href="#aggiornare-una-stringa">Aggiornare una Stringa</a></h3>
+<h3 id="updating-a-string"><a class="header" href="#updating-a-string">Aggiornare una Stringa</a></h3>
 <p>Una <code>String</code> può crescere in dimensione e il suo contenuto può cambiare, proprio come il contenuto di un <code>Vec&lt;T&gt;</code>, se si aggiungono più dati. Inoltre, puoi comodamente usare l’operatore <code>+</code> o la macro <code>format!</code> per concatenare valori <code>String</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="appending-to-a-string-with-push_str-and-push"></a></p>
-<h4 id="aggiungere-con-push_str-o-push"><a class="header" href="#aggiungere-con-push_str-o-push">Aggiungere con <code>push_str</code> o <code>push</code></a></h4>
+<h4 id="appending-with-push_str-or-push"><a class="header" href="#appending-with-push_str-or-push">Aggiungere con <code>push_str</code> o <code>push</code></a></h4>
 <p>Possiamo far crescere una <code>String</code> usando il metodo <code>push_str</code> per aggiungere una slice di stringa, come mostrato nella Lista 8-15.</p>
 <figure class="listing" id="listing-8-15">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -271,7 +271,7 @@
 <p>Di conseguenza, <code>s</code> conterrà <code>lol</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="concatenation-with-the--operator-or-the-format-macro"></a></p>
-<h4 id="concatenare-con--o-format"><a class="header" href="#concatenare-con--o-format">Concatenare con <code>+</code> o <code>format!</code></a></h4>
+<h4 id="concatenating-with--or-format"><a class="header" href="#concatenating-with--or-format">Concatenare con <code>+</code> o <code>format!</code></a></h4>
 <p>Spesso, vorrai combinare due stringhe esistenti. Un modo per farlo è usare l’operatore <code>+</code>, come mostrato nella Lista 8-18.</p>
 <figure class="listing" id="listing-8-18">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -314,7 +314,7 @@
 <p>Questo codice imposta anche <code>s</code> su <code>tic-tac-toe</code>. La macro <code>format!</code> funziona come <code>println!</code>, ma invece di stampare l’output sullo schermo, restituisce una <code>String</code> con il contenuto. La versione del codice che usa <code>format!</code> è molto più facile da leggere, e il codice generato dalla macro <code>format!</code> usa riferimenti in modo che questa chiamata non prenda la proprietà di nessuno dei suoi parametri.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch08-02-string-sec1&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`push_str` accetta `&amp;mut self` mentre `+` accetta `self`, quindi `+` consuma l&#39;ownership e `push_str` no.&#92;n&quot;,&quot;id&quot;:&quot;79942534-f414-41e6-944f-96d57905632c&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`+` consuma l&#39;ownership di `a`, mentre `push_str` no&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`push_str` è più efficiente a runtime rispetto a `+`&quot;,&quot;`push_str` consuma l&#39;ownership di `b`, mentre `+` no&quot;,&quot;Non c&#39;è differenza, sono alias della stessa funzione&quot;],&quot;prompt&quot;:&quot;Qual è la differenza tra l&#39;uso di `a + b` e `a.push_str(b)` per concatenare due stringhe?&quot;}},{&quot;context&quot;:&quot;Un&#39;allocazione per ogni chiamata a `String::from`, e un&#39;allocazione ogni volta che viene chiamato `+`.&#92;n&quot;,&quot;id&quot;:&quot;f1ab2171-96f0-4380-b16d-9055a9a00415&quot;,&quot;type&quot;:&quot;ShortAnswer&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;7&quot;},&quot;prompt&quot;:{&quot;prompt&quot;:&quot;Qual è il numero massimo di volte in cui potrebbe verificarsi un&#39;allocazione sull&#39;heap in questo programma? Scrivi la risposta in cifre, ad es. 0 o 1.&#92;n&#92;n```&#92;nlet s1 = String::from(&#92;&quot;tic&#92;&quot;);&#92;nlet s2 = String::from(&#92;&quot;tac&#92;&quot;);&#92;nlet s3 = String::from(&#92;&quot;toe&#92;&quot;);&#92;n&#92;nlet s = s1 + &#92;&quot;-&#92;&quot; + &amp;s2 + &#92;&quot;-&#92;&quot; + &amp;s3;&#92;n```&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h3 id="indicizzare-nelle-stringhe"><a class="header" href="#indicizzare-nelle-stringhe">Indicizzare nelle stringhe</a></h3>
+<h3 id="indexing-into-strings"><a class="header" href="#indexing-into-strings">Indicizzare nelle stringhe</a></h3>
 <p>In molti altri linguaggi di programmazione, accedere ai singoli caratteri in una stringa referenziandoli per indice è un’operazione valida e comune. Tuttavia, se provi ad accedere a parti di una <code>String</code> usando la sintassi di indicizzazione in Rust, otterrai un errore. Considera il codice non valido nella Lista 8-19.</p>
 <figure class="listing" id="listing-8-19">
 <pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
@@ -344,7 +344,7 @@ For more information about this error, try `rustc --explain E0277`.
 error: could not compile `collections` (bin "collections") due to 1 previous error
 </code></pre>
 <p>L’errore racconta la storia: le stringhe di Rust non supportano l’indicizzazione. Ma perché no? Per rispondere a quella domanda, dobbiamo discutere di come Rust memorizza le stringhe in memoria.</p>
-<h4 id="rappresentazione-interna"><a class="header" href="#rappresentazione-interna">Rappresentazione interna</a></h4>
+<h4 id="internal-representation"><a class="header" href="#internal-representation">Rappresentazione interna</a></h4>
 <p>Una <code>String</code> è un wrapper sopra un <code>Vec&lt;u8&gt;</code>. Diamo un’occhiata ad alcuni dei nostri esempi di stringhe correttamente codificate in UTF-8 dalla Lista 8-14. Prima, questa:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span><span class="boring">    let hello = String::from("السلام عليكم");
@@ -380,7 +380,7 @@ let answer = &amp;hello[0];</code></pre>
 <p>La risposta, quindi, è che per evitare di restituire un valore inaspettato e causare bug che potrebbero non essere scoperti immediatamente, Rust non compila affatto questo codice e previene i malintesi precocemente nel processo di sviluppo.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="bytes-and-scalar-values-and-grapheme-clusters-oh-my"></a></p>
-<h4 id="byte-valori-scalari-e-cluster-di-grafemi"><a class="header" href="#byte-valori-scalari-e-cluster-di-grafemi">Byte, valori scalari e cluster di grafemi</a></h4>
+<h4 id="bytes-scalar-values-and-grapheme-clusters"><a class="header" href="#bytes-scalar-values-and-grapheme-clusters">Byte, valori scalari e cluster di grafemi</a></h4>
 <p>Un altro punto riguardo a UTF-8 è che ci sono effettivamente tre modi rilevanti per guardare le stringhe dalla prospettiva di Rust: come byte, valori scalari e cluster di grafemi (la cosa più vicina a ciò che chiameremmo <em>lettere</em>).</p>
 <p>Se guardiamo la parola hindi “नमस्ते” scritta nello script Devanagari, è memorizzata come un vettore di valori <code>u8</code> che assomiglia a questo:</p>
 <pre><code class="language-text">[224, 164, 168, 224, 164, 174, 224, 164, 184, 224, 165, 141, 224, 164, 164,
@@ -394,7 +394,7 @@ let answer = &amp;hello[0];</code></pre>
 </code></pre>
 <p>Rust fornisce diversi modi per interpretare i dati grezzi delle stringhe che i computer memorizzano, in modo che ogni programma possa scegliere l’interpretazione di cui ha bisogno, indipendentemente dalla lingua umana in cui sono i dati.</p>
 <p>Un’ultima ragione per cui Rust non ci permette di indicizzare una <code>String</code> per ottenere un carattere è che le operazioni di indicizzazione ci si aspetta che richiedano sempre tempo costante (O(1)). Ma non è possibile garantire quella performance con una <code>String</code>, perché Rust dovrebbe attraversare il contenuto dall’inizio all’indice per determinare quanti caratteri validi c’erano.</p>
-<h3 id="slicing-delle-stringhe"><a class="header" href="#slicing-delle-stringhe">Slicing delle stringhe</a></h3>
+<h3 id="slicing-strings"><a class="header" href="#slicing-strings">Slicing delle stringhe</a></h3>
 <p>Indicizzare una stringa è spesso una cattiva idea perché non è chiaro quale dovrebbe essere il tipo di ritorno dell’operazione di indicizzazione della stringa: un valore di byte, un carattere, un cluster di grafemi o una slice di stringa. Se hai davvero bisogno di usare gli indici per creare slice di stringa, quindi, Rust ti chiede di essere più specifico.</p>
 <p>Invece di indicizzare usando <code>[]</code> con un singolo numero, puoi usare <code>[]</code> con un intervallo per creare una slice di stringa contenente byte particolari:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
@@ -417,7 +417,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p>Dovresti usare cautela quando crei slice di stringa con intervalli, perché farlo può far crashare il tuo programma.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="methods-for-iterating-over-strings"></a></p>
-<h3 id="iterare-sulle-stringhe"><a class="header" href="#iterare-sulle-stringhe">Iterare sulle stringhe</a></h3>
+<h3 id="iterating-over-strings"><a class="header" href="#iterating-over-strings">Iterare sulle stringhe</a></h3>
 <p>Il modo migliore per operare su pezzi di stringhe è essere espliciti sul fatto che si vogliano caratteri o byte. Per singoli valori scalari Unicode, usa il metodo <code>chars</code>. Chiamare <code>chars</code> su “Зд” separa e restituisce due valori di tipo <code>char</code>, e puoi iterare sul risultato per accedere a ogni elemento:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -446,7 +446,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p>Ottenere cluster di grafemi dalle stringhe, come con lo script Devanagari, è complesso, quindi questa funzionalità non è fornita dalla libreria standard. Sono disponibili crate su <a href="https://crates.io/">crates.io</a><!-- ignore --> se questa è la funzionalità di cui hai bisogno.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="strings-are-not-so-simple"></a></p>
-<h3 id="gestire-le-complessità-delle-stringhe"><a class="header" href="#gestire-le-complessità-delle-stringhe">Gestire le complessità delle stringhe</a></h3>
+<h3 id="handling-the-complexities-of-strings"><a class="header" href="#handling-the-complexities-of-strings">Gestire le complessità delle stringhe</a></h3>
 <p>Per riassumere, le stringhe sono complicate. Diversi linguaggi di programmazione fanno scelte diverse su come presentare questa complessità al programmatore. Rust ha scelto di rendere la gestione corretta dei dati <code>String</code> il comportamento predefinito per tutti i programmi Rust, il che significa che i programmatori devono dedicare più pensiero alla gestione dei dati UTF-8 in anticipo. Questo compromesso espone più della complessità delle stringhe di quanto sia apparente in altri linguaggi di programmazione, ma ti impedisce di dover gestire errori che coinvolgono caratteri non-ASCII più tardi nel tuo ciclo di vita di sviluppo.</p>
 <p>La buona notizia è che la libreria standard offre molta funzionalità costruita sui tipi <code>String</code> e <code>&amp;str</code> per aiutare a gestire queste situazioni complesse correttamente. Assicurati di controllare la documentazione per metodi utili come <code>contains</code> per la ricerca in una stringa e <code>replace</code> per la sostituzione di parti di una stringa con un’altra stringa.</p>
 <p>Passiamo a qualcosa di un po’ meno complesso: le mappe hash!</p>

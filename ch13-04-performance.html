@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="comparing-performance-loops-vs-iterators"></a></p>
-<h2 id="prestazioni-cicli-vs-iteratori"><a class="header" href="#prestazioni-cicli-vs-iteratori">Prestazioni: cicli vs iteratori</a></h2>
+<h2 id="performance-in-loops-vs-iterators"><a class="header" href="#performance-in-loops-vs-iterators">Prestazioni: cicli vs iteratori</a></h2>
 <p>Per decidere se usare i cicli o gli iteratori, devi sapere quale implementazione è più veloce: la versione della funzione <code>search</code> con un ciclo <code>for</code> esplicito o la versione che utilizza gli iteratori.</p>
 <p>Abbiamo eseguito un benchmark caricando l’intero contenuto di <em>Le avventure di Sherlock Holmes</em> di Sir Arthur Conan Doyle in una <code>String</code> e cercando la parola <em>the</em> nel testo. Ecco i risultati del benchmark per la versione di <code>search</code> che utilizza il ciclo <code>for</code> e per quella che utilizza gli iteratori:</p>
 <pre><code class="language-text">test bench_search_for  ... bench:  19,620,300 ns/iter (+/- 915,700)
@@ -195,7 +195,7 @@ test bench_search_iter ... bench:  19,234,900 ns/iter (+/- 657,200)
 <p>In generale, le implementazioni C++ rispettano il principio di zero-overhead: ciò che non usi, non lo paghi. E inoltre: ciò che usi, non potresti scriverlo a mano in modo migliore.</p>
 </blockquote>
 <p>In molti casi, il codice Rust che utilizza gli iteratori viene compilato nello stesso assembly che scriveresti a mano. Ottimizzazioni come l’unrolling dei cicli e l’eliminazione dei controlli dei limiti nell’accesso agli array vengono applicate e rendono il codice risultante estremamente efficiente. Ora che lo sai, puoi usare iteratori e closure senza timore! Rendono il codice più simile a quello di alto livello, ma non impongono alcuna penalità di prestazioni in fase di esecuzione per farlo.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Le closure e gli iteratori sono funzionalità di Rust ispirate alle idee dei linguaggi di programmazione funzionali. Contribuiscono alla capacità di Rust di esprimere chiaramente idee di alto livello con prestazioni di basso livello. Le implementazioni delle closure e degli iteratori sono tali da non influire sulle prestazioni in fase di esecuzione. Questo fa parte dell’obiettivo di Rust di fornire astrazioni a costo zero.</p>
 <p>Ora che abbiamo migliorato l’espressività del nostro progetto I/O, diamo un’occhiata ad alcune altre funzionalità di <code>cargo</code> che ci aiuteranno a condividere il progetto con il mondo.</p>
 

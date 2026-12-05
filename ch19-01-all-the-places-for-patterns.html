@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="tutti-i-posti-in-cui-si-possono-usare-i-pattern"><a class="header" href="#tutti-i-posti-in-cui-si-possono-usare-i-pattern">Tutti i posti in cui si possono usare i pattern</a></h2>
+                        <h2 id="all-the-places-patterns-can-be-used"><a class="header" href="#all-the-places-patterns-can-be-used">Tutti i posti in cui si possono usare i pattern</a></h2>
 <p>I pattern compaiono in diversi punti in Rust e li hai usati molto spesso senza rendertene conto! Questa sezione descrive tutti i posti in cui i pattern sono validi.</p>
-<h3 id="bracci-di-match"><a class="header" href="#bracci-di-match">Bracci di <code>match</code></a></h3>
+<h3 id="match-arms"><a class="header" href="#match-arms">Bracci di <code>match</code></a></h3>
 <p>Come discusso nel Capitolo 6, usiamo i pattern nei bracci delle espressioni <code>match</code>. Formalmente, le espressioni <code>match</code> sono definite dalla parola chiave <code>match</code>, un valore su cui effettuare il match e uno o più bracci di match che consistono in un pattern e un’espressione da eseguire se il valore corrisponde al pattern di quel braccio, come questo:</p>
 <!--
   Manually formatted rather than using Markdown intentionally: Markdown does not
@@ -203,7 +203,7 @@
 <p>I pattern in questa espressione <code>match</code> sono <code>None</code> e <code>Some(i)</code> a sinistra di ogni freccia.</p>
 <p>Un requisito per le espressioni <code>match</code> è che devono essere esaustive nel senso che tutte le possibilità per il valore nell’espressione <code>match</code> devono essere prese in considerazione. Un modo per assicurarsi di aver coperto ogni possibilità è avere un pattern catch-all per l’ultimo braccio: ad esempio, un nome di variabile che corrisponde a qualsiasi valore non può mai fallire e quindi copre ogni caso rimanente.</p>
 <p>Il pattern particolare <code>_</code> corrisponderà a qualsiasi cosa, ma non si lega mai a una variabile, quindi è spesso usato nell’ultimo braccio di match. Il pattern <code>_</code> può essere utile quando si desidera ignorare qualsiasi valore non specificato, ad esempio. Tratteremo il pattern <code>_</code> in modo più dettagliato in <a href="ch19-03-pattern-syntax.html#ignoring-values-in-a-pattern">“Ignorare i valori in un pattern”</a><!-- ignore --> più avanti in questo capitolo.</p>
-<h3 id="istruzioni-let"><a class="header" href="#istruzioni-let">Istruzioni <code>let</code></a></h3>
+<h3 id="let-statements"><a class="header" href="#let-statements">Istruzioni <code>let</code></a></h3>
 <p>Prima di questo capitolo, avevamo discusso esplicitamente solo dell’uso dei pattern con <code>match</code> e <code>if let</code>, ma in realtà abbiamo usato i pattern anche in altri posti, incluse le istruzioni <code>let</code>. Ad esempio, considera questa semplice assegnazione di variabile con <code>let</code>:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -252,7 +252,7 @@ For more information about this error, try `rustc --explain E0308`.
 error: could not compile `patterns` (bin "patterns") due to 1 previous error
 </code></pre>
 <p>Per correggere l’errore, potremmo ignorare uno o più valori nella tupla usando <code>_</code> o <code>..</code>, come vedrai nella sezione <a href="ch19-03-pattern-syntax.html#ignoring-values-in-a-pattern">“Ignorare i valori in un pattern”</a><!-- ignore -->. Se il problema è che abbiamo troppe variabili nel pattern, la soluzione è far corrispondere i tipi rimuovendo le variabili in modo che il numero di variabili sia uguale al numero di elementi nella tupla.</p>
-<h3 id="espressioni-condizionali-if-let"><a class="header" href="#espressioni-condizionali-if-let">Espressioni condizionali <code>if let</code></a></h3>
+<h3 id="conditional-if-let-expressions"><a class="header" href="#conditional-if-let-expressions">Espressioni condizionali <code>if let</code></a></h3>
 <p>Nel Capitolo 6, abbiamo discusso come usare le espressioni <code>if let</code> principalmente come un modo più breve per scrivere l’equivalente di un <code>match</code> che corrisponde a un solo caso. Opzionalmente, <code>if let</code> può avere un <code>else</code> corrispondente contenente codice da eseguire se il pattern in <code>if let</code> non corrisponde.</p>
 <p>La Lista 19-3 mostra che è anche possibile mescolare e abbinare le espressioni <code>if let</code>, <code>else if</code> e <code>else if let</code>. Facendo così, otteniamo più flessibilità rispetto a un’espressione <code>match</code> in cui possiamo esprimere solo un valore da confrontare con i pattern. Inoltre, Rust non richiede che le condizioni in una serie di bracci <code>if let</code>, <code>else if</code> e <code>else if let</code> siano correlate tra loro.</p>
 <p>Il codice nella Lista 19-3 determina quale colore usare per lo sfondo in base a una serie di controlli per diverse condizioni. Per questo esempio, abbiamo creato variabili con valori hardcoded che un programma reale potrebbe ricevere dall’input dell’utente.</p>
@@ -283,7 +283,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 <p>Questa struttura condizionale ci consente di supportare requisiti complessi. Con i valori hardcoded che abbiamo qui, questo esempio stamperà <code>Using purple as the background color</code>.</p>
 <p>Puoi vedere che <code>if let</code> può anche introdurre nuove variabili che oscurano (shadowing) variabili esistenti nello stesso modo in cui possono fare i bracci di <code>match</code>: la riga <code>if let Ok(age) = age</code> introduce una nuova variabile <code>age</code> che contiene il valore all’interno della variante <code>Ok</code>, oscurando la variabile <code>age</code> esistente. Questo significa che dobbiamo posizionare la condizione <code>if age &gt; 30</code> all’interno di quel blocco: non possiamo combinare queste due condizioni in <code>if let Ok(age) = age &amp;&amp; age &gt; 30</code>. Il nuovo <code>age</code> che vogliamo confrontare con 30 non è valido finché non inizia il nuovo ambito (scope) con la parentesi graffa.</p>
 <p>Lo svantaggio dell’uso delle espressioni <code>if let</code> è che il compilatore non controlla l’esaustività, mentre con le espressioni <code>match</code> lo fa. Se omettessimo l’ultimo blocco <code>else</code> e quindi mancassimo di gestire alcuni casi, il compilatore non ci avviserebbe del possibile bug logico.</p>
-<h3 id="cicli-condizionali-while-let"><a class="header" href="#cicli-condizionali-while-let">Cicli condizionali <code>while let</code></a></h3>
+<h3 id="while-let-conditional-loops"><a class="header" href="#while-let-conditional-loops">Cicli condizionali <code>while let</code></a></h3>
 <p>Simile nella costruzione a <code>if let</code>, il ciclo condizionale <code>while let</code> consente a un ciclo <code>while</code> di funzionare finché un pattern continua a corrispondere. Nella Lista 19-4, mostriamo un ciclo <code>while let</code> che attende messaggi inviati tra thread, ma in questo caso controlla un <code>Result</code> invece di un <code>Option</code>.</p>
 <figure class="listing" id="listing-19-4">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -301,7 +301,7 @@ error: could not compile `patterns` (bin "patterns") due to 1 previous error
 <figcaption><a href="#listing-19-4">Listing 19-4</a>: Usare un ciclo <code>while let</code> per stampare valori finché <code>rx.recv()</code> restituisce <code>Ok</code></figcaption>
 </figure>
 <p>Questo esempio stampa <code>1</code>, <code>2</code> e poi <code>3</code>. Il metodo <code>recv</code> prende il primo messaggio dal lato ricevitore del canale e restituisce un <code>Ok(value)</code>. Quando abbiamo visto per la prima volta <code>recv</code> nel Capitolo 16, abbiamo estratto l’errore direttamente, oppure abbiamo interagito con esso come un iteratore usando un ciclo <code>for</code>. Come mostra la Lista 19-4, tuttavia, possiamo anche usare <code>while let</code>, perché il metodo <code>recv</code> restituisce un <code>Ok</code> ogni volta che arriva un messaggio, finché esiste il mittente, e poi produce un <code>Err</code> una volta che il lato mittente si disconnette.</p>
-<h3 id="cicli-for"><a class="header" href="#cicli-for">Cicli <code>for</code></a></h3>
+<h3 id="for-loops"><a class="header" href="#for-loops">Cicli <code>for</code></a></h3>
 <p>In un ciclo <code>for</code>, il valore che segue direttamente la parola chiave <code>for</code> è un pattern. Ad esempio, in <code>for x in y</code>, <code>x</code> è il pattern. La Lista 19-5 dimostra come usare un pattern in un ciclo <code>for</code> per destrutturare, o scomporre, una tupla come parte del ciclo <code>for</code>.</p>
 <figure class="listing" id="listing-19-5">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -323,7 +323,7 @@ b is at index 1
 c is at index 2
 </code></pre>
 <p>Adattiamo un iteratore usando il metodo <code>enumerate</code> in modo che produca un valore e l’indice per quel valore, posizionati in una tupla. Il primo valore prodotto è la tupla <code>(0, 'a')</code>. Quando questo valore corrisponde al pattern <code>(index, value)</code>, <code>index</code> sarà <code>0</code> e <code>value</code> sarà <code>'a'</code>, stampando la prima riga dell’output.</p>
-<h3 id="parametri-di-funzione"><a class="header" href="#parametri-di-funzione">Parametri di funzione</a></h3>
+<h3 id="function-parameters"><a class="header" href="#function-parameters">Parametri di funzione</a></h3>
 <p>Anche i parametri di funzione possono essere pattern. Il codice nella Lista 19-6, che dichiara una funzione chiamata <code>foo</code> che accetta un parametro chiamato <code>x</code> di tipo <code>i32</code>, dovrebbe ormai sembrarti familiare.</p>
 <figure class="listing" id="listing-19-6">
 <pre class="playground"><code class="language-rust edition2024">fn foo(x: i32) {

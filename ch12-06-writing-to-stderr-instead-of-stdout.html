@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="writing-error-messages-to-standard-error-instead-of-standard-output"></a></p>
-<h2 id="reindirizzare-gli-errori-verso-lo-standard-error"><a class="header" href="#reindirizzare-gli-errori-verso-lo-standard-error">Reindirizzare gli errori verso lo standard error</a></h2>
+<h2 id="redirecting-errors-to-standard-error"><a class="header" href="#redirecting-errors-to-standard-error">Reindirizzare gli errori verso lo standard error</a></h2>
 <p>Al momento, scriviamo tutta la nostra uscita nel terminale usando la macro
 <code>println!</code>. Nella maggior parte dei terminali, esistono due tipi di uscita:
 l’<em>uscita standard</em> (<code>stdout</code>) per le informazioni generali e l’<em>errore
@@ -192,7 +192,7 @@ utenti di scegliere di reindirizzare l’uscita corretta di un programma a un
 file, continuando comunque a stampare i messaggi di errore sullo schermo.</p>
 <p>La macro <code>println!</code> è in grado di stampare solo sull’uscita standard, quindi
 dobbiamo usare qualcos’altro per stampare sull’errore standard.</p>
-<h3 id="verificare-dove-vengono-scritti-gli-errori"><a class="header" href="#verificare-dove-vengono-scritti-gli-errori">Verificare dove vengono scritti gli errori</a></h3>
+<h3 id="checking-where-errors-are-written"><a class="header" href="#checking-where-errors-are-written">Verificare dove vengono scritti gli errori</a></h3>
 <p>Prima di tutto, osserviamo come il contenuto stampato da <code>minigrep</code> viene
 attualmente scritto sull’uscita standard, inclusi eventuali messaggi di errore
 che vorremmo invece scrivere sull’errore standard. Lo faremo reindirizzando il
@@ -219,7 +219,7 @@ finito nel file. Ecco cosa contiene <em>output.txt</em>:</p>
 più utile che messaggi di errore come questo vengano stampati sull’errore
 standard, così che solo i dati di un’esecuzione corretta finiscano nel file.
 Cambieremo questo comportamento.</p>
-<h3 id="stampare-gli-errori-sullerrore-standard"><a class="header" href="#stampare-gli-errori-sullerrore-standard">Stampare gli errori sull’errore standard</a></h3>
+<h3 id="printing-errors-to-standard-error"><a class="header" href="#printing-errors-to-standard-error">Stampare gli errori sull’errore standard</a></h3>
 <p>Useremo il codice nella Lista 12-24 per cambiare il modo in cui vengono
 stampati i messaggi di errore. A causa del refactoring che abbiamo fatto
 precedentemente in questo capitolo, tutto il codice che stampa i messaggi di
@@ -311,7 +311,7 @@ How dreary to be somebody!
 </code></pre>
 <p>Questo dimostra che ora usiamo l’uscita standard per l’uscita corretta e
 l’errore standard per l’uscita degli errori, come appropriato.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Questo capitolo ha riassunto alcuni dei concetti principali che hai imparato
 finora e ha trattato come eseguire operazioni di I/O comuni in Rust. Usando gli
 argomenti da riga di comando, i file, le variabili d’ambiente e la macro

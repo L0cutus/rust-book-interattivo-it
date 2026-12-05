@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -184,13 +184,13 @@
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="treating-smart-pointers-like-regular-references-with-the-deref-trait"></a>
 <a id="treating-smart-pointers-like-regular-references-with-deref"></a></p>
-<h2 id="trattare-gli-smart-pointer-come-riferimenti-regolari"><a class="header" href="#trattare-gli-smart-pointer-come-riferimenti-regolari">Trattare gli smart pointer come riferimenti regolari</a></h2>
+<h2 id="treating-smart-pointers-like-regular-references"><a class="header" href="#treating-smart-pointers-like-regular-references">Trattare gli smart pointer come riferimenti regolari</a></h2>
 <p>Implementare il trait <code>Deref</code> ti permette di personalizzare il comportamento dell’<em>operatore di dereferenziazione</em> <code>*</code> (da non confondere con l’operatore di moltiplicazione o glob). Implementando <code>Deref</code> in modo che uno smart pointer possa essere trattato come un riferimento regolare, puoi scrivere codice che opera sui riferimenti e usare quel codice anche con gli smart pointer.</p>
 <p>Diamo prima un’occhiata a come funziona l’operatore di dereferenziazione con i riferimenti regolari. Poi, proveremo a definire un tipo personalizzato che si comporta come <code>Box&lt;T&gt;</code> e vedremo perché l’operatore di dereferenziazione non funziona come un riferimento sul nostro nuovo tipo. Esploreremo come l’implementazione del trait <code>Deref</code> rende possibile agli smart pointer di funzionare in modo simile ai riferimenti. Infine, esamineremo la funzione di deref coercion di Rust e come ci permette di lavorare sia con i riferimenti che con gli smart pointer.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="following-the-pointer-to-the-value-with-the-dereference-operator"></a>
 <a id="following-the-pointer-to-the-value"></a></p>
-<h3 id="seguire-il-riferimento-fino-al-valore"><a class="header" href="#seguire-il-riferimento-fino-al-valore">Seguire il riferimento fino al valore</a></h3>
+<h3 id="following-the-reference-to-the-value"><a class="header" href="#following-the-reference-to-the-value">Seguire il riferimento fino al valore</a></h3>
 <p>Un riferimento regolare è un tipo di puntatore, e un modo per pensare a un puntatore è come una freccia verso un valore memorizzato altrove. Nella Listing 15-6, creiamo un riferimento a un valore <code>i32</code> e poi usiamo l’operatore di dereferenziazione per seguire il riferimento fino al valore.</p>
 <figure class="listing" id="listing-15-6">
 <span class="file-name">Filename: src/main.rs</span>
@@ -220,7 +220,7 @@ For more information about this error, try `rustc --explain E0277`.
 error: could not compile `deref-example` (bin "deref-example") due to 1 previous error
 </code></pre>
 <p>Confrontare un numero e un riferimento a un numero non è consentito perché sono tipi diversi. Dobbiamo usare l’operatore di dereferenziazione per seguire il riferimento fino al valore a cui punta.</p>
-<h3 id="usare-boxt-come-un-riferimento"><a class="header" href="#usare-boxt-come-un-riferimento">Usare <code>Box&lt;T&gt;</code> come un riferimento</a></h3>
+<h3 id="using-boxt-like-a-reference"><a class="header" href="#using-boxt-like-a-reference">Usare <code>Box&lt;T&gt;</code> come un riferimento</a></h3>
 <p>Possiamo riscrivere il codice nella Listing 15-6 per usare un <code>Box&lt;T&gt;</code> invece di un riferimento; l’operatore di dereferenziazione usato sul <code>Box&lt;T&gt;</code> nella Listing 15-7 funziona nello stesso modo dell’operatore di dereferenziazione usato sul riferimento nella Listing 15-6.</p>
 <figure class="listing" id="listing-15-7">
 <span class="file-name">Filename: src/main.rs</span>
@@ -234,7 +234,7 @@ error: could not compile `deref-example` (bin "deref-example") due to 1 previous
 <figcaption><a href="#listing-15-7">Listing 15-7</a>: Using the dereference operator on a <code>Box&lt;i32&gt;</code></figcaption>
 </figure>
 <p>La differenza principale tra la Listing 15-7 e la Listing 15-6 è che qui impostiamo <code>y</code> come un’istanza di un box che punta a una copia del valore di <code>x</code> piuttosto che a un riferimento che punta al valore di <code>x</code>. Nell’ultima affermazione, possiamo usare l’operatore di dereferenziazione per seguire il puntatore del box nello stesso modo in cui abbiamo fatto quando <code>y</code> era un riferimento. Successivamente, esploreremo cosa c’è di speciale in <code>Box&lt;T&gt;</code> che ci permette di usare l’operatore di dereferenziazione definendo il nostro tipo di box.</p>
-<h3 id="definire-il-nostro-smart-pointer"><a class="header" href="#definire-il-nostro-smart-pointer">Definire il nostro smart pointer</a></h3>
+<h3 id="defining-our-own-smart-pointer"><a class="header" href="#defining-our-own-smart-pointer">Definire il nostro smart pointer</a></h3>
 <p>Costruiamo un tipo wrapper simile al tipo <code>Box&lt;T&gt;</code> fornito dalla libreria standard per sperimentare come i tipi di smart pointer si comportano diversamente dai riferimenti per impostazione predefinita. Poi, vedremo come aggiungere la capacità di usare l’operatore di dereferenziazione.</p>
 <blockquote>
 <p>Nota: C’è una grande differenza tra il tipo <code>MyBox&lt;T&gt;</code> che stiamo per costruire e il vero <code>Box&lt;T&gt;</code>: la nostra versione non memorizzerà i suoi dati sull’heap. Ci stiamo concentrando su <code>Deref</code> in questo esempio, quindi dove i dati sono effettivamente memorizzati è meno importante del comportamento simile a un puntatore.</p>
@@ -289,7 +289,7 @@ error: could not compile `deref-example` (bin "deref-example") due to 1 previous
 <p>Il nostro tipo <code>MyBox&lt;T&gt;</code> non può essere dereferenziato perché non abbiamo implementato questa capacità sul nostro tipo. Per abilitare la dereferenziazione con l’operatore <code>*</code>, implementiamo il trait <code>Deref</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="treating-a-type-like-a-reference-by-implementing-the-deref-trait"></a></p>
-<h3 id="implementare-il-trait-deref"><a class="header" href="#implementare-il-trait-deref">Implementare il trait <code>Deref</code></a></h3>
+<h3 id="implementing-the-deref-trait"><a class="header" href="#implementing-the-deref-trait">Implementare il trait <code>Deref</code></a></h3>
 <p>Come discusso in <a href="ch10-02-traits.html#implementing-a-trait-on-a-type">“Implementare un trait su un tipo”</a><!-- ignore --> nel Capitolo 10, per implementare un trait dobbiamo fornire le implementazioni per i metodi richiesti dal trait. Il trait <code>Deref</code>, fornito dalla libreria standard, richiede di implementare un metodo chiamato <code>deref</code> che prende in prestito <code>self</code> e restituisce un riferimento ai dati interni. La Listing 15-10 contiene un’implementazione di <code>Deref</code> da aggiungere alla definizione di <code>MyBox&lt;T&gt;</code>.</p>
 <figure class="listing" id="listing-15-10">
 <span class="file-name">Filename: src/main.rs</span>
@@ -331,7 +331,7 @@ impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="implicit-deref-coercions-with-functions-and-methods"></a>
 <a id="using-deref-coercions-in-functions-and-methods"></a></p>
-<h3 id="usare-la-deref-coercion-nelle-funzioni-e-nei-metodi"><a class="header" href="#usare-la-deref-coercion-nelle-funzioni-e-nei-metodi">Usare la deref coercion nelle funzioni e nei metodi</a></h3>
+<h3 id="using-deref-coercion-in-functions-and-methods"><a class="header" href="#using-deref-coercion-in-functions-and-methods">Usare la deref coercion nelle funzioni e nei metodi</a></h3>
 <p>La <em>deref coercion</em> converte un riferimento a un tipo che implementa il trait <code>Deref</code> in un riferimento a un altro tipo. Ad esempio, la deref coercion può convertire <code>&amp;String</code> in <code>&amp;str</code> perché <code>String</code> implementa il trait <code>Deref</code> in modo tale da restituire <code>&amp;str</code>. La deref coercion è una comodità che Rust esegue sugli argomenti delle funzioni e dei metodi, e funziona solo sui tipi che implementano il trait <code>Deref</code>. Avviene automaticamente quando passiamo un riferimento a un valore di un particolare tipo come argomento a una funzione o a un metodo che non corrisponde al tipo del parametro nella definizione della funzione o del metodo. Una sequenza di chiamate al metodo <code>deref</code> converte il tipo che abbiamo fornito nel tipo di cui il parametro ha bisogno.</p>
 <p>La deref coercion è stata aggiunta a Rust affinché i programmatori che scrivono chiamate a funzioni e metodi non debbano aggiungere tante riferimenti e dereferenziazioni esplicite con <code>&amp;</code> e <code>*</code>. La funzionalità di deref coercion ci permette anche di scrivere più codice che può funzionare sia per i riferimenti che per gli smart pointer.</p>
 <p>Per vedere la deref coercion in azione, usiamo il tipo <code>MyBox&lt;T&gt;</code> che abbiamo definito nella Listing 15-8 così come l’implementazione di <code>Deref</code> che abbiamo aggiunto nella Listing 15-10. La Listing 15-11 mostra la definizione di una funzione che ha un parametro di tipo string slice.</p>
@@ -411,7 +411,7 @@ impl&lt;T&gt; Deref for MyBox&lt;T&gt; {
 <p>Quando il trait <code>Deref</code> è definito per i tipi coinvolti, Rust analizzerà i tipi e userà <code>Deref::deref</code> tante volte quante necessario per ottenere un riferimento che corrisponda al tipo del parametro. Il numero di volte in cui <code>Deref::deref</code> deve essere inserito è risolto in fase di compilazione, quindi non c’è penalità in fase di esecuzione per sfruttare la deref coercion!</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="how-deref-coercion-interacts-with-mutability"></a></p>
-<h3 id="gestire-la-deref-coercion-con-riferimenti-mutabili"><a class="header" href="#gestire-la-deref-coercion-con-riferimenti-mutabili">Gestire la deref coercion con riferimenti mutabili</a></h3>
+<h3 id="handling-deref-coercion-with-mutable-references"><a class="header" href="#handling-deref-coercion-with-mutable-references">Gestire la deref coercion con riferimenti mutabili</a></h3>
 <p>Simile a come usi il trait <code>Deref</code> per sovrascrivere l’operatore <code>*</code> sui riferimenti immutabili, puoi usare il trait <code>DerefMut</code> per sovrascrivere l’operatore <code>*</code> sui riferimenti mutabili.</p>
 <p>Rust esegue la deref coercion quando trova tipi e implementazioni di trait in tre casi:</p>
 <ol>

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="esecuzione-del-codice-alla-pulizia-con-il-trait-drop"><a class="header" href="#esecuzione-del-codice-alla-pulizia-con-il-trait-drop">Esecuzione del codice alla pulizia con il trait <code>Drop</code></a></h2>
+                        <h2 id="running-code-on-cleanup-with-the-drop-trait"><a class="header" href="#running-code-on-cleanup-with-the-drop-trait">Esecuzione del codice alla pulizia con il trait <code>Drop</code></a></h2>
 <p>Il secondo trait importante per il pattern dei puntatori smart è <code>Drop</code>, che consente di personalizzare cosa accade quando un valore sta per uscire dall’ambito (scope). Puoi fornire un’implementazione del trait <code>Drop</code> per qualsiasi tipo e quel codice può essere utilizzato per rilasciare risorse come file o connessioni di rete.</p>
 <p>Stiamo introducendo <code>Drop</code> nel contesto dei puntatori smart perché la funzionalità del trait <code>Drop</code> viene utilizzata quasi sempre quando si implementa un puntatore smart. Ad esempio, quando un <code>Box&lt;T&gt;</code> viene eliminato, deallocà lo spazio sull’heap a cui il box punta.</p>
 <p>In alcuni linguaggi, per alcuni tipi, il programmatore deve chiamare del codice per liberare memoria o risorse ogni volta che finisce di usare un’istanza di quei tipi. Esempi includono handle di file, socket e lock. Se il programmatore dimentica di farlo, il sistema potrebbe sovraccaricarsi e bloccarsi. In Rust, puoi specificare che un particolare pezzo di codice venga eseguito ogni volta che un valore esce dall’ambito, e il compiler inserirà automaticamente questo codice. Di conseguenza, non devi stare attento a posizionare il codice di pulizia ovunque nel programma in cui un’istanza di un particolare tipo viene terminata: non perderai comunque risorse!</p>

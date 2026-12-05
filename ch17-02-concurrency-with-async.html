@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,12 +183,12 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="concurrency-with-async"></a></p>
-<h2 id="applicare-la-concorrenza-con-async"><a class="header" href="#applicare-la-concorrenza-con-async">Applicare la concorrenza con Async</a></h2>
+<h2 id="applying-concurrency-with-async"><a class="header" href="#applying-concurrency-with-async">Applicare la concorrenza con Async</a></h2>
 <p>In questa sezione, applicheremo <code>async</code> ad alcune delle stesse sfide di concorrenza che abbiamo affrontato con i thread nel Capitolo 16. Poiché abbiamo già discusso molte delle idee chiave in quel capitolo, qui ci concentreremo su ciò che differenzia i thread dai future.</p>
 <p>In molti casi, le API per lavorare con la concorrenza usando <code>async</code> sono molto simili a quelle per l’uso dei thread. In altri casi, finiscono per essere piuttosto diverse. Anche quando le API <em>sembrano</em> simili tra thread e <code>async</code>, spesso hanno comportamenti diversi e quasi sempre presentano caratteristiche di prestazioni differenti.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="counting"></a></p>
-<h3 id="creare-un-nuovo-task-con-spawn_task"><a class="header" href="#creare-un-nuovo-task-con-spawn_task">Creare un nuovo task con <code>spawn_task</code></a></h3>
+<h3 id="creating-a-new-task-with-spawn_task"><a class="header" href="#creating-a-new-task-with-spawn_task">Creare un nuovo task con <code>spawn_task</code></a></h3>
 <p>La prima operazione che abbiamo affrontato nella sezione <a href="ch16-01-threads.html#creating-a-new-thread-with-spawn">“Creare un nuovo thread con <code>spawn</code>”</a><!-- ignore --> del Capitolo 16 era contare fino a due su due thread separati. Facciamo la stessa cosa usando <code>async</code>. La crate <code>trpl</code> fornisce una funzione <code>spawn_task</code> che sembra molto simile all’API <code>thread::spawn</code>, e una funzione <code>sleep</code> che è una versione <code>async</code> dell’API <code>thread::sleep</code>. Possiamo usarle insieme per implementare l’esempio di conteggio, come mostrato nella Lista 17-6.</p>
 <figure class="listing" id="listing-17-6">
 <span class="file-name">Filename: src/main.rs</span>
@@ -335,7 +335,7 @@ hi number 9 from the first task!
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="message-passing"></a>
 <a id="counting-up-on-two-tasks-using-message-passing"></a></p>
-<h3 id="inviare-dati-tra-due-task-usando-il-passaggio-di-messaggi"><a class="header" href="#inviare-dati-tra-due-task-usando-il-passaggio-di-messaggi">Inviare dati tra due task usando il passaggio di messaggi</a></h3>
+<h3 id="sending-data-between-two-tasks-using-message-passing"><a class="header" href="#sending-data-between-two-tasks-using-message-passing">Inviare dati tra due task usando il passaggio di messaggi</a></h3>
 <p>Condividere dati tra future sarà anche familiare: useremo di nuovo il passaggio di messaggi, ma questa volta con versioni <code>async</code> dei tipi e delle funzioni. Percorreremo un sentiero leggermente diverso rispetto a quello che abbiamo fatto nella sezione <a href="ch16-02-message-passing.html">“Trasferire dati tra thread con il passaggio di messaggi”</a><!-- ignore --> del Capitolo 16 per illustrare alcune delle differenze chiave tra la concorrenza basata sui thread e quella basata sui future. Nella Lista 17-9, inizieremo con un solo blocco <code>async</code>, <em>non</em> generando un task separato come abbiamo fatto generando un thread separato.</p>
 <figure class="listing" id="listing-17-9">
 <span class="file-name">Filename: src/main.rs</span>
@@ -396,7 +396,7 @@ hi number 9 from the first task!
 <p>La chiamata <code>rx.recv</code> produce un future, che attendiamo. Il runtime metterà in pausa il future fino a quando non è pronto. Una volta che un messaggio arriva, il future si risolverà in <code>Some(message)</code> ogni volta che un messaggio arriva. Quando il canale si chiude, indipendentemente dal fatto che <em>alcuni</em> messaggi siano arrivati o meno, il future si risolverà invece in <code>None</code> per indicare che non ci sono più valori e quindi dovremmo smettere di interrogare, cioè smettere di attendere.</p>
 <p>Il ciclo <code>while let</code> mette insieme tutto questo. Se il risultato della chiamata <code>rx.recv().await</code> è <code>Some(message)</code>, otteniamo accesso al messaggio e possiamo usarlo nel corpo del ciclo, proprio come potremmo fare con <code>if let</code>. Se il risultato è <code>None</code>, il ciclo termina. Ogni volta che il ciclo completa, raggiunge di nuovo il punto di attesa, quindi il runtime lo mette di nuovo in pausa fino a quando non arriva un altro messaggio.</p>
 <p>Il codice ora invia e riceve con successo tutti i messaggi. Sfortunatamente, ci sono ancora un paio di problemi. Per prima cosa, i messaggi non arrivano a intervalli di mezzo secondo. Arrivano tutti in una volta, 2 secondi (2.000 millisecondi) dopo aver avviato il programma. Per un’altra cosa, questo programma non esce mai! Invece, aspetta per sempre nuovi messaggi. Dovrai spegnerlo usando <kbd>ctrl</kbd>-<kbd>C</kbd>.</p>
-<h4 id="il-codice-allinterno-di-un-blocco-async-viene-eseguito-linearmente"><a class="header" href="#il-codice-allinterno-di-un-blocco-async-viene-eseguito-linearmente">Il codice all’interno di un blocco async viene eseguito linearmente</a></h4>
+<h4 id="code-within-one-async-block-executes-linearly"><a class="header" href="#code-within-one-async-block-executes-linearly">Il codice all’interno di un blocco async viene eseguito linearmente</a></h4>
 <p>Iniziamo esaminando perché i messaggi arrivano tutti in una volta dopo l’intero ritardo, piuttosto che arrivare con ritardi tra uno e l’altro. All’interno di un dato blocco <code>async</code>, l’ordine in cui le parole chiave <code>await</code> appaiono nel codice è anche l’ordine in cui vengono eseguite quando il programma viene eseguito.</p>
 <p>C’è solo un blocco <code>async</code> nella Lista 17-10, quindi tutto al suo interno viene eseguito linearmente. Non c’è ancora concorrenza. Tutte le chiamate <code>tx.send</code> accadono, intervallate da tutte le chiamate <code>trpl::sleep</code> e dai loro punti di attesa associati. Solo allora il ciclo <code>while let</code> arriva a passare attraverso uno qualsiasi dei punti di <code>await</code> sulle chiamate <code>recv</code>.</p>
 <p>Per ottenere il comportamento che vogliamo, dove il ritardo del sonno accade tra ogni messaggio, dobbiamo mettere le operazioni <code>tx</code> e <code>rx</code> nei loro blocchi <code>async</code> separati, come mostrato nella Lista 17-11. Quindi il runtime può eseguire ciascuno di essi separatamente usando <code>trpl::join</code>, proprio come nella Lista 17-8. Ancora una volta, attendiamo il risultato della chiamata a <code>trpl::join</code>, non i singoli future. Se avessimo atteso i singoli future in sequenza, saremmo tornati a un flusso sequenziale, esattamente ciò che stiamo cercando di <em>non</em> fare.</p>
@@ -437,7 +437,7 @@ hi number 9 from the first task!
 <figcaption><a href="#listing-17-11">Listing 17-11</a>: Separare <code>send</code> e <code>recv</code> nei loro blocchi <code>async</code> e attendere i future per quei blocchi</figcaption>
 </figure>
 <p>Con il codice aggiornato nella Lista 17-11, i messaggi vengono stampati a intervalli di 500 millisecondi, piuttosto che tutti in fretta dopo 2 secondi.</p>
-<h4 id="spostare-lownership-in-un-blocco-async"><a class="header" href="#spostare-lownership-in-un-blocco-async">Spostare l’ownership in un blocco async</a></h4>
+<h4 id="moving-ownership-into-an-async-block"><a class="header" href="#moving-ownership-into-an-async-block">Spostare l’ownership in un blocco async</a></h4>
 <p>Il programma comunque non esce mai, a causa del modo in cui il ciclo <code>while let</code> interagisce con <code>trpl::join</code>:</p>
 <ul>
 <li>Il future restituito da <code>trpl::join</code> completa solo una volta che <em>entrambi</em> i future passati ad esso sono completati.</li>
@@ -488,7 +488,7 @@ hi number 9 from the first task!
 <figcaption><a href="#listing-17-12">Listing 17-12</a>: Una revisione del codice dalla Lista 17-11 che si spegne correttamente quando completo</figcaption>
 </figure>
 <p>Quando eseguiamo <em>questa</em> versione del codice, si spegne elegantemente dopo che l’ultimo messaggio è stato inviato e ricevuto. Successivamente, vediamo cosa dovrebbe cambiare per inviare dati da più di un future.</p>
-<h4 id="unire-un-numero-di-future-con-la-macro-join"><a class="header" href="#unire-un-numero-di-future-con-la-macro-join">Unire un numero di future con la macro <code>join!</code></a></h4>
+<h4 id="joining-a-number-of-futures-with-the-join-macro"><a class="header" href="#joining-a-number-of-futures-with-the-join-macro">Unire un numero di future con la macro <code>join!</code></a></h4>
 <p>Questo canale <code>async</code> è anche un canale multi-produttore, quindi possiamo chiamare <code>clone</code> su <code>tx</code> se vogliamo inviare messaggi da più future, come mostrato nella Lista 17-13.</p>
 <figure class="listing" id="listing-17-13">
 <span class="file-name">Filename: src/main.rs</span>

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="accettare-gli-argomenti-della-riga-di-comando"><a class="header" href="#accettare-gli-argomenti-della-riga-di-comando">Accettare gli argomenti della riga di comando</a></h2>
+                        <h2 id="accepting-command-line-arguments"><a class="header" href="#accepting-command-line-arguments">Accettare gli argomenti della riga di comando</a></h2>
 <p>Creiamo un nuovo progetto con, come sempre, <code>cargo new</code>. Chiameremo il nostro progetto <code>minigrep</code> per distinguerlo dal tool <code>grep</code> che potresti già avere sul tuo sistema:</p>
 <pre><code class="language-console">$ cargo new minigrep
      Created binary (application) `minigrep` project
@@ -191,7 +191,7 @@ $ cd minigrep
 <pre><code class="language-console">$ cargo run -- searchstring example-filename.txt
 </code></pre>
 <p>Al momento, il programma generato da <code>cargo new</code> non può elaborare gli argomenti che gli forniamo. Alcune librerie esistenti su <a href="https://crates.io/">crates.io</a> possono aiutare a scrivere un programma che accetta argomenti della riga di comando, ma poiché stai appena imparando questo concetto, implementiamo questa funzionalità noi stessi.</p>
-<h3 id="leggere-i-valori-degli-argomenti"><a class="header" href="#leggere-i-valori-degli-argomenti">Leggere i valori degli argomenti</a></h3>
+<h3 id="reading-the-argument-values"><a class="header" href="#reading-the-argument-values">Leggere i valori degli argomenti</a></h3>
 <p>Per consentire a <code>minigrep</code> di leggere i valori degli argomenti della riga di comando che gli passiamo, avremo bisogno della funzione <code>std::env::args</code> fornita dalla libreria standard di Rust. Questa funzione restituisce un iteratore degli argomenti della riga di comando passati a <code>minigrep</code>. Tratteremo gli iteratori in dettaglio nel <a href="ch13-00-functional-features.html">Capitolo 13</a><!-- ignore -->. Per ora, devi conoscere solo due dettagli sugli iteratori: gli iteratori producono una serie di valori e possiamo chiamare il metodo <code>collect</code> su un iteratore per trasformarlo in una collezione, come un vettore, che contiene tutti gli elementi prodotti dall’iteratore.</p>
 <p>Il codice nella Lista 12-1 consente al tuo programma <code>minigrep</code> di leggere qualsiasi argomento della riga di comando passato ad esso e poi raccogliere i valori in un vettore.</p>
 <figure class="listing" id="listing-12-1">
@@ -206,7 +206,7 @@ fn main() {
 </figure>
 <p>Per prima cosa, portiamo il modulo <code>std::env</code> nell’ambito (scope) con un’istruzione <code>use</code> in modo da poter usare la sua funzione <code>args</code>. Nota che la funzione <code>std::env::args</code> è annidata in due livelli di moduli. Come discusso nel <a href="ch07-04-bringing-paths-into-scope-with-the-use-keyword.html#creating-idiomatic-use-paths">Capitolo 7</a><!-- ignore -->, nei casi in cui la funzione desiderata è annidata in più di un modulo, abbiamo scelto di portare nell’ambito il modulo genitore piuttosto che la funzione. Facendo così, possiamo facilmente usare altre funzioni da <code>std::env</code>. È anche meno ambiguo rispetto all’aggiunta di <code>use std::env::args</code> e poi chiamare la funzione solo con <code>args</code>, perché <code>args</code> potrebbe facilmente essere scambiata per una funzione definita nel modulo corrente.</p>
 <section class="note" aria-role="note">
-<h3 id="la-funzione-args-e-unicode-non-valido"><a class="header" href="#la-funzione-args-e-unicode-non-valido">La funzione <code>args</code> e Unicode non valido</a></h3>
+<h3 id="the-args-function-and-invalid-unicode"><a class="header" href="#the-args-function-and-invalid-unicode">La funzione <code>args</code> e Unicode non valido</a></h3>
 <p>Nota che <code>std::env::args</code> andrà in panic se qualsiasi argomento contiene Unicode non valido. Se il tuo programma deve accettare argomenti contenenti Unicode non valido, usa invece <code>std::env::args_os</code>. Quella funzione restituisce un iteratore che produce valori <code>OsString</code> invece di valori <code>String</code>. Abbiamo scelto di usare <code>std::env::args</code> qui per semplicità perché i valori <code>OsString</code> differiscono per piattaforma e sono più complessi da gestire rispetto ai valori <code>String</code>.</p>
 </section>
 <p>Nella prima riga di <code>main</code>, chiamiamo <code>env::args</code> e usiamo immediatamente <code>collect</code> per trasformare l’iteratore in un vettore contenente tutti i valori prodotti dall’iteratore. Possiamo usare la funzione <code>collect</code> per creare molti tipi di collezioni, quindi annotiamo esplicitamente il tipo di <code>args</code> per specificare che vogliamo un vettore di stringhe. Sebbene tu abbia molto raramente bisogno di annotare i tipi in Rust, <code>collect</code> è una funzione per cui spesso è necessario annotare perché Rust non è in grado di inferire il tipo di collezione che desideri.</p>
@@ -230,7 +230,7 @@ fn main() {
 ]
 </code></pre>
 <p>Nota che il primo valore nel vettore è <code>"target/debug/minigrep"</code>, che è il nome del nostro binario. Questo corrisponde al comportamento della lista degli argomenti in C, consentendo ai programmi di usare il nome con cui sono stati invocati durante la loro esecuzione. Spesso è comodo avere accesso al nome del programma nel caso tu voglia stamparlo nei messaggi o cambiare il comportamento del programma in base all’alias della riga di comando usato per invocare il programma. Ma ai fini di questo capitolo, lo ignoreremo e salveremo solo i due argomenti di cui abbiamo bisogno.</p>
-<h3 id="salvare-i-valori-degli-argomenti-in-variabili"><a class="header" href="#salvare-i-valori-degli-argomenti-in-variabili">Salvare i valori degli argomenti in variabili</a></h3>
+<h3 id="saving-the-argument-values-in-variables"><a class="header" href="#saving-the-argument-values-in-variables">Salvare i valori degli argomenti in variabili</a></h3>
 <p>Il programma è attualmente in grado di accedere ai valori specificati come argomenti della riga di comando. Ora dobbiamo salvare i valori dei due argomenti in variabili in modo da poter usare i valori nel resto del programma. Lo facciamo nella Lista 12-2.</p>
 <figure class="listing" id="listing-12-2">
 <span class="file-name">Filename: src/main.rs</span>

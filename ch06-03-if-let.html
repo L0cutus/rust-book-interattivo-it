@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="controllo-di-flusso-conciso-con-if-let-e-letelse"><a class="header" href="#controllo-di-flusso-conciso-con-if-let-e-letelse">Controllo di flusso conciso con <code>if let</code> e <code>let...else</code></a></h2>
+                        <h2 id="concise-control-flow-with-if-let-and-letelse"><a class="header" href="#concise-control-flow-with-if-let-and-letelse">Controllo di flusso conciso con <code>if let</code> e <code>let...else</code></a></h2>
 <p>La sintassi <code>if let</code> ti consente di combinare <code>if</code> e <code>let</code> in un modo meno verboso per gestire i valori che corrispondono a un solo pattern, ignorando tutti gli altri. Considera il programma nella Lista 6-6 che effettua un match su un valore <code>Option&lt;u8&gt;</code> nella variabile <code>config_max</code>, ma vuole eseguire il codice solo se il valore è la variante <code>Some</code>.</p>
 <figure class="listing" id="listing-6-6">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -251,7 +251,7 @@
         count += 1;
     }
 <span class="boring">}</span></code></pre>
-<h2 id="rimanere-sul-percorso-felice-con-letelse"><a class="header" href="#rimanere-sul-percorso-felice-con-letelse">Rimanere sul “percorso felice” con <code>let...else</code></a></h2>
+<h2 id="staying-on-the-happy-path-with-letelse"><a class="header" href="#staying-on-the-happy-path-with-letelse">Rimanere sul “percorso felice” con <code>let...else</code></a></h2>
 <p>Il pattern comune è eseguire un certo calcolo quando un valore è presente e restituire un valore predefinito in caso contrario. Continuando con il nostro esempio delle monete con un valore <code>UsState</code>, se volessimo dire qualcosa di divertente a seconda di quanto fosse antico lo stato sulla quarter, potremmo introdurre un metodo su <code>UsState</code> per controllare l’età di uno stato, così:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)] // so we can inspect the state in a minute
 </span><span class="boring">enum UsState {
@@ -437,7 +437,7 @@
 <p>Se hai una situazione in cui la logica del tuo programma è troppo verbosa da esprimere usando un <code>match</code>, ricorda che <code>if let</code> e <code>let...else</code> sono anch’essi nella tua cassetta degli attrezzi Rust.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch06-03-if-let&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Se la funzione ha un effetto solo in una condizione, un `if let` è la scelta più idiomatica.&#92;n&quot;,&quot;id&quot;:&quot;b2e05b2a-1f98-4498-9a9b-e1e358adf476&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`if let`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`match`&quot;],&quot;prompt&quot;:&quot;Quale costrutto di controllo del flusso sarebbe più idiomatico usare nella seguente funzione?&#92;n&#92;n```&#92;nenum Location {&#92;n  Point(i32),&#92;n  Range(i32, i32)&#92;n}&#92;n&#92;nfn print_range_max(loc: &amp;Location) {  &#92;n  // print the second field of Range, if loc is a Range&#92;n}&#92;n```&#92;n&quot;}},{&quot;context&quot;:&quot; &#92;nSe la funzione deve restituire un valore per ogni condizione, allora un `match` è la scelta più appropriata.&#92;n&quot;,&quot;id&quot;:&quot;fe17286b-67ed-43a7-a1df-10afee7921cc&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`match`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`if let`&quot;],&quot;prompt&quot;:&quot;Quale costrutto di controllo del flusso sarebbe più idiomatico usare nella seguente funzione?&#92;n&#92;n```&#92;nenum Location {&#92;n  Point(i32),&#92;n  Range(i32, i32)&#92;n}&#92;n&#92;nfn get_start(loc: &amp;Location) -&gt; i32 { &#92;n  // return the first field of Range or the only field of Point  &#92;n}&#92;n```&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Abbiamo ora trattato come usare gli enum per creare tipi personalizzati che possono essere uno di un insieme di valori enumerati. Abbiamo mostrato come il tipo <code>Option&lt;T&gt;</code> della libreria standard ti aiuti a usare il sistema dei tipi per prevenire errori. Quando i valori degli enum contengono dati al loro interno, puoi usare <code>match</code> o <code>if let</code> per estrarre e usare quei valori, a seconda di quanti casi devi gestire.</p>
 <p>I tuoi programmi Rust possono ora esprimere concetti del tuo dominio usando struct ed enum. Creare tipi personalizzati da usare nella tua API garantisce la sicurezza dei tipi: il compilatore si assicurerà che le tue funzioni ricevano solo valori del tipo che ogni funzione si aspetta.</p>
 <p>Per fornire ai tuoi utenti un’API ben organizzata, semplice da usare e che esponga esattamente ciò di cui gli utenti hanno bisogno, rivolgiamoci ora ai moduli di Rust.</p>

@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="funzioni-e-closure-avanzate"><a class="header" href="#funzioni-e-closure-avanzate">Funzioni e closure avanzate</a></h2>
+                        <h2 id="advanced-functions-and-closures"><a class="header" href="#advanced-functions-and-closures">Funzioni e closure avanzate</a></h2>
 <p>Questa sezione esplora alcune funzionalità avanzate relative a funzioni e closure, inclusi i puntatori a funzione e la restituzione di closure.</p>
-<h3 id="puntatori-a-funzione"><a class="header" href="#puntatori-a-funzione">Puntatori a funzione</a></h3>
+<h3 id="function-pointers"><a class="header" href="#function-pointers">Puntatori a funzione</a></h3>
 <p>Abbiamo parlato di come passare le closure alle funzioni; puoi anche passare funzioni regolari alle funzioni! Questa tecnica è utile quando si desidera passare una funzione già definita invece di definirne una nuova. Le funzioni vengono convertite nel tipo <code>fn</code> (con la <em>f</em> minuscola), da non confondere con il trait di closure <code>Fn</code>. Il tipo <code>fn</code> è chiamato <em>puntatore a funzione</em>. Passare funzioni tramite puntatori a funzione ti permetterà di usare le funzioni come argomenti per altre funzioni.</p>
 <p>La sintassi per specificare che un parametro è un puntatore a funzione è simile a quella delle closure, come mostrato nella Lista 20-28, dove abbiamo definito una funzione <code>add_one</code> che aggiunge 1 al suo parametro. La funzione <code>do_twice</code> accetta due parametri: un puntatore a funzione a qualsiasi funzione che accetta un parametro <code>i32</code> e restituisce un <code>i32</code>, e un valore <code>i32</code>. La funzione <code>do_twice</code> chiama la funzione <code>f</code> due volte, passandole il valore <code>arg</code>, quindi somma i risultati delle due chiamate alla funzione. La funzione <code>main</code> chiama <code>do_twice</code> con gli argomenti <code>add_one</code> e <code>5</code>.</p>
 <figure class="listing" id="listing-20-28">
@@ -240,7 +240,7 @@ fn main() {
 <figcaption><a href="#listing-20-31">Listing 20-31</a>: Utilizzo di un inizializzatore enum con il metodo <code>map</code> per creare un’istanza <code>Status</code> da numeri</figcaption>
 </figure>
 <p>Qui creiamo istanze <code>Status::Value</code> usando ogni valore <code>u32</code> nell’intervallo su cui viene chiamato <code>map</code> utilizzando la funzione di inizializzazione di <code>Status::Value</code>. Alcune persone preferiscono questo stile e altre preferiscono usare le closure. Vengono compilati nello stesso codice, quindi usa lo stile che ti risulta più chiaro.</p>
-<h3 id="restituzione-di-closure"><a class="header" href="#restituzione-di-closure">Restituzione di closure</a></h3>
+<h3 id="returning-closures"><a class="header" href="#returning-closures">Restituzione di closure</a></h3>
 <p>Le closure sono rappresentate da trait, il che significa che non puoi restituire le closure direttamente. Nella maggior parte dei casi in cui potresti voler restituire un trait, puoi invece usare il tipo concreto che implementa il trait come valore di ritorno della funzione. Tuttavia, di solito non puoi farlo con le closure perché non hanno un tipo concreto restituibile; non è consentito usare il puntatore a funzione <code>fn</code> come tipo di ritorno se la closure cattura qualsiasi valore dal suo ambito (scope), ad esempio.</p>
 <p>Invece, userai normalmente la sintassi <code>impl Trait</code> di cui abbiamo parlato nel Capitolo 10. Puoi restituire qualsiasi tipo di funzione, usando <code>Fn</code>, <code>FnOnce</code> e <code>FnMut</code>. Ad esempio, il codice nella Lista 20-32 verrà compilato correttamente.</p>
 <figure class="listing" id="listing-20-32">

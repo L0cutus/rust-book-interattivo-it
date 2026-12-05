@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="installing-binaries-from-cratesio-with-cargo-install"></a></p>
-<h2 id="installare-binari-con-cargo-install"><a class="header" href="#installare-binari-con-cargo-install">Installare binari con <code>cargo install</code></a></h2>
+<h2 id="installing-binaries-with-cargo-install"><a class="header" href="#installing-binaries-with-cargo-install">Installare binari con <code>cargo install</code></a></h2>
 <p>Il comando <code>cargo install</code> ti consente di installare e utilizzare crate binarie localmente. Questo non è pensato per sostituire i pacchetti di sistema; è piuttosto un modo comodo per gli sviluppatori Rust di installare strumenti condivisi da altri su <a href="https://crates.io/">crates.io</a><!-- ignore -->. Nota che puoi installare solo pacchetti che hanno target binari. Un <em>target binario</em> è il programma eseguibile creato se la crate contiene un file <em>src/main.rs</em> o un altro file specificato come binario, a differenza di un target libreria che non è eseguibile da solo ma è adatto per essere incluso in altri programmi. Di solito, le crate hanno informazioni nel file README su che tipo di crate sono: una libreria, un binario o entrambe.</p>
 <p>Tutti i binari installati con <code>cargo install</code> vengono salvati nella cartella <em>bin</em> della radice di installazione. Se hai installato Rust usando <em>rustup.rs</em> e non hai configurazioni personalizzate, questa directory sarà <em>$HOME/.cargo/bin</em>. Assicurati che questa directory sia presente nella tua variabile <code>$PATH</code> per poter eseguire i programmi installati con <code>cargo install</code>.</p>
 <p>Ad esempio, nel Capitolo 12 abbiamo menzionato che esiste un’implementazione Rust del tool <code>grep</code> chiamata <code>ripgrep</code> per la ricerca nei file. Per installare <code>ripgrep</code>, possiamo eseguire il seguente comando:</p>

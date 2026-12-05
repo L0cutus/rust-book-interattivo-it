@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="workspaces-di-cargo"><a class="header" href="#workspaces-di-cargo">Workspaces di Cargo</a></h2>
+                        <h2 id="cargo-workspaces"><a class="header" href="#cargo-workspaces">Workspaces di Cargo</a></h2>
 <p>Nel Capitolo 12, abbiamo creato un pacchetto che includeva un crate binario e un crate libreria. Man mano che il tuo progetto si sviluppa, potresti scoprire che il crate libreria continua a crescere e vorresti dividere ulteriormente il tuo pacchetto in più crate libreria. Cargo offre una funzionalità chiamata <em>workspaces</em> che può aiutare a gestire più pacchetti correlati che vengono sviluppati in parallelo.</p>
-<h3 id="creare-un-workspace"><a class="header" href="#creare-un-workspace">Creare un Workspace</a></h3>
+<h3 id="creating-a-workspace"><a class="header" href="#creating-a-workspace">Creare un Workspace</a></h3>
 <p>Un <em>workspace</em> è un insieme di pacchetti che condividono lo stesso <em>Cargo.lock</em> e la stessa directory di output. Creiamo un progetto utilizzando un workspace: useremo codice banale per poterci concentrare sulla struttura del workspace. Ci sono diversi modi per strutturare un workspace, quindi ne mostreremo solo uno comune. Avremo un workspace contenente un binario e due librerie. Il binario, che fornirà la funzionalità principale, dipenderà dalle due librerie. Una libreria fornirà una funzione <code>add_one</code> e l’altra libreria una funzione <code>add_two</code>. Questi tre crate faranno parte dello stesso workspace. Iniziamo creando una nuova directory per il workspace:</p>
 <pre><code class="language-console">$ mkdir add
 $ cd add
@@ -220,7 +220,7 @@ members = ["adder"]
 └── target
 </code></pre>
 <p>Il workspace ha una sola directory <em>target</em> al livello superiore in cui verranno posizionati gli artefatti compilati; il pacchetto <code>adder</code> non ha una propria directory <em>target</em>. Anche se eseguissimo <code>cargo build</code> dall’interno della directory <em>adder</em>, gli artefatti compilati finirebbero comunque in <em>add/target</em> anziché in <em>add/adder/target</em>. Cargo struttura la directory <em>target</em> in un workspace in questo modo perché i crate in un workspace sono destinati a dipendere l’uno dall’altro. Se ogni crate avesse la propria directory <em>target</em>, ogni crate dovrebbe ricompilare ciascuno degli altri crate nel workspace per posizionare gli artefatti nella propria directory <em>target</em>. Condividendo una sola directory <em>target</em>, i crate possono evitare ricompilazioni non necessarie.</p>
-<h3 id="creare-il-secondo-pacchetto-nel-workspace"><a class="header" href="#creare-il-secondo-pacchetto-nel-workspace">Creare il Secondo Pacchetto nel Workspace</a></h3>
+<h3 id="creating-the-second-package-in-the-workspace"><a class="header" href="#creating-the-second-package-in-the-workspace">Creare il Secondo Pacchetto nel Workspace</a></h3>
 <p>Successivamente, creiamo un altro pacchetto membro nel workspace e chiamiamolo <code>add_one</code>. Genera un nuovo crate libreria chiamato <code>add_one</code>:</p>
 <!-- manual-regeneration
 cd listings/ch14-more-about-cargo/output-only-02-add-one/add
@@ -297,7 +297,7 @@ Hello, world! 10 plus one is 11!
 <p>Questo esegue il codice in <em>adder/src/main.rs</em>, che dipende dal crate <code>add_one</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="depending-on-an-external-package-in-a-workspace"></a></p>
-<h3 id="dipendere-da-un-pacchetto-esterno"><a class="header" href="#dipendere-da-un-pacchetto-esterno">Dipendere da un Pacchetto Esterno</a></h3>
+<h3 id="depending-on-an-external-package"><a class="header" href="#depending-on-an-external-package">Dipendere da un Pacchetto Esterno</a></h3>
 <p>Nota che il workspace ha un solo file <em>Cargo.lock</em> al livello superiore, piuttosto che avere un <em>Cargo.lock</em> nella directory di ogni crate. Questo assicura che tutti i crate utilizzino la stessa versione di tutte le dipendenze. Se aggiungiamo il pacchetto <code>rand</code> ai file <em>adder/Cargo.toml</em> e <em>add_one/Cargo.toml</em>, Cargo risolverà entrambi a una sola versione di <code>rand</code> e la registrerà nell’unico <em>Cargo.lock</em>. Far sì che tutti i crate nel workspace utilizzino le stesse dipendenze significa che i crate saranno sempre compatibili tra loro. Aggiungiamo il crate <code>rand</code> alla sezione <code>[dependencies]</code> nel file <em>add_one/Cargo.toml</em> in modo da poter usare il crate <code>rand</code> nel crate <code>add_one</code>:</p>
 <!-- When updating the version of `rand` used, also update the version of
 `rand` used in these files so they all match:
@@ -350,7 +350,7 @@ error[E0432]: unresolved import `rand`
 <p>Per correggere questo, modifica il file <em>Cargo.toml</em> per il pacchetto <code>adder</code> e indica che <code>rand</code> è una dipendenza anche per esso. Costruire il pacchetto <code>adder</code> aggiungerà <code>rand</code> alla lista delle dipendenze per <code>adder</code> in <em>Cargo.lock</em>, ma non verranno scaricate copie aggiuntive di <code>rand</code>. Cargo assicurerà che ogni crate in ogni pacchetto nel workspace che usa il pacchetto <code>rand</code> utilizzi la stessa versione, purché specifichino versioni compatibili di <code>rand</code>, risparmiando spazio e assicurando che i crate nel workspace siano compatibili tra loro.</p>
 <p>Se i crate nel workspace specificano versioni incompatibili della stessa dipendenza, Cargo risolverà ciascuna di esse ma cercherà comunque di risolvere il minor numero possibile di versioni.</p>
 <p>Nota che Cargo assicura la compatibilità solo all’interno delle regole della [Versionamento Semantico]. Ad esempio, supponiamo che un workspace abbia un crate che dipende da <code>rand</code> 0.8.0, e un altro crate che dipende da <code>rand</code> 0.8.1. Le regole semver dicono che 0.8.1 è compatibile con 0.8.0, quindi entrambi i crate dipenderanno da 0.8.1 (o potenzialmente da una patch più recente, come 0.8.2). Ma se un crate dipende da <code>rand</code> 0.7.0 e un altro da <code>rand</code> 0.8.0, quelle versioni sono incompatibili secondo il versionamento semantico. Pertanto, Cargo utilizzerà una versione diversa di <code>rand</code> per ogni crate.</p>
-<h3 id="aggiungere-un-test-a-un-workspace"><a class="header" href="#aggiungere-un-test-a-un-workspace">Aggiungere un Test a un Workspace</a></h3>
+<h3 id="adding-a-test-to-a-workspace"><a class="header" href="#adding-a-test-to-a-workspace">Aggiungere un Test a un Workspace</a></h3>
 <p>Per un ulteriore miglioramento, aggiungiamo un test della funzione <code>add_one::add_one</code> all’interno del crate <code>add_one</code>:</p>
 <p><span class="filename">Nome file: add_one/src/lib.rs</span></p>
 <pre><code class="language-rust noplayground">pub fn add_one(x: i32) -&gt; i32 {

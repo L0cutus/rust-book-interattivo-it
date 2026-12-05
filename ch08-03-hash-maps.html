@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,11 +181,11 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="memorizzare-chiavi-con-valori-associati-nelle-mappe-hash"><a class="header" href="#memorizzare-chiavi-con-valori-associati-nelle-mappe-hash">Memorizzare chiavi con valori associati nelle mappe hash</a></h2>
+                        <h2 id="storing-keys-with-associated-values-in-hash-maps"><a class="header" href="#storing-keys-with-associated-values-in-hash-maps">Memorizzare chiavi con valori associati nelle mappe hash</a></h2>
 <p>L’ultima delle nostre collezioni comuni è la mappa hash. Il tipo <code>HashMap&lt;K, V&gt;</code> memorizza una mappatura di chiavi di tipo <code>K</code> a valori di tipo <code>V</code> utilizzando una <em>funzione di hashing</em>, che determina come disporre queste chiavi e valori in memoria. Molti linguaggi di programmazione supportano questo tipo di struttura dati, ma spesso usano un nome diverso, come <em>hash</em>, <em>map</em>, <em>object</em>, <em>hash table</em>, <em>dictionary</em> o <em>associative array</em>, solo per citarne alcuni.</p>
 <p>Le mappe hash sono utili quando si desidera cercare dati non utilizzando un indice, come si può fare con i vettori, ma utilizzando una chiave che può essere di qualsiasi tipo. Ad esempio, in un gioco, potresti tenere traccia del punteggio di ogni squadra in una mappa hash in cui ogni chiave è il nome di una squadra e i valori sono i punteggi di ciascuna squadra. Dato il nome di una squadra, puoi recuperare il suo punteggio.</p>
 <p>In questa sezione esamineremo l’API di base delle mappe hash, ma molte altre funzionalità sono nascoste nelle funzioni definite su <code>HashMap&lt;K, V&gt;</code> dalla libreria standard. Come sempre, consulta la documentazione della libreria standard per ulteriori informazioni.</p>
-<h3 id="creare-una-nuova-mappa-hash"><a class="header" href="#creare-una-nuova-mappa-hash">Creare una nuova mappa hash</a></h3>
+<h3 id="creating-a-new-hash-map"><a class="header" href="#creating-a-new-hash-map">Creare una nuova mappa hash</a></h3>
 <p>Un modo per creare una mappa hash vuota è usare <code>new</code> e aggiungere elementi con <code>insert</code>. Nell’Elenco 8-20, stiamo tenendo traccia dei punteggi di due squadre i cui nomi sono <em>Blue</em> e <em>Yellow</em>. La squadra Blue inizia con 10 punti, e la squadra Yellow inizia con 50.</p>
 <figure class="listing" id="listing-8-20">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -200,7 +200,7 @@
 </figure>
 <p>Nota che dobbiamo prima usare <code>use</code> per importare <code>HashMap</code> dalla parte collections della libreria standard. Delle nostre tre collezioni comuni, questa è la meno utilizzata, quindi non è inclusa nelle funzionalità portate automaticamente nell’ambito (scope) nel prelude. Le mappe hash hanno anche meno supporto dalla libreria standard; ad esempio, non c’è una macro integrata per costruirle.</p>
 <p>Proprio come i vettori, le mappe hash memorizzano i loro dati sull’heap. Questa <code>HashMap</code> ha chiavi di tipo <code>String</code> e valori di tipo <code>i32</code>. Come i vettori, le mappe hash sono omogenee: tutte le chiavi devono avere lo stesso tipo e tutti i valori devono avere lo stesso tipo.</p>
-<h3 id="accedere-ai-valori-in-una-mappa-hash"><a class="header" href="#accedere-ai-valori-in-una-mappa-hash">Accedere ai valori in una mappa hash</a></h3>
+<h3 id="accessing-values-in-a-hash-map"><a class="header" href="#accessing-values-in-a-hash-map">Accedere ai valori in una mappa hash</a></h3>
 <p>Possiamo ottenere un valore dalla mappa hash fornendo la sua chiave al metodo <code>get</code>, come mostrato nell’Elenco 8-21.</p>
 <figure class="listing" id="listing-8-21">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -236,7 +236,7 @@ Blue: 10
 </code></pre>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="hash-maps-and-ownership"></a></p>
-<h3 id="gestire-lownership-nelle-mappe-hash"><a class="header" href="#gestire-lownership-nelle-mappe-hash">Gestire l’ownership nelle mappe hash</a></h3>
+<h3 id="managing-ownership-in-hash-maps"><a class="header" href="#managing-ownership-in-hash-maps">Gestire l’ownership nelle mappe hash</a></h3>
 <p>Per i tipi che implementano il trait <code>Copy</code>, come <code>i32</code>, i valori vengono copiati nella mappa hash. Per i valori posseduti come <code>String</code>, i valori verranno spostati e la mappa hash sarà il proprietario di quei valori, come dimostrato nell’Elenco 8-22.</p>
 <figure class="listing" id="listing-8-22">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -254,10 +254,10 @@ Blue: 10
 </figure>
 <p>Non siamo in grado di usare le variabili <code>field_name</code> e <code>field_value</code> dopo che sono state spostate nella mappa hash con la chiamata a <code>insert</code>.</p>
 <p>Se inseriamo riferimenti ai valori nella mappa hash, i valori non verranno spostati nella mappa hash. I valori a cui i riferimenti puntano devono essere validi per almeno tanto tempo quanto la mappa hash è valida. Parleremo più estesamente di questi problemi in <a href="ch10-03-lifetime-syntax.html#validating-references-with-lifetimes">“Validare i riferimenti con i lifetime”</a><!-- ignore --> nel Capitolo 10.</p>
-<h3 id="aggiornare-una-mappa-hash"><a class="header" href="#aggiornare-una-mappa-hash">Aggiornare una mappa hash</a></h3>
+<h3 id="updating-a-hash-map"><a class="header" href="#updating-a-hash-map">Aggiornare una mappa hash</a></h3>
 <p>Sebbene il numero di coppie chiave-valore sia espandibile, ogni chiave unica può avere solo un valore associato alla volta (ma non viceversa: ad esempio, sia la squadra Blue che la squadra Yellow potrebbero avere il valore <code>10</code> memorizzato nella mappa hash <code>scores</code>).</p>
 <p>Quando si desidera modificare i dati in una mappa hash, bisogna decidere come gestire il caso in cui una chiave ha già un valore assegnato. Potresti sostituire il vecchio valore con il nuovo valore, ignorando completamente il vecchio valore. Potresti mantenere il vecchio valore e ignorare il nuovo valore, aggiungendo il nuovo valore solo se la chiave <em>non</em> ha già un valore. Oppure potresti combinare il vecchio valore e il nuovo valore. Vediamo come fare ciascuno di questi!</p>
-<h4 id="sovrascrivere-un-valore"><a class="header" href="#sovrascrivere-un-valore">Sovrascrivere un valore</a></h4>
+<h4 id="overwriting-a-value"><a class="header" href="#overwriting-a-value">Sovrascrivere un valore</a></h4>
 <p>Se inseriamo una chiave e un valore in una mappa hash e poi inseriamo la stessa chiave con un valore diverso, il valore associato a quella chiave verrà sostituito. Anche se il codice nell’Elenco 8-23 chiama <code>insert</code> due volte, la mappa hash conterrà solo una coppia chiave-valore perché stiamo inserendo il valore per la chiave della squadra Blue entrambe le volte.</p>
 <figure class="listing" id="listing-8-23">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -275,7 +275,7 @@ Blue: 10
 <p>Questo codice stamperà <code>{"Blue": 25}</code>. Il valore originale di <code>10</code> è stato sovrascritto.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="only-inserting-a-value-if-the-key-has-no-value"></a></p>
-<h4 id="aggiungere-una-chiave-e-un-valore-solo-se-la-chiave-non-è-presente"><a class="header" href="#aggiungere-una-chiave-e-un-valore-solo-se-la-chiave-non-è-presente">Aggiungere una chiave e un valore solo se la chiave non è presente</a></h4>
+<h4 id="adding-a-key-and-value-only-if-a-key-isnt-present"><a class="header" href="#adding-a-key-and-value-only-if-a-key-isnt-present">Aggiungere una chiave e un valore solo se la chiave non è presente</a></h4>
 <p>È comune controllare se una particolare chiave esiste già nella mappa hash con un valore e poi intraprendere le seguenti azioni: se la chiave esiste nella mappa hash, il valore esistente dovrebbe rimanere così com’è; se la chiave non esiste, inserirla e un valore per essa.</p>
 <p>Le mappe hash hanno un’API speciale per questo chiamata <code>entry</code> che prende la chiave che vuoi controllare come parametro. Il valore restituito dal metodo <code>entry</code> è un enum chiamato <code>Entry</code> che rappresenta un valore che potrebbe o meno esistere. Supponiamo di voler controllare se la chiave per la squadra Yellow ha un valore associato. Se non ce l’ha, vogliamo inserire il valore <code>50</code>, e lo stesso per la squadra Blue. Usando l’API <code>entry</code>, il codice sembra l’Elenco 8-24.</p>
 <figure class="listing" id="listing-8-24">
@@ -294,7 +294,7 @@ Blue: 10
 </figure>
 <p>Il metodo <code>or_insert</code> su <code>Entry</code> è definito per restituire un riferimento mutabile al valore per la chiave <code>Entry</code> corrispondente se quella chiave esiste, e se non esiste, inserisce il parametro come nuovo valore per questa chiave e restituisce un riferimento mutabile al nuovo valore. Questa tecnica è molto più pulita che scrivere la logica da soli e, inoltre, si integra meglio con il borrow checker.</p>
 <p>Eseguire il codice nell’Elenco 8-24 stamperà <code>{"Yellow": 50, "Blue": 10}</code>. La prima chiamata a <code>entry</code> inserirà la chiave per la squadra Yellow con il valore <code>50</code> perché la squadra Yellow non ha già un valore. La seconda chiamata a <code>entry</code> non cambierà la mappa hash, perché la squadra Blue ha già il valore <code>10</code>.</p>
-<h4 id="aggiornare-un-valore-in-base-al-vecchio-valore"><a class="header" href="#aggiornare-un-valore-in-base-al-vecchio-valore">Aggiornare un valore in base al vecchio valore</a></h4>
+<h4 id="updating-a-value-based-on-the-old-value"><a class="header" href="#updating-a-value-based-on-the-old-value">Aggiornare un valore in base al vecchio valore</a></h4>
 <p>Un altro caso d’uso comune per le mappe hash è cercare il valore di una chiave e poi aggiornarlo in base al vecchio valore. Ad esempio, l’Elenco 8-25 mostra codice che conta quante volte ogni parola appare in un certo testo. Usiamo una mappa hash con le parole come chiavi e incrementiamo il valore per tenere traccia di quante volte abbiamo visto quella parola. Se è la prima volta che vediamo una parola, inseriremo prima il valore <code>0</code>.</p>
 <figure class="listing" id="listing-8-25">
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
@@ -315,11 +315,11 @@ Blue: 10
 </figure>
 <p>Questo codice stamperà <code>{"world": 2, "hello": 1, "wonderful": 1}</code>. Potresti vedere le stesse coppie chiave-valore stampate in un ordine diverso: ricorda da <a href="#accessing-values-in-a-hash-map">“Accedere ai valori in una mappa hash”</a><!-- ignore --> che l’iterazione su una mappa hash avviene in un ordine arbitrario.</p>
 <p>Il metodo <code>split_whitespace</code> restituisce un iteratore su subslice, separate da spazi, del valore in <code>text</code>. Il metodo <code>or_insert</code> restituisce un riferimento mutabile (<code>&amp;mut V</code>) al valore per la chiave specificata. Qui, memorizziamo quel riferimento mutabile nella variabile <code>count</code>, quindi per assegnare a quel valore, dobbiamo prima dereferenziare <code>count</code> usando l’asterisco (<code>*</code>). Il riferimento mutabile esce dall’ambito (scope) alla fine del ciclo <code>for</code>, quindi tutte queste modifiche sono sicure e consentite dalle regole del prestito (borrowing).</p>
-<h3 id="funzioni-di-hashing"><a class="header" href="#funzioni-di-hashing">Funzioni di hashing</a></h3>
+<h3 id="hashing-functions"><a class="header" href="#hashing-functions">Funzioni di hashing</a></h3>
 <p>Per impostazione predefinita, <code>HashMap</code> usa una funzione di hashing chiamata <em>SipHash</em> che può fornire resistenza agli attacchi di negazione del servizio (DoS) che coinvolgono le tabelle hash<sup class="footnote-reference" id="fr-siphash-1"><a href="#footnote-siphash">1</a></sup><!-- ignore -->. Questo non è l’algoritmo di hashing più veloce disponibile, ma il compromesso per una maggiore sicurezza che deriva dalla perdita di prestazioni ne vale la pena. Se profili il tuo codice e scopri che la funzione di hashing predefinita è troppo lenta per i tuoi scopi, puoi passare a un’altra funzione specificando un hasher diverso. Un <em>hasher</em> è un tipo che implementa il trait <code>BuildHasher</code>. Parleremo dei trait e di come implementarli nel <a href="ch10-02-traits.html">Capitolo 10</a><!-- ignore -->. Non è necessariamente necessario implementare il proprio hasher da zero; <a href="https://crates.io/">crates.io</a><!-- ignore --> ha librerie condivise da altri utenti Rust che forniscono hasher che implementano molti algoritmi di hashing comuni.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch08-03-hashmap&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`h` non può essere modificato (`h.insert(&#92;&quot;k2&#92;&quot;, 1)`) mentre un riferimento immutabile (`v1`) ad esso è ancora attivo.&#92;n&quot;,&quot;id&quot;:&quot;f76aba3c-2e95-428a-9366-93b03264a8b6&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:6},&quot;prompt&quot;:{&quot;program&quot;:&quot;use std::collections::HashMap;&#92;nfn main() {&#92;n  let mut h = HashMap::new();&#92;n  h.insert(&#92;&quot;k1&#92;&quot;, 0);&#92;n  let v1 = &amp;h[&#92;&quot;k1&#92;&quot;];&#92;n  h.insert(&#92;&quot;k2&#92;&quot;, 1);&#92;n  let v2 = &amp;h[&#92;&quot;k2&#92;&quot;];&#92;n  println!(&#92;&quot;{} {}&#92;&quot;, v1, v2);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;Questo programma memorizza un vettore di indici per ogni occorrenza di una determinata lettera in una hashmap.&#92;nQuindi somma tutti gli indici per la lettera &#39;l&#39;, che si trova agli indici 2 e 3 nella stringa `&#92;&quot;hello!&#92;&quot;`.&#92;n&quot;,&quot;id&quot;:&quot;6028c7f5-b373-475f-ba43-553773c7b3b7&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;5&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;use std::collections::HashMap;&#92;nfn main() {&#92;n  let mut h: HashMap&lt;char, Vec&lt;usize&gt;&gt; = HashMap::new();&#92;n  for (i, c) in &#92;&quot;hello!&#92;&quot;.chars().enumerate() {&#92;n    h.entry(c).or_insert(Vec::new()).push(i);&#92;n  }&#92;n  let mut sum = 0;&#92;n  for i in h.get(&amp;&#39;l&#39;).unwrap() {&#92;n    sum += *i;&#92;n  }&#92;n  println!(&#92;&quot;{}&#92;&quot;, sum);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>I vettori, le stringhe e le mappe hash forniranno una grande quantità di funzionalità necessaria nei programmi quando devi memorizzare, accedere e modificare i dati. Ecco alcuni esercizi che ora dovresti essere in grado di risolvere:</p>
 <ol>
 <li>Data una lista di interi, usa un vettore e restituisci la mediana (quando ordinata, il valore nella posizione centrale) e la moda (il valore che si verifica più spesso; una mappa hash sarà utile qui) della lista.</li>

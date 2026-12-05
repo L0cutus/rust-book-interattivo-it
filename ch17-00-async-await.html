@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="fondamenti-della-programmazione-asincrona-async-await-futures-e-streams"><a class="header" href="#fondamenti-della-programmazione-asincrona-async-await-futures-e-streams">Fondamenti della programmazione asincrona: Async, Await, Futures e Streams</a></h1>
+                        <h1 id="fundamentals-of-asynchronous-programming-async-await-futures-and-streams"><a class="header" href="#fundamentals-of-asynchronous-programming-async-await-futures-and-streams">Fondamenti della programmazione asincrona: Async, Await, Futures e Streams</a></h1>
 <p>Molte operazioni che chiediamo al computer di eseguire possono richiedere tempo per completarsi. Sarebbe utile poter fare qualcos’altro mentre aspettiamo che questi processi a lunga esecuzione terminino. I computer moderni offrono due tecniche per lavorare su più operazioni contemporaneamente: il parallelismo e la concorrenza. La logica dei nostri programmi, tuttavia, è scritta in modo prevalentemente lineare. Vorremmo poter specificare le operazioni che un programma deve eseguire e i punti in cui una funzione potrebbe mettersi in pausa e un’altra parte del programma potrebbe essere eseguita al suo posto, senza dover specificare in anticipo esattamente l’ordine e il modo in cui ogni pezzo di codice dovrebbe essere eseguito. La <em>programmazione asincrona</em> è un’astrazione che ci permette di esprimere il nostro codice in termini di potenziali punti di pausa e risultati finali, occupandosi dei dettagli del coordinamento per noi.</p>
 <p>Questo capitolo si basa sull’uso dei thread per il parallelismo e la concorrenza introdotto nel Capitolo 16, presentando un approccio alternativo alla scrittura del codice: i futures, gli stream e la sintassi <code>async</code> e <code>await</code> di Rust, che ci permettono di esprimere come le operazioni potrebbero essere asincrone, e le crate di terze parti che implementano i runtime asincroni: codice che gestisce e coordina l’esecuzione delle operazioni asincrone.</p>
 <p>Consideriamo un esempio. Supponiamo di esportare un video creato per una celebrazione familiare, un’operazione che può richiedere da minuti a ore. L’esportazione del video utilizzerà tutta la potenza CPU e GPU disponibile. Se si disponesse di un solo core CPU e il sistema operativo non sospendesse l’esportazione fino al suo completamento — ovvero, se la eseguisse in modo <em>sincrono</em> — non si potrebbe fare nient’altro sul computer mentre quel task è in esecuzione. Sarebbe un’esperienza piuttosto frustrante. Fortunatamente, il sistema operativo del computer può, e lo fa, interrompere invisibilmente l’esportazione abbastanza spesso da permettere di svolgere altri lavori contemporaneamente.</p>
@@ -200,7 +200,7 @@
 <li>Come il multithreading e l’async forniscano soluzioni complementari che si possono combinare in molti casi</li>
 </ul>
 <p>Prima di vedere come funziona l’async in pratica, però, dobbiamo fare una breve deviazione per discutere le differenze tra parallelismo e concorrenza.</p>
-<h2 id="parallelismo-e-concorrenza"><a class="header" href="#parallelismo-e-concorrenza">Parallelismo e Concorrenza</a></h2>
+<h2 id="parallelism-and-concurrency"><a class="header" href="#parallelism-and-concurrency">Parallelismo e Concorrenza</a></h2>
 <p>Finora abbiamo trattato parallelismo e concorrenza come termini intercambiabili. Ora dobbiamo distinguerli più precisamente, perché le differenze emergeranno quando inizieremo a lavorare.</p>
 <p>Consideriamo i diversi modi in cui un team potrebbe suddividere il lavoro su un progetto software. Si potrebbe assegnare a un singolo membro più task, assegnare a ogni membro un task, o usare un mix dei due approcci.</p>
 <p>Quando un individuo lavora su diversi task diversi prima che uno di essi sia completo, questa è <em>concorrenza</em>. Un modo per implementare la concorrenza è simile ad avere due progetti diversi aperti sul computer, e quando ci si annoia o si è bloccati su un progetto, si passa all’altro. Si è solo una persona, quindi non si può fare progresso su entrambi i task esattamente nello stesso momento, ma si può fare multitasking, facendo progresso su uno alla volta passando dall’uno all’altro (vedi Figura 17-1).</p>

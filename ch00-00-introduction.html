@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="introduzione"><a class="header" href="#introduzione">Introduzione</a></h1>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduzione</a></h1>
 <blockquote>
 <p>Nota: Questa edizione del libro è la stessa di <a href="https://nostarch.com/rust-programming-language-3rd-edition">The Rust Programming
 Language</a> disponibile in formato cartaceo ed ebook da <a href="https://nostarch.com/">No Starch
@@ -195,10 +195,10 @@ Rust sfida questo conflitto. Bilanciando una potente capacità tecnica e una
 grande esperienza per lo sviluppatore, Rust ti offre la possibilità di
 controllare i dettagli di basso livello (come l’uso della memoria) senza tutti
 i grattacapi tradizionalmente associati a tale controllo.</p>
-<h2 id="a-chi-è-destinato-rust"><a class="header" href="#a-chi-è-destinato-rust">A chi è destinato Rust</a></h2>
+<h2 id="who-rust-is-for"><a class="header" href="#who-rust-is-for">A chi è destinato Rust</a></h2>
 <p>Rust è ideale per molte persone per una varietà di motivi. Diamo un’occhiata ad
 alcuni dei gruppi più importanti.</p>
-<h3 id="team-di-sviluppatori"><a class="header" href="#team-di-sviluppatori">Team di sviluppatori</a></h3>
+<h3 id="teams-of-developers"><a class="header" href="#teams-of-developers">Team di sviluppatori</a></h3>
 <p>Rust si sta rivelando uno strumento produttivo per la collaborazione tra grandi
 team di sviluppatori con diversi livelli di conoscenza della programmazione di
 sistemi. Il codice di basso livello è soggetto a vari bug sottili, che nella
@@ -222,24 +222,24 @@ inline.</li>
 </ul>
 <p>Utilizzando questi e altri strumenti nell’ecosistema Rust, gli sviluppatori
 possono essere produttivi mentre scrivono codice a livello di sistema.</p>
-<h3 id="studenti"><a class="header" href="#studenti">Studenti</a></h3>
+<h3 id="students"><a class="header" href="#students">Studenti</a></h3>
 <p>Rust è per gli studenti e per coloro che sono interessati a imparare i
 concetti dei sistemi. Usando Rust, molte persone hanno imparato argomenti come
 lo sviluppo di sistemi operativi. La comunità è molto accogliente e felice di
 rispondere alle domande degli studenti. Attraverso sforzi come questo libro, i
 team di Rust vogliono rendere i concetti dei sistemi più accessibili a più
 persone, specialmente a quelle nuove alla programmazione.</p>
-<h3 id="aziende"><a class="header" href="#aziende">Aziende</a></h3>
+<h3 id="companies"><a class="header" href="#companies">Aziende</a></h3>
 <p>Centinaia di aziende, grandi e piccole, usano Rust in produzione per una
 varietà di compiti, inclusi strumenti da riga di comando, servizi web,
 strumenti DevOps, dispositivi embedded, analisi e transcodifica audio e video,
 criptovalute, bioinformatica, motori di ricerca, applicazioni Internet of
 Things, machine learning e persino parti importanti del browser web Firefox.</p>
-<h3 id="sviluppatori-open-source"><a class="header" href="#sviluppatori-open-source">Sviluppatori Open Source</a></h3>
+<h3 id="open-source-developers"><a class="header" href="#open-source-developers">Sviluppatori Open Source</a></h3>
 <p>Rust è per le persone che vogliono costruire il linguaggio di programmazione
 Rust, la comunità, gli strumenti di sviluppo e le librerie. Ci piacerebbe
 averti come contributore al linguaggio Rust.</p>
-<h3 id="persone-che-apprezzano-la-velocità-e-la-stabilità"><a class="header" href="#persone-che-apprezzano-la-velocità-e-la-stabilità">Persone che apprezzano la velocità e la stabilità</a></h3>
+<h3 id="people-who-value-speed-and-stability"><a class="header" href="#people-who-value-speed-and-stability">Persone che apprezzano la velocità e la stabilità</a></h3>
 <p>Rust è per le persone che bramano velocità e stabilità in un linguaggio. Per
 velocità, intendiamo sia la rapidità con cui il codice Rust può essere
 eseguito sia la velocità con cui Rust ti permette di scrivere programmi. I
@@ -255,7 +255,7 @@ qui sono solo alcuni dei principali stakeholder. Nel complesso, la più grande
 ambizione di Rust è eliminare i compromessi che i programmatori hanno accettato
 per decenni fornendo sicurezza <em>e</em> produttività, velocità <em>e</em> ergonomia. Prova
 Rust e vedi se le sue scelte funzionano per te.</p>
-<h2 id="a-chi-è-destinato-questo-libro"><a class="header" href="#a-chi-è-destinato-questo-libro">A chi è destinato questo libro</a></h2>
+<h2 id="who-this-book-is-for"><a class="header" href="#who-this-book-is-for">A chi è destinato questo libro</a></h2>
 <p>Questo libro presuppone che tu abbia scritto codice in un altro linguaggio di
 programmazione, ma non fa alcuna assunzione su quale. Abbiamo cercato di
 rendere il materiale ampiamente accessibile a persone provenienti da una vasta
@@ -263,7 +263,7 @@ gamma di background di programmazione. Non spendiamo molto tempo a parlare di
 cosa <em>è</em> la programmazione o di come pensarla. Se sei completamente nuovo alla
 programmazione, sarebbe meglio leggere un libro che fornisca specificamente
 un’introduzione alla programmazione.</p>
-<h2 id="come-usare-questo-libro"><a class="header" href="#come-usare-questo-libro">Come usare questo libro</a></h2>
+<h2 id="how-to-use-this-book"><a class="header" href="#how-to-use-this-book">Come usare questo libro</a></h2>
 <p>In generale, questo libro presuppone che tu lo legga in sequenza dall’inizio
 alla fine. I capitoli successivi si basano sui concetti dei capitoli
 precedenti, e i capitoli precedenti potrebbero non approfondire i dettagli su
@@ -276,7 +276,7 @@ capitoli sul progetto; gli altri sono capitoli sui concetti.</p>
 <p><strong>Il Capitolo 1</strong> spiega come installare Rust, come scrivere un programma
 “Hello, world!” e come usare Cargo, il gestore di pacchetti e lo strumento di
 build di Rust. <strong>Il Capitolo 2</strong> è un’introduzione pratica alla scrittura di un
-programma in Rust, facendoti costruire un gioco di indovinamento di numeri.
+programma in Rust, facendoti costruire un gioco in cui bisogna indovinare un numero.
 Qui, trattiamo i concetti ad alto livello e i capitoli successivi forniranno
 ulteriori dettagli. Se vuoi sporcarti le mani subito, il Capitolo 2 è il posto
 giusto. Se sei un apprendista particolarmente meticoloso che preferisce
@@ -357,7 +357,7 @@ funzionare:</p>
 </div>
 <p>Nella maggior parte delle situazioni, ti condurremo alla versione corretta di
 qualsiasi codice che non compila.</p>
-<h2 id="codice-sorgente"><a class="header" href="#codice-sorgente">Codice sorgente</a></h2>
+<h2 id="source-code"><a class="header" href="#source-code">Codice sorgente</a></h2>
 <p>I file sorgente da cui è generato questo libro si trovano su
 <a href="https://github.com/rust-lang/book/tree/main/src">GitHub</a>.</p>
 

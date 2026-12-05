@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,14 +181,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="ciao-cargo"><a class="header" href="#ciao-cargo">Ciao, Cargo!</a></h2>
+                        <h2 id="hello-cargo"><a class="header" href="#hello-cargo">Ciao, Cargo!</a></h2>
 <p>Cargo è il sistema di build e il gestore di pacchetti di Rust. La maggior parte dei Rustacean usa questo strumento per gestire i propri progetti Rust perché Cargo si occupa di molte attività al posto tuo, come compilare il tuo codice, scaricare le librerie da cui il tuo codice dipende e compilare quelle librerie. (Chiamiamo le librerie di cui il tuo codice ha bisogno <em>dipendenze</em>.)</p>
 <p>I programmi Rust più semplici, come quello che abbiamo scritto finora, non hanno alcuna dipendenza. Se avessimo creato il progetto “Hello, world!” con Cargo, avrebbe utilizzato solo la parte di Cargo che gestisce la compilazione del tuo codice. Man mano che scrivi programmi Rust più complessi, aggiungerai dipendenze e, se inizi un progetto usando Cargo, aggiungere dipendenze sarà molto più facile.</p>
 <p>Poiché la stragrande maggioranza dei progetti Rust usa Cargo, il resto di questo libro presuppone che tu stia usando Cargo. Cargo viene installato insieme a Rust se hai usato gli installer ufficiali discussi nella sezione <a href="ch01-01-installation.html#installation">“Installazione”</a><!-- ignore -->. Se hai installato Rust in altri modi, verifica se Cargo è installato inserendo il seguente comando nel tuo terminale:</p>
 <pre><code class="language-console">$ cargo --version
 </code></pre>
 <p>Se vedi un numero di versione, ce l’hai! Se vedi un errore, come <code>command not found</code>, consulta la documentazione del tuo metodo di installazione per determinare come installare Cargo separatamente.</p>
-<h3 id="creare-un-progetto-con-cargo"><a class="header" href="#creare-un-progetto-con-cargo">Creare un progetto con Cargo</a></h3>
+<h3 id="creating-a-project-with-cargo"><a class="header" href="#creating-a-project-with-cargo">Creare un progetto con Cargo</a></h3>
 <p>Creiamo un nuovo progetto usando Cargo e vediamo come differisce dal nostro progetto “Hello, world!” originale. Torna alla tua directory <em>projects</em> (o ovunque tu abbia deciso di archiviare il tuo codice). Poi, su qualsiasi sistema operativo, esegui il seguente comando:</p>
 <pre><code class="language-console">$ cargo new hello_cargo
 $ cd hello_cargo
@@ -223,7 +223,7 @@ edition = "2024"
 <p>Cargo ha generato un programma “Hello, world!” per te, proprio come quello che abbiamo scritto nella Lista 1-1! Finora, le differenze tra il nostro progetto e il progetto generato da Cargo sono che Cargo ha posizionato il codice nella directory <em>src</em> e abbiamo un file di configurazione <em>Cargo.toml</em> nella directory principale.</p>
 <p>Cargo si aspetta che i tuoi file sorgente risiedano all’interno della directory <em>src</em>. La directory principale del progetto è solo per file README, informazioni sulla licenza, file di configurazione e qualsiasi altra cosa non correlata al tuo codice. Usare Cargo ti aiuta a organizzare i tuoi progetti. C’è un posto per ogni cosa e ogni cosa è al suo posto.</p>
 <p>Se hai iniziato un progetto che non usa Cargo, come abbiamo fatto con il progetto “Hello, world!”, puoi convertirlo in un progetto che usa Cargo. Sposta il codice del progetto nella directory <em>src</em> e crea un file <em>Cargo.toml</em> appropriato. Un modo semplice per ottenere quel file <em>Cargo.toml</em> è eseguire <code>cargo init</code>, che lo creerà automaticamente per te.</p>
-<h3 id="compilare-ed-eseguire-un-progetto-cargo"><a class="header" href="#compilare-ed-eseguire-un-progetto-cargo">Compilare ed eseguire un progetto Cargo</a></h3>
+<h3 id="building-and-running-a-cargo-project"><a class="header" href="#building-and-running-a-cargo-project">Compilare ed eseguire un progetto Cargo</a></h3>
 <p>Ora vediamo cosa cambia quando compiliamo ed eseguiamo il programma “Hello, world!” con Cargo! Dalla tua directory <em>hello_cargo</em>, compila il tuo progetto inserendo il seguente comando:</p>
 <pre><code class="language-console">$ cargo build
    Compiling hello_cargo v0.1.0 (file:///projects/hello_cargo)
@@ -263,11 +263,11 @@ Hello, world!
 <li>Invece di salvare il risultato della build nella stessa directory del nostro codice, Cargo lo salva nella directory <em>target/debug</em>.</li>
 </ul>
 <p>Un ulteriore vantaggio dell’uso di Cargo è che i comandi sono gli stessi indipendentemente dal sistema operativo su cui stai lavorando. Quindi, a questo punto, non forniremo più istruzioni specifiche per Linux e macOS rispetto a Windows.</p>
-<h3 id="compilare-per-la-release"><a class="header" href="#compilare-per-la-release">Compilare per la release</a></h3>
+<h3 id="building-for-release"><a class="header" href="#building-for-release">Compilare per la release</a></h3>
 <p>Quando il tuo progetto è finalmente pronto per la release, puoi usare <code>cargo build --release</code> per compilarlo con le ottimizzazioni. Questo comando creerà un eseguibile in <em>target/release</em> invece che in <em>target/debug</em>. Le ottimizzazioni rendono il tuo codice Rust più veloce, ma attivarle allunga il tempo necessario per compilare il tuo programma. Questo è il motivo per cui ci sono due profili diversi: uno per lo sviluppo, quando vuoi ricompilare rapidamente e spesso, e un altro per costruire il programma finale che darai a un utente, che non verrà ricompilato ripetutamente e che funzionerà il più velocemente possibile. Se stai facendo benchmarking del tempo di esecuzione del tuo codice, assicurati di eseguire <code>cargo build --release</code> e fare il benchmark con l’eseguibile in <em>target/release</em>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="cargo-as-convention"></a></p>
-<h3 id="sfruttare-le-convenzioni-di-cargo"><a class="header" href="#sfruttare-le-convenzioni-di-cargo">Sfruttare le convenzioni di Cargo</a></h3>
+<h3 id="leveraging-cargos-conventions"><a class="header" href="#leveraging-cargos-conventions">Sfruttare le convenzioni di Cargo</a></h3>
 <p>Con progetti semplici, Cargo non offre molto valore rispetto all’uso semplice di <code>rustc</code>, ma dimostrerà il suo valore man mano che i tuoi programmi diventano più intricati. Una volta che i programmi crescono fino a più file o hanno bisogno di una dipendenza, è molto più facile lasciare che Cargo coordini la build.</p>
 <p>Anche se il progetto <code>hello_cargo</code> è semplice, ora utilizza gran parte degli strumenti reali che userai nel resto della tua carriera Rust. In effetti, per lavorare su qualsiasi progetto esistente, puoi usare i seguenti comandi per scaricare il codice usando Git, cambiare nella directory di quel progetto e compilare:</p>
 <pre><code class="language-console">$ git clone example.org/someproject
@@ -277,7 +277,7 @@ $ cargo build
 <p>Per maggiori informazioni su Cargo, consulta la <a href="https://doc.rust-lang.org/cargo/">sua documentazione</a>.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch01-03-hello-cargo&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Cargo non monitora i tuoi file per impostazione predefinita. Tuttavia, puoi usare plugin come [cargo-watch](https://crates.io/crates/cargo-watch) a questo scopo.&#92;n&quot;,&quot;id&quot;:&quot;c1b7cc2e-b5fb-4b67-b0bb-600d82931f08&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Cargo monitora le modifiche ai file e riesegue il binario quando rileva una modifica&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Cargo scarica e compila tutte le dipendenze del progetto&quot;,&quot;Cargo compila il progetto in un binario nella directory `target/debug`&quot;,&quot;Cargo esegue il binario del progetto&quot;],&quot;prompt&quot;:&quot;Supponiamo di aver appena scaricato un progetto Cargo e di eseguire `cargo run` dalla riga di comando. Quale affermazione NON è vera su ciò che accade successivamente?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Sei già partito alla grande nel tuo viaggio con Rust! In questo capitolo, hai imparato come:</p>
 <ul>
 <li>Installare l’ultima versione stabile di Rust usando <code>rustup</code>.</li>
@@ -286,7 +286,7 @@ $ cargo build
 <li>Scrivere ed eseguire un programma “Hello, world!” usando <code>rustc</code> direttamente.</li>
 <li>Creare ed eseguire un nuovo progetto usando le convenzioni di Cargo.</li>
 </ul>
-<p>Questo è un ottimo momento per costruire un programma più sostanziale per abituarsi a leggere e scrivere codice Rust. Quindi, nel Capitolo 2, costruiremo un programma di gioco di indovinelli. Se preferisci iniziare imparando come funzionano i concetti di programmazione comuni in Rust, vedi il Capitolo 3 e poi torna al Capitolo 2.</p>
+<p>Questo è un ottimo momento per costruire un programma più sostanziale per abituarsi a leggere e scrivere codice Rust. Quindi, nel Capitolo 2, costruiremo un gioco per indovinare un numero. Se preferisci iniziare imparando come funzionano i concetti di programmazione comuni in Rust, vedi il Capitolo 3 e poi torna al Capitolo 2.</p>
 <script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
 
                     </main>

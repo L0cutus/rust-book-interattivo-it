@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,14 +181,14 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="futures-e-la-sintassi-async"><a class="header" href="#futures-e-la-sintassi-async">Futures e la sintassi Async</a></h2>
+                        <h2 id="futures-and-the-async-syntax"><a class="header" href="#futures-and-the-async-syntax">Futures e la sintassi Async</a></h2>
 <p>Gli elementi chiave della programmazione asincrona in Rust sono i <em>futures</em> e le parole chiave <code>async</code> e <code>await</code> di Rust.</p>
 <p>Un <em>future</em> è un valore che potrebbe non essere pronto ora, ma che diventerà pronto in un certo punto del futuro. (Questo stesso concetto appare in molti linguaggi, a volte con altri nomi come <em>task</em> o <em>promise</em>.) Rust fornisce un trait <code>Future</code> come blocco di costruzione in modo che diverse operazioni asincrone possano essere implementate con diverse strutture dati ma con un’interfaccia comune. In Rust, i futures sono tipi che implementano il trait <code>Future</code>. Ogni future contiene le proprie informazioni sui progressi compiuti e su cosa significhi “pronto”.</p>
 <p>Puoi applicare la parola chiave <code>async</code> a blocchi e funzioni per specificare che possono essere interrotti e ripresi. All’interno di un blocco async o di una funzione async, puoi usare la parola chiave <code>await</code> per <em>attendere un future</em> (ovvero, aspettare che diventi pronto). Qualsiasi punto in cui attendi un future all’interno di un blocco o di una funzione async è un potenziale punto in cui quel blocco o quella funzione può mettersi in pausa e riprendere. Il processo di verifica con un future per vedere se il suo valore è già disponibile è chiamato <em>polling</em>.</p>
 <p>Alcuni altri linguaggi, come C# e JavaScript, usano anche le parole chiave <code>async</code> e <code>await</code> per la programmazione asincrona. Se hai familiarità con quei linguaggi, potresti notare alcune differenze significative nel modo in cui Rust gestisce la sintassi. C’è un buon motivo, come vedremo!</p>
 <p>Quando scriviamo Rust asincrono, usiamo le parole chiave <code>async</code> e <code>await</code> la maggior parte delle volte. Rust le compila in codice equivalente usando il trait <code>Future</code>, proprio come compila i cicli <code>for</code> in codice equivalente usando il trait <code>Iterator</code>. Tuttavia, poiché Rust fornisce il trait <code>Future</code>, puoi anche implementarlo per i tuoi tipi di dati quando ne hai bisogno. Molte delle funzioni che vedremo in questo capitolo restituiscono tipi con le proprie implementazioni di <code>Future</code>. Torneremo alla definizione del trait alla fine del capitolo e approfondiremo come funziona, ma questo è un livello di dettaglio sufficiente per andare avanti.</p>
 <p>Tutto ciò potrebbe sembrare un po’ astratto, quindi scriviamo il nostro primo programma asincrono: un piccolo web scraper. Passeremo due URL dalla riga di comando, li recupereremo contemporaneamente e restituirò il risultato di quello che finisce per primo. Questo esempio avrà una buona quantità di nuova sintassi, ma non preoccuparti: spiegheremo tutto ciò che devi sapere man mano che procediamo.</p>
-<h2 id="il-nostro-primo-programma-asincrono"><a class="header" href="#il-nostro-primo-programma-asincrono">Il nostro primo programma asincrono</a></h2>
+<h2 id="our-first-async-program"><a class="header" href="#our-first-async-program">Il nostro primo programma asincrono</a></h2>
 <p>Per mantenere il focus di questo capitolo sull’apprendimento dell’asincrono piuttosto che sul destreggiarsi tra parti dell’ecosistema, abbiamo creato la crate <code>trpl</code> (<code>trpl</code> sta per “The Rust Programming Language”). Ri-esporta tutti i tipi, i trait e le funzioni di cui avrai bisogno, principalmente dalle crate <a href="https://crates.io/crates/futures"><code>futures</code></a><!-- ignore --> e <a href="https://tokio.rs"><code>tokio</code></a><!-- ignore -->. La crate <code>futures</code> è una sede ufficiale per la sperimentazione di Rust per il codice asincrono, ed è effettivamente dove il trait <code>Future</code> è stato originariamente progettato. Tokio è il runtime asincrono più utilizzato in Rust oggi, specialmente per le applicazioni web. Ci sono altri ottimi runtime là fuori, e potrebbero essere più adatti ai tuoi scopi. Usiamo la crate <code>tokio</code> sotto il cofano per <code>trpl</code> perché è ben testata e ampiamente utilizzata.</p>
 <p>In alcuni casi, <code>trpl</code> rinomina o incapsula le API originali per mantenerti concentrato sui dettagli rilevanti per questo capitolo. Se vuoi capire cosa fa la crate, ti incoraggiamo a controllare <a href="https://github.com/rust-lang/book/tree/main/packages/trpl">il suo codice sorgente</a>. Potrai vedere da quale crate proviene ogni ri-esportazione, e abbiamo lasciato commenti estesi che spiegano cosa fa la crate.</p>
 <p>Crea un nuovo progetto binario chiamato <code>hello-async</code> e aggiungi la crate <code>trpl</code> come dipendenza:</p>
@@ -197,7 +197,7 @@ $ cd hello-async
 $ cargo add trpl
 </code></pre>
 <p>Ora possiamo usare i vari pezzi forniti da <code>trpl</code> per scrivere il nostro primo programma asincrono. Costruiremo un piccolo strumento da riga di comando che recupera due pagine web, estrae l’elemento <code>&lt;title&gt;</code> da ciascuna e stampa il titolo della pagina che completa l’intero processo per prima.</p>
-<h3 id="definire-la-funzione-page_title"><a class="header" href="#definire-la-funzione-page_title">Definire la funzione page_title</a></h3>
+<h3 id="defining-the-page_title-function"><a class="header" href="#defining-the-page_title-function">Definire la funzione page_title</a></h3>
 <p>Iniziamo scrivendo una funzione che prende un URL di pagina come parametro, fa una richiesta ad esso e restituisce il testo dell’elemento <code>&lt;title&gt;</code> (vedi Listing 17-1).</p>
 <figure class="listing" id="listing-17-1">
 <span class="file-name">Filename: src/main.rs</span>
@@ -272,7 +272,7 @@ fn page_title(url: &amp;str) -&gt; impl Future&lt;Output = Option&lt;String&gt;&
 <p>Ora possiamo chiamare <code>page_title</code> in <code>main</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="determining-a-single-pages-title"></a></p>
-<h3 id="eseguire-una-funzione-asincrona-con-un-runtime"><a class="header" href="#eseguire-una-funzione-asincrona-con-un-runtime">Eseguire una funzione asincrona con un runtime</a></h3>
+<h3 id="executing-an-async-function-with-a-runtime"><a class="header" href="#executing-an-async-function-with-a-runtime">Eseguire una funzione asincrona con un runtime</a></h3>
 <p>Per iniziare, otterremo il titolo per una singola pagina, mostrato nel Listing 17-3. Sfortunatamente, questo codice non compila ancora.</p>
 <figure class="listing" id="listing-17-3">
 <span class="file-name">Filename: src/main.rs</span>
@@ -375,7 +375,7 @@ The title for https://www.rust-lang.org was
 <p>Ora mettiamo insieme questi pezzi e vediamo come possiamo scrivere codice concorrente.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="racing-our-two-urls-against-each-other"></a></p>
-<h3 id="far-competere-due-url-luno-contro-laltro-contemporaneamente"><a class="header" href="#far-competere-due-url-luno-contro-laltro-contemporaneamente">Far competere due URL l’uno contro l’altro contemporaneamente</a></h3>
+<h3 id="racing-two-urls-against-each-other-concurrently"><a class="header" href="#racing-two-urls-against-each-other-concurrently">Far competere due URL l’uno contro l’altro contemporaneamente</a></h3>
 <p>Nel Listing 17-5, chiamiamo <code>page_title</code> con due diversi URL passati dalla riga di comando e li facciamo competere selezionando whichever future finisce per primo.</p>
 <figure class="listing" id="listing-17-5">
 <span class="file-name">Filename: src/main.rs</span>

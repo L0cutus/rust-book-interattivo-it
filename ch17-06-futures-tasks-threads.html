@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="mettere-tutto-insieme-future-task-e-thread"><a class="header" href="#mettere-tutto-insieme-future-task-e-thread">Mettere tutto insieme: future, task e thread</a></h2>
+                        <h2 id="putting-it-all-together-futures-tasks-and-threads"><a class="header" href="#putting-it-all-together-futures-tasks-and-threads">Mettere tutto insieme: future, task e thread</a></h2>
 <p>Come abbiamo visto nel <a href="http://localhost:3000/ch16-00-concurrency.html">Capitolo 16</a><!-- ignore -->, i thread offrono un approccio alla concorrenza. In questo capitolo ne abbiamo visto un altro: l’uso di <code>async</code> con future e stream. Se ti stai chiedendo quando scegliere un metodo rispetto all’altro, la risposta è: dipende! E in molti casi, la scelta non è tra thread <em>o</em> async, ma piuttosto tra thread <em>e</em> async.</p>
 <p>Molti sistemi operativi forniscono modelli di concorrenza basati sui thread da decenni e, di conseguenza, molti linguaggi di programmazione li supportano. Tuttavia, questi modelli non sono privi di compromessi. Su molti sistemi operativi, ogni thread utilizza una quantità significativa di memoria. I thread sono inoltre un’opzione disponibile solo quando il sistema operativo e l’hardware li supportano. A differenza dei computer desktop e mobili più diffusi, alcuni sistemi embedded non hanno affatto un sistema operativo, e quindi non hanno nemmeno i thread.</p>
 <p>Il modello async offre un diverso—e in ultima analisi complementare—insieme di compromessi. Nel modello async, le operazioni concorrenti non richiedono i propri thread. Possono invece essere eseguite su task, come quando abbiamo usato <code>trpl::spawn_task</code> per avviare un lavoro da una funzione sincrona nella sezione sugli stream. Un task è simile a un thread, ma invece di essere gestito dal sistema operativo, è gestito da codice a livello di libreria: il runtime.</p>
@@ -220,7 +220,7 @@ fn main() {
 </figure>
 <p>Iniziamo creando un canale async, quindi avviamo un thread che assume la proprietà del lato mittente del canale usando la parola chiave <code>move</code>. All’interno del thread, inviamo i numeri da 1 a 10, dormendo per un secondo tra uno e l’altro. Infine, eseguiamo una future creata con un blocco async passato a <code>trpl::block_on</code>, proprio come abbiamo fatto per tutto il capitolo. In quella future, attendiamo quei messaggi, proprio come negli altri esempi di passaggio di messaggi che abbiamo visto.</p>
 <p>Per tornare allo scenario con cui abbiamo aperto il capitolo, immagina di eseguire un insieme di task di codifica video usando un thread dedicato (perché la codifica video è limitata dalla CPU) ma notificando all’interfaccia utente che queste operazioni sono terminate tramite un canale async. Ci sono innumerevoli esempi di questo tipo di combinazioni in casi d’uso reali.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Non è l’ultima volta che vedrai la concorrenza in questo libro. Il progetto nel <a href="ch21-00-final-project-a-web-server.html">Capitolo 21</a><!-- ignore --> applicherà questi concetti in una situazione più realistica rispetto ai semplici esempi discussi qui e confronterà più direttamente la risoluzione dei problemi con i thread rispetto ai task e alle future.</p>
 <p>Indipendentemente dall’approccio che scegli, Rust ti fornisce gli strumenti necessari per scrivere codice concorrente sicuro e veloce—che si tratti di un server web ad alta produttività o di un sistema operativo embedded.</p>
 <p>Successivamente, parleremo di modi idiomatici per modellare i problemi e strutturare le soluzioni man mano che i tuoi programmi Rust diventano più grandi. Inoltre, discuteremo come gli idiomi di Rust si relazionano a quelli che potresti conoscere dalla programmazione orientata agli oggetti.</p>

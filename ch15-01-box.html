@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="usare-boxt-per-puntare-ai-dati-sullheap"><a class="header" href="#usare-boxt-per-puntare-ai-dati-sullheap">Usare <code>Box&lt;T&gt;</code> per puntare ai dati sull’heap</a></h2>
+                        <h2 id="using-boxt-to-point-to-data-on-the-heap"><a class="header" href="#using-boxt-to-point-to-data-on-the-heap">Usare <code>Box&lt;T&gt;</code> per puntare ai dati sull’heap</a></h2>
 <p>Il puntatore intelligente più semplice è la box, il cui tipo è scritto come
 <code>Box&lt;T&gt;</code>. Le <em>box</em> ti permettono di memorizzare i dati sull’heap anziché sullo
 stack. Ciò che rimane sullo stack è il puntatore ai dati sull’heap. Fai
@@ -209,7 +209,7 @@ condiviso”</a><!-- ignore --> nel Capitolo 18 è dedicato a quell’
 argomento. Quindi, ciò che impari qui lo applicherai di nuovo in quella sezione!</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-boxt-to-store-data-on-the-heap"></a></p>
-<h3 id="memorizzare-dati-sullheap"><a class="header" href="#memorizzare-dati-sullheap">Memorizzare dati sull’heap</a></h3>
+<h3 id="storing-data-on-the-heap"><a class="header" href="#storing-data-on-the-heap">Memorizzare dati sull’heap</a></h3>
 <p>Prima di discutere il caso d’uso dell’archiviazione sull’heap per <code>Box&lt;T&gt;</code>, tratteremo la
 sintassi e come interagire con i valori memorizzati all’interno di una <code>Box&lt;T&gt;</code>.</p>
 <p>La Listing 15-1 mostra come usare una box per memorizzare un valore <code>i32</code> sull’heap.</p>
@@ -233,7 +233,7 @@ in questo modo molto spesso. Avere valori come un singolo <code>i32</code> sullo
 stack, dove sono memorizzati per impostazione predefinita, è più appropriato nella maggior parte delle
 situazioni. Diamo un’occhiata a un caso in cui le box ci permettono di definire tipi che
 non ci sarebbe permesso definire se non avessimo le box.</p>
-<h3 id="abilitare-tipi-ricorsivi-con-le-box"><a class="header" href="#abilitare-tipi-ricorsivi-con-le-box">Abilitare tipi ricorsivi con le box</a></h3>
+<h3 id="enabling-recursive-types-with-boxes"><a class="header" href="#enabling-recursive-types-with-boxes">Abilitare tipi ricorsivi con le box</a></h3>
 <p>Un valore di un <em>tipo ricorsivo</em> può avere un altro valore dello stesso tipo come parte di
 sé stesso. I tipi ricorsivi pongono un problema perché Rust deve sapere in fase di compilazione
 quanto spazio occupa un tipo. Tuttavia, l’annidamento di valori di tipi
@@ -247,7 +247,7 @@ concetti nell’esempio con cui lavoreremo saranno utili ogni volta che ti trove
 situazioni più complesse che coinvolgono tipi ricorsivi.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="more-information-about-the-cons-list"></a></p>
-<h4 id="capire-la-cons-list"><a class="header" href="#capire-la-cons-list">Capire la cons list</a></h4>
+<h4 id="understanding-the-cons-list"><a class="header" href="#understanding-the-cons-list">Capire la cons list</a></h4>
 <p>Una <em>cons list</em> è una struttura dati che proviene dal linguaggio di programmazione Lisp
 e dai suoi dialetti, è composta da coppie annidate ed è la versione Lisp di una
 lista collegata. Il suo nome deriva dalla funzione <code>cons</code> (abbreviazione di <em>construct
@@ -349,7 +349,7 @@ error: could not compile `cons-list` (bin "cons-list") due to 2 previous errors
 direttamente. Di conseguenza, Rust non può capire quanto spazio gli serve per memorizzare un
 valore <code>List</code>. Analizziamo perché otteniamo questo errore. Prima, guarderemo come
 Rust decide quanto spazio gli serve per memorizzare un valore di un tipo non ricorsivo.</p>
-<h4 id="calcolare-la-dimensione-di-un-tipo-non-ricorsivo"><a class="header" href="#calcolare-la-dimensione-di-un-tipo-non-ricorsivo">Calcolare la dimensione di un tipo non ricorsivo</a></h4>
+<h4 id="computing-the-size-of-a-non-recursive-type"><a class="header" href="#computing-the-size-of-a-non-recursive-type">Calcolare la dimensione di un tipo non ricorsivo</a></h4>
 <p>Ricorda l’enum <code>Message</code> che abbiamo definito nella Listing 6-2 quando abbiamo discusso le definizioni di enum
 nel Capitolo 6:</p>
 <pre class="playground"><code class="language-rust edition2024">enum Message {
@@ -378,7 +378,7 @@ La variante <code>Cons</code> contiene un valore di tipo <code>i32</code> e un v
 varianti <code>Cons</code></span></p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a></p>
-<h4 id="ottenere-un-tipo-ricorsivo-con-una-dimensione-nota"><a class="header" href="#ottenere-un-tipo-ricorsivo-con-una-dimensione-nota">Ottenere un tipo ricorsivo con una dimensione nota</a></h4>
+<h4 id="getting-a-recursive-type-with-a-known-size"><a class="header" href="#getting-a-recursive-type-with-a-known-size">Ottenere un tipo ricorsivo con una dimensione nota</a></h4>
 <p>Poiché Rust non può capire quanto spazio allocare per tipi definiti ricorsivamente,
 il compilatore dà un errore con questo utile suggerimento:</p>
 <!-- manual-regeneration

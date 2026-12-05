@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="controllo-del-flusso"><a class="header" href="#controllo-del-flusso">Controllo del flusso</a></h2>
+                        <h2 id="control-flow"><a class="header" href="#control-flow">Controllo del flusso</a></h2>
 <p>La capacità di eseguire del codice a seconda che una condizione sia <code>true</code> e la capacità di eseguire del codice ripetutamente finché una condizione è <code>true</code> sono blocchi fondamentali nella maggior parte dei linguaggi di programmazione. Le costruzioni più comuni che ti permettono di controllare il flusso di esecuzione del codice Rust sono le espressioni <code>if</code> e i cicli.</p>
-<h3 id="espressioni-if"><a class="header" href="#espressioni-if">Espressioni <code>if</code></a></h3>
+<h3 id="if-expressions"><a class="header" href="#if-expressions">Espressioni <code>if</code></a></h3>
 <p>Un’espressione <code>if</code> ti permette di diramare il tuo codice in base a delle condizioni. Fornisci una condizione e poi dichiari: “Se questa condizione è soddisfatta, esegui questo blocco di codice. Se la condizione non è soddisfatta, non eseguire questo blocco di codice.”</p>
 <p>Crea un nuovo progetto chiamato <em>branches</em> nella tua directory <em>projects</em> per esplorare l’espressione <code>if</code>. Nel file <em>src/main.rs</em>, inserisci il seguente codice:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
@@ -253,7 +253,7 @@ error: could not compile `branches` (bin "branches") due to 1 previous error
     }
 }</code></pre>
 <p>Eseguendo questo codice verrà stampato <code>number was something other than zero</code>.</p>
-<h4 id="gestire-più-condizioni-con-else-if"><a class="header" href="#gestire-più-condizioni-con-else-if">Gestire più condizioni con <code>else if</code></a></h4>
+<h4 id="handling-multiple-conditions-with-else-if"><a class="header" href="#handling-multiple-conditions-with-else-if">Gestire più condizioni con <code>else if</code></a></h4>
 <p>Puoi usare più condizioni combinando <code>if</code> e <code>else</code> in un’espressione <code>else if</code>. Ad esempio:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -278,7 +278,7 @@ number is divisible by 3
 </code></pre>
 <p>Quando questo programma viene eseguito, controlla ogni espressione <code>if</code> a turno ed esegue il primo corpo per il quale la condizione valuta a <code>true</code>. Nota che anche se 6 è divisibile per 2, non vediamo l’output <code>number is divisible by 2</code>, né vediamo il testo <code>number is not divisible by 4, 3, or 2</code> dal blocco <code>else</code>. Questo perché Rust esegue solo il blocco per la prima condizione <code>true</code>, e una volta trovata una, non controlla nemmeno le restanti.</p>
 <p>L’uso di troppe espressioni <code>else if</code> può appesantire il tuo codice, quindi se ne hai più di una, potresti voler rifattorizzare il tuo codice. Il Capitolo 6 descrive una potente costruzione di diramazione di Rust chiamata <code>match</code> per questi casi.</p>
-<h4 id="usare-if-in-unistruzione-let"><a class="header" href="#usare-if-in-unistruzione-let">Usare <code>if</code> in un’istruzione <code>let</code></a></h4>
+<h4 id="using-if-in-a-let-statement"><a class="header" href="#using-if-in-a-let-statement">Usare <code>if</code> in un’istruzione <code>let</code></a></h4>
 <p>Poiché <code>if</code> è un’espressione, possiamo usarla sul lato destro di un’istruzione <code>let</code> per assegnare il risultato a una variabile, come nella Lista 3-2.</p>
 <figure class="listing" id="listing-3-2">
 <span class="file-name">Filename: src/main.rs</span>
@@ -323,10 +323,10 @@ error: could not compile `branches` (bin "branches") due to 1 previous error
 <p>L’espressione nel blocco <code>if</code> valuta a un intero, e l’espressione nel blocco <code>else</code> valuta a una stringa. Questo non funzionerà, perché le variabili devono avere un singolo tipo, e Rust deve sapere definitivamente in fase di compilazione quale tipo ha la variabile <code>number</code>. Conoscere il tipo di <code>number</code> permette al compilatore di verificare che il tipo sia valido ovunque usiamo <code>number</code>. Rust non sarebbe in grado di farlo se il tipo di <code>number</code> fosse determinato solo in fase di esecuzione; il compilatore sarebbe più complesso e farebbe meno garanzie sul codice se dovesse tenere traccia di più tipi ipotetici per qualsiasi variabile.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch03-05-control-flow-sec1-if&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;La prima espressione `if` è un modo più conciso per rappresentare il comportamento della seconda istruzione `if`.&#92;n&#92;nNota che Rust **non** richiede che `x` sia dichiarato inizialmente con `let mut` nel secondo frammento.&#92;nQuesto perché Rust può determinare che `x` viene assegnato solo una volta, poiché verrà eseguita solo un ramo dell&#39;istruzione `if`.&#92;n&quot;,&quot;id&quot;:&quot;5ae11501-25d9-4b94-8e88-aa1c2122779f&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;True&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;False&quot;],&quot;prompt&quot;:&quot;Vero/Falso: l&#39;esecuzione di questi due frammenti di codice produce lo stesso valore per `x`.&#92;n&#92;nFrammento 1:&#92;n```&#92;nlet x = if cond { 1 } else { 2 };&#92;n```&#92;n&#92;nFrammento 2:&#92;n```&#92;nlet x;&#92;nif cond {&#92;n  x = 1;&#92;n} else {&#92;n  x = 2;&#92;n}&#92;n```&#92;n&#92;n(Nota: entrambi i frammenti compilano!)&#92;n&quot;}},{&quot;context&quot;:&quot;La condizione di un&#39;espressione `if` deve essere un booleano. Rust non ha il concetto di valori &#92;&quot;truthy&#92;&quot; o &#92;&quot;falsy&#92;&quot;.&#92;n&quot;,&quot;id&quot;:&quot;4e07358c-b318-49cb-8210-fbed7ed50e23&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:3},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n  let x = 1;&#92;n  let y = if x { 0 } else { 1 }; &#92;n  println!(&#92;&quot;{y}&#92;&quot;);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h3 id="ripetizione-con-i-cicli"><a class="header" href="#ripetizione-con-i-cicli">Ripetizione con i cicli</a></h3>
+<h3 id="repetition-with-loops"><a class="header" href="#repetition-with-loops">Ripetizione con i cicli</a></h3>
 <p>Spesso è utile eseguire un blocco di codice più di una volta. Per questo compito, Rust fornisce diversi <em>cicli</em>, che eseguiranno il codice all’interno del corpo del ciclo fino alla fine e poi ricominceranno immediatamente dall’inizio. Per sperimentare con i cicli, creiamo un nuovo progetto chiamato <em>loops</em>.</p>
 <p>Rust ha tre tipi di cicli: <code>loop</code>, <code>while</code> e <code>for</code>. Proviamoli uno per uno.</p>
-<h4 id="ripetere-il-codice-con-loop"><a class="header" href="#ripetere-il-codice-con-loop">Ripetere il codice con <code>loop</code></a></h4>
+<h4 id="repeating-code-with-loop"><a class="header" href="#repeating-code-with-loop">Ripetere il codice con <code>loop</code></a></h4>
 <p>La parola chiave <code>loop</code> dice a Rust di eseguire un blocco di codice più e più volte, per sempre o finché non gli dici esplicitamente di fermarsi.</p>
 <p>Come esempio, modifica il file <em>src/main.rs</em> nella tua directory <em>loops</em> in modo che assomigli a questo:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
@@ -353,9 +353,9 @@ again!
 </code></pre>
 <p>Il simbolo <code>^C</code> rappresenta il punto in cui hai premuto <kbd>ctrl</kbd>-<kbd>C</kbd>.</p>
 <p>Potresti o meno vedere la parola <code>again!</code> stampata dopo il <code>^C</code>, a seconda di dove si trovava il codice nel ciclo quando ha ricevuto il segnale di interruzione.</p>
-<p>Fortunatamente, Rust fornisce anche un modo per uscire da un ciclo usando il codice. Puoi posizionare la parola chiave <code>break</code> all’interno del ciclo per dire al programma quando smettere di eseguire il ciclo. Ricorda che abbiamo fatto questo nel gioco di indovinamento nella sezione <a href="ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess">“Uscire dopo un indovinamento corretto”</a><!-- ignore --> del Capitolo 2 per uscire dal programma quando l’utente vinceva il gioco indovinando il numero corretto.</p>
-<p>Abbiamo anche usato <code>continue</code> nel gioco di indovinamento, che in un ciclo dice al programma di saltare qualsiasi codice rimanente in questa iterazione del ciclo e passare all’iterazione successiva.</p>
-<h4 id="restituire-valori-dai-cicli"><a class="header" href="#restituire-valori-dai-cicli">Restituire valori dai cicli</a></h4>
+<p>Fortunatamente, Rust fornisce anche un modo per uscire da un ciclo usando il codice. Puoi posizionare la parola chiave <code>break</code> all’interno del ciclo per dire al programma quando smettere di eseguire il ciclo. Ricorda che abbiamo fatto questo nel gioco per indovinare il numero nella sezione <a href="ch02-00-guessing-game-tutorial.html#quitting-after-a-correct-guess">“Uscire dopo un indovinamento corretto”</a><!-- ignore --> del Capitolo 2 per uscire dal programma quando l’utente vinceva il gioco indovinando il numero corretto.</p>
+<p>Abbiamo anche usato <code>continue</code> nel gioco per indovinare il numero, che in un ciclo dice al programma di saltare qualsiasi codice rimanente in questa iterazione del ciclo e passare all’iterazione successiva.</p>
+<h4 id="returning-values-from-loops"><a class="header" href="#returning-values-from-loops">Restituire valori dai cicli</a></h4>
 <p>Uno degli usi di un <code>loop</code> è ritentare un’operazione che sai potrebbe fallire, come controllare se un thread ha completato il suo lavoro. Potresti anche dover passare il risultato di quell’operazione fuori dal ciclo al resto del tuo codice. Per fare questo, puoi aggiungere il valore che vuoi restituito dopo l’espressione <code>break</code> che usi per fermare il ciclo; quel valore sarà restituito fuori dal ciclo così che tu possa usarlo, come mostrato qui:</p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     let mut counter = 0;
@@ -377,7 +377,7 @@ again!
 </blockquote>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="loop-labels-to-disambiguate-between-multiple-loops"></a></p>
-<h4 id="disambiguare-con-le-etichette-dei-cicli"><a class="header" href="#disambiguare-con-le-etichette-dei-cicli">Disambiguare con le etichette dei cicli</a></h4>
+<h4 id="disambiguating-with-loop-labels"><a class="header" href="#disambiguating-with-loop-labels">Disambiguare con le etichette dei cicli</a></h4>
 <p>Se hai cicli dentro altri cicli, <code>break</code> e <code>continue</code> si applicano al ciclo più interno in quel punto. Puoi opzionalmente specificare un’<em>etichetta del ciclo</em> su un ciclo che puoi poi usare con <code>break</code> o <code>continue</code> per specificare che quelle parole chiave si applicano al ciclo etichettato invece che al ciclo più interno. Le etichette dei cicli devono iniziare con un singolo apice. Ecco un esempio con due cicli annidati:</p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
     let mut count = 0;
@@ -417,7 +417,7 @@ End count = 2
 </code></pre>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="conditional-loops-with-while"></a></p>
-<h4 id="semplificare-i-cicli-condizionali-con-while"><a class="header" href="#semplificare-i-cicli-condizionali-con-while">Semplificare i cicli condizionali con while</a></h4>
+<h4 id="streamlining-conditional-loops-with-while"><a class="header" href="#streamlining-conditional-loops-with-while">Semplificare i cicli condizionali con while</a></h4>
 <p>Un programma spesso deve valutare una condizione all’interno di un ciclo. Finché la condizione è <code>true</code>, il ciclo viene eseguito. Quando la condizione smette di essere <code>true</code>, il programma chiama <code>break</code>, fermando il ciclo. È possibile implementare un comportamento del genere usando una combinazione di <code>loop</code>, <code>if</code>, <code>else</code> e <code>break</code>; potresti provare a farlo ora in un programma, se vuoi. Tuttavia, questo modello è così comune che Rust ha una costruzione linguistica integrata per esso, chiamata ciclo <code>while</code>. Nella Lista 3-3, usiamo <code>while</code> per far girare il programma tre volte, contando alla rovescia ogni volta, e poi, dopo il ciclo, per stampare un messaggio ed uscire.</p>
 <figure class="listing" id="listing-3-3">
 <span class="file-name">Filename: src/main.rs</span>
@@ -435,7 +435,7 @@ End count = 2
 <figcaption><a href="#listing-3-3">Listing 3-3</a>: Usare un ciclo <code>while</code> per eseguire codice finché una condizione valuta a <code>true</code></figcaption>
 </figure>
 <p>Questa costruzione elimina molta annidamento che sarebbe necessario se usassi <code>loop</code>, <code>if</code>, <code>else</code> e <code>break</code>, ed è più chiara. Finché una condizione valuta a <code>true</code>, il codice viene eseguito; altrimenti, esce dal ciclo.</p>
-<h4 id="iterare-su-una-collezione-con-for"><a class="header" href="#iterare-su-una-collezione-con-for">Iterare su una collezione con <code>for</code></a></h4>
+<h4 id="looping-through-a-collection-with-for"><a class="header" href="#looping-through-a-collection-with-for">Iterare su una collezione con <code>for</code></a></h4>
 <p>Puoi anche usare la costruzione <code>while</code> per iterare sugli elementi di una collezione, come un array. Ad esempio, il ciclo nella Lista 3-4 stampa ogni elemento nell’array <code>a</code>.</p>
 <figure class="listing" id="listing-3-4">
 <span class="file-name">Filename: src/main.rs</span>
@@ -490,7 +490,7 @@ the value is: 50
 <p>Questo codice è un po’ più carino, non è vero?</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch03-05-control-flow-sec2-loops&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;In realtà terminerà dopo la prima iterazione del ciclo.&#92;n&quot;,&quot;id&quot;:&quot;c5b27431-c318-4243-9621-cadacb737f5a&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Vero&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Falso&quot;],&quot;prompt&quot;:&quot;Vero/falso: questo codice terminerà (ovvero non andrà in loop all&#39;infinito).&#92;n&#92;n```&#92;nfn main() {&#92;n    let mut x = 0;&#92;n    &#39;a: loop {&#92;n        x += 1;&#92;n        &#39;b: loop {&#92;n            if x &gt; 10 {&#92;n                continue &#39;a;&#92;n            } else {&#92;n                break &#39;b;&#92;n            }      &#92;n        }&#92;n        break;       &#92;n    }&#92;n}&#92;n```&#92;n&quot;}},{&quot;context&quot;:&quot;L&#39;array `a` contiene l&#39;elemento `5` ripetuto 10 volte, quindi la sua somma è `50`. La risposta non è `15` --- nota che la sintassi `[5; 10]` è diversa da `[5, 10]`.&#92;n&quot;,&quot;id&quot;:&quot;46a52842-d4eb-4dc9-8885-f31a2f2f59b4&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;50&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n    let a = [5; 10];&#92;n    let mut sum = 0;&#92;n    for x in a {&#92;n        sum += x;&#92;n    }&#92;n    println!(&#92;&quot;{sum}&#92;&quot;);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Ce l’hai fatta! Questo è stato un capitolo piuttosto lungo: hai imparato le variabili, i tipi di dati scalari e composti, le funzioni, i commenti, le espressioni <code>if</code> e i cicli! Per esercitarti con i concetti discussi in questo capitolo, prova a costruire programmi che facciano quanto segue:</p>
 <ul>
 <li>Convertire le temperature tra Fahrenheit e Celsius.</li>

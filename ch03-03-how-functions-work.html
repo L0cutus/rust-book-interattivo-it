@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="funzioni"><a class="header" href="#funzioni">Funzioni</a></h2>
+                        <h2 id="functions"><a class="header" href="#functions">Funzioni</a></h2>
 <p>Le funzioni sono onnipresenti nel codice Rust. Hai già visto una delle funzioni più importanti del linguaggio: la funzione <code>main</code>, che è il punto di ingresso di molti programmi. Hai anche visto la parola chiave <code>fn</code>, che ti permette di dichiarare nuove funzioni.</p>
 <p>Il codice Rust utilizza lo stile <em>snake case</em> come convenzione per i nomi delle funzioni e delle variabili, in cui tutte le lettere sono minuscole e gli underscore separano le parole. Ecco un programma che contiene un esempio di definizione di funzione:</p>
 <p><span class="filename">Filename: src/main.rs</span></p>
@@ -205,7 +205,7 @@ Hello, world!
 Another function.
 </code></pre>
 <p>Le righe vengono eseguite nell’ordine in cui appaiono nella funzione <code>main</code>. Per prima cosa viene stampato il messaggio “Hello, world!”, poi viene chiamata <code>another_function</code> e viene stampato il suo messaggio.</p>
-<h3 id="parametri"><a class="header" href="#parametri">Parametri</a></h3>
+<h3 id="parameters"><a class="header" href="#parameters">Parametri</a></h3>
 <p>Possiamo definire funzioni che hanno <em>parametri</em>, che sono variabili speciali che fanno parte della firma di una funzione. Quando una funzione ha parametri, puoi fornirle valori concreti per quei parametri. Tecnicamente, i valori concreti sono chiamati <em>argomenti</em>, ma nella conversazione informale, le persone tendono a usare i termini <em>parametro</em> e <em>argomento</em> in modo intercambiabile per riferirsi sia alle variabili nella definizione di una funzione sia ai valori concreti passati quando si chiama una funzione.</p>
 <p>In questa versione di <code>another_function</code> aggiungiamo un parametro:</p>
 <p><span class="filename">Filename: src/main.rs</span></p>
@@ -245,7 +245,7 @@ The measurement is: 5h
 <p>Poiché abbiamo chiamato la funzione con <code>5</code> come valore per <code>value</code> e <code>'h'</code> come valore per <code>unit_label</code>, l’output del programma contiene quei valori.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch03-03-functions-sec1-parameters&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;id&quot;:&quot;8e2d2cd0-48d4-4901-a8c5-c994fb318014&quot;,&quot;type&quot;:&quot;ShortAnswer&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;fn&quot;},&quot;prompt&quot;:{&quot;prompt&quot;:&quot;La parola chiave per dichiarare una nuova funzione in Rust è:&quot;}},{&quot;context&quot;:&quot;Una funzione deve dichiarare i tipi dei suoi parametri.&#92;n&quot;,&quot;id&quot;:&quot;bbcac2a0-dec8-4b3b-88fd-37880e804259&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:1},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn f(x) { &#92;n  println!(&#92;&quot;{x}&#92;&quot;);&#92;n}&#92;n&#92;nfn main() {&#92;n  f(0);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h3 id="istruzioni-ed-espressioni"><a class="header" href="#istruzioni-ed-espressioni">Istruzioni ed Espressioni</a></h3>
+<h3 id="statements-and-expressions"><a class="header" href="#statements-and-expressions">Istruzioni ed Espressioni</a></h3>
 <p>I corpi delle funzioni sono composti da una serie di istruzioni che terminano opzionalmente con un’espressione. Finora, le funzioni che abbiamo trattato non includevano un’espressione finale, ma hai visto un’espressione come parte di un’istruzione. Poiché Rust è un linguaggio basato sulle espressioni, questa è una distinzione importante da capire. Altri linguaggi non hanno le stesse distinzioni, quindi diamo un’occhiata a cosa sono le istruzioni e le espressioni e come le loro differenze influenzano i corpi delle funzioni.</p>
 <ul>
 <li>Le <em>istruzioni</em> sono istruzioni che eseguono un’azione e non restituiscono un valore.</li>
@@ -310,7 +310,7 @@ error: could not compile `functions` (bin "functions") due to 1 previous error; 
     x + 1
 }</code></pre>
 <p>è un blocco che, in questo caso, viene valutato in <code>4</code>. Quel valore viene legato a <code>y</code> come parte dell’istruzione <code>let</code>. Nota la riga <code>x + 1</code> senza un punto e virgola alla fine, a differenza della maggior parte delle righe che hai visto finora. Le espressioni non includono punti e virgola finali. Se aggiungi un punto e virgola alla fine di un’espressione, la trasformi in un’istruzione, e quindi non restituirà più un valore. Tieni a mente questo mentre esplori i valori di ritorno delle funzioni e le espressioni nel prossimo capitolo.</p>
-<h3 id="funzioni-con-valori-di-ritorno"><a class="header" href="#funzioni-con-valori-di-ritorno">Funzioni con Valori di Ritorno</a></h3>
+<h3 id="functions-with-return-values"><a class="header" href="#functions-with-return-values">Funzioni con Valori di Ritorno</a></h3>
 <p>Le funzioni possono restituire valori al codice che le chiama. Non diamo un nome ai valori di ritorno, ma dobbiamo dichiararne il tipo dopo una freccia (<code>-&gt;</code>). In Rust, il valore di ritorno della funzione è sinonimo del valore dell’ultima espressione nel blocco del corpo di una funzione. Puoi uscire in anticipo da una funzione usando la parola chiave <code>return</code> e specificando un valore, ma la maggior parte delle funzioni restituisce implicitamente l’ultima espressione. Ecco un esempio di una funzione che restituisce un valore:</p>
 <p><span class="filename">Filename: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn five() -&gt; i32 {

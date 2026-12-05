@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -184,11 +184,11 @@
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="turning-our-single-threaded-server-into-a-multithreaded-server"></a>
 <a id="from-single-threaded-to-multithreaded-server"></a></p>
-<h2 id="da-un-server-a-thread-singolo-a-un-server-multithread"><a class="header" href="#da-un-server-a-thread-singolo-a-un-server-multithread">Da un server a thread singolo a un server multithread</a></h2>
+<h2 id="from-a-single-threaded-to-a-multithreaded-server"><a class="header" href="#from-a-single-threaded-to-a-multithreaded-server">Da un server a thread singolo a un server multithread</a></h2>
 <p>Al momento, il server elabora ogni richiesta a turno, il che significa che non elaborerà una seconda connessione finché la prima non avrà finito di essere elaborata. Se il server ricevesse sempre più richieste, questa esecuzione seriale sarebbe sempre meno ottimale. Se il server riceve una richiesta che richiede molto tempo per essere elaborata, le richieste successive dovranno attendere fino al completamento della richiesta lunga, anche se le nuove richieste potrebbero essere elaborate rapidamente. Dobbiamo risolvere questo problema, ma prima lo osserveremo in azione.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="simulating-a-slow-request-in-the-current-server-implementation"></a></p>
-<h3 id="simulare-una-richiesta-lenta"><a class="header" href="#simulare-una-richiesta-lenta">Simulare una richiesta lenta</a></h3>
+<h3 id="simulating-a-slow-request"><a class="header" href="#simulating-a-slow-request">Simulare una richiesta lenta</a></h3>
 <p>Esamineremo come una richiesta elaborata lentamente possa influenzare altre richieste fatte alla nostra attuale implementazione del server. La Listing 21-10 implementa la gestione di una richiesta a <em>/sleep</em> con una risposta simulata lenta che farà dormire il server per cinque secondi prima di rispondere.</p>
 <figure class="listing" id="listing-21-10">
 <span class="file-name">Filename: src/main.rs</span>
@@ -243,7 +243,7 @@ fn handle_connection(mut stream: TcpStream) {
 <p>Puoi vedere quanto è primitivo il nostro server: le librerie reali gestirebbero il riconoscimento di più richieste in un modo molto meno verboso!</p>
 <p>Avvia il server usando <code>cargo run</code>. Poi, apri due finestre del browser: una per <em>http://127.0.0.1:7878</em> e l’altra per <em>http://127.0.0.1:7878/sleep</em>. Se inserisci l’URI <em>/</em> alcune volte, come prima, vedrai che risponde rapidamente. Ma se inserisci <em>/sleep</em> e poi carichi <em>/</em>, vedrai che <em>/</em> aspetta finché <code>sleep</code> non ha dormito per tutti i suoi cinque secondi prima di caricarsi.</p>
 <p>Ci sono diverse tecniche che potremmo usare per evitare che le richieste si accumulino dietro una richiesta lenta, incluso l’uso di async come abbiamo fatto nel Capitolo 17; quella che implementeremo è un thread pool.</p>
-<h3 id="migliorare-la-throughput-con-un-thread-pool"><a class="header" href="#migliorare-la-throughput-con-un-thread-pool">Migliorare la throughput con un thread pool</a></h3>
+<h3 id="improving-throughput-with-a-thread-pool"><a class="header" href="#improving-throughput-with-a-thread-pool">Migliorare la throughput con un thread pool</a></h3>
 <p>Un <em>thread pool</em> è un gruppo di thread generati che sono pronti e in attesa di gestire un’attività. Quando il programma riceve una nuova attività, assegna uno dei thread nel pool all’attività, e quel thread elaborerà l’attività. I thread rimanenti nel pool sono disponibili per gestire qualsiasi altra attività che arriva mentre il primo thread sta elaborando. Quando il primo thread ha finito di elaborare la sua attività, viene restituito al pool di thread inattivi, pronto a gestire una nuova attività. Un thread pool ti permette di elaborare le connessioni in modo concorrente, aumentando la throughput del tuo server.</p>
 <p>Limitiamo il numero di thread nel pool a un numero piccolo per proteggerci dagli attacchi DoS; se avessimo fatto creare al nostro programma un nuovo thread per ogni richiesta che arriva, qualcuno che fa 10 milioni di richieste al nostro server potrebbe causare il caos esaurendo tutte le risorse del nostro server e fermando l’elaborazione delle richieste.</p>
 <p>Quindi, invece di generare un numero illimitato di thread, avremo un numero fisso di thread in attesa nel pool. Le richieste che arrivano vengono inviate al pool per l’elaborazione. Il pool manterrà una coda di richieste in entrata. Ognuno dei thread nel pool preleverà una richiesta da questa coda, gestirà la richiesta e poi chiederà un’altra richiesta alla coda. Con questo design, possiamo elaborare fino a <em><code>N</code></em> richieste in modo concorrente, dove <em><code>N</code></em> è il numero di thread. Se ogni thread sta rispondendo a una richiesta di lunga durata, le richieste successive possono ancora accumularsi nella coda, ma abbiamo aumentato il numero di richieste di lunga durata che possiamo gestire prima di raggiungere quel punto.</p>
@@ -252,7 +252,7 @@ fn handle_connection(mut stream: TcpStream) {
 <p>Simile a come abbiamo usato lo sviluppo guidato dai test nel progetto nel Capitolo 12, useremo qui lo sviluppo guidato dal compilatore. Scriveremo il codice che chiama le funzioni che vogliamo, e poi guarderemo gli errori del compilatore per determinare cosa dovremmo cambiare dopo per far funzionare il codice. Prima di farlo, però, esploreremo la tecnica che non useremo come punto di partenza.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="code-structure-if-we-could-spawn-a-thread-for-each-request"></a></p>
-<h4 id="generare-un-thread-per-ogni-richiesta"><a class="header" href="#generare-un-thread-per-ogni-richiesta">Generare un thread per ogni richiesta</a></h4>
+<h4 id="spawning-a-thread-for-each-request"><a class="header" href="#spawning-a-thread-for-each-request">Generare un thread per ogni richiesta</a></h4>
 <p>Prima, esploriamo come potrebbe apparire il nostro codice se creasse un nuovo thread per ogni connessione. Come menzionato in precedenza, questo non è il nostro piano finale a causa dei problemi con il potenziale generare un numero illimitato di thread, ma è un punto di partenza per ottenere prima un server multithread funzionante. Poi, aggiungeremo il thread pool come miglioramento, e il confronto tra le due soluzioni sarà più facile.</p>
 <p>La Listing 21-11 mostra le modifiche da apportare a <code>main</code> per generare un nuovo thread per gestire ogni stream all’interno del ciclo <code>for</code>.</p>
 <figure class="listing" id="listing-21-11">
@@ -304,7 +304,7 @@ fn handle_connection(mut stream: TcpStream) {
 <p>Potresti anche ricordare dal Capitolo 17 che questa è esattamente la situazione in cui async e await brillano davvero! Tienilo a mente mentre costruiamo il thread pool e pensa a come le cose apparirebbero diverse o le stesse con async.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="creating-a-similar-interface-for-a-finite-number-of-threads"></a></p>
-<h4 id="creare-un-numero-finito-di-thread"><a class="header" href="#creare-un-numero-finito-di-thread">Creare un numero finito di thread</a></h4>
+<h4 id="creating-a-finite-number-of-threads"><a class="header" href="#creating-a-finite-number-of-threads">Creare un numero finito di thread</a></h4>
 <p>Vogliamo che il nostro thread pool funzioni in modo simile e familiare, così che passare dai thread a un thread pool non richieda grandi modifiche al codice che usa la nostra API. La Listing 21-12 mostra l’interfaccia ipotetica per una struct <code>ThreadPool</code> che vogliamo usare invece di <code>thread::spawn</code>.</p>
 <figure class="listing" id="listing-21-12">
 <span class="file-name">Filename: src/main.rs</span>
@@ -355,7 +355,7 @@ fn handle_connection(mut stream: TcpStream) {
 <p>Usiamo <code>ThreadPool::new</code> per creare un nuovo thread pool con un numero configurabile di thread, in questo caso quattro. Poi, nel ciclo <code>for</code>, <code>pool.execute</code> ha un’interfaccia simile a <code>thread::spawn</code> in quanto accetta una closure che il pool dovrebbe eseguire per ogni stream. Dobbiamo implementare <code>pool.execute</code> in modo che accetti la closure e la dia a un thread nel pool da eseguire. Questo codice non compilerà ancora, ma proveremo così che il compilatore possa guidarci su come correggerlo.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="building-the-threadpool-struct-using-compiler-driven-development"></a></p>
-<h4 id="costruire-la-struct-threadpool-usando-lo-sviluppo-guidato-dal-compilatore"><a class="header" href="#costruire-la-struct-threadpool-usando-lo-sviluppo-guidato-dal-compilatore">Costruire la struct <code>ThreadPool</code> usando lo sviluppo guidato dal compilatore</a></h4>
+<h4 id="building-threadpool-using-compiler-driven-development"><a class="header" href="#building-threadpool-using-compiler-driven-development">Costruire la struct <code>ThreadPool</code> usando lo sviluppo guidato dal compilatore</a></h4>
 <p>Apporta le modifiche nella Listing 21-12 a <em>src/main.rs</em>, e poi usiamo gli errori del compilatore da <code>cargo check</code> per guidare il nostro sviluppo. Ecco il primo errore che otteniamo:</p>
 <pre><code class="language-console">$ cargo check
     Checking hello v0.1.0 (file:///projects/hello)
@@ -494,7 +494,7 @@ error: could not compile `hello` (bin "hello") due to 1 previous error
 <p>Nota: Un detto che potresti sentire sui linguaggi con compilatori rigorosi, come Haskell e Rust, è “Se il codice compila, funziona”. Ma questo detto non è universalmente vero. Il nostro progetto compila, ma non fa assolutamente nulla! Se stessimo costruendo un progetto reale e completo, questo sarebbe un buon momento per iniziare a scrivere test unitari per verificare che il codice compili <em>e</em> abbia il comportamento che vogliamo.</p>
 </blockquote>
 <p>Considera: cosa sarebbe diverso qui se dovessimo eseguire un future invece di una closure?</p>
-<h4 id="validare-il-numero-di-thread-in-new"><a class="header" href="#validare-il-numero-di-thread-in-new">Validare il numero di thread in <code>new</code></a></h4>
+<h4 id="validating-the-number-of-threads-in-new"><a class="header" href="#validating-the-number-of-threads-in-new">Validare il numero di thread in <code>new</code></a></h4>
 <p>Non stiamo facendo nulla con i parametri di <code>new</code> e <code>execute</code>. Implementiamo i corpi di queste funzioni con il comportamento che vogliamo. Per iniziare, pensiamo a <code>new</code>. Prima abbiamo scelto un tipo unsigned per il parametro <code>size</code> perché un pool con un numero negativo di thread non ha senso. Tuttavia, un pool con zero thread non ha senso, eppure zero è un <code>usize</code> perfettamente valido. Aggiungeremo codice per verificare che <code>size</code> sia maggiore di zero prima di restituire un’istanza di <code>ThreadPool</code>, e faremo andare in panic il programma se riceve uno zero usando la macro <code>assert!</code>, come mostrato nella Listing 21-13.</p>
 <figure class="listing" id="listing-21-13">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -526,7 +526,7 @@ error: could not compile `hello` (bin "hello") due to 1 previous error
 <p>Abbiamo anche aggiunto una documentazione per la nostra <code>ThreadPool</code> con commenti doc. Nota che abbiamo seguito buone pratiche di documentazione aggiungendo una sezione che evidenzia le situazioni in cui la nostra funzione può andare in panic, come discusso nel Capitolo 14. Prova a eseguire <code>cargo doc --open</code> e clicca sulla struct <code>ThreadPool</code> per vedere come appare la documentazione generata per <code>new</code>!</p>
 <p>Invece di aggiungere la macro <code>assert!</code> come abbiamo fatto qui, potremmo cambiare <code>new</code> in <code>build</code> e restituire un <code>Result</code> come abbiamo fatto con <code>Config::build</code> nel progetto I/O nella Listing 12-9. Ma abbiamo deciso in questo caso che provare a creare un thread pool senza thread dovrebbe essere un errore irrecuperabile. Se ti senti ambizioso, prova a scrivere una funzione chiamata <code>build</code> con la seguente firma per confrontarla con la funzione <code>new</code>:</p>
 <pre><code class="language-rust ignore">pub fn build(size: usize) -&gt; Result&lt;ThreadPool, PoolCreationError&gt; {</code></pre>
-<h4 id="creare-spazio-per-memorizzare-i-thread"><a class="header" href="#creare-spazio-per-memorizzare-i-thread">Creare spazio per memorizzare i thread</a></h4>
+<h4 id="creating-space-to-store-the-threads"><a class="header" href="#creating-space-to-store-the-threads">Creare spazio per memorizzare i thread</a></h4>
 <p>Ora che abbiamo un modo per sapere che abbiamo un numero valido di thread da memorizzare nel pool, possiamo creare quei thread e memorizzarli nella struct <code>ThreadPool</code> prima di restituire la struct. Ma come “memorizziamo” un thread? Diamo un’altra occhiata alla firma di <code>thread::spawn</code>:</p>
 <pre><code class="language-rust ignore">pub fn spawn&lt;F, T&gt;(f: F) -&gt; JoinHandle&lt;T&gt;
     where
@@ -578,7 +578,7 @@ impl ThreadPool {
 <p>Quando esegui di nuovo <code>cargo check</code>, dovrebbe avere successo.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="a-worker-struct-responsible-for-sending-code-from-the-threadpool-to-a-thread"></a></p>
-<h4 id="inviare-codice-dal-threadpool-a-un-thread"><a class="header" href="#inviare-codice-dal-threadpool-a-un-thread">Inviare codice dal <code>ThreadPool</code> a un thread</a></h4>
+<h4 id="sending-code-from-the-threadpool-to-a-thread"><a class="header" href="#sending-code-from-the-threadpool-to-a-thread">Inviare codice dal <code>ThreadPool</code> a un thread</a></h4>
 <p>Abbiamo lasciato un commento nel ciclo <code>for</code> nella Listing 21-14 riguardo alla creazione dei thread. Qui, esamineremo come creiamo effettivamente i thread. La libreria standard fornisce <code>thread::spawn</code> come modo per creare thread, e <code>thread::spawn</code> si aspetta di ottenere del codice che il thread dovrebbe eseguire non appena il thread è creato. Tuttavia, nel nostro caso, vogliamo creare i thread e farli <em>aspettare</em> per il codice che invieremo in seguito. L’implementazione dei thread della libreria standard non include alcun modo per farlo; dobbiamo implementarlo manualmente.</p>
 <p>Implementeremo questo comportamento introducendo una nuova struttura dati tra il <code>ThreadPool</code> e i thread che gestirà questo nuovo comportamento. Chiameremo questa struttura dati <em>Worker</em>, che è un termine comune nelle implementazioni di pooling. Il <code>Worker</code> preleva il codice che deve essere eseguito e lo esegue nel suo thread.</p>
 <p>Pensa alle persone che lavorano in cucina in un ristorante: i lavoratori aspettano finché gli ordini non arrivano dai clienti, e poi sono responsabili di prendere quegli ordini e di evaderli.</p>
@@ -649,7 +649,7 @@ impl Worker {
 <p>Nota: Se il sistema operativo non può creare un thread perché non ci sono abbastanza risorse di sistema, <code>thread::spawn</code> andrà in panic. Questo causerà il panic dell’intero server, anche se la creazione di alcuni thread potrebbe avere successo. Per semplicità, questo comportamento va bene, ma in un’implementazione di thread pool di produzione, probabilmente vorresti usare <a href="https://doc.rust-lang.org/std/thread/struct.Builder.html"><code>std::thread::Builder</code></a><!-- ignore --> e il suo metodo <a href="https://doc.rust-lang.org/std/thread/struct.Builder.html#method.spawn"><code>spawn</code></a><!-- ignore --> che restituisce un <code>Result</code> invece.</p>
 </blockquote>
 <p>Questo codice compilerà e memorizzerà il numero di istanze <code>Worker</code> che abbiamo specificato come argomento per <code>ThreadPool::new</code>. Ma <em>ancora</em> non stiamo elaborando la closure che otteniamo in <code>execute</code>. Vediamo come farlo dopo.</p>
-<h4 id="inviare-richieste-ai-thread-tramite-canali"><a class="header" href="#inviare-richieste-ai-thread-tramite-canali">Inviare richieste ai thread tramite canali</a></h4>
+<h4 id="sending-requests-to-threads-via-channels"><a class="header" href="#sending-requests-to-threads-via-channels">Inviare richieste ai thread tramite canali</a></h4>
 <p>Il prossimo problema che affronteremo è che le closure date a <code>thread::spawn</code> non fanno assolutamente nulla. Attualmente, otteniamo la closure che vogliamo eseguire nel metodo <code>execute</code>. Ma dobbiamo dare a <code>thread::spawn</code> una closure da eseguire quando creiamo ogni <code>Worker</code> durante la creazione del <code>ThreadPool</code>.</p>
 <p>Vogliamo che le struct <code>Worker</code> che abbiamo appena creato prelevino il codice da eseguire da una coda mantenuta nel <code>ThreadPool</code> e invino quel codice al suo thread da eseguire.</p>
 <p>I canali di cui abbiamo parlato nel Capitolo 16—un modo semplice per comunicare tra due thread—sarebbero perfetti per questo caso d’uso. Useremo un canale per funzionare come la coda di lavori, e <code>execute</code> invierà un lavoro dal <code>ThreadPool</code> alle istanze <code>Worker</code>, che invieranno il lavoro al loro thread. Ecco il piano:</p>
@@ -883,7 +883,7 @@ error: could not compile `hello` (lib) due to 1 previous error
 </figure>
 <p>In <code>ThreadPool::new</code>, mettiamo il ricevitore in un <code>Arc</code> e un <code>Mutex</code>. Per ogni nuovo <code>Worker</code>, cloniamo l’<code>Arc</code> per incrementare il conteggio dei riferimenti così che le istanze <code>Worker</code> possano condividere l’ownership del ricevitore.</p>
 <p>Con queste modifiche, il codice compila! Ci stiamo arrivando!</p>
-<h4 id="implementare-il-metodo-execute"><a class="header" href="#implementare-il-metodo-execute">Implementare il metodo <code>execute</code></a></h4>
+<h4 id="implementing-the-execute-method"><a class="header" href="#implementing-the-execute-method">Implementare il metodo <code>execute</code></a></h4>
 <p>Implementiamo finalmente il metodo <code>execute</code> su <code>ThreadPool</code>. Cambieremo anche <code>Job</code> da una struct a un alias di tipo per un trait object che contiene il tipo di closure che <code>execute</code> riceve. Come discusso nella sezione <a href="ch20-03-advanced-types.html#type-synonyms-and-type-aliases">“Sinonimi di tipo e alias di tipo”</a><!-- ignore --> nel Capitolo 20, gli alias di tipo ci permettono di rendere i tipi lunghi più corti per facilità d’uso. Guarda la Listing 21-19.</p>
 <figure class="listing" id="listing-21-19">
 <span class="file-name">Filename: src/lib.rs</span>

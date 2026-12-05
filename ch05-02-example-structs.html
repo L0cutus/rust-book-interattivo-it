@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="un-programma-di-esempio-che-usa-gli-struct"><a class="header" href="#un-programma-di-esempio-che-usa-gli-struct">Un programma di esempio che usa gli struct</a></h2>
+                        <h2 id="an-example-program-using-structs"><a class="header" href="#an-example-program-using-structs">Un programma di esempio che usa gli struct</a></h2>
 <p>Per capire quando potremmo voler usare gli struct, scriviamo un programma che
 calcola l’area di un rettangolo. Inizieremo usando singole variabili e poi
 rifattorizzeremo il programma finché non useremo gli struct al loro posto.</p>
@@ -236,7 +236,7 @@ programma che i parametri sono correlati. Sarebbe più leggibile e più gestibil
 raggruppare larghezza e altezza insieme. Abbiamo già discusso un modo per farlo
 nella sezione <a href="ch03-02-data-types.html#the-tuple-type">“Il tipo Tuple”</a><!-- ignore --> del Capitolo 3:
 usando le tuple.</p>
-<h3 id="rifattorizzazione-con-le-tuple"><a class="header" href="#rifattorizzazione-con-le-tuple">Rifattorizzazione con le tuple</a></h3>
+<h3 id="refactoring-with-tuples"><a class="header" href="#refactoring-with-tuples">Rifattorizzazione con le tuple</a></h3>
 <p>La Lista 5-9 mostra un’altra versione del nostro programma che usa le tuple.</p>
 <figure class="listing" id="listing-5-9">
 <span class="file-name">Filename: src/main.rs</span>
@@ -268,7 +268,7 @@ abbiamo comunicato il significato dei nostri dati nel codice, ora è più facile
 introdurre errori.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="refactoring-with-structs-adding-more-meaning"></a></p>
-<h3 id="rifattorizzazione-con-gli-struct"><a class="header" href="#rifattorizzazione-con-gli-struct">Rifattorizzazione con gli struct</a></h3>
+<h3 id="refactoring-with-structs"><a class="header" href="#refactoring-with-structs">Rifattorizzazione con gli struct</a></h3>
 <p>Usiamo gli struct per aggiungere significato etichettando i dati. Possiamo
 trasformare la tupla che stiamo usando in uno struct con un nome per l’insieme
 e nomi per le parti, come mostrato nella Lista 5-10.</p>
@@ -316,7 +316,7 @@ e dà nomi descrittivi ai valori invece di usare i valori di indice della tupla
 <code>0</code> e <code>1</code>. Questo è un vantaggio per la chiarezza.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="adding-useful-functionality-with-derived-traits"></a></p>
-<h3 id="aggiungere-funzionalità-con-trait-derivati"><a class="header" href="#aggiungere-funzionalità-con-trait-derivati">Aggiungere funzionalità con trait derivati</a></h3>
+<h3 id="adding-functionality-with-derived-traits"><a class="header" href="#adding-functionality-with-derived-traits">Aggiungere funzionalità con trait derivati</a></h3>
 <p>Sarebbe utile poter stampare un’istanza di <code>Rectangle</code> mentre stiamo facendo il
 debug del nostro programma e vedere i valori di tutti i suoi campi. La Lista
 5-11 prova a usare la <a href="https://doc.rust-lang.org/std/macro.println.html"><code>println!</code> macro</a><!-- ignore --> come abbiamo

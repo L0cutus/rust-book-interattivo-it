@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="smart-pointer"><a class="header" href="#smart-pointer">Smart pointer</a></h1>
+                        <h1 id="smart-pointers"><a class="header" href="#smart-pointers">Smart pointer</a></h1>
 <p>Un puntatore è un concetto generale per una variabile che contiene un indirizzo in memoria. Questo indirizzo fa riferimento, o “punta a”, ad altri dati. Il tipo di puntatore più comune in Rust è il riferimento, di cui hai letto nel Capitolo 4. I riferimenti sono indicati dal simbolo <code>&amp;</code> e prendono in prestito il valore a cui puntano. Non hanno capacità speciali oltre al fatto di riferire i dati e non hanno alcun sovraccarico.</p>
 <p>Gli <em>smart pointer</em>, invece, sono strutture dati che si comportano come un puntatore ma hanno anche metadati e capacità aggiuntive. Il concetto di smart pointer non è esclusivo di Rust: gli smart pointer hanno avuto origine in C++ ed esistono anche in altri linguaggi. Rust ha una varietà di smart pointer definiti nella libreria standard che forniscono funzionalità oltre a quelle fornite dai riferimenti. Per esplorare il concetto generale, esamineremo alcuni diversi esempi di smart pointer, incluso un tipo di smart pointer a <em>conteggio dei riferimenti</em>. Questo puntatore ti consente di consentire ai dati di avere più proprietari tenendo traccia del numero di proprietari e, quando non rimangono più proprietari, pulendo i dati.</p>
 <p>In Rust, con il suo concetto di ownership e prestito (borrowing), c’è una differenza aggiuntiva tra riferimenti e smart pointer: mentre i riferimenti prendono solo in prestito i dati, in molti casi gli smart pointer <em>possiedono</em> i dati a cui puntano.</p>

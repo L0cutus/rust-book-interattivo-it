@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,11 +181,11 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="creare-un-server-web-a-thread-singolo"><a class="header" href="#creare-un-server-web-a-thread-singolo">Creare un server web a thread singolo</a></h2>
+                        <h2 id="building-a-single-threaded-web-server"><a class="header" href="#building-a-single-threaded-web-server">Creare un server web a thread singolo</a></h2>
 <p>Inizieremo facendo funzionare un server web a thread singolo. Prima di iniziare, diamo un’occhiata a una rapida panoramica dei protocolli coinvolti nella creazione di server web. I dettagli di questi protocolli sono oltre l’ambito (scope) di questo libro, ma una breve panoramica ti fornirà le informazioni necessarie.</p>
 <p>I due protocolli principali coinvolti nei server web sono l’<em>Hypertext Transfer Protocol</em> <em>(HTTP)</em> e il <em>Transmission Control Protocol</em> <em>(TCP)</em>. Entrambi i protocolli sono protocolli <em>richiesta-risposta</em>, il che significa che un <em>client</em> inizia le richieste e un <em>server</em> ascolta le richieste e fornisce una risposta al client. I contenuti di queste richieste e risposte sono definiti dai protocolli.</p>
 <p>TCP è il protocollo di livello inferiore che descrive i dettagli di come le informazioni passano da un server a un altro, ma non specifica quali siano tali informazioni. HTTP si basa su TCP definendo i contenuti delle richieste e delle risposte. È tecnicamente possibile usare HTTP con altri protocolli, ma nella stragrande maggioranza dei casi, HTTP invia i suoi dati tramite TCP. Lavoreremo con i byte grezzi delle richieste e risposte TCP e HTTP.</p>
-<h3 id="ascoltare-la-connessione-tcp"><a class="header" href="#ascoltare-la-connessione-tcp">Ascoltare la connessione TCP</a></h3>
+<h3 id="listening-to-the-tcp-connection"><a class="header" href="#listening-to-the-tcp-connection">Ascoltare la connessione TCP</a></h3>
 <p>Il nostro server web deve ascoltare una connessione TCP, quindi questa è la prima parte su cui lavoreremo. La libreria standard offre un modulo <code>std::net</code> che ci permette di farlo. Creiamo un nuovo progetto nel modo usuale:</p>
 <pre><code class="language-console">$ cargo new hello
      Created binary (application) `hello` project
@@ -223,7 +223,7 @@ Connection established!
 <p>I browser a volte aprono anche più connessioni al server senza inviare alcuna richiesta in modo che, se in seguito <em>dovessero</em> inviare richieste, queste possano avvenire più rapidamente. Quando ciò accade, il nostro server vedrà ogni connessione, indipendentemente dal fatto che ci siano richieste su quella connessione. Molte versioni dei browser basati su Chrome fanno questo, ad esempio; puoi disabilitare quell’ottimizzazione usando la modalità di navigazione in incognito o usando un browser diverso.</p>
 <p>Il fattore importante è che abbiamo ottenuto con successo un handle per una connessione TCP!</p>
 <p>Ricorda di fermare il programma premendo <kbd>ctrl</kbd>-<kbd>C</kbd> quando hai finito di eseguire una particolare versione del codice. Poi, riavvia il programma invocando il comando <code>cargo run</code> dopo aver apportato ogni serie di modifiche al codice per assicurarti di eseguire il codice più recente.</p>
-<h3 id="leggere-la-richiesta"><a class="header" href="#leggere-la-richiesta">Leggere la richiesta</a></h3>
+<h3 id="reading-the-request"><a class="header" href="#reading-the-request">Leggere la richiesta</a></h3>
 <p>Implementiamo la funzionalità per leggere la richiesta dal browser! Per separare le preoccupazioni di ottenere prima una connessione e poi intraprendere un’azione con la connessione, avvieremo una nuova funzione per elaborare le connessioni. In questa nuova funzione <code>handle_connection</code>, leggeremo i dati dal flusso TCP e li stamperemo in modo da poter vedere i dati inviati dal browser. Modifica il codice per farlo assomigliare alla Lista 21-2.</p>
 <figure class="listing" id="listing-21-2">
 <span class="file-name">Filename: src/main.rs</span>
@@ -292,7 +292,7 @@ Request: [
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="a-closer-look-at-an-http-request"></a>
 <a id="looking-closer-at-an-http-request"></a></p>
-<h3 id="guardare-più-da-vicino-una-richiesta-http"><a class="header" href="#guardare-più-da-vicino-una-richiesta-http">Guardare più da vicino una richiesta HTTP</a></h3>
+<h3 id="looking-more-closely-at-an-http-request"><a class="header" href="#looking-more-closely-at-an-http-request">Guardare più da vicino una richiesta HTTP</a></h3>
 <p>HTTP è un protocollo basato su testo e una richiesta ha questo formato:</p>
 <pre><code class="language-text">Method Request-URI HTTP-Version CRLF
 headers CRLF
@@ -305,7 +305,7 @@ message-body
 <p>Dopo la riga di richiesta, le righe rimanenti che iniziano da <code>Host:</code> in poi sono header. Le richieste <code>GET</code> non hanno corpo.</p>
 <p>Prova a fare una richiesta da un browser diverso o richiedi un indirizzo diverso, come <em>127.0.0.1:7878/test</em>, per vedere come cambiano i dati della richiesta.</p>
 <p>Ora che sappiamo cosa sta chiedendo il browser, inviamo alcuni dati!</p>
-<h3 id="scrivere-una-risposta"><a class="header" href="#scrivere-una-risposta">Scrivere una risposta</a></h3>
+<h3 id="writing-a-response"><a class="header" href="#writing-a-response">Scrivere una risposta</a></h3>
 <p>Implementeremo l’invio di dati in risposta a una richiesta del client. Le risposte hanno il seguente formato:</p>
 <pre><code class="language-text">HTTP-Version Status-Code Reason-Phrase CRLF
 headers CRLF
@@ -349,7 +349,7 @@ message-body
 </figure>
 <p>La prima nuova riga definisce la variabile <code>response</code> che contiene i dati del messaggio di successo. Poi, chiamiamo <code>as_bytes</code> sulla nostra <code>response</code> per convertire i dati della stringa in byte. Il metodo <code>write_all</code> su <code>stream</code> prende un <code>&amp;[u8]</code> e invia quei byte direttamente giù per la connessione. Poiché l’operazione <code>write_all</code> potrebbe fallire, usiamo <code>unwrap</code> su qualsiasi risultato di errore come prima. Di nuovo, in un’applicazione reale, aggiungeresti la gestione degli errori qui.</p>
 <p>Con queste modifiche, eseguiamo il nostro codice e facciamo una richiesta. Non stiamo più stampando alcun dato sul terminale, quindi non vedremo alcun output oltre a quello di Cargo. Quando carichi <em>127.0.0.1:7878</em> in un browser web, dovresti ottenere una pagina vuota invece di un errore. Hai appena codificato a mano la ricezione di una richiesta HTTP e l’invio di una risposta!</p>
-<h3 id="restituire-html-reale"><a class="header" href="#restituire-html-reale">Restituire HTML reale</a></h3>
+<h3 id="returning-real-html"><a class="header" href="#returning-real-html">Restituire HTML reale</a></h3>
 <p>Implementiamo la funzionalità per restituire più di una pagina vuota. Crea il nuovo file <em>hello.html</em> nella radice della directory del tuo progetto, non nella directory <em>src</em>. Puoi inserire qualsiasi HTML tu voglia; la Lista 21-4 mostra una possibilità.</p>
 <figure class="listing" id="listing-21-4">
 <span class="file-name">Filename: hello.html</span>
@@ -410,7 +410,7 @@ message-body
 <p>Successivamente, usiamo <code>format!</code> per aggiungere il contenuto del file come corpo della risposta di successo. Per garantire una risposta HTTP valida, aggiungiamo l’header <code>Content-Length</code>, che è impostato alla dimensione del nostro corpo della risposta—in questo caso, la dimensione di <code>hello.html</code>.</p>
 <p>Esegui questo codice con <code>cargo run</code> e carica <em>127.0.0.1:7878</em> nel tuo browser; dovresti vedere il tuo HTML renderizzato!</p>
 <p>Attualmente, stiamo ignorando i dati della richiesta in <code>http_request</code> e stiamo semplicemente restituendo il contenuto del file HTML incondizionatamente. Ciò significa che se provi a richiedere <em>127.0.0.1:7878/something-else</em> nel tuo browser, otterrai comunque questa stessa risposta HTML. Al momento, il nostro server è molto limitato e non fa ciò che fanno la maggior parte dei server web. Vogliamo personalizzare le nostre risposte in base alla richiesta e inviare indietro il file HTML solo per una richiesta ben formata a _/.</p>
-<h3 id="validare-la-richiesta-e-rispondere-selettivamente"><a class="header" href="#validare-la-richiesta-e-rispondere-selettivamente">Validare la richiesta e rispondere selettivamente</a></h3>
+<h3 id="validating-the-request-and-selectively-responding"><a class="header" href="#validating-the-request-and-selectively-responding">Validare la richiesta e rispondere selettivamente</a></h3>
 <p>Attualmente, il nostro server web restituirà l’HTML nel file indipendentemente da ciò che il client ha richiesto. Aggiungiamo la funzionalità per verificare che il browser stia richiedendo _/ prima di restituire il file HTML e per restituire un errore se il browser richiede qualcos’altro. Per questo dobbiamo modificare <code>handle_connection</code>, come mostrato nella Lista 21-6. Questo nuovo codice controlla il contenuto della richiesta ricevuta rispetto a come sappiamo che appare una richiesta per _/ e aggiunge blocchi <code>if</code> e <code>else</code> per trattare le richieste in modo diverso.</p>
 <figure class="listing" id="listing-21-6">
 <span class="file-name">Filename: src/main.rs</span>

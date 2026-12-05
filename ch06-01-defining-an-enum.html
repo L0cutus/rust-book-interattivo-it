@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="definire-un-enum"><a class="header" href="#definire-un-enum">Definire un Enum</a></h2>
+                        <h2 id="defining-an-enum"><a class="header" href="#defining-an-enum">Definire un Enum</a></h2>
 <p>Mentre le struct ti offrono un modo per raggruppare campi e dati correlati, come un <code>Rectangle</code> con la sua <code>width</code> e <code>height</code>, gli enum ti offrono un modo per dire che un valore è uno di un insieme possibile di valori. Ad esempio, potremmo voler dire che <code>Rectangle</code> è uno di un insieme di forme possibili che include anche <code>Circle</code> e <code>Triangle</code>. Per fare ciò, Rust ci consente di codificare queste possibilità come un enum.</p>
 <p>Diamo un’occhiata a una situazione che potremmo voler esprimere nel codice e vediamo perché gli enum sono utili e più appropriati delle struct in questo caso. Supponiamo di dover lavorare con gli indirizzi IP. Attualmente, vengono utilizzati due standard principali per gli indirizzi IP: versione quattro e versione sei. Poiché queste sono le uniche possibilità per un indirizzo IP che il nostro programma incontrerà, possiamo <em>enumerare</em> tutte le varianti possibili, da cui il nome enumerazione.</p>
 <p>Qualsiasi indirizzo IP può essere un indirizzo di versione quattro o di versione sei, ma non entrambi contemporaneamente. Questa proprietà degli indirizzi IP rende appropriata la struttura dati enum perché un valore enum può essere solo una delle sue varianti. Sia gli indirizzi di versione quattro che quelli di versione sei sono ancora fondamentalmente indirizzi IP, quindi dovrebbero essere trattati come lo stesso tipo quando il codice gestisce situazioni che si applicano a qualsiasi tipo di indirizzo IP.</p>
@@ -201,7 +201,7 @@
 </span><span class="boring">
 </span><span class="boring">fn route(ip_kind: IpAddrKind) {}</span></code></pre>
 <p><code>IpAddrKind</code> è ora un tipo di dati personalizzato che possiamo usare altrove nel nostro codice.</p>
-<h3 id="valori-enum"><a class="header" href="#valori-enum">Valori Enum</a></h3>
+<h3 id="enum-values"><a class="header" href="#enum-values">Valori Enum</a></h3>
 <p>Possiamo creare istanze di ciascuna delle due varianti di <code>IpAddrKind</code> in questo modo:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">enum IpAddrKind {
 </span><span class="boring">    V4,
@@ -328,7 +328,7 @@ struct ChangeColorMessage(i32, i32, i32); // tuple struct
 <p>Diamo un’occhiata a un altro enum nella libreria standard che è molto comune e utile: <code>Option</code>.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="the-option-enum-and-its-advantages-over-null-values"></a></p>
-<h3 id="lenum-option"><a class="header" href="#lenum-option">L’Enum <code>Option</code></a></h3>
+<h3 id="the-option-enum"><a class="header" href="#the-option-enum">L’Enum <code>Option</code></a></h3>
 <p>Questa sezione esplora un caso di studio di <code>Option</code>, che è un altro enum definito dalla libreria standard. Il tipo <code>Option</code> codifica lo scenario molto comune in cui un valore potrebbe essere qualcosa, o potrebbe non essere nulla.</p>
 <p>Ad esempio, se richiedi il primo elemento in una lista non vuota, otterrai un valore. Se richiedi il primo elemento in una lista vuota, non otterrai nulla. Esprimere questo concetto in termini di sistema di tipi significa che il compilatore può verificare se hai gestito tutti i casi che dovresti gestire; questa funzionalità può prevenire bug che sono estremamente comuni in altri linguaggi di programmazione.</p>
 <p>Il design dei linguaggi di programmazione è spesso pensato in termini di quali funzionalità includi, ma anche le funzionalità che escludi sono importanti. Rust non ha la funzionalità null che molti altri linguaggi hanno. <em>Null</em> è un valore che significa che non c’è alcun valore lì. Nei linguaggi con null, le variabili possono sempre essere in uno di due stati: null o non-null.</p>

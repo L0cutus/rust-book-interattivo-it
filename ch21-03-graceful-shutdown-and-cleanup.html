@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,11 +181,11 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="spegnimento-controllato-e-pulizia"><a class="header" href="#spegnimento-controllato-e-pulizia">Spegnimento controllato e pulizia</a></h2>
+                        <h2 id="graceful-shutdown-and-cleanup"><a class="header" href="#graceful-shutdown-and-cleanup">Spegnimento controllato e pulizia</a></h2>
 <p>Il codice nella Listing 21-20 risponde alle richieste in modo asincrono tramite l’uso di un thread pool, come avevamo intenzione di fare. Riceviamo alcuni avvisi sui campi <code>workers</code>, <code>id</code> e <code>thread</code> che non stiamo usando in modo diretto, il che ci ricorda che non stiamo effettuando alcuna pulizia. Quando usiamo il metodo meno elegante <kbd>ctrl</kbd>-<kbd>C</kbd> per fermare il thread principale, anche tutti gli altri thread vengono fermati immediatamente, anche se sono nel bel mezzo del servizio di una richiesta.</p>
 <p>Successivamente, implementeremo il trait <code>Drop</code> per chiamare <code>join</code> su ciascuno dei thread nel pool, in modo che possano completare le richieste su cui stanno lavorando prima di chiudersi. Poi, implementeremo un modo per dire ai thread di smettere di accettare nuove richieste e di spegnersi. Per vedere questo codice in azione, modificheremo il nostro server per accettare solo due richieste prima di spegnere in modo controllato il suo thread pool.</p>
 <p>Una cosa da notare mentre procediamo: nulla di tutto ciò influisce sulle parti del codice che gestiscono l’esecuzione delle closure, quindi tutto qui sarebbe lo stesso se stessimo usando un thread pool per un runtime asincrono.</p>
-<h3 id="implementazione-del-trait-drop-su-threadpool"><a class="header" href="#implementazione-del-trait-drop-su-threadpool">Implementazione del trait <code>Drop</code> su <code>ThreadPool</code></a></h3>
+<h3 id="implementing-the-drop-trait-on-threadpool"><a class="header" href="#implementing-the-drop-trait-on-threadpool">Implementazione del trait <code>Drop</code> su <code>ThreadPool</code></a></h3>
 <p>Iniziamo implementando <code>Drop</code> sul nostro thread pool. Quando il pool viene eliminato, i nostri thread dovrebbero tutti unirsi (join) per assicurarsi di aver completato il loro lavoro. La Listing 21-22 mostra un primo tentativo di implementazione di <code>Drop</code>; questo codice non funzionerà ancora del tutto.</p>
 <figure class="listing" id="listing-21-22">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -372,7 +372,7 @@ error: could not compile `hello` (lib) due to 1 previous error
 </span><span class="boring">}</span></code></pre>
 </figure>
 <p>Questo risolve l’errore del compilatore e non richiede altre modifiche al nostro codice. Nota che, poiché <code>drop</code> può essere chiamato durante un panic, l’<code>unwrap</code> potrebbe anche andare in panic e causare un doppio panic, che fa crashare immediatamente il programma e termina qualsiasi pulizia in corso. Questo va bene per un programma di esempio, ma non è raccomandato per il codice di produzione.</p>
-<h3 id="segnalare-ai-thread-di-smettere-di-ascoltare-i-lavori"><a class="header" href="#segnalare-ai-thread-di-smettere-di-ascoltare-i-lavori">Segnalare ai thread di smettere di ascoltare i lavori</a></h3>
+<h3 id="signaling-to-the-threads-to-stop-listening-for-jobs"><a class="header" href="#signaling-to-the-threads-to-stop-listening-for-jobs">Segnalare ai thread di smettere di ascoltare i lavori</a></h3>
 <p>Con tutte le modifiche apportate, il nostro codice compila senza alcun avviso. Tuttavia, la cattiva notizia è che questo codice non funziona ancora come vorremmo. La chiave è la logica nelle closure eseguite dai thread delle istanze di <code>Worker</code>: al momento, chiamiamo <code>join</code>, ma questo non spegnerà i thread, perché fanno <code>loop</code> all’infinito cercando lavori. Se proviamo a eliminare il nostro <code>ThreadPool</code> con la nostra attuale implementazione di <code>drop</code>, il thread principale si bloccherà per sempre, aspettando che il primo thread finisca.</p>
 <p>Per risolvere questo problema, avremo bisogno di una modifica nell’implementazione di <code>drop</code> di <code>ThreadPool</code> e poi di una modifica nel loop di <code>Worker</code>.</p>
 <p>Per prima cosa, cambieremo l’implementazione di <code>drop</code> di <code>ThreadPool</code> per eliminare esplicitamente il <code>sender</code> prima di aspettare che i thread finiscano. La Listing 21-23 mostra le modifiche a <code>ThreadPool</code> per eliminare esplicitamente <code>sender</code>. A differenza del thread, qui <em>dobbiamo</em> usare un <code>Option</code> per poter spostare <code>sender</code> fuori da <code>ThreadPool</code> con <code>Option::take</code>.</p>
@@ -794,7 +794,7 @@ impl Worker {
 <li>Usa <code>ThreadPool</code> per eseguire un compito diverso dal servire richieste web.</li>
 <li>Trova un crate di thread pool su <a href="https://crates.io/">crates.io</a> e implementa un server web simile usando quel crate invece. Poi, confronta la sua API e la sua robustezza con il thread pool che abbiamo implementato.</li>
 </ul>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Ben fatto! Sei arrivato alla fine del libro! Vogliamo ringraziarti per averci accompagnato in questo tour di Rust. Ora sei pronto per implementare i tuoi progetti Rust e aiutare con i progetti di altre persone. Tieni presente che c’è una comunità accogliente di altri Rustacean che sarebbero felici di aiutarti con qualsiasi sfida che incontri nel tuo viaggio con Rust.</p>
 
                     </main>

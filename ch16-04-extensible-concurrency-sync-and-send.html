@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -184,18 +184,18 @@
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="extensible-concurrency-with-the-sync-and-send-traits"></a>
 <a id="extensible-concurrency-with-the-send-and-sync-traits"></a></p>
-<h2 id="concorrenza-estendibile-con-send-e-sync"><a class="header" href="#concorrenza-estendibile-con-send-e-sync">Concorrenza estendibile con <code>Send</code> e <code>Sync</code></a></h2>
+<h2 id="extensible-concurrency-with-send-and-sync"><a class="header" href="#extensible-concurrency-with-send-and-sync">Concorrenza estendibile con <code>Send</code> e <code>Sync</code></a></h2>
 <p>È interessante notare che quasi tutte le funzionalità di concorrenza di cui abbiamo parlato finora in questo capitolo fanno parte della libreria standard, non del linguaggio. Le tue opzioni per gestire la concorrenza non sono limitate al linguaggio o alla libreria standard; puoi scrivere le tue funzionalità di concorrenza o usare quelle scritte da altri.</p>
 <p>Tuttavia, tra i concetti chiave di concorrenza incorporati nel linguaggio piuttosto che nella libreria standard ci sono i trait <code>std::marker</code> <code>Send</code> e <code>Sync</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="allowing-transference-of-ownership-between-threads-with-send"></a></p>
-<h3 id="trasferire-lownership-tra-thread"><a class="header" href="#trasferire-lownership-tra-thread">Trasferire l’ownership tra thread</a></h3>
+<h3 id="transferring-ownership-between-threads"><a class="header" href="#transferring-ownership-between-threads">Trasferire l’ownership tra thread</a></h3>
 <p>Il trait marker <code>Send</code> indica che l’ownership dei valori del tipo che implementa <code>Send</code> può essere trasferita tra thread. Quasi tutti i tipi Rust implementano <code>Send</code>, ma ci sono alcune eccezioni, tra cui <code>Rc&lt;T&gt;</code>: questo non può implementare <code>Send</code> perché se clonassi un valore <code>Rc&lt;T&gt;</code> e tentassi di trasferire l’ownership del clone a un altro thread, entrambi i thread potrebbero aggiornare il conteggio dei riferimenti contemporaneamente. Per questo motivo, <code>Rc&lt;T&gt;</code> è implementato per essere utilizzato in situazioni single-threaded dove non si vuole pagare la penalità di prestazioni per la sicurezza dei thread.</p>
 <p>Pertanto, il sistema di tipi di Rust e i vincoli dei trait (trait bounds) assicurano che non potrai mai inviare accidentalmente un valore <code>Rc&lt;T&gt;</code> tra thread in modo non sicuro. Quando abbiamo provato a farlo nella Lista 16-14, abbiamo ricevuto l’errore <code>the trait `Send` is not implemented for `Rc&lt;Mutex&lt;i32&gt;&gt;`</code>. Quando siamo passati a <code>Arc&lt;T&gt;</code>, che implementa <code>Send</code>, il codice è stato compilato.</p>
 <p>Qualsiasi tipo composto interamente da tipi <code>Send</code> viene automaticamente contrassegnato come <code>Send</code>. Quasi tutti i tipi primitivi sono <code>Send</code>, ad eccezione dei puntatori raw, di cui parleremo nel Capitolo 20.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="allowing-access-from-multiple-threads-with-sync"></a></p>
-<h3 id="accesso-da-più-thread"><a class="header" href="#accesso-da-più-thread">Accesso da più thread</a></h3>
+<h3 id="accessing-from-multiple-threads"><a class="header" href="#accessing-from-multiple-threads">Accesso da più thread</a></h3>
 <p>Il trait marker <code>Sync</code> indica che è sicuro che il tipo che implementa <code>Sync</code> venga referenziato da più thread. In altre parole, qualsiasi tipo <code>T</code> implementa <code>Sync</code> se <code>&amp;T</code> (un riferimento immutabile a <code>T</code>) implementa <code>Send</code>, il che significa che il riferimento può essere inviato in modo sicuro a un altro thread. Similmente a <code>Send</code>, tutti i tipi primitivi implementano <code>Sync</code>, e i tipi composti interamente da tipi che implementano <code>Sync</code> implementano anch’essi <code>Sync</code>.</p>
 <!-- BEGIN INTERVENTION: 43081862-aac8-4e18-9c55-1107ea4c7cc1 -->
 <p><code>Sync</code> è il concetto in Rust più simile al significato colloquiale dell’espressione “thread-safe”, ovvero che un particolare dato può essere utilizzato in modo sicuro da più thread concorrenti. La ragione per avere trait <code>Send</code> e <code>Sync</code> separati è che un tipo può talvolta essere uno, entrambi o nessuno dei due. Ad esempio:</p>
@@ -206,10 +206,10 @@
 <li>Il tipo <code>MutexGuard&lt;'a, T&gt;</code> restituito da <code>Mutex::lock</code> è <code>Sync</code> (se <code>T: Sync</code>) ma non <code>Send</code>. Non è specificamente <code>Send</code> perché <a href="https://github.com/rust-lang/rust/issues/23465#issuecomment-82730326">alcune piattaforme impongono che i mutex siano sbloccati dallo stesso thread che li ha bloccati</a>.</li>
 </ul>
 <!-- END INTERVENTION: 43081862-aac8-4e18-9c55-1107ea4c7cc1 -->
-<h3 id="implementare-manualmente-send-e-sync-è-non-sicuro"><a class="header" href="#implementare-manualmente-send-e-sync-è-non-sicuro">Implementare manualmente <code>Send</code> e <code>Sync</code> è non sicuro</a></h3>
+<h3 id="implementing-send-and-sync-manually-is-unsafe"><a class="header" href="#implementing-send-and-sync-manually-is-unsafe">Implementare manualmente <code>Send</code> e <code>Sync</code> è non sicuro</a></h3>
 <p>Poiché i tipi composti interamente da altri tipi che implementano i trait <code>Send</code> e <code>Sync</code> implementano automaticamente anche <code>Send</code> e <code>Sync</code>, non dobbiamo implementare manualmente questi trait. Essendo trait marker, non hanno nemmeno metodi da implementare. Sono semplicemente utili per imporre invarianti relativi alla concorrenza.</p>
 <p>L’implementazione manuale di questi trait implica l’uso di codice Rust non sicuro (unsafe). Parleremo dell’uso del codice Rust non sicuro nel Capitolo 20; per ora, l’informazione importante è che la costruzione di nuovi tipi concorrenti non composti da parti <code>Send</code> e <code>Sync</code> richiede un’attenta riflessione per mantenere le garanzie di sicurezza. <a href="https://doc.rust-lang.org/nomicon/index.html">“The Rustonomicon”</a> ha maggiori informazioni su queste garanzie e su come mantenerle.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Non è l’ultima volta che vedrai la concorrenza in questo libro: il prossimo capitolo si concentra sulla programmazione asincrona, e il progetto nel Capitolo 21 utilizzerà i concetti di questo capitolo in una situazione più realistica rispetto ai piccoli esempi discussi qui.</p>
 <p>Come menzionato in precedenza, poiché molto poco di come Rust gestisce la concorrenza fa parte del linguaggio, molte soluzioni di concorrenza sono implementate come crate. Queste evolvono più velocemente della libreria standard, quindi assicurati di cercare online le crate attuali e all’avanguardia da usare in situazioni multithreaded.</p>
 <p>La libreria standard di Rust fornisce canali per il passaggio di messaggi e tipi di puntatori smart, come <code>Mutex&lt;T&gt;</code> e <code>Arc&lt;T&gt;</code>, che sono sicuri da usare in contesti concorrenti. Il sistema di tipi e il borrow checker assicurano che il codice che usa queste soluzioni non finisca con data race o riferimenti non validi. Una volta che il tuo codice compila, puoi essere certo che funzionerà felicemente su più thread senza i tipi di bug difficili da rintracciare comuni in altri linguaggi. La programmazione concorrente non è più un concetto di cui avere paura: vai avanti e rendi i tuoi programmi concorrenti, senza paura!</p>

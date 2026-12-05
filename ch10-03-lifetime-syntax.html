@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,13 +181,13 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="validare-i-riferimenti-con-i-lifetime"><a class="header" href="#validare-i-riferimenti-con-i-lifetime">Validare i riferimenti con i lifetime</a></h2>
+                        <h2 id="validating-references-with-lifetimes"><a class="header" href="#validating-references-with-lifetimes">Validare i riferimenti con i lifetime</a></h2>
 <p>I lifetime sono un altro tipo di generico che abbiamo già utilizzato. Invece di garantire che un tipo abbia il comportamento desiderato, i lifetime assicurano che i riferimenti siano validi per tutto il tempo in cui ne abbiamo bisogno.</p>
 <p>Un dettaglio che non abbiamo discusso nella sezione <a href="ch04-02-references-and-borrowing.html#references-and-borrowing">“Riferimenti e prestito (borrowing)”</a><!-- ignore --> del Capitolo 4 è che ogni riferimento in Rust ha un lifetime, che è l’ambito (scope) per cui quel riferimento è valido. La maggior parte delle volte, i lifetime sono impliciti e dedotti, proprio come la maggior parte delle volte i tipi sono dedotti. Siamo obbligati ad annotare i tipi solo quando sono possibili più tipi. Allo stesso modo, dobbiamo annotare i lifetime quando i lifetime dei riferimenti potrebbero essere correlati in diversi modi. Rust ci richiede di annotare le relazioni utilizzando parametri di lifetime generici per garantire che i riferimenti effettivi utilizzati a runtime saranno sicuramente validi.</p>
 <p>Annotare i lifetime non è nemmeno un concetto che la maggior parte degli altri linguaggi di programmazione possiede, quindi sembrerà insolito. Sebbene non tratteremo i lifetime nella loro interezza in questo capitolo, discuteremo i modi comuni in cui potresti incontrare la sintassi dei lifetime in modo da poter prendere confidenza con il concetto.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="preventing-dangling-references-with-lifetimes"></a></p>
-<h3 id="riferimenti-pendenti-dangling-references"><a class="header" href="#riferimenti-pendenti-dangling-references">Riferimenti pendenti (Dangling References)</a></h3>
+<h3 id="dangling-references"><a class="header" href="#dangling-references">Riferimenti pendenti (Dangling References)</a></h3>
 <p>L’obiettivo principale dei lifetime è prevenire i riferimenti pendenti, che, se fossero permessi, causerebbero un programma che fa riferimento a dati diversi da quelli a cui dovrebbe riferirsi. Considera il programma nella Lista 10-16, che ha un ambito esterno e un ambito interno.</p>
 <!-- TODO(aquascope): support for nested scopes -->
 <figure class="listing" id="listing-10-16">
@@ -226,7 +226,7 @@ For more information about this error, try `rustc --explain E0597`.
 error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 </code></pre>
 <p>Il messaggio di errore dice che la variabile <code>x</code> “non vive abbastanza a lungo”. La ragione è che <code>x</code> sarà fuori dall’ambito quando l’ambito interno termina alla riga 7. Ma <code>r</code> è ancora valido per l’ambito esterno; poiché il suo ambito è più grande, diciamo che “vive più a lungo”. Se Rust permettesse a questo codice di funzionare, <code>r</code> farebbe riferimento a memoria che è stata deallocata quando <code>x</code> è uscito dall’ambito, e qualsiasi cosa tentassimo di fare con <code>r</code> non funzionerebbe correttamente. Quindi, come determina Rust che questo codice è non valido? Usa il borrow checker.</p>
-<h3 id="il-borrow-checker-assicura-che-i-dati-sopravvivano-ai-loro-riferimenti"><a class="header" href="#il-borrow-checker-assicura-che-i-dati-sopravvivano-ai-loro-riferimenti">Il Borrow Checker assicura che i dati sopravvivano ai loro riferimenti</a></h3>
+<h3 id="the-borrow-checker-ensures-data-outlives-its-references"><a class="header" href="#the-borrow-checker-ensures-data-outlives-its-references">Il Borrow Checker assicura che i dati sopravvivano ai loro riferimenti</a></h3>
 <p>Il compilatore Rust ha un <em>borrow checker</em> che confronta gli ambiti per determinare se tutti i prestiti sono validi. La Lista 10-17 mostra lo stesso codice della Lista 10-16 ma con annotazioni che mostrano i lifetime delle variabili.</p>
 <figure class="listing" id="listing-10-17">
 <pre><code class="language-rust ignore does_not_compile">fn main() {
@@ -256,7 +256,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 </figure>
 <p>Qui, <code>x</code> ha il lifetime <code>'b</code>, che in questo caso è più grande di <code>'a</code>. Questo significa che <code>r</code> può fare riferimento a <code>x</code> perché Rust sa che il riferimento in <code>r</code> sarà sempre valido mentre <code>x</code> è valido.</p>
 <p>Ora che sai dove sono i lifetime dei riferimenti e come Rust analizza i lifetime per garantire che i riferimenti saranno sempre validi, esploriamo i lifetime generici nei parametri e nei valori restituiti delle funzioni.</p>
-<h3 id="lifetime-generici-nelle-funzioni"><a class="header" href="#lifetime-generici-nelle-funzioni">Lifetime generici nelle funzioni</a></h3>
+<h3 id="generic-lifetimes-in-functions"><a class="header" href="#generic-lifetimes-in-functions">Lifetime generici nelle funzioni</a></h3>
 <p>Scriveremo una funzione che restituisce la più lunga di due slice di stringhe. Questa funzione prenderà due slice di stringhe e restituirà una singola slice di stringa. Dopo aver implementato la funzione <code>longest</code>, il codice nella Lista 10-19 dovrebbe stampare <code>The longest string is abcd</code>.</p>
 <figure class="listing" id="listing-10-19">
 <span class="file-name">Filename: src/main.rs</span>
@@ -306,7 +306,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 </code></pre>
 <p>Il testo di aiuto rivela che il tipo restituito ha bisogno di un parametro di lifetime generico perché Rust non può dire se il riferimento restituito fa riferimento a <code>x</code> o a <code>y</code>. In realtà, non lo sappiamo nemmeno noi, perché il blocco <code>if</code> nel corpo di questa funzione restituisce un riferimento a <code>x</code> e il blocco <code>else</code> restituisce un riferimento a <code>y</code>!</p>
 <p>Quando definiamo questa funzione, non conosciamo i valori concreti che verranno passati a questa funzione, quindi non sappiamo se il caso <code>if</code> o il caso <code>else</code> verrà eseguito. Non conosciamo nemmeno i lifetime concreti dei riferimenti che verranno passati, quindi non possiamo guardare gli ambiti come abbiamo fatto nelle Liste 10-17 e 10-18 per determinare se il riferimento che restituiamo sarà sempre valido. Il borrow checker non può determinarlo nemmeno lui, perché non sa come i lifetime di <code>x</code> e <code>y</code> si relazionano al lifetime del valore restituito. Per correggere questo errore, aggiungeremo parametri di lifetime generici che definiscono la relazione tra i riferimenti in modo che il borrow checker possa eseguire la sua analisi.</p>
-<h3 id="sintassi-di-annotazione-dei-lifetime"><a class="header" href="#sintassi-di-annotazione-dei-lifetime">Sintassi di annotazione dei lifetime</a></h3>
+<h3 id="lifetime-annotation-syntax"><a class="header" href="#lifetime-annotation-syntax">Sintassi di annotazione dei lifetime</a></h3>
 <p>Le annotazioni dei lifetime non cambiano quanto a lungo vivono i riferimenti. Piuttosto, descrivono le relazioni dei lifetime di più riferimenti tra loro senza influenzare i lifetime. Proprio come le funzioni possono accettare qualsiasi tipo quando la firma specifica un parametro di tipo generico, le funzioni possono accettare riferimenti con qualsiasi lifetime specificando un parametro di lifetime generico.</p>
 <p>Le annotazioni dei lifetime hanno una sintassi leggermente insolita: i nomi dei parametri di lifetime devono iniziare con un apice (<code>'</code>) e sono solitamente tutti minuscoli e molto corti, come i tipi generici. La maggior parte delle persone usa il nome <code>'a</code> per la prima annotazione di lifetime. Mettiamo le annotazioni dei parametri di lifetime dopo il <code>&amp;</code> di un riferimento, usando uno spazio per separare l’annotazione dal tipo del riferimento.</p>
 <p>Ecco alcuni esempi: un riferimento a un <code>i32</code> senza parametro di lifetime, un riferimento a un <code>i32</code> che ha un parametro di lifetime chiamato <code>'a</code>, e un riferimento mutabile a un <code>i32</code> che ha anche il lifetime <code>'a</code>:</p>
@@ -316,7 +316,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 <p>Una singola annotazione di lifetime da sola non ha molto significato, perché le annotazioni servono a dire a Rust come i parametri di lifetime generici di più riferimenti si relazionano tra loro. Esaminiamo come le annotazioni dei lifetime si relazionano tra loro nel contesto della funzione <code>longest</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="lifetime-annotations-in-function-signatures"></a></p>
-<h3 id="nelle-firme-delle-funzioni"><a class="header" href="#nelle-firme-delle-funzioni">Nelle firme delle funzioni</a></h3>
+<h3 id="in-function-signatures"><a class="header" href="#in-function-signatures">Nelle firme delle funzioni</a></h3>
 <p>Per usare le annotazioni dei lifetime nelle firme delle funzioni, dobbiamo dichiarare i parametri di lifetime generici dentro le parentesi angolari tra il nome della funzione e la lista dei parametri, proprio come abbiamo fatto con i parametri di tipo generico.</p>
 <p>Vogliamo che la firma esprima il seguente vincolo: il riferimento restituito sarà valido finché entrambi i parametri sono validi. Questa è la relazione tra i lifetime dei parametri e il valore restituito. Chiameremo il lifetime <code>'a</code> e poi lo aggiungeremo a ogni riferimento, come mostrato nella Lista 10-21.</p>
 <figure class="listing" id="listing-10-21">
@@ -401,7 +401,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="thinking-in-terms-of-lifetimes"></a></p>
-<h3 id="relazioni"><a class="header" href="#relazioni">Relazioni</a></h3>
+<h3 id="relationships"><a class="header" href="#relationships">Relazioni</a></h3>
 <p>Il modo in cui devi specificare i parametri di lifetime dipende da cosa fa la tua funzione. Per esempio, se cambiassimo l’implementazione della funzione <code>longest</code> per restituire sempre il primo parametro piuttosto che la slice di stringa più lunga, non avremmo bisogno di specificare un lifetime sul parametro <code>y</code>. Il seguente codice compila:</p>
 <figure class="listing">
 <span class="file-name">Filename: src/main.rs</span>
@@ -453,7 +453,7 @@ error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
 <p>In definitiva, la sintassi dei lifetime riguarda il collegare i lifetime di vari parametri e valori restituiti delle funzioni. Una volta collegati, Rust ha abbastanza informazioni per permettere operazioni sicure sulla memoria e vietare operazioni che creerebbero puntatori pendenti o violerebbero altrimenti la sicurezza della memoria.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="lifetime-annotations-in-struct-definitions"></a></p>
-<h3 id="nelle-definizioni-di-struct"><a class="header" href="#nelle-definizioni-di-struct">Nelle definizioni di struct</a></h3>
+<h3 id="in-struct-definitions"><a class="header" href="#in-struct-definitions">Nelle definizioni di struct</a></h3>
 <p>Finora, le struct che abbiamo definito contenevano tutte tipi posseduti. Possiamo definire struct che contengono riferimenti, ma in quel caso, dovremmo aggiungere un’annotazione di lifetime su ogni riferimento nella definizione della struct. La Lista 10-24 ha una struct chiamata <code>ImportantExcerpt</code> che contiene una slice di stringa.</p>
 <figure class="listing" id="listing-10-24">
 <span class="file-name">Filename: src/main.rs</span>
@@ -472,7 +472,7 @@ fn main() {
 </figure>
 <p>Questa struct ha il singolo campo <code>part</code> che contiene una slice di stringa, che è un riferimento. Come con i tipi di dati generici, dichiariamo il nome del parametro di lifetime generico dentro le parentesi angolari dopo il nome della struct in modo da poter usare il parametro di lifetime nel corpo della definizione della struct. Questa annotazione significa che un’istanza di <code>ImportantExcerpt</code> non può sopravvivere al riferimento che contiene nel suo campo <code>part</code>.</p>
 <p>La funzione <code>main</code> qui crea un’istanza della struct <code>ImportantExcerpt</code> che contiene un riferimento alla prima frase della <code>String</code> posseduta dalla variabile <code>novel</code>. I dati in <code>novel</code> esistono prima che l’istanza di <code>ImportantExcerpt</code> venga creata. Inoltre, <code>novel</code> non esce dall’ambito fino a dopo che <code>ImportantExcerpt</code> esce dall’ambito, quindi il riferimento nell’istanza di <code>ImportantExcerpt</code> è valido.</p>
-<h3 id="elisione-dei-lifetime"><a class="header" href="#elisione-dei-lifetime">Elisione dei lifetime</a></h3>
+<h3 id="lifetime-elision"><a class="header" href="#lifetime-elision">Elisione dei lifetime</a></h3>
 <p>Hai imparato che ogni riferimento ha un lifetime e che devi specificare i parametri di lifetime per le funzioni o le struct che usano riferimenti. Tuttavia, avevamo una funzione nella Lista 4-9, mostrata di nuovo nella Lista 10-25, che compilava senza annotazioni di lifetime.</p>
 <figure class="listing" id="listing-10-25">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -538,7 +538,7 @@ fn main() {
 <p>Poiché la terza regola si applica davvero solo nelle firme dei metodi, esamineremo i lifetime in quel contesto successivamente per vedere perché la terza regola significa che non dobbiamo annotare i lifetime nelle firme dei metodi molto spesso.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="lifetime-annotations-in-method-definitions"></a></p>
-<h3 id="nelle-definizioni-di-metodi"><a class="header" href="#nelle-definizioni-di-metodi">Nelle definizioni di metodi</a></h3>
+<h3 id="in-method-definitions"><a class="header" href="#in-method-definitions">Nelle definizioni di metodi</a></h3>
 <p>Quando implementiamo metodi su una struct con lifetime, usiamo la stessa sintassi di quella dei parametri di tipo generico, come mostrato nella Lista 10-11. Dove dichiariamo e usiamo i parametri di lifetime dipende da se sono correlati ai campi della struct o ai parametri e ai valori restituiti del metodo.</p>
 <p>I nomi dei lifetime per i campi della struct devono sempre essere dichiarati dopo la parola chiave <code>impl</code> e poi usati dopo il nome della struct perché quei lifetime fanno parte del tipo della struct.</p>
 <p>Nelle firme dei metodi dentro il blocco <code>impl</code>, i riferimenti potrebbero essere legati al lifetime dei riferimenti nei campi della struct, oppure potrebbero essere indipendenti. Inoltre, le regole di elisione dei lifetime spesso fanno sì che le annotazioni di lifetime non siano necessarie nelle firme dei metodi. Diamo un’occhiata ad alcuni esempi usando la struct chiamata <code>ImportantExcerpt</code> che abbiamo definito nella Lista 10-24.</p>
@@ -594,7 +594,7 @@ fn main() {
 </span><span class="boring">    };
 </span><span class="boring">}</span></code></pre>
 <p>Ci sono due lifetime di input, quindi Rust applica la prima regola di elisione dei lifetime e dà a entrambi <code>&amp;self</code> e <code>announcement</code> i loro propri lifetime. Poi, poiché uno dei parametri è <code>&amp;self</code>, il tipo restituito ottiene il lifetime di <code>&amp;self</code>, e tutti i lifetime sono stati presi in considerazione.</p>
-<h3 id="il-lifetime-statico"><a class="header" href="#il-lifetime-statico">Il lifetime statico</a></h3>
+<h3 id="the-static-lifetime"><a class="header" href="#the-static-lifetime">Il lifetime statico</a></h3>
 <p>Un lifetime speciale di cui dobbiamo discutere è <code>'static</code>, che indica che il riferimento interessato <em>può</em> vivere per l’intera durata del programma. Tutti i letterali di stringa hanno il lifetime <code>'static</code>, che possiamo annotare come segue:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -604,7 +604,7 @@ fn main() {
 <p>Potresti vedere suggerimenti nei messaggi di errore per usare il lifetime <code>'static</code>. Ma prima di specificare <code>'static</code> come lifetime per un riferimento, pensa se il riferimento che hai vive effettivamente per l’intera durata del tuo programma, e se lo vuoi. La maggior parte delle volte, un messaggio di errore che suggerisce il lifetime <code>'static</code> risulta dal tentativo di creare un riferimento pendente o da una discrepanza dei lifetime disponibili. In tali casi, la soluzione è correggere quei problemi, non specificare il lifetime <code>'static</code>.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a></p>
-<h2 id="parametri-di-tipo-generico-vincoli-di-trait-e-lifetime"><a class="header" href="#parametri-di-tipo-generico-vincoli-di-trait-e-lifetime">Parametri di tipo generico, vincoli di trait e lifetime</a></h2>
+<h2 id="generic-type-parameters-trait-bounds-and-lifetimes"><a class="header" href="#generic-type-parameters-trait-bounds-and-lifetimes">Parametri di tipo generico, vincoli di trait e lifetime</a></h2>
 <p>Diamo un’occhiata brevemente alla sintassi per specificare parametri di tipo generico, vincoli di trait e lifetime tutti in una funzione!</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
 </span><span class="boring">    let string1 = String::from("abcd");
@@ -634,7 +634,7 @@ where
 <p>Questa è la funzione <code>longest</code> dalla Lista 10-21 che restituisce la più lunga di due slice di stringhe. Ma ora ha un parametro extra chiamato <code>ann</code> del tipo generico <code>T</code>, che può essere riempito da qualsiasi tipo che implementa il trait <code>Display</code> come specificato dalla clausola <code>where</code>. Questo parametro extra verrà stampato usando <code>{}</code>, ed è per questo che il vincolo del trait <code>Display</code> è necessario. Poiché i lifetime sono un tipo di generico, le dichiarazioni del parametro di lifetime <code>'a</code> e del parametro di tipo generico <code>T</code> vanno nella stessa lista dentro le parentesi angolari dopo il nome della funzione.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch10-03-lifetimes-sec2&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`&#39;static` significa &#92;&quot;vive per l&#39;intera durata del programma&#92;&quot;, quindi i dati sotto un riferimento statico non devono mai essere deallocati. Sebbene in pratica i riferimenti `&#39;static` non siano solitamente mutabili, il significato del lifetime `&#39;static` non ha alcuna relazione essenziale con la mutabilità.&#92;n&quot;,&quot;id&quot;:&quot;a91417cd-cd6d-416b-b72d-4af6b3fb2fd6&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;I dati sotto il riferimento non vengono mai deallocati&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;I dati sotto il riferimento non possono essere modificati&quot;,&quot;I dati sotto il riferimento risiedono nella regione di memoria statica&quot;,&quot;I dati sotto il riferimento non sono dinamici&quot;],&quot;prompt&quot;:&quot;Se un riferimento ha un lifetime `&#39;static`, questo significa:&#92;n&quot;}},{&quot;context&quot;:&quot;La struct accetta un singolo parametro lifetime e l&#39;output ha un singolo lifetime, quindi Rust assume che siano lo stesso.&#92;n&quot;,&quot;id&quot;:&quot;e521409a-6cbd-48f5-bee0-7fa7f17cc562&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo&lt;&#39;a&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:4,&quot;distractors&quot;:[&quot;Rust rifiuterà questa firma di funzione&quot;,&quot;```&#92;nfn baz(f: Foo) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo&lt;&#39;a&gt;) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;],&quot;prompt&quot;:&quot;Considera la seguente firma di funzione senza annotazioni.&#92;n&#92;n```&#92;nstruct Foo&lt;&#39;a&gt; {&#92;n  bar: &amp;&#39;a i32&#92;n}&#92;n&#92;nfn baz(f: Foo) -&gt; &amp;i32 { /* ... */ }&#92;n```&#92;n&#92;nRust accetterà questa firma di funzione? In caso affermativo, quali lifetime dedurrà?&#92;n&quot;}},{&quot;context&quot;:&quot;Rust non compilerà questo programma perché è ambiguo se il lifetime dell&#39;output sia legato al lifetime di `&amp;Foo` o al riferimento `Foo.bar`.&#92;n&quot;,&quot;id&quot;:&quot;d03748df-8dcf-4ec8-bd30-341927544665&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Rust rifiuterà questa firma di funzione&quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:0,&quot;distractors&quot;:[&quot;```&#92;nfn baz(f: &amp;Foo) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: &amp;Foo&lt;&#39;a&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: &amp;&#39;a Foo) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a, &#39;b&gt;(f: &amp;&#39;a Foo&lt;&#39;b&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a, &#39;b&gt;(f: &amp;&#39;a Foo&lt;&#39;b&gt;) -&gt; &amp;&#39;b i32&#92;n```&#92;n  &quot;],&quot;prompt&quot;:&quot;Considera la seguente firma di funzione senza annotazioni.&#92;n&#92;n```&#92;nstruct Foo&lt;&#39;a&gt; {&#92;n  bar: &amp;&#39;a i32&#92;n}&#92;n&#92;n// Foo cambiato in &amp;Foo&#92;nfn baz(f: &amp;Foo) -&gt; &amp;i32 { /* ... */ }&#92;n```&#92;n&#92;nRust accetterà questa firma di funzione? In caso affermativo, quali lifetime dedurrà?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h3 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h3>
+<h3 id="summary"><a class="header" href="#summary">Riepilogo</a></h3>
 <p>Abbiamo coperto molto in questo capitolo! Ora che sai dei parametri di tipo generico, dei trait e dei vincoli di trait, e dei parametri di lifetime generici, sei pronto per scrivere codice senza ripetizione che funziona in molte situazioni diverse. I parametri di tipo generico ti permettono di applicare il codice a tipi diversi. I trait e i vincoli di trait assicurano che, anche se i tipi sono generici, avranno il comportamento di cui il codice ha bisogno. Hai imparato come usare le annotazioni dei lifetime per assicurarti che questo codice flessibile non abbia riferimenti pendenti. E tutta questa analisi avviene in fase di compilazione, il che non influisce sulle prestazioni a runtime!</p>
 <p>Che ci crediate o no, c’è molto di più da imparare sugli argomenti che abbiamo discusso in questo capitolo: il Capitolo 18 discute gli oggetti trait, che sono un altro modo per usare i trait. Ci sono anche scenari più complessi che coinvolgono annotazioni di lifetime di cui avrai bisogno solo in scenari molto avanzati; per quelli, dovresti leggere la <a href="https://doc.rust-lang.org/reference/trait-bounds.html">Riferimento Rust</a>. Ma successivamente, imparerai come scrivere test in Rust in modo da poter essere sicuro che il tuo codice funzioni come dovrebbe.</p>
 <script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">

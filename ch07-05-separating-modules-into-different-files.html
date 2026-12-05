@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="separare-i-moduli-in-file-diversi"><a class="header" href="#separare-i-moduli-in-file-diversi">Separare i moduli in file diversi</a></h2>
+                        <h2 id="separating-modules-into-different-files"><a class="header" href="#separating-modules-into-different-files">Separare i moduli in file diversi</a></h2>
 <p>Finora, tutti gli esempi in questo capitolo hanno definito più moduli in un unico file.
 Quando i moduli diventano grandi, potresti voler spostare le loro definizioni in un file
 separato per rendere il codice più facile da navigare.</p>
@@ -246,7 +246,7 @@ crate e non dichiarato come figlio del modulo <code>front_of_house</code>. Le re
 su quali file controllare per il codice di quali moduli significano che le directory e i
 file corrispondono più strettamente all’albero dei moduli.</p>
 <section class="note" aria-role="note">
-<h3 id="percorsi-dei-file-alternativi"><a class="header" href="#percorsi-dei-file-alternativi">Percorsi dei file alternativi</a></h3>
+<h3 id="alternate-file-paths"><a class="header" href="#alternate-file-paths">Percorsi dei file alternativi</a></h3>
 <p>Finora abbiamo trattato i percorsi dei file più idiomatici utilizzati dal compiler Rust,
 ma Rust supporta anche uno stile più vecchio di percorso dei file. Per un modulo chiamato
 <code>front_of_house</code> dichiarato nella radice della crate, il compiler cercherà il codice del
@@ -278,7 +278,7 @@ della crate. La parola chiave <code>mod</code> dichiara i moduli, e Rust cerca i
 stesso nome del modulo il codice che va in quel modulo.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch07-05-files&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;L&#39;albero dei moduli generato da questa struttura di directory è il seguente:&#92;n&#92;n```text&#92;nfoobar&#92;n└── engine&#92;n    └── run  &#92;n```&#92;n&#92;nQuindi il percorso per `run` è `foobar::engine::run`.&#92;n&quot;,&quot;id&quot;:&quot;6a94bc90-6cc5-4a47-838c-596d3747b7e4&quot;,&quot;type&quot;:&quot;ShortAnswer&quot;,&quot;answer&quot;:{&quot;alternatives&quot;:[&quot;foobar::engine::run()&quot;],&quot;answer&quot;:&quot;foobar::engine::run&quot;},&quot;prompt&quot;:{&quot;prompt&quot;:&quot;Immagina un pacchetto Rust con la seguente struttura di directory:&#92;n&#92;n```text&#92;nfoobar&#92;n├── Cargo.toml&#92;n└── src/&#92;n    ├── lib.rs&#92;n    ├── engine.rs&#92;n    └── engine/&#92;n        └── analysis.rs&#92;n```&#92;n&#92;nIl contenuto di ciascun file è:&#92;n&#92;n&#92;n```&#92;n// engine/analysis.rs&#92;npub fn run() {}&#92;n```&#92;n&#92;n```&#92;n// engine.rs&#92;nmod analysis;&#92;npub use analysis::*;&#92;n```&#92;n&#92;n```&#92;n// lib.rs&#92;npub mod engine;&#92;n```&#92;n&#92;nSupponiamo che un altro sviluppatore Rust stia utilizzando la libreria crate `foobar` in un pacchetto separato e voglia chiamare la funzione `run`. &#92;nQuale percorso dovrebbe scrivere?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Rust ti permette di dividere un package in più crate e una crate in moduli in modo da
 poter fare riferimento agli elementi definiti in un modulo da un altro modulo. Puoi farlo
 specificando percorsi assoluti o relativi. Questi percorsi possono essere portati

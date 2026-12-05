@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,9 +183,9 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="defining-modules-to-control-scope-and-privacy"></a></p>
-<h2 id="controllo-dellambito-scope-e-della-privacy-con-i-moduli"><a class="header" href="#controllo-dellambito-scope-e-della-privacy-con-i-moduli">Controllo dell’ambito (scope) e della privacy con i moduli</a></h2>
+<h2 id="control-scope-and-privacy-with-modules"><a class="header" href="#control-scope-and-privacy-with-modules">Controllo dell’ambito (scope) e della privacy con i moduli</a></h2>
 <p>In questa sezione parleremo dei moduli e di altre parti del sistema dei moduli, ovvero i <em>percorsi</em> (paths), che ti permettono di nominare gli elementi; la parola chiave <code>use</code> che porta un percorso nell’ambito (scope); e la parola chiave <code>pub</code> per rendere pubblici gli elementi. Discuteremo anche la parola chiave <code>as</code>, i pacchetti esterni e l’operatore glob.</p>
-<h3 id="foglio-di-riferimento-rapido-sui-moduli"><a class="header" href="#foglio-di-riferimento-rapido-sui-moduli">Foglio di riferimento rapido sui moduli</a></h3>
+<h3 id="modules-cheat-sheet"><a class="header" href="#modules-cheat-sheet">Foglio di riferimento rapido sui moduli</a></h3>
 <p>Prima di entrare nei dettagli di moduli e percorsi, forniamo un rapido riferimento su come funzionano nel compilatore i moduli, i percorsi, la parola chiave <code>use</code> e la parola chiave <code>pub</code>, e su come la maggior parte degli sviluppatori organizza il proprio codice. Attraverseremo esempi di ciascuna di queste regole nel corso di questo capitolo, ma questo è un ottimo punto di riferimento per ricordare come funzionano i moduli.</p>
 <ul>
 <li><strong>Inizia dalla radice della crate</strong>: quando compila una crate, il compilatore cerca prima nel file radice della crate (solitamente <em>src/lib.rs</em> per una crate libreria e <em>src/main.rs</em> per una crate binaria) il codice da compilare.</li>
@@ -238,7 +238,7 @@ fn main() {
 <pre><code class="language-rust noplayground ignore">#[derive(Debug)]
 pub struct Asparagus {}</code></pre>
 <p>Ora entriamo nei dettagli di queste regole e dimostriamole in azione!</p>
-<h3 id="raggruppare-codice-correlato-nei-moduli"><a class="header" href="#raggruppare-codice-correlato-nei-moduli">Raggruppare codice correlato nei moduli</a></h3>
+<h3 id="grouping-related-code-in-modules"><a class="header" href="#grouping-related-code-in-modules">Raggruppare codice correlato nei moduli</a></h3>
 <p>I <em>moduli</em> ci permettono di organizzare il codice all’interno di una crate per una migliore leggibilità e un facile riutilizzo. I moduli ci permettono anche di controllare la <em>privacy</em> degli elementi perché il codice all’interno di un modulo è privato per impostazione predefinita. Gli elementi privati sono dettagli di implementazione interni non disponibili per l’uso esterno. Possiamo scegliere di rendere pubblici i moduli e gli elementi al loro interno, esponendoli per consentire al codice esterno di utilizzarli e dipenderne.</p>
 <p>Come esempio, scriviamo una crate libreria che fornisce la funzionalità di un ristorante. Definiremo le firme delle funzioni ma lasceremo i loro corpi vuoti per concentrarci sull’organizzazione del codice piuttosto che sull’implementazione di un ristorante.</p>
 <p>Nel settore della ristorazione, alcune parti di un ristorante sono chiamate “front of house” (sala) e altre “back of house” (cucina). La <em>front of house</em> è dove si trovano i clienti; questo comprende dove gli hostess fanno accomodare i clienti, i camerieri prendono gli ordini e i pagamenti, e i baristi preparano le bevande. La <em>back of house</em> è dove chef e cuochi lavorano in cucina, i lavapiatti puliscono e i manager svolgono il lavoro amministrativo.</p>

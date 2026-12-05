@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,13 +181,13 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="tipi-generici-trait-e-lifetime"><a class="header" href="#tipi-generici-trait-e-lifetime">Tipi generici, trait e lifetime</a></h1>
+                        <h1 id="generic-types-traits-and-lifetimes"><a class="header" href="#generic-types-traits-and-lifetimes">Tipi generici, trait e lifetime</a></h1>
 <p>Ogni linguaggio di programmazione dispone di strumenti per gestire efficacemente la duplicazione dei concetti. In Rust, uno di questi strumenti è rappresentato dai <em>generics</em>: sostituti astratti per tipi concreti o altre proprietà. Possiamo esprimere il comportamento dei generics o come si relazionano ad altri generics senza sapere cosa ci sarà al loro posto durante la compilazione e l’esecuzione del codice.</p>
 <p>Le funzioni possono accettare parametri di un certo tipo generico, invece di un tipo concreto come <code>i32</code> o <code>String</code>, nello stesso modo in cui accettano parametri con valori sconosciuti per eseguire lo stesso codice su più valori concreti. In effetti, abbiamo già usato i generics nel Capitolo 6 con <code>Option&lt;T&gt;</code>, nel Capitolo 8 con <code>Vec&lt;T&gt;</code> e <code>HashMap&lt;K, V&gt;</code>, e nel Capitolo 9 con <code>Result&lt;T, E&gt;</code>. In questo capitolo, esplorerai come definire i tuoi tipi, funzioni e metodi con i generics!</p>
 <p>Per prima cosa, ripasseremo come estrarre una funzione per ridurre la duplicazione del codice. Useremo poi la stessa tecnica per creare una funzione generica a partire da due funzioni che differiscono solo per i tipi dei loro parametri. Spiegheremo anche come usare i tipi generici nelle definizioni di struct ed enum.</p>
 <p>Successivamente, imparerai come usare i trait per definire il comportamento in modo generico. Puoi combinare i trait con i tipi generici per vincolare un tipo generico ad accettare solo quei tipi che hanno un particolare comportamento, invece di qualsiasi tipo.</p>
 <p>Infine, discuteremo le <em>lifetime</em>: una varietà di generics che fornisce al compilatore informazioni su come i riferimenti si relazionano tra loro. Le lifetime ci permettono di fornire al compilatore informazioni sufficienti sui valori presi in prestito (borrowed) in modo che possa garantire che i riferimenti saranno validi in più situazioni rispetto a quanto potrebbe fare senza il nostro aiuto.</p>
-<h2 id="rimuovere-la-duplicazione-estraendo-una-funzione"><a class="header" href="#rimuovere-la-duplicazione-estraendo-una-funzione">Rimuovere la duplicazione estraendo una funzione</a></h2>
+<h2 id="removing-duplication-by-extracting-a-function"><a class="header" href="#removing-duplication-by-extracting-a-function">Rimuovere la duplicazione estraendo una funzione</a></h2>
 <p>I generics ci permettono di sostituire tipi specifici con un segnaposto che rappresenta più tipi per rimuovere la duplicazione del codice. Prima di addentrarci nella sintassi dei generics, diamo prima un’occhiata a come rimuovere la duplicazione in un modo che non coinvolga tipi generici, estraendo una funzione che sostituisce valori specifici con un segnaposto che rappresenta più valori. Poi, applicheremo la stessa tecnica per estrarre una funzione generica! Guardando come riconoscere il codice duplicato che puoi estrarre in una funzione, inizierai a riconoscere il codice duplicato che può usare i generics.</p>
 <p>Inizieremo con il breve programma nell’Elenco 10-1 che trova il numero più grande in una lista.</p>
 <figure class="listing" id="listing-10-1">

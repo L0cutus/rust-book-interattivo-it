@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,11 +181,11 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="lavorare-con-le-variabili-dambiente"><a class="header" href="#lavorare-con-le-variabili-dambiente">Lavorare con le variabili d’ambiente</a></h2>
+                        <h2 id="working-with-environment-variables"><a class="header" href="#working-with-environment-variables">Lavorare con le variabili d’ambiente</a></h2>
 <p>Miglioreremo il binario <code>minigrep</code> aggiungendo una funzionalità extra: un’opzione per la ricerca senza distinzione tra maiuscole e minuscole che l’utente può attivare tramite una variabile d’ambiente. Potremmo rendere questa funzionalità un’opzione da riga di comando e richiedere agli utenti di inserirla ogni volta che desiderano applicarla, ma rendendola invece una variabile d’ambiente, permettiamo ai nostri utenti di impostare la variabile d’ambiente una sola volta e di avere tutte le loro ricerche senza distinzione tra maiuscole e minuscole in quella sessione del terminale.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="writing-a-failing-test-for-the-case-insensitive-search-function"></a></p>
-<h3 id="scrivere-un-test-fallimentare-per-la-ricerca-senza-distinzione-tra-maiuscole-e-minuscole"><a class="header" href="#scrivere-un-test-fallimentare-per-la-ricerca-senza-distinzione-tra-maiuscole-e-minuscole">Scrivere un test fallimentare per la ricerca senza distinzione tra maiuscole e minuscole</a></h3>
+<h3 id="writing-a-failing-test-for-case-insensitive-search"><a class="header" href="#writing-a-failing-test-for-case-insensitive-search">Scrivere un test fallimentare per la ricerca senza distinzione tra maiuscole e minuscole</a></h3>
 <p>Per prima cosa aggiungiamo una nuova funzione <code>search_case_insensitive</code> alla libreria <code>minigrep</code> che verrà chiamata quando la variabile d’ambiente ha un valore. Continueremo a seguire il processo TDD, quindi il primo passo è ancora una volta scrivere un test fallimentare. Aggiungeremo un nuovo test per la nuova funzione <code>search_case_insensitive</code> e rinomineremo il nostro vecchio test da <code>one_result</code> a <code>case_sensitive</code> per chiarire le differenze tra i due test, come mostrato nella Lista 12-20.</p>
 <figure class="listing" id="listing-12-20">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -236,7 +236,7 @@ Trust me.";
 </figure>
 <p>Nota che abbiamo modificato anche il <code>contents</code> del vecchio test. Abbiamo aggiunto una nuova riga con il testo <code>"Duct tape."</code> usando una <em>D</em> maiuscola che non dovrebbe corrispondere alla query <code>"duct"</code> quando cerchiamo in modo sensibile alla distinzione tra maiuscole e minuscole. Modificare il vecchio test in questo modo aiuta a garantire che non rompiamo accidentalmente la funzionalità di ricerca sensibile alla distinzione tra maiuscole e minuscole che abbiamo già implementato. Questo test dovrebbe passare ora e dovrebbe continuare a passare mentre lavoriamo sulla ricerca senza distinzione tra maiuscole e minuscole.</p>
 <p>Il nuovo test per la ricerca <em>insensibile</em> alla distinzione tra maiuscole e minuscole usa <code>"rUsT"</code> come query. Nella funzione <code>search_case_insensitive</code> che stiamo per aggiungere, la query <code>"rUsT"</code> dovrebbe corrispondere alla riga contenente <code>"Rust:"</code> con una <em>R</em> maiuscola e corrispondere alla riga <code>"Trust me."</code> anche se entrambe hanno una capitalizzazione diversa dalla query. Questo è il nostro test fallimentare, e fallirà la compilazione perché non abbiamo ancora definito la funzione <code>search_case_insensitive</code>. Sentiti libero di aggiungere un’implementazione scheletrica che restituisce sempre un vettore vuoto, simile a come abbiamo fatto per la funzione <code>search</code> nella Lista 12-16, per vedere il test compilare e fallire.</p>
-<h3 id="implementare-la-funzione-search_case_insensitive"><a class="header" href="#implementare-la-funzione-search_case_insensitive">Implementare la funzione <code>search_case_insensitive</code></a></h3>
+<h3 id="implementing-the-search_case_insensitive-function"><a class="header" href="#implementing-the-search_case_insensitive-function">Implementare la funzione <code>search_case_insensitive</code></a></h3>
 <p>La funzione <code>search_case_insensitive</code>, mostrata nella Lista 12-21, sarà quasi identica alla funzione <code>search</code>. L’unica differenza è che trasformeremo in minuscolo la <code>query</code> e ogni <code>line</code> in modo che, indipendentemente dalla capitalizzazione degli argomenti di input, avranno la stessa capitalizzazione quando verificheremo se la riga contiene la query.</p>
 <figure class="listing" id="listing-12-21">
 <span class="file-name">Filename: src/lib.rs</span>

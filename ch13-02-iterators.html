@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="elaborare-una-serie-di-elementi-con-gli-iteratori"><a class="header" href="#elaborare-una-serie-di-elementi-con-gli-iteratori">Elaborare una serie di elementi con gli iteratori</a></h2>
+                        <h2 id="processing-a-series-of-items-with-iterators"><a class="header" href="#processing-a-series-of-items-with-iterators">Elaborare una serie di elementi con gli iteratori</a></h2>
 <p>Il pattern dell’iteratore ti consente di eseguire un’operazione su una sequenza di elementi, uno alla volta. L’iteratore è responsabile della logica per iterare su ogni elemento e determinare quando la sequenza è terminata. Quando usi gli iteratori, non devi reimplementare tu stesso quella logica.</p>
 <p>In Rust, gli iteratori sono <em>pigri</em> (lazy), il che significa che non hanno alcun effetto finché non chiami i metodi che consumano l’iteratore per esaurirlo. Ad esempio, il codice nella Lista 13-10 crea un iteratore sugli elementi del vettore <code>v1</code> chiamando il metodo <code>iter</code> definito su <code>Vec&lt;T&gt;</code>. Questo codice da solo non fa nulla di utile.</p>
 <figure class="listing" id="listing-13-10">
@@ -210,7 +210,7 @@
 </figure>
 <p>Nei linguaggi che non forniscono iteratori nella loro libreria standard, probabilmente scriveresti la stessa funzionalità iniziando una variabile all’indice 0, usando quella variabile per indicizzare il vettore per ottenere un valore e incrementando il valore della variabile in un ciclo fino a raggiungere il numero totale di elementi nel vettore.</p>
 <p>Gli iteratori gestiscono tutta quella logica per te, riducendo il codice ripetitivo che potresti potenzialmente sbagliare. Gli iteratori ti danno più flessibilità per usare la stessa logica con molti tipi diversi di sequenze, non solo strutture dati indicizzabili, come i vettori. Esaminiamo come gli iteratori fanno questo.</p>
-<h3 id="il-trait-iterator-e-il-metodo-next"><a class="header" href="#il-trait-iterator-e-il-metodo-next">Il trait <code>Iterator</code> e il metodo <code>next</code></a></h3>
+<h3 id="the-iterator-trait-and-the-next-method"><a class="header" href="#the-iterator-trait-and-the-next-method">Il trait <code>Iterator</code> e il metodo <code>next</code></a></h3>
 <p>Tutti gli iteratori implementano un trait chiamato <code>Iterator</code> che è definito nella libreria standard. La definizione del trait è simile a questa:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
@@ -245,7 +245,7 @@
 </figure>
 <p>Nota che abbiamo dovuto rendere <code>v1_iter</code> mutabile: chiamare il metodo <code>next</code> su un iteratore cambia lo stato interno che l’iteratore usa per tenere traccia di dove si trova nella sequenza. In altre parole, questo codice <em>consuma</em>, o esaurisce, l’iteratore. Ogni chiamata a <code>next</code> consuma un elemento dall’iteratore. Non abbiamo dovuto rendere <code>v1_iter</code> mutabile quando abbiamo usato un ciclo <code>for</code>, perché il ciclo ha preso l’ownership di <code>v1_iter</code> e lo ha reso mutabile dietro le quinte.</p>
 <p>Nota anche che i valori che otteniamo dalle chiamate a <code>next</code> sono riferimenti immutabili ai valori nel vettore. Il metodo <code>iter</code> produce un iteratore su riferimenti immutabili. Se vogliamo creare un iteratore che prende l’ownership di <code>v1</code> e restituisce valori posseduti, possiamo chiamare <code>into_iter</code> invece di <code>iter</code>. Allo stesso modo, se vogliamo iterare su riferimenti mutabili, possiamo chiamare <code>iter_mut</code> invece di <code>iter</code>.</p>
-<h3 id="metodi-che-consumano-literatore"><a class="header" href="#metodi-che-consumano-literatore">Metodi che consumano l’iteratore</a></h3>
+<h3 id="methods-that-consume-the-iterator"><a class="header" href="#methods-that-consume-the-iterator">Metodi che consumano l’iteratore</a></h3>
 <p>Il trait <code>Iterator</code> ha un certo numero di metodi diversi con implementazioni predefinite fornite dalla libreria standard; puoi scoprire di questi metodi cercando nella documentazione API della libreria standard per il trait <code>Iterator</code>. Alcuni di questi metodi chiamano il metodo <code>next</code> nella loro definizione, ed è per questo che sei tenuto a implementare il metodo <code>next</code> quando implementi il trait <code>Iterator</code>.</p>
 <p>I metodi che chiamano <code>next</code> sono chiamati <em>adattatori consumatori</em> (consuming adapters) perché chiamarli esaurisce l’iteratore. Un esempio è il metodo <code>sum</code>, che prende l’ownership dell’iteratore e itera sugli elementi chiamando ripetutamente <code>next</code>, consumando così l’iteratore. Mentre itera, aggiunge ogni elemento a un totale corrente e restituisce il totale quando l’iterazione è completa. La Lista 13-13 ha un test che illustra un uso del metodo <code>sum</code>.</p>
 <figure class="listing" id="listing-13-13">
@@ -266,7 +266,7 @@
 <figcaption><a href="#listing-13-13">Listing 13-13</a>: Chiamare il metodo <code>sum</code> per ottenere il totale di tutti gli elementi nell’iteratore</figcaption>
 </figure>
 <p>Non ci è permesso usare <code>v1_iter</code> dopo la chiamata a <code>sum</code>, perché <code>sum</code> prende l’ownership dell’iteratore su cui viene chiamato.</p>
-<h3 id="metodi-che-producono-altri-iteratori"><a class="header" href="#metodi-che-producono-altri-iteratori">Metodi che producono altri iteratori</a></h3>
+<h3 id="methods-that-produce-other-iterators"><a class="header" href="#methods-that-produce-other-iterators">Metodi che producono altri iteratori</a></h3>
 <p>Gli <em>adattatori di iteratori</em> (iterator adapters) sono metodi definiti sul trait <code>Iterator</code> che non consumano l’iteratore. Invece, producono iteratori diversi modificando qualche aspetto dell’iteratore originale.</p>
 <p>La Lista 13-14 mostra un esempio di chiamata al metodo adattatore di iteratore <code>map</code>, che accetta una closure da chiamare su ogni elemento mentre gli elementi vengono iterati. Il metodo <code>map</code> restituisce un nuovo iteratore che produce gli elementi modificati. La closure qui crea un nuovo iteratore in cui ogni elemento dal vettore sarà incrementato di 1.</p>
 <figure class="listing" id="listing-13-14">
@@ -316,7 +316,7 @@ warning: `iterators` (bin "iterators") generated 1 warning
 <p>Puoi concatenare più chiamate agli adattatori di iteratori per eseguire azioni complesse in modo leggibile. Ma poiché tutti gli iteratori sono pigri, devi chiamare uno dei metodi adattatori consumatori per ottenere risultati dalle chiamate agli adattatori di iteratori.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="using-closures-that-capture-their-environment"></a></p>
-<h3 id="closure-che-catturano-il-loro-ambiente"><a class="header" href="#closure-che-catturano-il-loro-ambiente">Closure che catturano il loro ambiente</a></h3>
+<h3 id="closures-that-capture-their-environment"><a class="header" href="#closures-that-capture-their-environment">Closure che catturano il loro ambiente</a></h3>
 <p>Molti adattatori di iteratori accettano closure come argomenti, e comunemente le closure che specificheremo come argomenti agli adattatori di iteratori saranno closure che catturano il loro ambiente.</p>
 <p>Per questo esempio, useremo il metodo <code>filter</code> che accetta una closure. La closure ottiene un elemento dall’iteratore e restituisce un <code>bool</code>. Se la closure restituisce <code>true</code>, il valore sarà incluso nell’iterazione prodotta da <code>filter</code>. Se la closure restituisce <code>false</code>, il valore non sarà incluso.</p>
 <p>Nella Lista 13-16, usiamo <code>filter</code> con una closure che cattura la variabile <code>shoe_size</code> dal suo ambiente per iterare su una raccolta di istanze della struct <code>Shoe</code>. Restituirà solo le scarpe della dimensione specificata.</p>

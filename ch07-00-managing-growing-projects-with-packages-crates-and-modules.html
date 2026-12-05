@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="managing-growing-projects-with-packages-crates-and-modules"></a></p>
-<h1 id="package-crate-e-moduli"><a class="header" href="#package-crate-e-moduli">Package, Crate e Moduli</a></h1>
+<h1 id="packages-crates-and-modules"><a class="header" href="#packages-crates-and-modules">Package, Crate e Moduli</a></h1>
 <p>Man mano che scrivi programmi di grandi dimensioni, organizzare il tuo codice diventerà sempre più importante. Raggruppando funzionalità correlate e separando il codice con caratteristiche distinte, chiarirai dove trovare il codice che implementa una particolare funzionalità e dove andare per modificare il modo in cui una funzionalità funziona.</p>
 <p>I programmi che abbiamo scritto finora si trovavano tutti in un unico modulo in un unico file. Man mano che un progetto cresce, dovresti organizzare il codice dividendolo in più moduli e poi in più file. Un package può contenere più crate binari e opzionalmente una crate libreria. Man mano che un package cresce, puoi estrarre parti in crate separate che diventano dipendenze esterne. Questo capitolo copre tutte queste tecniche. Per progetti molto grandi composti da un insieme di package interconnessi che evolvono insieme, Cargo fornisce i workspace, che tratteremo in <a href="ch14-03-cargo-workspaces.html">“Cargo Workspaces”</a><!-- ignore --> nel Capitolo 14.</p>
 <p>Discuteremo anche dell’incapsulamento dei dettagli di implementazione, che ti consente di riutilizzare il codice a un livello superiore: una volta implementata un’operazione, altro codice può chiamare il tuo codice tramite la sua interfaccia pubblica senza dover sapere come funziona l’implementazione. Il modo in cui scrivi il codice definisce quali parti sono pubbliche per l’uso da parte di altro codice e quali parti sono dettagli di implementazione privati di cui ti riservi il diritto di modificare. Questo è un altro modo per limitare la quantità di dettagli che devi tenere a mente.</p>

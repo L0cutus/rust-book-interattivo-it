@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="i-cicli-di-riferimenti-possono-causare-perdite-di-memoria"><a class="header" href="#i-cicli-di-riferimenti-possono-causare-perdite-di-memoria">I cicli di riferimenti possono causare perdite di memoria</a></h2>
+                        <h2 id="reference-cycles-can-leak-memory"><a class="header" href="#reference-cycles-can-leak-memory">I cicli di riferimenti possono causare perdite di memoria</a></h2>
 <p>Le garanzie di sicurezza della memoria di Rust rendono difficile, ma non impossibile, creare accidentalmente memoria che non viene mai liberata (nota come <em>memory leak</em>). Prevenire completamente le perdite di memoria non è una delle garanzie di Rust, il che significa che le perdite di memoria sono sicure per la memoria in Rust. Possiamo vedere che Rust consente le perdite di memoria utilizzando <code>Rc&lt;T&gt;</code> e <code>RefCell&lt;T&gt;</code>: è possibile creare riferimenti in cui gli elementi si riferiscono l’uno all’altro in un ciclo. Questo crea perdite di memoria perché il conteggio dei riferimenti di ogni elemento nel ciclo non raggiungerà mai 0 e i valori non verranno mai eliminati.</p>
-<h3 id="creare-un-ciclo-di-riferimenti"><a class="header" href="#creare-un-ciclo-di-riferimenti">Creare un ciclo di riferimenti</a></h3>
+<h3 id="creating-a-reference-cycle"><a class="header" href="#creating-a-reference-cycle">Creare un ciclo di riferimenti</a></h3>
 <p>Diamo un’occhiata a come potrebbe verificarsi un ciclo di riferimenti e come prevenirlo, partendo dalla definizione dell’enum <code>List</code> e di un metodo <code>tail</code> nel Listato 15-25.</p>
 <figure class="listing" id="listing-15-25">
 <span class="file-name">Filename: src/main.rs</span>
@@ -281,14 +281,14 @@ a rc count after changing a = 2
 <p>Un’altra soluzione per evitare i cicli di riferimenti è riorganizzare le proprie strutture dati in modo che alcuni riferimenti esprimano l’ownership e altri no. Di conseguenza, si possono avere cicli composti da alcune relazioni di ownership e alcune relazioni di non-ownership, e solo le relazioni di ownership influenzano se un valore può essere eliminato o meno. Nel Listato 15-25, vogliamo sempre che le varianti <code>Cons</code> possiedano la loro lista, quindi riorganizzare la struttura dati non è possibile. Diamo un’occhiata a un esempio utilizzando grafi composti da nodi genitore e nodi figlio per vedere quando le relazioni di non-ownership sono un modo appropriato per prevenire i cicli di riferimenti.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="preventing-reference-cycles-turning-an-rct-into-a-weakt"></a></p>
-<h3 id="prevenire-i-cicli-di-riferimenti-usando-weakt"><a class="header" href="#prevenire-i-cicli-di-riferimenti-usando-weakt">Prevenire i cicli di riferimenti usando <code>Weak&lt;T&gt;</code></a></h3>
+<h3 id="preventing-reference-cycles-using-weakt"><a class="header" href="#preventing-reference-cycles-using-weakt">Prevenire i cicli di riferimenti usando <code>Weak&lt;T&gt;</code></a></h3>
 <p>Finora, abbiamo dimostrato che chiamare <code>Rc::clone</code> aumenta il <code>strong_count</code> di un’istanza <code>Rc&lt;T&gt;</code>, e un’istanza <code>Rc&lt;T&gt;</code> viene pulita solo se il suo <code>strong_count</code> è 0. È possibile creare anche un riferimento debole al valore all’interno di un’istanza <code>Rc&lt;T&gt;</code> chiamando <code>Rc::downgrade</code> e passando un riferimento all’<code>Rc&lt;T&gt;</code>. I <em>riferimenti forti</em> sono il modo in cui si può condividere l’ownership di un’istanza <code>Rc&lt;T&gt;</code>. I <em>riferimenti deboli</em> non esprimono una relazione di ownership e il loro conteggio non influenza quando un’istanza <code>Rc&lt;T&gt;</code> viene pulita. Non causeranno un ciclo di riferimenti, perché qualsiasi ciclo che coinvolge alcuni riferimenti deboli verrà interrotto una volta che il conteggio dei riferimenti forti dei valori coinvolti è 0.</p>
 <p>Quando si chiama <code>Rc::downgrade</code>, si ottiene un puntatore intelligente di tipo <code>Weak&lt;T&gt;</code>. Invece di aumentare il <code>strong_count</code> nell’istanza <code>Rc&lt;T&gt;</code> di 1, chiamare <code>Rc::downgrade</code> aumenta il <code>weak_count</code> di 1. Il tipo <code>Rc&lt;T&gt;</code> usa <code>weak_count</code> per tenere traccia di quanti riferimenti <code>Weak&lt;T&gt;</code> esistono, simile a <code>strong_count</code>. La differenza è che il <code>weak_count</code> non deve essere 0 affinché l’istanza <code>Rc&lt;T&gt;</code> venga pulita.</p>
 <p>Poiché il valore a cui <code>Weak&lt;T&gt;</code> fa riferimento potrebbe essere stato eliminato, per fare qualsiasi cosa con il valore a cui un <code>Weak&lt;T&gt;</code> sta puntando, si deve assicurarsi che il valore esista ancora. Si fa ciò chiamando il metodo <code>upgrade</code> su un’istanza <code>Weak&lt;T&gt;</code>, che restituirà un <code>Option&lt;Rc&lt;T&gt;&gt;</code>. Si otterrà un risultato <code>Some</code> se il valore <code>Rc&lt;T&gt;</code> non è stato ancora eliminato e un risultato <code>None</code> se il valore <code>Rc&lt;T&gt;</code> è stato eliminato. Poiché <code>upgrade</code> restituisce un <code>Option&lt;Rc&lt;T&gt;&gt;</code>, Rust si assicurerà che i casi <code>Some</code> e <code>None</code> siano gestiti, e non ci sarà un puntatore non valido.</p>
 <p>Come esempio, invece di usare una lista i cui elementi conoscono solo l’elemento successivo, creeremo un albero i cui elementi conoscono i loro elementi figli <em>e</em> i loro elementi genitore.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="creating-a-tree-data-structure-a-node-with-child-nodes"></a></p>
-<h4 id="creare-una-struttura-dati-ad-albero"><a class="header" href="#creare-una-struttura-dati-ad-albero">Creare una struttura dati ad albero</a></h4>
+<h4 id="creating-a-tree-data-structure"><a class="header" href="#creating-a-tree-data-structure">Creare una struttura dati ad albero</a></h4>
 <p>Per iniziare, costruiremo un albero con nodi che conoscono i loro nodi figli. Creeremo una struct chiamata <code>Node</code> che contiene il proprio valore <code>i32</code> così come i riferimenti ai suoi valori <code>Node</code> figli:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">use std::cell::RefCell;
@@ -338,7 +338,7 @@ struct Node {
 <figcaption><a href="#listing-15-27">Listing 15-27</a>: Creare un nodo <code>leaf</code> senza figli e un nodo <code>branch</code> con <code>leaf</code> come uno dei suoi figli</figcaption>
 </figure>
 <p>Cloniamo l’<code>Rc&lt;Node&gt;</code> in <code>leaf</code> e lo memorizziamo in <code>branch</code>, il che significa che il <code>Node</code> in <code>leaf</code> ha ora due proprietari: <code>leaf</code> e <code>branch</code>. Possiamo passare da <code>branch</code> a <code>leaf</code> attraverso <code>branch.children</code>, ma non c’è modo di passare da <code>leaf</code> a <code>branch</code>. Il motivo è che <code>leaf</code> non ha un riferimento a <code>branch</code> e non sa che sono correlati. Vogliamo che <code>leaf</code> sappia che <code>branch</code> è il suo genitore. Lo faremo dopo.</p>
-<h4 id="aggiungere-un-riferimento-da-un-figlio-al-suo-genitore"><a class="header" href="#aggiungere-un-riferimento-da-un-figlio-al-suo-genitore">Aggiungere un riferimento da un figlio al suo genitore</a></h4>
+<h4 id="adding-a-reference-from-a-child-to-its-parent"><a class="header" href="#adding-a-reference-from-a-child-to-its-parent">Aggiungere un riferimento da un figlio al suo genitore</a></h4>
 <p>Per rendere il nodo figlio consapevole del suo genitore, dobbiamo aggiungere un campo <code>parent</code> alla nostra definizione di struct <code>Node</code>. Il problema sta nel decidere quale dovrebbe essere il tipo di <code>parent</code>. Sappiamo che non può contenere un <code>Rc&lt;T&gt;</code>, perché ciò creerebbe un ciclo di riferimenti con <code>leaf.parent</code> che punta a <code>branch</code> e <code>branch.children</code> che punta a <code>leaf</code>, il che causerebbe che i loro valori <code>strong_count</code> non siano mai 0.</p>
 <p>Pensando alle relazioni in un altro modo, un nodo genitore dovrebbe possedere i suoi figli: se un nodo genitore viene eliminato, i suoi nodi figli dovrebbero essere eliminati anche loro. Tuttavia, un figlio non dovrebbe possedere il suo genitore: se eliminiamo un nodo figlio, il genitore dovrebbe ancora esistere. Questo è un caso per i riferimenti deboli!</p>
 <p>Quindi, invece di <code>Rc&lt;T&gt;</code>, faremo in modo che il tipo di <code>parent</code> usi <code>Weak&lt;T&gt;</code>, specificamente un <code>RefCell&lt;Weak&lt;Node&gt;&gt;</code>. Ora la nostra definizione di struct <code>Node</code> assomiglia a questa:</p>
@@ -417,7 +417,7 @@ children: RefCell { value: [Node { value: 3, parent: RefCell { value: (Weak) },
 children: RefCell { value: [] } }] } })
 </code></pre>
 <p>La mancanza di output infinito indica che questo codice non ha creato un ciclo di riferimenti. Possiamo anche capirlo guardando i valori che otteniamo chiamando <code>Rc::strong_count</code> e <code>Rc::weak_count</code>.</p>
-<h4 id="visualizzare-le-modifiche-a-strong_count-e-weak_count"><a class="header" href="#visualizzare-le-modifiche-a-strong_count-e-weak_count">Visualizzare le modifiche a <code>strong_count</code> e <code>weak_count</code></a></h4>
+<h4 id="visualizing-changes-to-strong_count-and-weak_count"><a class="header" href="#visualizing-changes-to-strong_count-and-weak_count">Visualizzare le modifiche a <code>strong_count</code> e <code>weak_count</code></a></h4>
 <p>Diamo un’occhiata a come i valori <code>strong_count</code> e <code>weak_count</code> delle istanze <code>Rc&lt;Node&gt;</code> cambiano creando un nuovo ambito (scope) interno e spostando la creazione di <code>branch</code> in quell’ambito. Facendo così, possiamo vedere cosa succede quando <code>branch</code> viene creato e poi eliminato quando esce dall’ambito. Le modifiche sono mostrate nel Listato 15-29.</p>
 <figure class="listing" id="listing-15-29">
 <span class="file-name">Filename: src/main.rs</span>
@@ -479,7 +479,7 @@ children: RefCell { value: [] } }] } })
 <p>Quando l’ambito interno termina, <code>branch</code> esce dall’ambito e il conteggio forte dell’<code>Rc&lt;Node&gt;</code> diminuisce a 0, quindi il suo <code>Node</code> viene eliminato. Il conteggio debole di 1 da <code>leaf.parent</code> non ha alcuna influenza sul fatto che il <code>Node</code> venga eliminato o meno, quindi non otteniamo alcuna perdita di memoria!</p>
 <p>Se proviamo ad accedere al genitore di <code>leaf</code> dopo la fine dell’ambito, otterremo di nuovo <code>None</code>. Alla fine del programma, l’<code>Rc&lt;Node&gt;</code> in <code>leaf</code> ha un conteggio forte di 1 e un conteggio debole di 0 perché la variabile <code>leaf</code> è ora di nuovo l’unico riferimento all’<code>Rc&lt;Node&gt;</code>.</p>
 <p>Tutta la logica che gestisce i conteggi e l’eliminazione dei valori è integrata in <code>Rc&lt;T&gt;</code> e <code>Weak&lt;T&gt;</code> e nelle loro implementazioni del trait <code>Drop</code>. Specificando che la relazione da un figlio al suo genitore dovrebbe essere un riferimento <code>Weak&lt;T&gt;</code> nella definizione di <code>Node</code>, si è in grado di avere nodi genitore che puntano a nodi figlio e viceversa senza creare un ciclo di riferimenti e perdite di memoria.</p>
-<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<h2 id="summary"><a class="header" href="#summary">Riepilogo</a></h2>
 <p>Questo capitolo ha trattato come utilizzare i puntatori intelligenti per fare diverse garanzie e compromessi rispetto a quelli che Rust fa per impostazione predefinita con i riferimenti regolari. Il tipo <code>Box&lt;T&gt;</code> ha una dimensione nota e punta ai dati allocati sull’heap. Il tipo <code>Rc&lt;T&gt;</code> tiene traccia del numero di riferimenti ai dati sull’heap in modo che i dati possano avere più proprietari. Il tipo <code>RefCell&lt;T&gt;</code> con la sua mutabilità interna ci dà un tipo che possiamo usare quando abbiamo bisogno di un tipo immutabile ma dobbiamo cambiare un valore interno di quel tipo; applica anche le regole del prestito (borrowing) a runtime invece che a tempo di compilazione.</p>
 <p>Sono stati discussi anche i trait <code>Deref</code> e <code>Drop</code>, che abilitano gran parte della funzionalità dei puntatori intelligenti. Abbiamo esplorato i cicli di riferimenti che possono causare perdite di memoria e come prevenirli usando <code>Weak&lt;T&gt;</code>.</p>
 <p>Se questo capitolo ha stuzzicato il tuo interesse e vuoi implementare i tuoi puntatori intelligenti, dai un’occhiata a <a href="https://doc.rust-lang.org/nomicon/index.html">“The Rustonomicon”</a> per ulteriori informazioni utili.</p>

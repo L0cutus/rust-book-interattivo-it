@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -183,7 +183,7 @@
                     <main>
                         <!-- Old headings. Do not remove or links may break. -->
 <p><a id="using-message-passing-to-transfer-data-between-threads"></a></p>
-<h2 id="trasferire-dati-tra-thread-con-il-passaggio-di-messaggi"><a class="header" href="#trasferire-dati-tra-thread-con-il-passaggio-di-messaggi">Trasferire dati tra thread con il passaggio di messaggi</a></h2>
+<h2 id="transfer-data-between-threads-with-message-passing"><a class="header" href="#transfer-data-between-threads-with-message-passing">Trasferire dati tra thread con il passaggio di messaggi</a></h2>
 <p>Un approccio sempre più popolare per garantire una concorrenza sicura è il passaggio di messaggi, in cui i thread o gli attori comunicano inviandosi reciprocamente messaggi contenenti dati. Ecco l’idea riassunta in uno slogan dalla <a href="https://golang.org/doc/effective_go.html#concurrency">documentazione del linguaggio Go</a>: “Non comunicare condividendo la memoria; invece, condividi la memoria comunicando.”</p>
 <p>Per realizzare la concorrenza tramite invio di messaggi, la libreria standard di Rust fornisce un’implementazione dei canali. Un <em>canale</em> è un concetto di programmazione generale tramite il quale i dati vengono inviati da un thread a un altro.</p>
 <p>Puoi immaginare un canale nella programmazione come un canale d’acqua direzionale, come un ruscello o un fiume. Se metti qualcosa come un papero di gomma in un fiume, viaggerà a valle fino alla fine del corso d’acqua.</p>
@@ -250,7 +250,7 @@ changes in the compiler -->
 <p>Perfetto!</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="channels-and-ownership-transference"></a></p>
-<h3 id="trasferire-lownership-attraverso-i-canali"><a class="header" href="#trasferire-lownership-attraverso-i-canali">Trasferire l’ownership attraverso i canali</a></h3>
+<h3 id="transferring-ownership-through-channels"><a class="header" href="#transferring-ownership-through-channels">Trasferire l’ownership attraverso i canali</a></h3>
 <p>Le regole di ownership svolgono un ruolo vitale nell’invio di messaggi perché ti aiutano a scrivere codice concorrente sicuro. Prevenire gli errori nella programmazione concorrente è il vantaggio di pensare all’ownership in tutti i tuoi programmi Rust. Facciamo un esperimento per mostrare come canali e ownership lavorano insieme per prevenire problemi: proveremo a usare un valore <code>val</code> nel thread generato <em>dopo</em> averlo inviato attraverso il canale. Prova a compilare il codice nella Lista 16-9 per vedere perché questo codice non è permesso.</p>
 <figure class="listing" id="listing-16-9">
 <span class="file-name">Filename: src/main.rs</span>
@@ -292,7 +292,7 @@ error: could not compile `message-passing` (bin "message-passing") due to 1 prev
 <p>Il nostro errore di concorrenza ha causato un errore in fase di compilazione. La funzione <code>send</code> prende l’ownership del suo parametro, e quando il valore viene spostato, il ricevitore ne prende l’ownership. Questo ci impedisce di usare accidentalmente il valore di nuovo dopo l’invio; il sistema di ownership verifica che tutto sia a posto.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="sending-multiple-values-and-seeing-the-receiver-waiting"></a></p>
-<h3 id="inviare-più-valori"><a class="header" href="#inviare-più-valori">Inviare più valori</a></h3>
+<h3 id="sending-multiple-values"><a class="header" href="#sending-multiple-values">Inviare più valori</a></h3>
 <p>Il codice nella Lista 16-8 è stato compilato ed eseguito, ma non ci ha mostrato chiaramente che due thread separati stavano parlando tra loro attraverso il canale.</p>
 <p>Nella Lista 16-10, abbiamo apportato alcune modifiche che dimostreranno che il codice nella Lista 16-8 è in esecuzione in modo concorrente: il thread generato ora invierà più messaggi e farà una pausa di un secondo tra ogni messaggio.</p>
 <figure class="listing" id="listing-16-10">
@@ -338,7 +338,7 @@ Got: thread
 <p>Poiché non abbiamo alcun codice che fa pause o ritardi nel ciclo <code>for</code> nel thread principale, possiamo dire che il thread principale sta aspettando di ricevere valori dal thread generato.</p>
 <!-- Old headings. Do not remove or links may break. -->
 <p><a id="creating-multiple-producers-by-cloning-the-transmitter"></a></p>
-<h3 id="creare-più-produttori"><a class="header" href="#creare-più-produttori">Creare più produttori</a></h3>
+<h3 id="creating-multiple-producers"><a class="header" href="#creating-multiple-producers">Creare più produttori</a></h3>
 <p>Prima abbiamo menzionato che <code>mpsc</code> era un acronimo per <em>multiple producer, single consumer</em>. Mettiamo <code>mpsc</code> in uso ed espandiamo il codice nella Lista 16-10 per creare più thread che inviano tutti valori allo stesso ricevitore. Possiamo farlo clonando il trasmettitore, come mostrato nella Lista 16-11.</p>
 <figure class="listing" id="listing-16-11">
 <span class="file-name">Filename: src/main.rs</span>

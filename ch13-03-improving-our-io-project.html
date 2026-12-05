@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,9 +181,9 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="migliorare-il-nostro-progetto-io"><a class="header" href="#migliorare-il-nostro-progetto-io">Migliorare il nostro progetto I/O</a></h2>
+                        <h2 id="improving-our-io-project"><a class="header" href="#improving-our-io-project">Migliorare il nostro progetto I/O</a></h2>
 <p>Con questa nuova conoscenza sugli iteratori, possiamo migliorare il progetto I/O del Capitolo 12 utilizzando gli iteratori per rendere il codice più chiaro e conciso. Vediamo come gli iteratori possono migliorare la nostra implementazione della funzione <code>Config::build</code> e della funzione <code>search</code>.</p>
-<h3 id="rimuovere-una-clone-usando-un-iteratore"><a class="header" href="#rimuovere-una-clone-usando-un-iteratore">Rimuovere una <code>clone</code> usando un iteratore</a></h3>
+<h3 id="removing-a-clone-using-an-iterator"><a class="header" href="#removing-a-clone-using-an-iterator">Rimuovere una <code>clone</code> usando un iteratore</a></h3>
 <p>Nella Lista 12-6, abbiamo aggiunto codice che prendeva una slice di valori <code>String</code> e creava un’istanza della struct <code>Config</code> indicizzando la slice e clonando i valori, permettendo alla struct <code>Config</code> di possedere quei valori. Nella Lista 13-17, abbiamo riprodotto l’implementazione della funzione <code>Config::build</code> così com’era nella Lista 12-23.</p>
 <figure class="listing" id="listing-13-17">
 <span class="file-name">Filename: src/main.rs</span>
@@ -254,7 +254,7 @@
 <p>Avevamo bisogno di <code>clone</code> qui perché abbiamo una slice con elementi <code>String</code> nel parametro <code>args</code>, ma la funzione <code>build</code> non possiede <code>args</code>. Per restituire l’ownership di un’istanza <code>Config</code>, abbiamo dovuto clonare i valori dai campi <code>query</code> e <code>file_path</code> di <code>Config</code> in modo che l’istanza <code>Config</code> potesse possedere i suoi valori.</p>
 <p>Con la nostra nuova conoscenza sugli iteratori, possiamo modificare la funzione <code>build</code> per accettare l’ownership di un iteratore come argomento invece di prendere in prestito una slice. Useremo la funzionalità degli iteratori invece del codice che controlla la lunghezza della slice e indicizza posizioni specifiche. Questo chiarirà cosa sta facendo la funzione <code>Config::build</code> perché l’iteratore accederà ai valori.</p>
 <p>Una volta che <code>Config::build</code> accetta l’ownership dell’iteratore e smette di usare operazioni di indicizzazione che prendono in prestito, possiamo spostare i valori <code>String</code> dall’iteratore in <code>Config</code> invece di chiamare <code>clone</code> e creare una nuova allocazione.</p>
-<h4 id="usare-direttamente-literatore-restituito"><a class="header" href="#usare-direttamente-literatore-restituito">Usare direttamente l’iteratore restituito</a></h4>
+<h4 id="using-the-returned-iterator-directly"><a class="header" href="#using-the-returned-iterator-directly">Usare direttamente l’iteratore restituito</a></h4>
 <p>Apri il file <em>src/main.rs</em> del tuo progetto I/O, che dovrebbe essere simile a questo:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre><code class="language-rust ignore"><span class="boring">use std::env;
@@ -459,7 +459,7 @@
 <p>Poiché prendiamo l’ownership di <code>args</code> e modificheremo <code>args</code> iterando su di esso, possiamo aggiungere la parola chiave <code>mut</code> nella specifica del parametro <code>args</code> per renderlo mutabile.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="using-iterator-trait-methods-instead-of-indexing"></a></p>
-<h4 id="usare-i-metodi-del-trait-iterator"><a class="header" href="#usare-i-metodi-del-trait-iterator">Usare i metodi del trait <code>Iterator</code></a></h4>
+<h4 id="using-iterator-trait-methods"><a class="header" href="#using-iterator-trait-methods">Usare i metodi del trait <code>Iterator</code></a></h4>
 <p>Successivamente, correggeremo il corpo di <code>Config::build</code>. Poiché <code>args</code> implementa il trait <code>Iterator</code>, sappiamo di poter chiamare il metodo <code>next</code> su di esso! La Lista 13-20 aggiorna il codice dalla Lista 12-23 per usare il metodo <code>next</code>.</p>
 <figure class="listing" id="listing-13-20">
 <span class="file-name">Filename: src/main.rs</span>
@@ -534,7 +534,7 @@
 <p>Ricorda che il primo valore nel valore restituito di <code>env::args</code> è il nome del programma. Vogliamo ignorarlo e passare al valore successivo, quindi per prima cosa chiamiamo <code>next</code> e non facciamo nulla con il valore restituito. Poi, chiamiamo <code>next</code> per ottenere il valore che vogliamo mettere nel campo <code>query</code> di <code>Config</code>. Se <code>next</code> restituisce <code>Some</code>, usiamo un <code>match</code> per estrarre il valore. Se restituisce <code>None</code>, significa che non sono stati forniti abbastanza argomenti, e restituiamo in anticipo un valore <code>Err</code>. Facciamo la stessa cosa per il valore <code>file_path</code>.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="making-code-clearer-with-iterator-adapters"></a></p>
-<h3 id="chiarire-il-codice-con-gli-adattatori-di-iteratore"><a class="header" href="#chiarire-il-codice-con-gli-adattatori-di-iteratore">Chiarire il codice con gli adattatori di iteratore</a></h3>
+<h3 id="clarifying-code-with-iterator-adapters"><a class="header" href="#clarifying-code-with-iterator-adapters">Chiarire il codice con gli adattatori di iteratore</a></h3>
 <p>Possiamo anche sfruttare gli iteratori nella funzione <code>search</code> del nostro progetto I/O, che è riprodotta qui nella Lista 13-21 così com’era nella Lista 12-19.</p>
 <figure class="listing" id="listing-13-21">
 <span class="file-name">Filename: src/lib.rs</span>
@@ -630,7 +630,7 @@
 <p>Per un ulteriore miglioramento, restituisci un iteratore dalla funzione <code>search</code> rimuovendo la chiamata a <code>collect</code> e cambiando il tipo di ritorno in <code>impl Iterator&lt;Item = &amp;'a str&gt;</code> in modo che la funzione diventi un adattatore di iteratore. Nota che dovrai anche aggiornare i test! Cerca in un file grande usando il tuo strumento <code>minigrep</code> prima e dopo aver apportato questa modifica per osservare la differenza nel comportamento. Prima di questa modifica, il programma non stamperà alcun risultato finché non avrà raccolto tutti i risultati, ma dopo la modifica, i risultati verranno stampati man mano che ogni riga corrispondente viene trovata perché il ciclo <code>for</code> nella funzione <code>run</code> è in grado di sfruttare la pigrizia (laziness) dell’iteratore.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="choosing-between-loops-or-iterators"></a></p>
-<h3 id="scegliere-tra-cicli-e-iteratori"><a class="header" href="#scegliere-tra-cicli-e-iteratori">Scegliere tra cicli e iteratori</a></h3>
+<h3 id="choosing-between-loops-and-iterators"><a class="header" href="#choosing-between-loops-and-iterators">Scegliere tra cicli e iteratori</a></h3>
 <p>La prossima domanda logica è quale stile dovresti scegliere nel tuo codice e perché: l’implementazione originale nella Lista 13-21 o la versione che usa gli iteratori nella Lista 13-22 (assumendo che stiamo raccogliendo tutti i risultati prima di restituirli invece di restituire l’iteratore). La maggior parte dei programmatori Rust preferisce usare lo stile degli iteratori. È un po’ più difficile da padroneggiare all’inizio, ma una volta che prendi confidenza con i vari adattatori di iteratore e cosa fanno, gli iteratori possono essere più facili da capire. Invece di armeggiare con i vari aspetti dei cicli e la costruzione di nuovi vettori, il codice si concentra sull’obiettivo di alto livello del ciclo. Questo astrae via parte del codice comune, rendendo più facile vedere i concetti che sono unici per questo codice, come la condizione di filtro che ogni elemento nell’iteratore deve superare.</p>
 <p>Ma le due implementazioni sono davvero equivalenti? L’assunzione intuitiva potrebbe essere che il ciclo di basso livello sarà più veloce. Parliamo di prestazioni.</p>
 

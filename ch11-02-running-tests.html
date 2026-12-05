@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,17 +181,17 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="controllare-come-vengono-eseguiti-i-test"><a class="header" href="#controllare-come-vengono-eseguiti-i-test">Controllare come vengono eseguiti i test</a></h2>
+                        <h2 id="controlling-how-tests-are-run"><a class="header" href="#controlling-how-tests-are-run">Controllare come vengono eseguiti i test</a></h2>
 <p>Proprio come <code>cargo run</code> compila il tuo codice e poi esegue il binario risultante, <code>cargo test</code> compila il tuo codice in modalità test ed esegue il binario di test risultante. Il comportamento predefinito del binario prodotto da <code>cargo test</code> è eseguire tutti i test in parallelo e catturare l’output generato durante l’esecuzione dei test, impedendo che l’output venga visualizzato e rendendo più facile leggere l’output relativo ai risultati dei test. Tuttavia, puoi specificare opzioni da riga di comando per modificare questo comportamento predefinito.</p>
 <p>Alcune opzioni da riga di comando vengono passate a <code>cargo test</code>, mentre altre vengono passate al binario di test risultante. Per separare questi due tipi di argomenti, elenca gli argomenti destinati a <code>cargo test</code>, seguiti dal separatore <code>--</code>, e poi quelli destinati al binario di test. Eseguire <code>cargo test --help</code> mostra le opzioni che puoi usare con <code>cargo test</code>, mentre eseguire <code>cargo test -- --help</code> mostra le opzioni che puoi usare dopo il separatore. Queste opzioni sono anche documentate nella <a href="https://doc.rust-lang.org/rustc/tests/index.html">sezione “Tests” di <em>The <code>rustc</code> Book</em></a>.</p>
-<h3 id="eseguire-i-test-in-parallelo-o-consecutivamente"><a class="header" href="#eseguire-i-test-in-parallelo-o-consecutivamente">Eseguire i test in parallelo o consecutivamente</a></h3>
+<h3 id="running-tests-in-parallel-or-consecutively"><a class="header" href="#running-tests-in-parallel-or-consecutively">Eseguire i test in parallelo o consecutivamente</a></h3>
 <p>Quando esegui più test, per impostazione predefinita vengono eseguiti in parallelo utilizzando i thread, il che significa che terminano più rapidamente e ottieni un feedback prima. Poiché i test vengono eseguiti contemporaneamente, devi assicurarti che i tuoi test non dipendano l’uno dall’altro o da uno stato condiviso, incluso un ambiente condiviso, come la directory di lavoro corrente o le variabili d’ambiente.</p>
 <p>Ad esempio, supponiamo che ciascuno dei tuoi test esegua del codice che crea un file su disco chiamato <em>test-output.txt</em> e scrive alcuni dati in quel file. Poi, ogni test legge i dati in quel file e asserisce che il file contiene un valore particolare, che è diverso per ogni test. Poiché i test vengono eseguiti contemporaneamente, un test potrebbe sovrascrivere il file nel tempo tra la scrittura e la lettura da parte di un altro test. Il secondo test fallirà quindi, non perché il codice sia errato, ma perché i test hanno interferito tra loro durante l’esecuzione in parallelo. Una soluzione è assicurarsi che ogni test scriva su un file diverso; un’altra soluzione è eseguire i test uno alla volta.</p>
 <p>Se non vuoi eseguire i test in parallelo o se desideri un controllo più granulare sul numero di thread utilizzati, puoi passare il flag <code>--test-threads</code> e il numero di thread che vuoi usare al binario di test. Dai un’occhiata al seguente esempio:</p>
 <pre><code class="language-console">$ cargo test -- --test-threads=1
 </code></pre>
 <p>Abbiamo impostato il numero di thread di test a <code>1</code>, indicando al programma di non usare alcun parallelismo. Eseguire i test usando un solo thread richiederà più tempo rispetto all’esecuzione in parallelo, ma i test non interferiranno tra loro se condividono lo stato.</p>
-<h3 id="mostrare-loutput-delle-funzioni"><a class="header" href="#mostrare-loutput-delle-funzioni">Mostrare l’output delle funzioni</a></h3>
+<h3 id="showing-function-output"><a class="header" href="#showing-function-output">Mostrare l’output delle funzioni</a></h3>
 <p>Per impostazione predefinita, se un test passa, la libreria di test di Rust cattura tutto ciò che viene stampato sull’output standard. Ad esempio, se chiamiamo <code>println!</code> in un test e il test passa, non vedremo l’output di <code>println!</code> nel terminale; vedremo solo la riga che indica che il test è passato. Se un test fallisce, vedremo tutto ciò che è stato stampato sull’output standard insieme al resto del messaggio di errore.</p>
 <p>Come esempio, la Lista 11-10 mostra una funzione stupida che stampa il valore del suo parametro e restituisce 10, insieme a un test che passa e un test che fallisce.</p>
 <figure class="listing" id="listing-11-10">
@@ -290,7 +290,7 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 
 error: test failed, to rerun pass `--lib`
 </code></pre>
-<h3 id="eseguire-un-sottoinsieme-di-test-per-nome"><a class="header" href="#eseguire-un-sottoinsieme-di-test-per-nome">Eseguire un sottoinsieme di test per nome</a></h3>
+<h3 id="running-a-subset-of-tests-by-name"><a class="header" href="#running-a-subset-of-tests-by-name">Eseguire un sottoinsieme di test per nome</a></h3>
 <p>A volte l’esecuzione di una suite di test completa può richiedere molto tempo. Se stai lavorando su codice in un’area specifica, potresti voler eseguire solo i test relativi a quel codice. Puoi scegliere quali test eseguire passando a <code>cargo test</code> il nome o i nomi dei test che vuoi eseguire come argomento.</p>
 <p>Per dimostrare come eseguire un sottoinsieme di test, creeremo prima tre test per la nostra funzione <code>add_two</code>, come mostrato nella Lista 11-11, e sceglieremo quali eseguire.</p>
 <figure class="listing" id="listing-11-11">
@@ -343,7 +343,7 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 </code></pre>
-<h4 id="eseguire-singoli-test"><a class="header" href="#eseguire-singoli-test">Eseguire singoli test</a></h4>
+<h4 id="running-single-tests"><a class="header" href="#running-single-tests">Eseguire singoli test</a></h4>
 <p>Possiamo passare il nome di qualsiasi funzione di test a <code>cargo test</code> per eseguire solo quel test:</p>
 <pre><code class="language-console">$ cargo test one_hundred
    Compiling adder v0.1.0 (file:///projects/adder)
@@ -358,7 +358,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 </code></pre>
 <p>È stato eseguito solo il test con il nome <code>one_hundred</code>; gli altri due test non corrispondevano a quel nome. L’output dei test ci fa sapere che avevamo altri test che non sono stati eseguiti mostrando <code>2 filtered out</code> alla fine.</p>
 <p>Non possiamo specificare i nomi di più test in questo modo; verrà utilizzato solo il primo valore dato a <code>cargo test</code>. Ma c’è un modo per eseguire più test.</p>
-<h4 id="filtrare-per-eseguire-più-test"><a class="header" href="#filtrare-per-eseguire-più-test">Filtrare per eseguire più test</a></h4>
+<h4 id="filtering-to-run-multiple-tests"><a class="header" href="#filtering-to-run-multiple-tests">Filtrare per eseguire più test</a></h4>
 <p>Possiamo specificare una parte del nome di un test, e qualsiasi test il cui nome corrisponda a quel valore verrà eseguito. Ad esempio, poiché due dei nomi dei nostri test contengono <code>add</code>, possiamo eseguire quei due test eseguendo <code>cargo test add</code>:</p>
 <pre><code class="language-console">$ cargo test add
    Compiling adder v0.1.0 (file:///projects/adder)
@@ -375,7 +375,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; fini
 <p>Questo comando ha eseguito tutti i test con <code>add</code> nel nome e ha filtrato il test chiamato <code>one_hundred</code>. Nota anche che il modulo in cui appare un test diventa parte del nome del test, quindi possiamo eseguire tutti i test in un modulo filtrando per il nome del modulo.</p>
 <!-- Vecchie intestazioni. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="ignoring-some-tests-unless-specifically-requested"></a></p>
-<h3 id="ignorare-i-test-a-meno-che-non-siano-specificamente-richiesti"><a class="header" href="#ignorare-i-test-a-meno-che-non-siano-specificamente-richiesti">Ignorare i test a meno che non siano specificamente richiesti</a></h3>
+<h3 id="ignoring-tests-unless-specifically-requested"><a class="header" href="#ignoring-tests-unless-specifically-requested">Ignorare i test a meno che non siano specificamente richiesti</a></h3>
 <p>A volte alcuni test specifici possono richiedere molto tempo per essere eseguiti, quindi potresti volerli escludere durante la maggior parte delle esecuzioni di <code>cargo test</code>. Invece di elencare come argomento tutti i test che vuoi eseguire, puoi annotare i test che richiedono molto tempo usando l’attributo <code>ignore</code> per escluderli, come mostrato qui:</p>
 <p><span class="filename">Nome file: src/lib.rs</span></p>
 <pre><code class="language-rust noplayground"><span class="boring">pub fn add(left: u64, right: u64) -&gt; u64 {

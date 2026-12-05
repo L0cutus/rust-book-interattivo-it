@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,7 +181,7 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="tipi-di-dati"><a class="header" href="#tipi-di-dati">Tipi di dati</a></h2>
+                        <h2 id="data-types"><a class="header" href="#data-types">Tipi di dati</a></h2>
 <p>Ogni valore in Rust è di un certo <em>tipo di dati</em>, che indica a Rust quale tipo di dati viene specificato, in modo che sappia come lavorarci. Esamineremo due sottoinsiemi di tipi di dati: scalari e composti.</p>
 <p>Tieni presente che Rust è un linguaggio a <em>tipizzazione statica</em>, il che significa che deve conoscere i tipi di tutte le variabili al momento della compilazione. Il compilatore di solito può dedurre quale tipo vogliamo usare in base al valore e a come lo utilizziamo. Nei casi in cui sono possibili molti tipi, come quando abbiamo convertito una <code>String</code> in un tipo numerico usando <code>parse</code> nella sezione <a href="ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number">“Confrontare il tentativo con il numero segreto”</a><!-- ignore --> del Capitolo 2, dobbiamo aggiungere un’annotazione di tipo, come questa:</p>
 <pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
@@ -207,9 +207,9 @@ For more information about this error, try `rustc --explain E0284`.
 error: could not compile `no_type_annotations` (bin "no_type_annotations") due to 1 previous error
 </code></pre>
 <p>Vedrai diverse annotazioni di tipo per altri tipi di dati.</p>
-<h3 id="tipi-scalari"><a class="header" href="#tipi-scalari">Tipi scalari</a></h3>
+<h3 id="scalar-types"><a class="header" href="#scalar-types">Tipi scalari</a></h3>
 <p>Un tipo <em>scalare</em> rappresenta un singolo valore. Rust ha quattro tipi scalari primari: interi, numeri in virgola mobile, booleani e caratteri. Potresti riconoscerli da altri linguaggi di programmazione. Vediamo come funzionano in Rust.</p>
-<h4 id="tipi-interi"><a class="header" href="#tipi-interi">Tipi interi</a></h4>
+<h4 id="integer-types"><a class="header" href="#integer-types">Tipi interi</a></h4>
 <p>Un <em>intero</em> è un numero senza componente frazionaria. Abbiamo usato un tipo intero nel Capitolo 2, il tipo <code>u32</code>. Questa dichiarazione di tipo indica che il valore associato dovrebbe essere un intero senza segno (i tipi di interi con segno iniziano con <code>i</code> invece di <code>u</code>) che occupa 32 bit di spazio. La Tabella 3-1 mostra i tipi interi integrati in Rust. Possiamo usare una qualsiasi di queste varianti per dichiarare il tipo di un valore intero.</p>
 <p><span class="caption">Tabella 3-1: Tipi interi in Rust</span></p>
 <div class="table-wrapper">
@@ -248,7 +248,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 </div>
 <p>Quindi, come fai a sapere quale tipo di intero usare? Se non sei sicuro, i default di Rust sono generalmente un buon punto di partenza: i tipi interi sono impostati su <code>i32</code> per default. La situazione principale in cui useresti <code>isize</code> o <code>usize</code> è quando si indicizza una qualche raccolta.</p>
 <section class="note" aria-role="note">
-<h5 id="overflow-degli-interi"><a class="header" href="#overflow-degli-interi">Overflow degli interi</a></h5>
+<h5 id="integer-overflow"><a class="header" href="#integer-overflow">Overflow degli interi</a></h5>
 <p>Supponiamo di avere una variabile di tipo <code>u8</code> che può contenere valori tra 0 e 255. Se provi a cambiare la variabile in un valore al di fuori di quell’intervallo, come 256, si verificherà un <em>overflow degli interi</em>, che può portare a uno di due comportamenti. Quando compili in modalità debug, Rust include controlli per l’overflow degli interi che causano il <em>panic</em> del tuo programma a runtime se questo comportamento si verifica. Rust usa il termine <em>panicking</em> quando un programma esce con un errore; discuteremo i panic più approfonditamente nella sezione <a href="ch09-01-unrecoverable-errors-with-panic.html">“Errori irrecuperabili con <code>panic!</code>”</a><!-- ignore --> del Capitolo 9.</p>
 <p>Quando compili in modalità release con il flag <code>--release</code>, Rust <em>non</em> include controlli per l’overflow degli interi che causano panic. Invece, se si verifica un overflow, Rust esegue un <em>wrapping in complemento a due</em>. In breve, i valori maggiori del valore massimo che il tipo può contenere “fanno il giro” fino al minimo dei valori che il tipo può contenere. Nel caso di un <code>u8</code>, il valore 256 diventa 0, il valore 257 diventa 1, e così via. Il programma non andrà in panic, ma la variabile avrà un valore che probabilmente non è quello che ti aspettavi. Affidarsi al comportamento di wrapping dell’overflow degli interi è considerato un errore.</p>
 <p>Per gestire esplicitamente la possibilità di overflow, puoi usare queste famiglie di metodi forniti dalla libreria standard per i tipi numerici primitivi:</p>
@@ -259,7 +259,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 <li>Saturare al valore minimo o massimo con i metodi <code>saturating_*</code>.</li>
 </ul>
 </section>
-<h4 id="tipi-in-virgola-mobile"><a class="header" href="#tipi-in-virgola-mobile">Tipi in virgola mobile</a></h4>
+<h4 id="floating-point-types"><a class="header" href="#floating-point-types">Tipi in virgola mobile</a></h4>
 <p>Rust ha anche due tipi primitivi per i <em>numeri in virgola mobile</em>, che sono numeri con punti decimali. I tipi in virgola mobile di Rust sono <code>f32</code> e <code>f64</code>, che sono rispettivamente di 32 bit e 64 bit. Il tipo predefinito è <code>f64</code> perché sulle CPU moderne è approssimativamente veloce quanto <code>f32</code> ma è capace di maggiore precisione. Tutti i tipi in virgola mobile sono con segno.</p>
 <p>Ecco un esempio che mostra i numeri in virgola mobile in azione:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
@@ -269,7 +269,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
     let y: f32 = 3.0; // f32
 }</code></pre>
 <p>I numeri in virgola mobile sono rappresentati secondo lo standard IEEE-754.</p>
-<h4 id="operazioni-numeriche"><a class="header" href="#operazioni-numeriche">Operazioni numeriche</a></h4>
+<h4 id="numeric-operations"><a class="header" href="#numeric-operations">Operazioni numeriche</a></h4>
 <p>Rust supporta le operazioni matematiche di base che ti aspetteresti per tutti i tipi numerici: addizione, sottrazione, moltiplicazione, divisione e resto. La divisione intera tronca verso zero all’intero più vicino. Il codice seguente mostra come useresti ogni operazione numerica in un’istruzione <code>let</code>:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -290,7 +290,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
     let remainder = 43 % 5;
 }</code></pre>
 <p>Ogni espressione in queste istruzioni usa un operatore matematico e viene valutata in un singolo valore, che viene poi associato a una variabile. L’<a href="appendix-02-operators.html">Appendice B</a><!-- ignore --> contiene un elenco di tutti gli operatori forniti da Rust.</p>
-<h4 id="il-tipo-booleano"><a class="header" href="#il-tipo-booleano">Il tipo Booleano</a></h4>
+<h4 id="the-boolean-type"><a class="header" href="#the-boolean-type">Il tipo Booleano</a></h4>
 <p>Come nella maggior parte degli altri linguaggi di programmazione, un tipo booleano in Rust ha due possibili valori: <code>true</code> e <code>false</code>. I booleani sono di un byte. Il tipo booleano in Rust è specificato usando <code>bool</code>. Per esempio:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -299,7 +299,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
     let f: bool = false; // with explicit type annotation
 }</code></pre>
 <p>Il modo principale per usare i valori booleani è attraverso le condizioni, come un’espressione <code>if</code>. Tratteremo come funzionano le espressioni <code>if</code> in Rust nella sezione <a href="ch03-05-control-flow.html#control-flow">“Flusso di controllo”</a><!-- ignore -->.</p>
-<h4 id="il-tipo-carattere"><a class="header" href="#il-tipo-carattere">Il tipo Carattere</a></h4>
+<h4 id="the-character-type"><a class="header" href="#the-character-type">Il tipo Carattere</a></h4>
 <p>Il tipo <code>char</code> di Rust è il tipo alfabetico più primitivo del linguaggio. Ecco alcuni esempi di dichiarazione di valori <code>char</code>:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -310,9 +310,9 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 <p>Nota che specifichiamo i letterali <code>char</code> con apici singoli, a differenza dei letterali stringa, che usano apici doppi. Il tipo <code>char</code> di Rust è di 4 byte e rappresenta un valore scalare Unicode, il che significa che può rappresentare molto più che solo ASCII. Lettere accentate; caratteri cinesi, giapponesi e coreani; emoji; e spazi a larghezza zero sono tutti valori <code>char</code> validi in Rust. I valori scalari Unicode vanno da <code>U+0000</code> a <code>U+D7FF</code> e da <code>U+E000</code> a <code>U+10FFFF</code> inclusi. Tuttavia, un “carattere” non è davvero un concetto in Unicode, quindi la tua intuizione umana su cosa sia un “carattere” potrebbe non coincidere con cosa sia un <code>char</code> in Rust. Discuteremo questo argomento in dettaglio in <a href="ch08-02-strings.html#storing-utf-8-encoded-text-with-strings">“Memorizzare testo codificato UTF-8 con le stringhe”</a><!-- ignore --> nel Capitolo 8.</p>
 <div class="quiz-placeholder" data-quiz-name="&quot;ch03-02-data-types-sec1-scalar&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;In generale, un numero con segno di *n* bit può rappresentare numeri compresi tra -(2&lt;sup&gt;n - 1&lt;/sup&gt;) e 2&lt;sup&gt;n - 1&lt;/sup&gt; - 1.&#92;n&quot;,&quot;id&quot;:&quot;e582f00a-2f28-46e4-ae1b-77fd223cca4f&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;2&lt;sup&gt;127&lt;/sup&gt; - 1&quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:3,&quot;distractors&quot;:[&quot;2&lt;sup&gt;128&lt;/sup&gt;&quot;,&quot;2&lt;sup&gt;128&lt;/sup&gt; - 1&quot;,&quot;2&lt;sup&gt;127&lt;/sup&gt;&quot;],&quot;prompt&quot;:&quot;Il numero più grande rappresentabile dal tipo `i128` è:&quot;}},{&quot;context&quot;:&quot;Questa espressione provoca un panic in modalità debug e restituisce 255 in modalità release.&#92;n&quot;,&quot;id&quot;:&quot;3a92246b-a43c-4658-980b-335d7632ddcb&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Dipende dalla modalità del compilatore.&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Provoca sempre un panic.&quot;,&quot;Restituisce sempre 255.&quot;],&quot;prompt&quot;:&quot;Se `x : u8 = 0`, cosa succede calcolando `x - 1`?&quot;}},{&quot;context&quot;:&quot;Il tipo `fsize` non esiste. I numeri in virgola mobile devono essere o `f32` o `f64`.&#92;n&quot;,&quot;id&quot;:&quot;9bcac1a1-d2df-4a51-b399-7fd8a6042cc2&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:2},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n  let x: fsize = 2.0;&#92;n  println!(&#92;&quot;{x}&#92;&quot;);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
 
-<h3 id="tipi-composti"><a class="header" href="#tipi-composti">Tipi composti</a></h3>
+<h3 id="compound-types"><a class="header" href="#compound-types">Tipi composti</a></h3>
 <p>I <em>tipi composti</em> possono raggruppare più valori in un unico tipo. Rust ha due tipi composti primitivi: tuple e array.</p>
-<h4 id="il-tipo-tuple"><a class="header" href="#il-tipo-tuple">Il tipo Tuple</a></h4>
+<h4 id="the-tuple-type"><a class="header" href="#the-tuple-type">Il tipo Tuple</a></h4>
 <p>Una <em>tuple</em> è un modo generale per raggruppare un certo numero di valori di tipi diversi in un unico tipo composto. Le tuple hanno una lunghezza fissa: una volta dichiarate, non possono crescere o ridursi in dimensione.</p>
 <p>Creiamo una tuple scrivendo un elenco di valori separati da virgole all’interno di parentesi. Ogni posizione nella tuple ha un tipo, e i tipi dei diversi valori nella tuple non devono essere gli stessi. Abbiamo aggiunto annotazioni di tipo opzionali in questo esempio:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
@@ -350,7 +350,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
     x.1 += 5;
 }</code></pre>
 <p>Questo programma imposta il primo elemento a zero e aggiunge cinque al secondo elemento. Il valore finale di <code>x</code> è <code>(0, 7)</code>.</p>
-<h4 id="il-tipo-array"><a class="header" href="#il-tipo-array">Il tipo Array</a></h4>
+<h4 id="the-array-type"><a class="header" href="#the-array-type">Il tipo Array</a></h4>
 <p>Un altro modo per avere una raccolta di più valori è con un <em>array</em>. A differenza di una tuple, ogni elemento di un array deve avere lo stesso tipo. A differenza degli array in alcuni altri linguaggi, gli array in Rust hanno una lunghezza fissa.</p>
 <p>Scriviamo i valori in un array come un elenco separato da virgole all’interno di parentesi quadre:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
@@ -378,7 +378,7 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
 <p>L’array chiamato <code>a</code> conterrà <code>5</code> elementi che saranno tutti impostati al valore <code>3</code> inizialmente. Questo è lo stesso che scrivere <code>let a = [3, 3, 3, 3, 3];</code> ma in modo più conciso.</p>
 <!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
 <p><a id="accessing-array-elements"></a></p>
-<h4 id="accesso-agli-elementi-dellarray"><a class="header" href="#accesso-agli-elementi-dellarray">Accesso agli elementi dell’array</a></h4>
+<h4 id="array-element-access"><a class="header" href="#array-element-access">Accesso agli elementi dell’array</a></h4>
 <p>Un array è un singolo blocco di memoria di dimensione nota e fissa che può essere allocato sullo stack. Puoi accedere agli elementi di un array usando l’indicizzazione, così:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre class="playground"><code class="language-rust edition2024">fn main() {
@@ -388,8 +388,8 @@ error: could not compile `no_type_annotations` (bin "no_type_annotations") due t
     let second = a[1];
 }</code></pre>
 <p>In questo esempio, la variabile chiamata <code>first</code> otterrà il valore <code>1</code> perché questo è il valore all’indice <code>[0]</code> nell’array. La variabile chiamata <code>second</code> otterrà il valore <code>2</code> dall’indice <code>[1]</code> nell’array.</p>
-<h4 id="accesso-non-valido-agli-elementi-dellarray"><a class="header" href="#accesso-non-valido-agli-elementi-dellarray">Accesso non valido agli elementi dell’array</a></h4>
-<p>Vediamo cosa succede se provi ad accedere a un elemento di un array che è oltre la fine dell’array. Supponiamo di eseguire questo codice, simile al gioco di indovinare nel Capitolo 2, per ottenere un indice dell’array dall’utente:</p>
+<h4 id="invalid-array-element-access"><a class="header" href="#invalid-array-element-access">Accesso non valido agli elementi dell’array</a></h4>
+<p>Vediamo cosa succede se provi ad accedere a un elemento di un array che è oltre la fine dell’array. Supponiamo di eseguire questo codice, simile al gioco per indovinare il numero del Capitolo 2, per ottenere un indice dell’array dall’utente:</p>
 <p><span class="filename">Nome file: src/main.rs</span></p>
 <pre><code class="language-rust ignore panics">use std::io;
 

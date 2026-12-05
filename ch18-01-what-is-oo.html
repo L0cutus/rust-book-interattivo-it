@@ -39,10 +39,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+            window.path_to_searchindex_js = "searchindex-f204b713.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-0057afed.js"></script>
+        <script src="toc-64d21922.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -181,15 +181,15 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h2 id="caratteristiche-dei-linguaggi-orientati-agli-oggetti"><a class="header" href="#caratteristiche-dei-linguaggi-orientati-agli-oggetti">Caratteristiche dei linguaggi orientati agli oggetti</a></h2>
+                        <h2 id="characteristics-of-object-oriented-languages"><a class="header" href="#characteristics-of-object-oriented-languages">Caratteristiche dei linguaggi orientati agli oggetti</a></h2>
 <p>Nella comunità della programmazione non esiste un consenso su quali funzionalità un linguaggio debba avere per essere considerato orientato agli oggetti. Rust è influenzato da molti paradigmi di programmazione, tra cui l’OOP; ad esempio, nel Capitolo 13 abbiamo esplorato le funzionalità derivate dalla programmazione funzionale. Si può sostenere che i linguaggi OOP condividano alcune caratteristiche comuni, ovvero oggetti, incapsulamento ed ereditarietà. Vediamo cosa significa ciascuna di queste caratteristiche e se Rust le supporta.</p>
-<h3 id="gli-oggetti-contengono-dati-e-comportamento"><a class="header" href="#gli-oggetti-contengono-dati-e-comportamento">Gli oggetti contengono dati e comportamento</a></h3>
+<h3 id="objects-contain-data-and-behavior"><a class="header" href="#objects-contain-data-and-behavior">Gli oggetti contengono dati e comportamento</a></h3>
 <p>Il libro <em>Design Patterns: Elements of Reusable Object-Oriented Software</em> di Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides (Addison-Wesley, 1994), comunemente noto come il libro dei <em>Gang of Four</em>, è un catalogo di pattern di progettazione orientati agli oggetti. Esso definisce l’OOP in questo modo:</p>
 <blockquote>
 <p>I programmi orientati agli oggetti sono composti da oggetti. Un <strong>oggetto</strong> incapsula sia i dati sia le procedure che operano su quei dati. Le procedure sono tipicamente chiamate <strong>metodi</strong> o <strong>operazioni</strong>.</p>
 </blockquote>
 <p>Utilizzando questa definizione, Rust è orientato agli oggetti: gli struct e gli enum hanno dati, e i blocchi <code>impl</code> forniscono metodi sugli struct e sugli enum. Sebbene gli struct e gli enum con metodi non vengano <em>chiamati</em> oggetti, forniscono la stessa funzionalità, secondo la definizione di oggetto dei Gang of Four.</p>
-<h3 id="incapsulamento-che-nasconde-i-dettagli-di-implementazione"><a class="header" href="#incapsulamento-che-nasconde-i-dettagli-di-implementazione">Incapsulamento che nasconde i dettagli di implementazione</a></h3>
+<h3 id="encapsulation-that-hides-implementation-details"><a class="header" href="#encapsulation-that-hides-implementation-details">Incapsulamento che nasconde i dettagli di implementazione</a></h3>
 <p>Un altro aspetto comunemente associato all’OOP è l’idea di <em>incapsulamento</em>, che significa che i dettagli di implementazione di un oggetto non sono accessibili al codice che utilizza quell’oggetto. Pertanto, l’unico modo per interagire con un oggetto è attraverso la sua API pubblica; il codice che utilizza l’oggetto non dovrebbe essere in grado di accedere agli interni dell’oggetto e modificare direttamente i dati o il comportamento. Ciò consente al programmatore di modificare e refactorizzare gli interni di un oggetto senza dover modificare il codice che utilizza l’oggetto.</p>
 <p>Abbiamo discusso come controllare l’incapsulamento nel Capitolo 7: possiamo usare la parola chiave <code>pub</code> per decidere quali moduli, tipi, funzioni e metodi nel nostro codice dovrebbero essere pubblici, e per impostazione predefinita tutto il resto è privato. Ad esempio, possiamo definire uno struct <code>AveragedCollection</code> che ha un campo contenente un vettore di valori <code>i32</code>. Lo struct può anche avere un campo che contiene la media dei valori nel vettore, il che significa che la media non deve essere calcolata su richiesta ogni volta che qualcuno ne ha bisogno. In altre parole, <code>AveragedCollection</code> memorizzerà nella cache la media calcolata per noi. La Listing 18-1 contiene la definizione dello struct <code>AveragedCollection</code>.</p>
 <figure class="listing" id="listing-18-1">
@@ -240,14 +240,14 @@
 <p>Lasciamo i campi <code>list</code> e <code>average</code> privati in modo che non ci sia modo per il codice esterno di aggiungere o rimuovere elementi dal campo <code>list</code> direttamente; altrimenti, il campo <code>average</code> potrebbe diventare non sincronizzato quando la <code>list</code> cambia. Il metodo <code>average</code> restituisce il valore nel campo <code>average</code>, consentendo al codice esterno di leggere la <code>average</code> ma non di modificarla.</p>
 <p>Poiché abbiamo incapsulato i dettagli di implementazione dello struct <code>AveragedCollection</code>, possiamo facilmente cambiare aspetti, come la struttura dei dati, in futuro. Ad esempio, potremmo usare un <code>HashSet&lt;i32&gt;</code> invece di un <code>Vec&lt;i32&gt;</code> per il campo <code>list</code>. Finché le firme dei metodi pubblici <code>add</code>, <code>remove</code> e <code>average</code> rimangono le stesse, il codice che usa <code>AveragedCollection</code> non avrebbe bisogno di cambiare. Se rendessimo <code>list</code> pubblico invece, questo non sarebbe necessariamente il caso: <code>HashSet&lt;i32&gt;</code> e <code>Vec&lt;i32&gt;</code> hanno metodi diversi per aggiungere e rimuovere elementi, quindi il codice esterno probabilmente dovrebbe cambiare se stesse modificando <code>list</code> direttamente.</p>
 <p>Se l’incapsulamento è un aspetto richiesto affinché un linguaggio sia considerato orientato agli oggetti, allora Rust soddisfa questo requisito. L’opzione di usare o meno <code>pub</code> per diverse parti del codice consente l’incapsulamento dei dettagli di implementazione.</p>
-<h3 id="ereditarietà-come-sistema-di-tipi-e-come-condivisione-del-codice"><a class="header" href="#ereditarietà-come-sistema-di-tipi-e-come-condivisione-del-codice">Ereditarietà come sistema di tipi e come condivisione del codice</a></h3>
+<h3 id="inheritance-as-a-type-system-and-as-code-sharing"><a class="header" href="#inheritance-as-a-type-system-and-as-code-sharing">Ereditarietà come sistema di tipi e come condivisione del codice</a></h3>
 <p>L’<em>ereditarietà</em> è un meccanismo mediante il quale un oggetto può ereditare elementi dalla definizione di un altro oggetto, acquisendo così i dati e il comportamento dell’oggetto genitore senza che tu debba definirli di nuovo.</p>
 <p>Se un linguaggio deve avere l’ereditarietà per essere orientato agli oggetti, allora Rust non è tale linguaggio. Non c’è modo di definire uno struct che erediti i campi e le implementazioni dei metodi dello struct genitore senza usare una macro.</p>
 <p>Tuttavia, se sei abituato ad avere l’ereditarietà nel tuo toolbox di programmazione, puoi usare altre soluzioni in Rust, a seconda del motivo per cui ti sei rivolto all’ereditarietà in primo luogo.</p>
 <p>Sceglieresti l’ereditarietà per due motivi principali. Uno è per il riutilizzo del codice: puoi implementare un particolare comportamento per un tipo, e l’ereditarietà ti consente di riutilizzare quell’implementazione per un tipo diverso. Puoi farlo in modo limitato nel codice Rust usando le implementazioni di default dei metodi dei trait, che hai visto nella Listing 10-14 quando abbiamo aggiunto un’implementazione di default del metodo <code>summarize</code> sul trait <code>Summary</code>. Qualsiasi tipo che implementa il trait <code>Summary</code> avrebbe il metodo <code>summarize</code> disponibile su di esso senza ulteriore codice. Questo è simile a una classe genitore che ha un’implementazione di un metodo e una classe figlia che eredita ha anche l’implementazione del metodo. Possiamo anche sovrascrivere l’implementazione di default del metodo <code>summarize</code> quando implementiamo il trait <code>Summary</code>, il che è simile a una classe figlia che sovrascrive l’implementazione di un metodo ereditato da una classe genitore.</p>
 <p>L’altro motivo per usare l’ereditarietà riguarda il sistema di tipi: per consentire a un tipo figlio di essere usato negli stessi posti del tipo genitore. Questo è anche chiamato <em>polimorfismo</em>, che significa che puoi sostituire più oggetti l’uno con l’altro a runtime se condividono certe caratteristiche.</p>
 <section class="note" aria-role="note">
-<h3 id="polimorfismo"><a class="header" href="#polimorfismo">Polimorfismo</a></h3>
+<h3 id="polymorphism"><a class="header" href="#polymorphism">Polimorfismo</a></h3>
 <p>Per molte persone, il polimorfismo è sinonimo di ereditarietà. Ma è in realtà un concetto più generale che si riferisce al codice che può funzionare con dati di più tipi. Per l’ereditarietà, quei tipi sono generalmente sottoclassi.</p>
 <p>Rust invece usa i generics per astrarsi su diversi possibili tipi e i vincoli dei trait per imporre vincoli su ciò che quei tipi devono fornire. Questo è talvolta chiamato <em>polimorfismo parametrico vincolato</em>.</p>
 </section>
