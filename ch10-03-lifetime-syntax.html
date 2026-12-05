@@ -1,0 +1,700 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Validare i riferimenti con i lifetime - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="validare-i-riferimenti-con-i-lifetime"><a class="header" href="#validare-i-riferimenti-con-i-lifetime">Validare i riferimenti con i lifetime</a></h2>
+<p>I lifetime sono un altro tipo di generico che abbiamo già utilizzato. Invece di garantire che un tipo abbia il comportamento desiderato, i lifetime assicurano che i riferimenti siano validi per tutto il tempo in cui ne abbiamo bisogno.</p>
+<p>Un dettaglio che non abbiamo discusso nella sezione <a href="ch04-02-references-and-borrowing.html#references-and-borrowing">“Riferimenti e prestito (borrowing)”</a><!-- ignore --> del Capitolo 4 è che ogni riferimento in Rust ha un lifetime, che è l’ambito (scope) per cui quel riferimento è valido. La maggior parte delle volte, i lifetime sono impliciti e dedotti, proprio come la maggior parte delle volte i tipi sono dedotti. Siamo obbligati ad annotare i tipi solo quando sono possibili più tipi. Allo stesso modo, dobbiamo annotare i lifetime quando i lifetime dei riferimenti potrebbero essere correlati in diversi modi. Rust ci richiede di annotare le relazioni utilizzando parametri di lifetime generici per garantire che i riferimenti effettivi utilizzati a runtime saranno sicuramente validi.</p>
+<p>Annotare i lifetime non è nemmeno un concetto che la maggior parte degli altri linguaggi di programmazione possiede, quindi sembrerà insolito. Sebbene non tratteremo i lifetime nella loro interezza in questo capitolo, discuteremo i modi comuni in cui potresti incontrare la sintassi dei lifetime in modo da poter prendere confidenza con il concetto.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="preventing-dangling-references-with-lifetimes"></a></p>
+<h3 id="riferimenti-pendenti-dangling-references"><a class="header" href="#riferimenti-pendenti-dangling-references">Riferimenti pendenti (Dangling References)</a></h3>
+<p>L’obiettivo principale dei lifetime è prevenire i riferimenti pendenti, che, se fossero permessi, causerebbero un programma che fa riferimento a dati diversi da quelli a cui dovrebbe riferirsi. Considera il programma nella Lista 10-16, che ha un ambito esterno e un ambito interno.</p>
+<!-- TODO(aquascope): support for nested scopes -->
+<figure class="listing" id="listing-10-16">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;
+
+    {
+        let x = 5;
+        r = &amp;x;
+    }
+
+    println!("r: {}", r);
+}</code></pre>
+<figcaption><a href="#listing-10-16">Listing 10-16</a>: Un tentativo di usare un riferimento il cui valore è uscito dall’ambito</figcaption>
+</figure>
+<blockquote>
+<p>Nota: Gli esempi nelle Liste 10-16, 10-17 e 10-23 dichiarano variabili senza assegnare loro un valore iniziale, quindi il nome della variabile esiste nell’ambito esterno. A prima vista, questo potrebbe sembrare in conflitto con il fatto che Rust non abbia valori null. Tuttavia, se proviamo a usare una variabile prima di darle un valore, otterremo un errore in fase di compilazione, il che mostra che effettivamente Rust non consente valori null.</p>
+</blockquote>
+<p>L’ambito esterno dichiara una variabile chiamata <code>r</code> senza valore iniziale, e l’ambito interno dichiara una variabile chiamata <code>x</code> con il valore iniziale di <code>5</code>. All’interno dell’ambito interno, tentiamo di impostare il valore di <code>r</code> come un riferimento a <code>x</code>. Poi, l’ambito interno termina, e noi tentiamo di stampare il valore in <code>r</code>. Questo codice non compila, perché il valore a cui <code>r</code> fa riferimento è uscito dall’ambito prima che provassimo a usarlo. Ecco il messaggio di errore:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `x` does not live long enough
+ --&gt; src/main.rs:6:13
+  |
+5 |         let x = 5;
+  |             - binding `x` declared here
+6 |         r = &amp;x;
+  |             ^^ borrowed value does not live long enough
+7 |     }
+  |     - `x` dropped here while still borrowed
+8 |
+9 |     println!("r: {r}");
+  |                   - borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Il messaggio di errore dice che la variabile <code>x</code> “non vive abbastanza a lungo”. La ragione è che <code>x</code> sarà fuori dall’ambito quando l’ambito interno termina alla riga 7. Ma <code>r</code> è ancora valido per l’ambito esterno; poiché il suo ambito è più grande, diciamo che “vive più a lungo”. Se Rust permettesse a questo codice di funzionare, <code>r</code> farebbe riferimento a memoria che è stata deallocata quando <code>x</code> è uscito dall’ambito, e qualsiasi cosa tentassimo di fare con <code>r</code> non funzionerebbe correttamente. Quindi, come determina Rust che questo codice è non valido? Usa il borrow checker.</p>
+<h3 id="il-borrow-checker-assicura-che-i-dati-sopravvivano-ai-loro-riferimenti"><a class="header" href="#il-borrow-checker-assicura-che-i-dati-sopravvivano-ai-loro-riferimenti">Il Borrow Checker assicura che i dati sopravvivano ai loro riferimenti</a></h3>
+<p>Il compilatore Rust ha un <em>borrow checker</em> che confronta gli ambiti per determinare se tutti i prestiti sono validi. La Lista 10-17 mostra lo stesso codice della Lista 10-16 ma con annotazioni che mostrano i lifetime delle variabili.</p>
+<figure class="listing" id="listing-10-17">
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let r;                // ---------+-- 'a
+                          //          |
+    {                     //          |
+        let x = 5;        // -+-- 'b  |
+        r = &amp;x;           //  |       |
+    }                     // -+       |
+                          //          |
+    println!("r: {r}");   //          |
+}                         // ---------+</code></pre>
+<figcaption><a href="#listing-10-17">Listing 10-17</a>: Annotazioni dei lifetime di <code>r</code> e <code>x</code>, chiamati <code>'a</code> e <code>'b</code>, rispettivamente</figcaption>
+</figure>
+<p>Qui, abbiamo annotato il lifetime di <code>r</code> con <code>'a</code> e il lifetime di <code>x</code> con <code>'b</code>. Come puoi vedere, il blocco interno <code>'b</code> è molto più piccolo del blocco di lifetime esterno <code>'a</code>. In fase di compilazione, Rust confronta la dimensione dei due lifetime e vede che <code>r</code> ha un lifetime di <code>'a</code> ma fa riferimento a memoria con un lifetime di <code>'b</code>. Il programma viene rifiutato perché <code>'b</code> è più corto di <code>'a</code>: il soggetto del riferimento non vive tanto a lungo quanto il riferimento.</p>
+<p>La Lista 10-18 corregge il codice in modo che non abbia un riferimento pendente e compila senza errori.</p>
+<figure class="listing" id="listing-10-18">
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 5;            // ----------+-- 'b
+                          //           |
+    let r = &amp;x;           // --+-- 'a  |
+                          //   |       |
+    println!("r: {r}");   //   |       |
+                          // --+       |
+}                         // ----------+</code></pre>
+<figcaption><a href="#listing-10-18">Listing 10-18</a>: Un riferimento valido perché i dati hanno un lifetime più lungo del riferimento</figcaption>
+</figure>
+<p>Qui, <code>x</code> ha il lifetime <code>'b</code>, che in questo caso è più grande di <code>'a</code>. Questo significa che <code>r</code> può fare riferimento a <code>x</code> perché Rust sa che il riferimento in <code>r</code> sarà sempre valido mentre <code>x</code> è valido.</p>
+<p>Ora che sai dove sono i lifetime dei riferimenti e come Rust analizza i lifetime per garantire che i riferimenti saranno sempre validi, esploriamo i lifetime generici nei parametri e nei valori restituiti delle funzioni.</p>
+<h3 id="lifetime-generici-nelle-funzioni"><a class="header" href="#lifetime-generici-nelle-funzioni">Lifetime generici nelle funzioni</a></h3>
+<p>Scriveremo una funzione che restituisce la più lunga di due slice di stringhe. Questa funzione prenderà due slice di stringhe e restituirà una singola slice di stringa. Dopo aver implementato la funzione <code>longest</code>, il codice nella Lista 10-19 dovrebbe stampare <code>The longest string is abcd</code>.</p>
+<figure class="listing" id="listing-10-19">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">fn main() {
+    let string1 = String::from("abcd");
+    let string2 = "xyz";
+
+    let result = longest(string1.as_str(), string2);
+    println!("The longest string is {result}");
+}</code></pre>
+<figcaption><a href="#listing-10-19">Listing 10-19</a>: Una funzione <code>main</code> che chiama la funzione <code>longest</code> per trovare la più lunga di due slice di stringhe</figcaption>
+</figure>
+<p>Nota che vogliamo che la funzione prenda slice di stringhe, che sono riferimenti, piuttosto che stringhe, perché non vogliamo che la funzione <code>longest</code> prenda l’ownership dei suoi parametri. Fai riferimento a <a href="ch04-04-slices.html#string-slices-as-parameters">“Slice di stringhe come parametri”</a><!-- ignore --> nel Capitolo 4 per una discussione più approfondita sul perché i parametri che usiamo nella Lista 10-19 sono quelli che vogliamo.</p>
+<p>Se proviamo a implementare la funzione <code>longest</code> come mostrato nella Lista 10-20, non compila.</p>
+<figure class="listing" id="listing-10-20">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-20">Listing 10-20</a>: Un’implementazione della funzione <code>longest</code> che restituisce la più lunga di due slice di stringhe ma che non compila ancora</figcaption>
+</figure>
+<p>Invece, otteniamo il seguente errore che parla di lifetime:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0106]: missing lifetime specifier
+ --&gt; src/main.rs:9:33
+  |
+9 | fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {
+  |               ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from `x` or `y`
+help: consider introducing a named lifetime parameter
+  |
+9 | fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+  |           ++++     ++          ++          ++
+
+For more information about this error, try `rustc --explain E0106`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Il testo di aiuto rivela che il tipo restituito ha bisogno di un parametro di lifetime generico perché Rust non può dire se il riferimento restituito fa riferimento a <code>x</code> o a <code>y</code>. In realtà, non lo sappiamo nemmeno noi, perché il blocco <code>if</code> nel corpo di questa funzione restituisce un riferimento a <code>x</code> e il blocco <code>else</code> restituisce un riferimento a <code>y</code>!</p>
+<p>Quando definiamo questa funzione, non conosciamo i valori concreti che verranno passati a questa funzione, quindi non sappiamo se il caso <code>if</code> o il caso <code>else</code> verrà eseguito. Non conosciamo nemmeno i lifetime concreti dei riferimenti che verranno passati, quindi non possiamo guardare gli ambiti come abbiamo fatto nelle Liste 10-17 e 10-18 per determinare se il riferimento che restituiamo sarà sempre valido. Il borrow checker non può determinarlo nemmeno lui, perché non sa come i lifetime di <code>x</code> e <code>y</code> si relazionano al lifetime del valore restituito. Per correggere questo errore, aggiungeremo parametri di lifetime generici che definiscono la relazione tra i riferimenti in modo che il borrow checker possa eseguire la sua analisi.</p>
+<h3 id="sintassi-di-annotazione-dei-lifetime"><a class="header" href="#sintassi-di-annotazione-dei-lifetime">Sintassi di annotazione dei lifetime</a></h3>
+<p>Le annotazioni dei lifetime non cambiano quanto a lungo vivono i riferimenti. Piuttosto, descrivono le relazioni dei lifetime di più riferimenti tra loro senza influenzare i lifetime. Proprio come le funzioni possono accettare qualsiasi tipo quando la firma specifica un parametro di tipo generico, le funzioni possono accettare riferimenti con qualsiasi lifetime specificando un parametro di lifetime generico.</p>
+<p>Le annotazioni dei lifetime hanno una sintassi leggermente insolita: i nomi dei parametri di lifetime devono iniziare con un apice (<code>'</code>) e sono solitamente tutti minuscoli e molto corti, come i tipi generici. La maggior parte delle persone usa il nome <code>'a</code> per la prima annotazione di lifetime. Mettiamo le annotazioni dei parametri di lifetime dopo il <code>&amp;</code> di un riferimento, usando uno spazio per separare l’annotazione dal tipo del riferimento.</p>
+<p>Ecco alcuni esempi: un riferimento a un <code>i32</code> senza parametro di lifetime, un riferimento a un <code>i32</code> che ha un parametro di lifetime chiamato <code>'a</code>, e un riferimento mutabile a un <code>i32</code> che ha anche il lifetime <code>'a</code>:</p>
+<pre><code class="language-rust ignore">&amp;i32        // a reference
+&amp;'a i32     // a reference with an explicit lifetime
+&amp;'a mut i32 // a mutable reference with an explicit lifetime</code></pre>
+<p>Una singola annotazione di lifetime da sola non ha molto significato, perché le annotazioni servono a dire a Rust come i parametri di lifetime generici di più riferimenti si relazionano tra loro. Esaminiamo come le annotazioni dei lifetime si relazionano tra loro nel contesto della funzione <code>longest</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-function-signatures"></a></p>
+<h3 id="nelle-firme-delle-funzioni"><a class="header" href="#nelle-firme-delle-funzioni">Nelle firme delle funzioni</a></h3>
+<p>Per usare le annotazioni dei lifetime nelle firme delle funzioni, dobbiamo dichiarare i parametri di lifetime generici dentro le parentesi angolari tra il nome della funzione e la lista dei parametri, proprio come abbiamo fatto con i parametri di tipo generico.</p>
+<p>Vogliamo che la firma esprima il seguente vincolo: il riferimento restituito sarà valido finché entrambi i parametri sono validi. Questa è la relazione tra i lifetime dei parametri e il valore restituito. Chiameremo il lifetime <code>'a</code> e poi lo aggiungeremo a ogni riferimento, come mostrato nella Lista 10-21.</p>
+<figure class="listing" id="listing-10-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<figcaption><a href="#listing-10-21">Listing 10-21</a>: La definizione della funzione <code>longest</code> che specifica che tutti i riferimenti nella firma devono avere lo stesso lifetime <code>'a</code></figcaption>
+</figure>
+<p>Questo codice dovrebbe compilare e produrre il risultato che vogliamo quando lo usiamo con la funzione <code>main</code> nella Lista 10-19.</p>
+<p>La firma della funzione ora dice a Rust che per un certo lifetime <code>'a</code>, la funzione prende due parametri, entrambi slice di stringhe che vivono almeno tanto a lungo quanto il lifetime <code>'a</code>. La firma della funzione dice anche a Rust che la slice di stringa restituita dalla funzione vivrà almeno tanto a lungo quanto il lifetime <code>'a</code>. In pratica, significa che il lifetime del riferimento restituito dalla funzione <code>longest</code> è lo stesso del più piccolo dei lifetime dei valori a cui fanno riferimento gli argomenti della funzione. Queste sono le relazioni che vogliamo che Rust usi quando analizza questo codice.</p>
+<p>Ricorda, quando specifichiamo i parametri di lifetime in questa firma della funzione, non stiamo cambiando i lifetime di nessun valore passato o restituito. Piuttosto, stiamo specificando che il borrow checker dovrebbe rifiutare qualsiasi valore che non aderisce a questi vincoli. Nota che la funzione <code>longest</code> non ha bisogno di sapere esattamente quanto a lungo vivranno <code>x</code> e <code>y</code>, solo che un certo ambito può essere sostituito a <code>'a</code> che soddisferà questa firma.</p>
+<p>Quando annotiamo i lifetime nelle funzioni, le annotazioni vanno nella firma della funzione, non nel corpo della funzione. Le annotazioni dei lifetime diventano parte del contratto della funzione, proprio come i tipi nella firma. Avere le firme delle funzioni che contengono il contratto dei lifetime significa che l’analisi che il compilatore Rust fa può essere più semplice. Se c’è un problema con il modo in cui una funzione è annotata o il modo in cui viene chiamata, gli errori del compilatore possono puntare alla parte del nostro codice e ai vincoli in modo più preciso. Se, invece, il compilatore Rust facesse più inferenze su quali intendevamo essere le relazioni dei lifetime, il compilatore potrebbe essere in grado di puntare solo a un uso del nostro codice molti passi lontano dalla causa del problema.</p>
+<p>Quando passiamo riferimenti concreti a <code>longest</code>, il lifetime concreto che viene sostituito a <code>'a</code> è la parte dell’ambito di <code>x</code> che si sovrappone all’ambito di <code>y</code>. In altre parole, il lifetime generico <code>'a</code> otterrà il lifetime concreto che è uguale al più piccolo dei lifetime di <code>x</code> e <code>y</code>. Poiché abbiamo annotato il riferimento restituito con lo stesso parametro di lifetime <code>'a</code>, anche il riferimento restituito sarà valido per la lunghezza del più piccolo dei lifetime di <code>x</code> e <code>y</code>.</p>
+<p>Diamo un’occhiata a come le annotazioni dei lifetime limitano la funzione <code>longest</code> passando riferimenti che hanno diversi lifetime concreti. La Lista 10-22 è un esempio semplice.</p>
+<figure class="listing" id="listing-10-22">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let string1 = String::from("long string is long");
+
+    {
+        let string2 = String::from("xyz");
+        let result = longest(string1.as_str(), string2.as_str());
+        println!("The longest string is {result}");
+    }
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-22">Listing 10-22</a>: Usare la funzione <code>longest</code> con riferimenti a valori <code>String</code> che hanno diversi lifetime concreti</figcaption>
+</figure>
+<p>In questo esempio, <code>string1</code> è valido fino alla fine dell’ambito esterno, <code>string2</code> è valido fino alla fine dell’ambito interno, e <code>result</code> fa riferimento a qualcosa che è valido fino alla fine dell’ambito interno. Esegui questo codice e vedrai che il borrow checker approva; compilerà e stamperà <code>The longest string is long string is long</code>.</p>
+<p>Successivamente, proviamo un esempio che mostra che il lifetime del riferimento in <code>result</code> deve essere il più piccolo dei due argomenti. Sposteremo la dichiarazione della variabile <code>result</code> fuori dall’ambito interno ma lasceremo l’assegnazione del valore alla variabile <code>result</code> dentro l’ambito con <code>string2</code>. Poi, sposteremo la <code>println!</code> che usa <code>result</code> fuori dall’ambito interno, dopo che l’ambito interno è terminato. Il codice nella Lista 10-23 non compila.</p>
+<figure class="listing" id="listing-10-23">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">fn main() {
+    let string1 = String::from("long string is long");
+    let result;
+    {
+        let string2 = String::from("xyz");
+        result = longest(string1.as_str(), string2.as_str());
+    }
+    println!("The longest string is {result}");
+}
+<span class="boring">
+</span><span class="boring">fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;'a str) -&gt; &amp;'a str {
+</span><span class="boring">    if x.len() &gt; y.len() { x } else { y }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-23">Listing 10-23</a>: Tentativo di usare <code>result</code> dopo che <code>string2</code> è uscito dall’ambito</figcaption>
+</figure>
+<p>Quando proviamo a compilare questo codice, otteniamo questo errore:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0597]: `string2` does not live long enough
+ --&gt; src/main.rs:6:44
+  |
+5 |         let string2 = String::from("xyz");
+  |             ------- binding `string2` declared here
+6 |         result = longest(string1.as_str(), string2.as_str());
+  |                                            ^^^^^^^ borrowed value does not live long enough
+7 |     }
+  |     - `string2` dropped here while still borrowed
+8 |     println!("The longest string is {result}");
+  |                                      ------ borrow later used here
+
+For more information about this error, try `rustc --explain E0597`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>L’errore mostra che perché <code>result</code> sia valido per l’istruzione <code>println!</code>, <code>string2</code> dovrebbe essere valido fino alla fine dell’ambito esterno. Rust lo sa perché abbiamo annotato i lifetime dei parametri della funzione e dei valori restituiti usando lo stesso parametro di lifetime <code>'a</code>.</p>
+<p>Come esseri umani, possiamo guardare questo codice e vedere che <code>string1</code> è più lungo di <code>string2</code>, e quindi, <code>result</code> conterrà un riferimento a <code>string1</code>. Poiché <code>string1</code> non è ancora uscito dall’ambito, un riferimento a <code>string1</code> sarà ancora valido per l’istruzione <code>println!</code>. Tuttavia, il compilatore non può vedere che il riferimento è valido in questo caso. Abbiamo detto a Rust che il lifetime del riferimento restituito dalla funzione <code>longest</code> è lo stesso del più piccolo dei lifetime dei riferimenti passati. Pertanto, il borrow checker vieta il codice nella Lista 10-23 come potenzialmente avente un riferimento non valido.</p>
+<p>Prova a progettare più esperimenti che variano i valori e i lifetime dei riferimenti passati alla funzione <code>longest</code> e come il riferimento restituito viene usato. Fai ipotesi su se i tuoi esperimenti supereranno o meno il borrow checker prima di compilare; poi, controlla se hai ragione!</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch10-03-lifetimes-sec1&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;I lifetime aiutano a identificare per quanto tempo un oggetto è &#92;&quot;vivo&#92;&quot; e se i riferimenti a quell&#39;oggetto sopravvivono all&#39;oggetto stesso.&#92;n&quot;,&quot;id&quot;:&quot;8b7f93c3-efb0-44e2-a0ca-b45e35620b30&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Usare un riferimento a un oggetto dopo che la sua memoria è stata liberata&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Usare il risultato di un calcolo fallibile prima di verificare la possibilità di un errore&quot;,&quot;Indicizzare oltre i limiti di un array (buffer overflow)&quot;,&quot;Non allocare abbastanza memoria per un oggetto&quot;],&quot;prompt&quot;:&quot;Quale tipo di errore di programmazione dovrebbe prevenire un lifetime?&quot;}},{&quot;context&quot;:&quot;Se la firma del tipo indica che la funzione deve restituire un riferimento con lifetime `&#39;a`, sarebbe invalido restituire&#92;nun riferimento con un lifetime diverso `&#39;b`, cioè `y` in questo caso.&#92;n&quot;,&quot;id&quot;:&quot;77cf924a-ece1-4119-a762-f5f03536b4e1&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:5},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn shortest&lt;&#39;a, &#39;b&gt;(x: &amp;&#39;a str, y: &amp;&#39;b str) -&gt; &amp;&#39;a str {&#92;n  if x.len() &lt; y.len() {&#92;n    x&#92;n  } else {&#92;n    y&#92;n  }&#92;n}&#92;n&#92;nfn main() {&#92;n  println!(&#92;&quot;{}&#92;&quot;, shortest(&#92;&quot;hello&#92;&quot;, &#92;&quot;rust&#92;&quot;));&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="thinking-in-terms-of-lifetimes"></a></p>
+<h3 id="relazioni"><a class="header" href="#relazioni">Relazioni</a></h3>
+<p>Il modo in cui devi specificare i parametri di lifetime dipende da cosa fa la tua funzione. Per esempio, se cambiassimo l’implementazione della funzione <code>longest</code> per restituire sempre il primo parametro piuttosto che la slice di stringa più lunga, non avremmo bisogno di specificare un lifetime sul parametro <code>y</code>. Il seguente codice compila:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "efghijklmnopqrstuvwxyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;'a str, y: &amp;str) -&gt; &amp;'a str {
+    x
+}</code></pre>
+</figure>
+<p>Abbiamo specificato un parametro di lifetime <code>'a</code> per il parametro <code>x</code> e il tipo restituito, ma non per il parametro <code>y</code>, perché il lifetime di <code>y</code> non ha alcuna relazione con il lifetime di <code>x</code> o il valore restituito.</p>
+<p>Quando si restituisce un riferimento da una funzione, il parametro di lifetime per il tipo restituito deve corrispondere al parametro di lifetime di uno dei parametri. Se il riferimento restituito <em>non</em> fa riferimento a uno dei parametri, deve fare riferimento a un valore creato all’interno di questa funzione. Tuttavia, questo sarebbe un riferimento pendente perché il valore uscirà dall’ambito alla fine della funzione. Considera questa implementazione tentata della funzione <code>longest</code> che non compila:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest(string1.as_str(), string2);
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn longest&lt;'a&gt;(x: &amp;str, y: &amp;str) -&gt; &amp;'a str {
+    let result = String::from("really long string");
+    result.as_str()
+}</code></pre>
+</figure>
+<p>Qui, anche se abbiamo specificato un parametro di lifetime <code>'a</code> per il tipo restituito, questa implementazione fallirà la compilazione perché il lifetime del valore restituito non è correlato al lifetime dei parametri affatto. Ecco il messaggio di errore che otteniamo:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling chapter10 v0.1.0 (file:///projects/chapter10)
+error[E0515]: cannot return value referencing local variable `result`
+  --&gt; src/main.rs:11:5
+   |
+11 |     result.as_str()
+   |     ------^^^^^^^^^
+   |     |
+   |     returns a value referencing data owned by the current function
+   |     `result` is borrowed here
+
+For more information about this error, try `rustc --explain E0515`.
+error: could not compile `chapter10` (bin "chapter10") due to 1 previous error
+</code></pre>
+<p>Il problema è che <code>result</code> esce dall’ambito e viene ripulito alla fine della funzione <code>longest</code>. Stiamo anche cercando di restituire un riferimento a <code>result</code> dalla funzione. Non c’è modo di specificare parametri di lifetime che cambierebbero il riferimento pendente, e Rust non ci permette di creare un riferimento pendente. In questo caso, la migliore soluzione sarebbe restituire un tipo di dati posseduto piuttosto che un riferimento in modo che la funzione chiamante sia poi responsabile della pulizia del valore.</p>
+<p>In definitiva, la sintassi dei lifetime riguarda il collegare i lifetime di vari parametri e valori restituiti delle funzioni. Una volta collegati, Rust ha abbastanza informazioni per permettere operazioni sicure sulla memoria e vietare operazioni che creerebbero puntatori pendenti o violerebbero altrimenti la sicurezza della memoria.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-struct-definitions"></a></p>
+<h3 id="nelle-definizioni-di-struct"><a class="header" href="#nelle-definizioni-di-struct">Nelle definizioni di struct</a></h3>
+<p>Finora, le struct che abbiamo definito contenevano tutte tipi posseduti. Possiamo definire struct che contengono riferimenti, ma in quel caso, dovremmo aggiungere un’annotazione di lifetime su ogni riferimento nella definizione della struct. La Lista 10-24 ha una struct chiamata <code>ImportantExcerpt</code> che contiene una slice di stringa.</p>
+<figure class="listing" id="listing-10-24">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">struct ImportantExcerpt&lt;'a&gt; {
+    part: &amp;'a str,
+}
+
+fn main() {
+    let novel = String::from("Call me Ishmael. Some years ago...");
+    let first_sentence = novel.split('.').next().unwrap();
+    let i = ImportantExcerpt {
+        part: first_sentence,
+    };
+}</code></pre>
+<figcaption><a href="#listing-10-24">Listing 10-24</a>: Una struct che contiene un riferimento, richiedendo un’annotazione di lifetime</figcaption>
+</figure>
+<p>Questa struct ha il singolo campo <code>part</code> che contiene una slice di stringa, che è un riferimento. Come con i tipi di dati generici, dichiariamo il nome del parametro di lifetime generico dentro le parentesi angolari dopo il nome della struct in modo da poter usare il parametro di lifetime nel corpo della definizione della struct. Questa annotazione significa che un’istanza di <code>ImportantExcerpt</code> non può sopravvivere al riferimento che contiene nel suo campo <code>part</code>.</p>
+<p>La funzione <code>main</code> qui crea un’istanza della struct <code>ImportantExcerpt</code> che contiene un riferimento alla prima frase della <code>String</code> posseduta dalla variabile <code>novel</code>. I dati in <code>novel</code> esistono prima che l’istanza di <code>ImportantExcerpt</code> venga creata. Inoltre, <code>novel</code> non esce dall’ambito fino a dopo che <code>ImportantExcerpt</code> esce dall’ambito, quindi il riferimento nell’istanza di <code>ImportantExcerpt</code> è valido.</p>
+<h3 id="elisione-dei-lifetime"><a class="header" href="#elisione-dei-lifetime">Elisione dei lifetime</a></h3>
+<p>Hai imparato che ogni riferimento ha un lifetime e che devi specificare i parametri di lifetime per le funzioni o le struct che usano riferimenti. Tuttavia, avevamo una funzione nella Lista 4-9, mostrata di nuovo nella Lista 10-25, che compilava senza annotazioni di lifetime.</p>
+<figure class="listing" id="listing-10-25">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn first_word(s: &amp;str) -&gt; &amp;str {
+    let bytes = s.as_bytes();
+
+    for (i, &amp;item) in bytes.iter().enumerate() {
+        if item == b' ' {
+            return &amp;s[0..i];
+        }
+    }
+
+    &amp;s[..]
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let my_string = String::from("hello world");
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of `String`s
+</span><span class="boring">    let word = first_word(&amp;my_string[..]);
+</span><span class="boring">
+</span><span class="boring">    let my_string_literal = "hello world";
+</span><span class="boring">
+</span><span class="boring">    // first_word works on slices of string literals
+</span><span class="boring">    let word = first_word(&amp;my_string_literal[..]);
+</span><span class="boring">
+</span><span class="boring">    // Because string literals *are* string slices already,
+</span><span class="boring">    // this works too, without the slice syntax!
+</span><span class="boring">    let word = first_word(my_string_literal);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-10-25">Listing 10-25</a>: Una funzione che abbiamo definito nella Lista 4-9 che compilava senza annotazioni di lifetime, anche se il parametro e il tipo restituito sono riferimenti</figcaption>
+</figure>
+<p>La ragione per cui questa funzione compila senza annotazioni di lifetime è storica: nelle prime versioni (pre-1.0) di Rust, questo codice non avrebbe compilato, perché ogni riferimento aveva bisogno di un lifetime esplicito. A quel tempo, la firma della funzione sarebbe stata scritta così:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Dopo aver scritto molto codice Rust, il team di Rust ha scoperto che i programmatori Rust inserivano le stesse annotazioni di lifetime ripetutamente in situazioni particolari. Queste situazioni erano prevedibili e seguivano alcuni pattern deterministici. Gli sviluppatori hanno programmato questi pattern nel codice del compilatore in modo che il borrow checker potesse dedurre i lifetime in queste situazioni e non avrebbe avuto bisogno di annotazioni esplicite.</p>
+<p>Questo pezzo di storia di Rust è rilevante perché è possibile che emergano più pattern deterministici e vengano aggiunti al compilatore. In futuro, potrebbero essere richieste ancora meno annotazioni di lifetime.</p>
+<p>I pattern programmati nell’analisi dei riferimenti di Rust sono chiamati <em>regole di elisione dei lifetime</em>. Queste non sono regole per i programmatori da seguire; sono un insieme di casi particolari che il compilatore considererà, e se il tuo codice rientra in questi casi, non hai bisogno di scrivere i lifetime esplicitamente.</p>
+<p>Le regole di elisione non forniscono un’inferenza completa. Se c’è ancora ambiguità su quali siano i lifetime dei riferimenti dopo che Rust applica le regole, il compilatore non indovinerà quale dovrebbe essere il lifetime dei riferimenti rimanenti. Invece di indovinare, il compilatore ti darà un errore che puoi risolvere aggiungendo le annotazioni di lifetime.</p>
+<p>I lifetime sui parametri di funzioni o metodi sono chiamati <em>lifetime di input</em>, e i lifetime sui valori restituiti sono chiamati <em>lifetime di output</em>.</p>
+<p>Il compilatore usa tre regole per capire i lifetime dei riferimenti quando non ci sono annotazioni esplicite. La prima regola si applica ai lifetime di input, e la seconda e la terza regola si applicano ai lifetime di output. Se il compilatore arriva alla fine delle tre regole e ci sono ancora riferimenti per i quali non può capire i lifetime, il compilatore si fermerà con un errore. Queste regole si applicano alle definizioni <code>fn</code> così come ai blocchi <code>impl</code>.</p>
+<!-- BEGIN INTERVENTION: d03748df-8dcf-4ec8-bd30-341927544665 -->
+<p>La prima regola è che il compilatore assegna un diverso parametro di lifetime a ogni lifetime in ogni tipo di input. Riferimenti come <code>&amp;'_ i32</code> hanno bisogno di un parametro di lifetime, e strutture come <code>ImportantExcerpt&lt;'_&gt;</code> hanno bisogno di un parametro di lifetime. Per esempio:</p>
+<ul>
+<li>La funzione <code>fn foo(x: &amp;i32)</code> otterrebbe un parametro di lifetime e diventerebbe <code>fn foo&lt;'a&gt;(x: &amp;'a i32)</code>.</li>
+<li>La funzione <code>fn foo(x: &amp;i32, y: &amp;i32)</code> otterrebbe due parametri di lifetime e diventerebbe <code>fn foo&lt;'a, 'b&gt;(x: &amp;'a i32, y: &amp;'b i32)</code>.</li>
+<li>La funzione <code>fn foo(x: &amp;ImportantExcerpt)</code> otterrebbe due parametri di lifetime e diventerebbe <code>fn foo&lt;'a, 'b&gt;(x: &amp;'a ImportantExcerpt&lt;'b&gt;)</code>.</li>
+</ul>
+<!-- END INTERVENTION -->
+<p>La seconda regola è che, se c’è esattamente un parametro di lifetime di input, quel lifetime viene assegnato a tutti i parametri di lifetime di output: <code>fn foo&lt;'a&gt;(x: &amp;'a i32) -&gt; &amp;'a i32</code>.</p>
+<p>La terza regola è che, se ci sono più parametri di lifetime di input, ma uno di essi è <code>&amp;self</code> o <code>&amp;mut self</code> perché questo è un metodo, il lifetime di <code>self</code> viene assegnato a tutti i parametri di lifetime di output. Questa terza regola rende i metodi molto più piacevoli da leggere e scrivere perché sono necessari meno simboli.</p>
+<p>Fingiamo di essere il compilatore. Applicheremo queste regole per capire i lifetime dei riferimenti nella firma della funzione <code>first_word</code> nella Lista 10-25. La firma inizia senza alcun lifetime associato ai riferimenti:</p>
+<pre><code class="language-rust ignore">fn first_word(s: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Poi, il compilatore applica la prima regola, che specifica che ogni parametro ottiene il proprio lifetime. Lo chiameremo <code>'a</code> come al solito, quindi ora la firma è questa:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;str {</code></pre>
+<p>La seconda regola si applica perché c’è esattamente un lifetime di input. La seconda regola specifica che il lifetime dell’unico parametro di input viene assegnato al lifetime di output, quindi la firma ora è questa:</p>
+<pre><code class="language-rust ignore">fn first_word&lt;'a&gt;(s: &amp;'a str) -&gt; &amp;'a str {</code></pre>
+<p>Ora tutti i riferimenti in questa firma della funzione hanno lifetime, e il compilatore può continuare la sua analisi senza che il programmatore debba annotare i lifetime in questa firma della funzione.</p>
+<p>Diamo un’occhiata a un altro esempio, questa volta usando la funzione <code>longest</code> che non aveva parametri di lifetime quando abbiamo iniziato a lavorarci nella Lista 10-20:</p>
+<pre><code class="language-rust ignore">fn longest(x: &amp;str, y: &amp;str) -&gt; &amp;str {</code></pre>
+<p>Applichiamo la prima regola: ogni parametro ottiene il proprio lifetime. Questa volta abbiamo due parametri invece di uno, quindi abbiamo due lifetime:</p>
+<pre><code class="language-rust ignore">fn longest&lt;'a, 'b&gt;(x: &amp;'a str, y: &amp;'b str) -&gt; &amp;str {</code></pre>
+<p>Puoi vedere che la seconda regola non si applica, perché c’è più di un lifetime di input. La terza regola non si applica nemmeno, perché <code>longest</code> è una funzione piuttosto che un metodo, quindi nessuno dei parametri è <code>self</code>. Dopo aver lavorato attraverso tutte e tre le regole, non abbiamo ancora capito quale sia il lifetime del tipo restituito. Ecco perché abbiamo ottenuto un errore tentando di compilare il codice nella Lista 10-20: il compilatore ha lavorato attraverso le regole di elisione dei lifetime ma non è ancora riuscito a capire tutti i lifetime dei riferimenti nella firma.</p>
+<p>Poiché la terza regola si applica davvero solo nelle firme dei metodi, esamineremo i lifetime in quel contesto successivamente per vedere perché la terza regola significa che non dobbiamo annotare i lifetime nelle firme dei metodi molto spesso.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="lifetime-annotations-in-method-definitions"></a></p>
+<h3 id="nelle-definizioni-di-metodi"><a class="header" href="#nelle-definizioni-di-metodi">Nelle definizioni di metodi</a></h3>
+<p>Quando implementiamo metodi su una struct con lifetime, usiamo la stessa sintassi di quella dei parametri di tipo generico, come mostrato nella Lista 10-11. Dove dichiariamo e usiamo i parametri di lifetime dipende da se sono correlati ai campi della struct o ai parametri e ai valori restituiti del metodo.</p>
+<p>I nomi dei lifetime per i campi della struct devono sempre essere dichiarati dopo la parola chiave <code>impl</code> e poi usati dopo il nome della struct perché quei lifetime fanno parte del tipo della struct.</p>
+<p>Nelle firme dei metodi dentro il blocco <code>impl</code>, i riferimenti potrebbero essere legati al lifetime dei riferimenti nei campi della struct, oppure potrebbero essere indipendenti. Inoltre, le regole di elisione dei lifetime spesso fanno sì che le annotazioni di lifetime non siano necessarie nelle firme dei metodi. Diamo un’occhiata ad alcuni esempi usando la struct chiamata <code>ImportantExcerpt</code> che abbiamo definito nella Lista 10-24.</p>
+<p>Prima, useremo un metodo chiamato <code>level</code> il cui unico parametro è un riferimento a <code>self</code> e il cui valore restituito è un <code>i32</code>, che non è un riferimento a nulla:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn level(&amp;self) -&gt; i32 {
+        3
+    }
+}
+<span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+</span><span class="boring">        println!("Attention please: {announcement}");
+</span><span class="boring">        self.part
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p>La dichiarazione del parametro di lifetime dopo <code>impl</code> e il suo uso dopo il nome del tipo sono richiesti, ma a causa della prima regola di elisione, non siamo obbligati ad annotare il lifetime del riferimento a <code>self</code>.</p>
+<p>Ecco un esempio dove la terza regola di elisione dei lifetime si applica:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">struct ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    part: &amp;'a str,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+</span><span class="boring">    fn level(&amp;self) -&gt; i32 {
+</span><span class="boring">        3
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl&lt;'a&gt; ImportantExcerpt&lt;'a&gt; {
+    fn announce_and_return_part(&amp;self, announcement: &amp;str) -&gt; &amp;str {
+        println!("Attention please: {announcement}");
+        self.part
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let novel = String::from("Call me Ishmael. Some years ago...");
+</span><span class="boring">    let first_sentence = novel.split('.').next().unwrap();
+</span><span class="boring">    let i = ImportantExcerpt {
+</span><span class="boring">        part: first_sentence,
+</span><span class="boring">    };
+</span><span class="boring">}</span></code></pre>
+<p>Ci sono due lifetime di input, quindi Rust applica la prima regola di elisione dei lifetime e dà a entrambi <code>&amp;self</code> e <code>announcement</code> i loro propri lifetime. Poi, poiché uno dei parametri è <code>&amp;self</code>, il tipo restituito ottiene il lifetime di <code>&amp;self</code>, e tutti i lifetime sono stati presi in considerazione.</p>
+<h3 id="il-lifetime-statico"><a class="header" href="#il-lifetime-statico">Il lifetime statico</a></h3>
+<p>Un lifetime speciale di cui dobbiamo discutere è <code>'static</code>, che indica che il riferimento interessato <em>può</em> vivere per l’intera durata del programma. Tutti i letterali di stringa hanno il lifetime <code>'static</code>, che possiamo annotare come segue:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let s: &amp;'static str = "I have a static lifetime.";
+<span class="boring">}</span></code></pre>
+<p>Il testo di questa stringa è memorizzato direttamente nel binario del programma, che è sempre disponibile. Pertanto, il lifetime di tutti i letterali di stringa è <code>'static</code>.</p>
+<p>Potresti vedere suggerimenti nei messaggi di errore per usare il lifetime <code>'static</code>. Ma prima di specificare <code>'static</code> come lifetime per un riferimento, pensa se il riferimento che hai vive effettivamente per l’intera durata del tuo programma, e se lo vuoi. La maggior parte delle volte, un messaggio di errore che suggerisce il lifetime <code>'static</code> risulta dal tentativo di creare un riferimento pendente o da una discrepanza dei lifetime disponibili. In tali casi, la soluzione è correggere quei problemi, non specificare il lifetime <code>'static</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a></p>
+<h2 id="parametri-di-tipo-generico-vincoli-di-trait-e-lifetime"><a class="header" href="#parametri-di-tipo-generico-vincoli-di-trait-e-lifetime">Parametri di tipo generico, vincoli di trait e lifetime</a></h2>
+<p>Diamo un’occhiata brevemente alla sintassi per specificare parametri di tipo generico, vincoli di trait e lifetime tutti in una funzione!</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    let string1 = String::from("abcd");
+</span><span class="boring">    let string2 = "xyz";
+</span><span class="boring">
+</span><span class="boring">    let result = longest_with_an_announcement(
+</span><span class="boring">        string1.as_str(),
+</span><span class="boring">        string2,
+</span><span class="boring">        "Today is someone's birthday!",
+</span><span class="boring">    );
+</span><span class="boring">    println!("The longest string is {result}");
+</span><span class="boring">}
+</span><span class="boring">
+</span>use std::fmt::Display;
+
+fn longest_with_an_announcement&lt;'a, T&gt;(
+    x: &amp;'a str,
+    y: &amp;'a str,
+    ann: T,
+) -&gt; &amp;'a str
+where
+    T: Display,
+{
+    println!("Announcement! {ann}");
+    if x.len() &gt; y.len() { x } else { y }
+}</code></pre>
+<p>Questa è la funzione <code>longest</code> dalla Lista 10-21 che restituisce la più lunga di due slice di stringhe. Ma ora ha un parametro extra chiamato <code>ann</code> del tipo generico <code>T</code>, che può essere riempito da qualsiasi tipo che implementa il trait <code>Display</code> come specificato dalla clausola <code>where</code>. Questo parametro extra verrà stampato usando <code>{}</code>, ed è per questo che il vincolo del trait <code>Display</code> è necessario. Poiché i lifetime sono un tipo di generico, le dichiarazioni del parametro di lifetime <code>'a</code> e del parametro di tipo generico <code>T</code> vanno nella stessa lista dentro le parentesi angolari dopo il nome della funzione.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch10-03-lifetimes-sec2&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`&#39;static` significa &#92;&quot;vive per l&#39;intera durata del programma&#92;&quot;, quindi i dati sotto un riferimento statico non devono mai essere deallocati. Sebbene in pratica i riferimenti `&#39;static` non siano solitamente mutabili, il significato del lifetime `&#39;static` non ha alcuna relazione essenziale con la mutabilità.&#92;n&quot;,&quot;id&quot;:&quot;a91417cd-cd6d-416b-b72d-4af6b3fb2fd6&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;I dati sotto il riferimento non vengono mai deallocati&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;I dati sotto il riferimento non possono essere modificati&quot;,&quot;I dati sotto il riferimento risiedono nella regione di memoria statica&quot;,&quot;I dati sotto il riferimento non sono dinamici&quot;],&quot;prompt&quot;:&quot;Se un riferimento ha un lifetime `&#39;static`, questo significa:&#92;n&quot;}},{&quot;context&quot;:&quot;La struct accetta un singolo parametro lifetime e l&#39;output ha un singolo lifetime, quindi Rust assume che siano lo stesso.&#92;n&quot;,&quot;id&quot;:&quot;e521409a-6cbd-48f5-bee0-7fa7f17cc562&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo&lt;&#39;a&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:4,&quot;distractors&quot;:[&quot;Rust rifiuterà questa firma di funzione&quot;,&quot;```&#92;nfn baz(f: Foo) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo&lt;&#39;a&gt;) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: Foo) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;],&quot;prompt&quot;:&quot;Considera la seguente firma di funzione senza annotazioni.&#92;n&#92;n```&#92;nstruct Foo&lt;&#39;a&gt; {&#92;n  bar: &amp;&#39;a i32&#92;n}&#92;n&#92;nfn baz(f: Foo) -&gt; &amp;i32 { /* ... */ }&#92;n```&#92;n&#92;nRust accetterà questa firma di funzione? In caso affermativo, quali lifetime dedurrà?&#92;n&quot;}},{&quot;context&quot;:&quot;Rust non compilerà questo programma perché è ambiguo se il lifetime dell&#39;output sia legato al lifetime di `&amp;Foo` o al riferimento `Foo.bar`.&#92;n&quot;,&quot;id&quot;:&quot;d03748df-8dcf-4ec8-bd30-341927544665&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Rust rifiuterà questa firma di funzione&quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:0,&quot;distractors&quot;:[&quot;```&#92;nfn baz(f: &amp;Foo) -&gt; &amp;i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: &amp;Foo&lt;&#39;a&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a&gt;(f: &amp;&#39;a Foo) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a, &#39;b&gt;(f: &amp;&#39;a Foo&lt;&#39;b&gt;) -&gt; &amp;&#39;a i32&#92;n```&#92;n  &quot;,&quot;```&#92;nfn baz&lt;&#39;a, &#39;b&gt;(f: &amp;&#39;a Foo&lt;&#39;b&gt;) -&gt; &amp;&#39;b i32&#92;n```&#92;n  &quot;],&quot;prompt&quot;:&quot;Considera la seguente firma di funzione senza annotazioni.&#92;n&#92;n```&#92;nstruct Foo&lt;&#39;a&gt; {&#92;n  bar: &amp;&#39;a i32&#92;n}&#92;n&#92;n// Foo cambiato in &amp;Foo&#92;nfn baz(f: &amp;Foo) -&gt; &amp;i32 { /* ... */ }&#92;n```&#92;n&#92;nRust accetterà questa firma di funzione? In caso affermativo, quali lifetime dedurrà?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<h3 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h3>
+<p>Abbiamo coperto molto in questo capitolo! Ora che sai dei parametri di tipo generico, dei trait e dei vincoli di trait, e dei parametri di lifetime generici, sei pronto per scrivere codice senza ripetizione che funziona in molte situazioni diverse. I parametri di tipo generico ti permettono di applicare il codice a tipi diversi. I trait e i vincoli di trait assicurano che, anche se i tipi sono generici, avranno il comportamento di cui il codice ha bisogno. Hai imparato come usare le annotazioni dei lifetime per assicurarti che questo codice flessibile non abbia riferimenti pendenti. E tutta questa analisi avviene in fase di compilazione, il che non influisce sulle prestazioni a runtime!</p>
+<p>Che ci crediate o no, c’è molto di più da imparare sugli argomenti che abbiamo discusso in questo capitolo: il Capitolo 18 discute gli oggetti trait, che sono un altro modo per usare i trait. Ci sono anche scenari più complessi che coinvolgono annotazioni di lifetime di cui avrai bisogno solo in scenari molto avanzati; per quelli, dovresti leggere la <a href="https://doc.rust-lang.org/reference/trait-bounds.html">Riferimento Rust</a>. Ma successivamente, imparerai come scrivere test in Rust in modo da poter essere sicuro che il tuo codice funzioni come dovrebbe.</p>
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch10-02-traits.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch10-04-inventory.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch10-02-traits.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch10-04-inventory.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

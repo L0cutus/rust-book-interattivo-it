@@ -1,0 +1,631 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Costruire un server web single-thread - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="creare-un-server-web-a-thread-singolo"><a class="header" href="#creare-un-server-web-a-thread-singolo">Creare un server web a thread singolo</a></h2>
+<p>Inizieremo facendo funzionare un server web a thread singolo. Prima di iniziare, diamo un’occhiata a una rapida panoramica dei protocolli coinvolti nella creazione di server web. I dettagli di questi protocolli sono oltre l’ambito (scope) di questo libro, ma una breve panoramica ti fornirà le informazioni necessarie.</p>
+<p>I due protocolli principali coinvolti nei server web sono l’<em>Hypertext Transfer Protocol</em> <em>(HTTP)</em> e il <em>Transmission Control Protocol</em> <em>(TCP)</em>. Entrambi i protocolli sono protocolli <em>richiesta-risposta</em>, il che significa che un <em>client</em> inizia le richieste e un <em>server</em> ascolta le richieste e fornisce una risposta al client. I contenuti di queste richieste e risposte sono definiti dai protocolli.</p>
+<p>TCP è il protocollo di livello inferiore che descrive i dettagli di come le informazioni passano da un server a un altro, ma non specifica quali siano tali informazioni. HTTP si basa su TCP definendo i contenuti delle richieste e delle risposte. È tecnicamente possibile usare HTTP con altri protocolli, ma nella stragrande maggioranza dei casi, HTTP invia i suoi dati tramite TCP. Lavoreremo con i byte grezzi delle richieste e risposte TCP e HTTP.</p>
+<h3 id="ascoltare-la-connessione-tcp"><a class="header" href="#ascoltare-la-connessione-tcp">Ascoltare la connessione TCP</a></h3>
+<p>Il nostro server web deve ascoltare una connessione TCP, quindi questa è la prima parte su cui lavoreremo. La libreria standard offre un modulo <code>std::net</code> che ci permette di farlo. Creiamo un nuovo progetto nel modo usuale:</p>
+<pre><code class="language-console">$ cargo new hello
+     Created binary (application) `hello` project
+$ cd hello
+</code></pre>
+<p>Ora inserisci il codice nella Lista 21-1 in <em>src/main.rs</em> per iniziare. Questo codice ascolterà all’indirizzo locale <code>127.0.0.1:7878</code> per i flussi TCP in ingresso. Quando riceve un flusso in ingresso, stamperà <code>Connection established!</code>.</p>
+<figure class="listing" id="listing-21-1">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024">use std::net::TcpListener;
+
+fn main() {
+    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+
+    for stream in listener.incoming() {
+        let stream = stream.unwrap();
+
+        println!("Connection established!");
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-1">Listing 21-1</a>: Ascoltare i flussi in ingresso e stampare un messaggio quando ne riceviamo uno</figcaption>
+</figure>
+<p>Usando <code>TcpListener</code>, possiamo ascoltare le connessioni TCP all’indirizzo <code>127.0.0.1:7878</code>. Nell’indirizzo, la sezione prima dei due punti è un indirizzo IP che rappresenta il tuo computer (è lo stesso su ogni computer e non rappresenta specificamente il computer degli autori), e <code>7878</code> è la porta. Abbiamo scelto questa porta per due motivi: HTTP non è normalmente accettato su questa porta, quindi è improbabile che il nostro server vada in conflitto con qualsiasi altro server web in esecuzione sulla tua macchina, e 7878 è <em>rust</em> digitato su un telefono.</p>
+<p>La funzione <code>bind</code> in questo scenario funziona come la funzione <code>new</code> in quanto restituirà una nuova istanza di <code>TcpListener</code>. La funzione si chiama <code>bind</code> perché, nel networking, connettersi a una porta per ascoltare è noto come “binding to a port” (associarsi a una porta).</p>
+<p>La funzione <code>bind</code> restituisce un <code>Result&lt;T, E&gt;</code>, il che indica che è possibile che il binding fallisca, ad esempio, se eseguissimo due istanze del nostro programma e avessimo quindi due programmi che ascoltano sulla stessa porta. Poiché stiamo scrivendo un server di base solo per scopi didattici, non ci preoccuperemo di gestire questo tipo di errori; invece, usiamo <code>unwrap</code> per fermare il programma se si verificano errori.</p>
+<p>Il metodo <code>incoming</code> su <code>TcpListener</code> restituisce un iteratore che ci fornisce una sequenza di flussi (più specificamente, flussi di tipo <code>TcpStream</code>). Un singolo <em>flusso</em> rappresenta una connessione aperta tra il client e il server. <em>Connessione</em> è il nome dato all’intero processo di richiesta e risposta in cui un client si connette al server, il server genera una risposta e il server chiude la connessione. Pertanto, leggeremo dal <code>TcpStream</code> per vedere cosa ha inviato il client e poi scriveremo la nostra risposta sul flusso per inviare i dati al client. Nel complesso, questo ciclo <code>for</code> elaborerà ogni connessione a turno e produrrà una serie di flussi da gestire.</p>
+<p>Per ora, la nostra gestione del flusso consiste nel chiamare <code>unwrap</code> per terminare il nostro programma se il flusso presenta errori; se non ci sono errori, il programma stampa un messaggio. Aggiungeremo più funzionalità per il caso di successo nella prossima lista. Il motivo per cui potremmo ricevere errori dal metodo <code>incoming</code> quando un client si connette al server è che non stiamo effettivamente iterando sulle connessioni. Invece, stiamo iterando sui <em>tentativi di connessione</em>. La connessione potrebbe non avere successo per una serie di motivi, molti dei quali specifici del sistema operativo. Ad esempio, molti sistemi operativi hanno un limite al numero di connessioni aperte simultanee che possono supportare; i nuovi tentativi di connessione oltre quel numero produrranno un errore finché alcune delle connessioni aperte non verranno chiuse.</p>
+<p>Proviamo a eseguire questo codice! Invoca <code>cargo run</code> nel terminale e poi carica <em>127.0.0.1:7878</em> in un browser web. Il browser dovrebbe mostrare un messaggio di errore come “Connection reset” perché il server non sta attualmente inviando dati. Ma quando guardi il tuo terminale, dovresti vedere diversi messaggi che sono stati stampati quando il browser si è connesso al server!</p>
+<pre><code class="language-text">     Running `target/debug/hello`
+Connection established!
+Connection established!
+Connection established!
+</code></pre>
+<p>A volte vedrai più messaggi stampati per una singola richiesta del browser; il motivo potrebbe essere che il browser sta facendo una richiesta per la pagina così come una richiesta per altre risorse, come l’icona <em>favicon.ico</em> che appare nella scheda del browser.</p>
+<p>Potrebbe anche essere che il browser stia cercando di connettersi al server più volte perché il server non risponde con alcun dato. Quando <code>stream</code> esce dall’ambito (scope) e viene eliminato alla fine del ciclo, la connessione viene chiusa come parte dell’implementazione di <code>drop</code>. I browser a volte gestiscono le connessioni chiuse ritentando, perché il problema potrebbe essere temporaneo.</p>
+<p>I browser a volte aprono anche più connessioni al server senza inviare alcuna richiesta in modo che, se in seguito <em>dovessero</em> inviare richieste, queste possano avvenire più rapidamente. Quando ciò accade, il nostro server vedrà ogni connessione, indipendentemente dal fatto che ci siano richieste su quella connessione. Molte versioni dei browser basati su Chrome fanno questo, ad esempio; puoi disabilitare quell’ottimizzazione usando la modalità di navigazione in incognito o usando un browser diverso.</p>
+<p>Il fattore importante è che abbiamo ottenuto con successo un handle per una connessione TCP!</p>
+<p>Ricorda di fermare il programma premendo <kbd>ctrl</kbd>-<kbd>C</kbd> quando hai finito di eseguire una particolare versione del codice. Poi, riavvia il programma invocando il comando <code>cargo run</code> dopo aver apportato ogni serie di modifiche al codice per assicurarti di eseguire il codice più recente.</p>
+<h3 id="leggere-la-richiesta"><a class="header" href="#leggere-la-richiesta">Leggere la richiesta</a></h3>
+<p>Implementiamo la funzionalità per leggere la richiesta dal browser! Per separare le preoccupazioni di ottenere prima una connessione e poi intraprendere un’azione con la connessione, avvieremo una nuova funzione per elaborare le connessioni. In questa nuova funzione <code>handle_connection</code>, leggeremo i dati dal flusso TCP e li stamperemo in modo da poter vedere i dati inviati dal browser. Modifica il codice per farlo assomigliare alla Lista 21-2.</p>
+<figure class="listing" id="listing-21-2">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024">use std::{
+    io::{BufReader, prelude::*},
+    net::{TcpListener, TcpStream},
+};
+
+fn main() {
+    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+
+    for stream in listener.incoming() {
+        let stream = stream.unwrap();
+
+        handle_connection(stream);
+    }
+}
+
+fn handle_connection(mut stream: TcpStream) {
+    let buf_reader = BufReader::new(&amp;stream);
+    let http_request: Vec&lt;_&gt; = buf_reader
+        .lines()
+        .map(|result| result.unwrap())
+        .take_while(|line| !line.is_empty())
+        .collect();
+
+    println!("Request: {http_request:#?}");
+}</code></pre>
+<figcaption><a href="#listing-21-2">Listing 21-2</a>: Leggere dal <code>TcpStream</code> e stampare i dati</figcaption>
+</figure>
+<p>Portiamo <code>std::io::BufReader</code> e <code>std::io::prelude</code> nell’ambito (scope) per accedere a trait e tipi che ci permettono di leggere e scrivere sul flusso. Nel ciclo <code>for</code> nella funzione <code>main</code>, invece di stampare un messaggio che dice che abbiamo effettuato una connessione, ora chiamiamo la nuova funzione <code>handle_connection</code> e passiamo il <code>stream</code> ad essa.</p>
+<p>Nella funzione <code>handle_connection</code>, creiamo una nuova istanza di <code>BufReader</code> che avvolge un riferimento al <code>stream</code>. Il <code>BufReader</code> aggiunge buffering gestendo per noi le chiamate ai metodi del trait <code>std::io::Read</code>.</p>
+<p>Creiamo una variabile chiamata <code>http_request</code> per raccogliere le righe della richiesta che il browser invia al nostro server. Indichiamo che vogliamo raccogliere queste righe in un vettore aggiungendo l’annotazione di tipo <code>Vec&lt;_&gt;</code>.</p>
+<p><code>BufReader</code> implementa il trait <code>std::io::BufRead</code>, che fornisce il metodo <code>lines</code>. Il metodo <code>lines</code> restituisce un iteratore di <code>Result&lt;String, std::io::Error&gt;</code> dividendo il flusso di dati ogni volta che vede un byte di nuova riga. Per ottenere ogni <code>String</code>, usiamo <code>map</code> e <code>unwrap</code> su ogni <code>Result</code>. Il <code>Result</code> potrebbe essere un errore se i dati non sono UTF-8 validi o se c’è stato un problema nella lettura dal flusso. Di nuovo, un programma di produzione dovrebbe gestire questi errori in modo più elegante, ma scegliamo di fermare il programma nel caso di errore per semplicità.</p>
+<p>Il browser segnala la fine di una richiesta HTTP inviando due caratteri di nuova riga consecutivi, quindi per ottenere una richiesta dal flusso, prendiamo righe fino a quando non otteniamo una riga che è la stringa vuota. Una volta raccolte le righe nel vettore, le stampiamo usando la formattazione di debug carina in modo da poter dare un’occhiata alle istruzioni che il browser web sta inviando al nostro server.</p>
+<p>Proviamo questo codice! Avvia il programma e fai una richiesta in un browser web di nuovo. Nota che otterremo ancora una pagina di errore nel browser, ma l’output del nostro programma nel terminale ora assomiglierà a questo:</p>
+<!-- manual-regeneration
+cd listings/ch21-web-server/listing-21-02
+cargo run
+make a request to 127.0.0.1:7878
+Can't automate because the output depends on making requests
+-->
+<pre><code class="language-console">$ cargo run
+   Compiling hello v0.1.0 (file:///projects/hello)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running `target/debug/hello`
+Request: [
+    "GET / HTTP/1.1",
+    "Host: 127.0.0.1:7878",
+    "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:99.0) Gecko/20100101 Firefox/99.0",
+    "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language: en-US,en;q=0.5",
+    "Accept-Encoding: gzip, deflate, br",
+    "DNT: 1",
+    "Connection: keep-alive",
+    "Upgrade-Insecure-Requests: 1",
+    "Sec-Fetch-Dest: document",
+    "Sec-Fetch-Mode: navigate",
+    "Sec-Fetch-Site: none",
+    "Sec-Fetch-User: ?1",
+    "Cache-Control: max-age=0",
+]
+</code></pre>
+<p>A seconda del tuo browser, potresti ottenere un output leggermente diverso. Ora che stampiamo i dati della richiesta, possiamo vedere perché otteniamo più connessioni da una singola richiesta del browser guardando il percorso dopo <code>GET</code> nella prima riga della richiesta. Se le connessioni ripetute stanno tutte richiedendo _/, sappiamo che il browser sta cercando di recuperare _/ ripetutamente perché non sta ottenendo una risposta dal nostro programma.</p>
+<p>Analizziamo questi dati della richiesta per capire cosa sta chiedendo il browser al nostro programma.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-closer-look-at-an-http-request"></a>
+<a id="looking-closer-at-an-http-request"></a></p>
+<h3 id="guardare-più-da-vicino-una-richiesta-http"><a class="header" href="#guardare-più-da-vicino-una-richiesta-http">Guardare più da vicino una richiesta HTTP</a></h3>
+<p>HTTP è un protocollo basato su testo e una richiesta ha questo formato:</p>
+<pre><code class="language-text">Method Request-URI HTTP-Version CRLF
+headers CRLF
+message-body
+</code></pre>
+<p>La prima riga è la <em>riga di richiesta</em> che contiene informazioni su ciò che il client sta richiedendo. La prima parte della riga di richiesta indica il metodo utilizzato, come <code>GET</code> o <code>POST</code>, che descrive come il client sta effettuando questa richiesta. Il nostro client ha usato una richiesta <code>GET</code>, il che significa che sta chiedendo informazioni.</p>
+<p>La parte successiva della riga di richiesta è _/, che indica l’<em>uniform resource identifier</em> <em>(URI)</em> che il client sta richiedendo: un URI è quasi, ma non proprio, la stessa cosa di un <em>uniform resource locator</em> <em>(URL)</em>. La differenza tra URI e URL non è importante per i nostri scopi in questo capitolo, ma la specifica HTTP usa il termine <em>URI</em>, quindi possiamo semplicemente sostituire mentalmente <em>URL</em> con <em>URI</em> qui.</p>
+<p>L’ultima parte è la versione HTTP che il client usa, e poi la riga di richiesta termina con una sequenza CRLF. (<em>CRLF</em> sta per <em>carriage return</em> e <em>line feed</em>, che sono termini dell’era delle macchine da scrivere!) La sequenza CRLF può anche essere scritta come <code>\r\n</code>, dove <code>\r</code> è un carriage return e <code>\n</code> è un line feed. La <em>sequenza CRLF</em> separa la riga di richiesta dal resto dei dati della richiesta. Nota che quando la CRLF viene stampata, vediamo l’inizio di una nuova riga piuttosto che <code>\r\n</code>.</p>
+<p>Guardando i dati della riga di richiesta che abbiamo ricevuto eseguendo il nostro programma finora, vediamo che <code>GET</code> è il metodo, _/ è la URI della richiesta, e <code>HTTP/1.1</code> è la versione.</p>
+<p>Dopo la riga di richiesta, le righe rimanenti che iniziano da <code>Host:</code> in poi sono header. Le richieste <code>GET</code> non hanno corpo.</p>
+<p>Prova a fare una richiesta da un browser diverso o richiedi un indirizzo diverso, come <em>127.0.0.1:7878/test</em>, per vedere come cambiano i dati della richiesta.</p>
+<p>Ora che sappiamo cosa sta chiedendo il browser, inviamo alcuni dati!</p>
+<h3 id="scrivere-una-risposta"><a class="header" href="#scrivere-una-risposta">Scrivere una risposta</a></h3>
+<p>Implementeremo l’invio di dati in risposta a una richiesta del client. Le risposte hanno il seguente formato:</p>
+<pre><code class="language-text">HTTP-Version Status-Code Reason-Phrase CRLF
+headers CRLF
+message-body
+</code></pre>
+<p>La prima riga è una <em>riga di stato</em> che contiene la versione HTTP usata nella risposta, un codice di stato numerico che riassume il risultato della richiesta e una frase di motivo che fornisce una descrizione testuale del codice di stato. Dopo la sequenza CRLF ci sono eventuali header, un’altra sequenza CRLF e il corpo della risposta.</p>
+<p>Ecco un esempio di risposta che usa la versione HTTP 1.1 e ha un codice di stato di 200, una frase di motivo OK, nessun header e nessun corpo:</p>
+<pre><code class="language-text">HTTP/1.1 200 OK\r\n\r\n
+</code></pre>
+<p>Il codice di stato 200 è la risposta standard di successo. Il testo è una minuscola risposta HTTP di successo. Scriviamo questo sul flusso come nostra risposta a una richiesta riuscita! Dalla funzione <code>handle_connection</code>, rimuovi il <code>println!</code> che stampava i dati della richiesta e sostituiscilo con il codice nella Lista 21-3.</p>
+<figure class="listing" id="listing-21-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024"><span class="boring">use std::{
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn handle_connection(mut stream: TcpStream) {
+    let buf_reader = BufReader::new(&amp;stream);
+    let http_request: Vec&lt;_&gt; = buf_reader
+        .lines()
+        .map(|result| result.unwrap())
+        .take_while(|line| !line.is_empty())
+        .collect();
+
+    let response = "HTTP/1.1 200 OK\r\n\r\n";
+
+    stream.write_all(response.as_bytes()).unwrap();
+}</code></pre>
+<figcaption><a href="#listing-21-3">Listing 21-3</a>: Scrivere una minuscola risposta HTTP di successo sul flusso</figcaption>
+</figure>
+<p>La prima nuova riga definisce la variabile <code>response</code> che contiene i dati del messaggio di successo. Poi, chiamiamo <code>as_bytes</code> sulla nostra <code>response</code> per convertire i dati della stringa in byte. Il metodo <code>write_all</code> su <code>stream</code> prende un <code>&amp;[u8]</code> e invia quei byte direttamente giù per la connessione. Poiché l’operazione <code>write_all</code> potrebbe fallire, usiamo <code>unwrap</code> su qualsiasi risultato di errore come prima. Di nuovo, in un’applicazione reale, aggiungeresti la gestione degli errori qui.</p>
+<p>Con queste modifiche, eseguiamo il nostro codice e facciamo una richiesta. Non stiamo più stampando alcun dato sul terminale, quindi non vedremo alcun output oltre a quello di Cargo. Quando carichi <em>127.0.0.1:7878</em> in un browser web, dovresti ottenere una pagina vuota invece di un errore. Hai appena codificato a mano la ricezione di una richiesta HTTP e l’invio di una risposta!</p>
+<h3 id="restituire-html-reale"><a class="header" href="#restituire-html-reale">Restituire HTML reale</a></h3>
+<p>Implementiamo la funzionalità per restituire più di una pagina vuota. Crea il nuovo file <em>hello.html</em> nella radice della directory del tuo progetto, non nella directory <em>src</em>. Puoi inserire qualsiasi HTML tu voglia; la Lista 21-4 mostra una possibilità.</p>
+<figure class="listing" id="listing-21-4">
+<span class="file-name">Filename: hello.html</span>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Hello!&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello!&lt;/h1&gt;
+    &lt;p&gt;Hi from Rust&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<figcaption><a href="#listing-21-4">Listing 21-4</a>: Un file HTML di esempio da restituire in una risposta</figcaption>
+</figure>
+<p>Questo è un documento HTML5 minimale con un’intestazione e del testo. Per restituirlo dal server quando viene ricevuta una richiesta, modificheremo <code>handle_connection</code> come mostrato nella Lista 21-5 per leggere il file HTML, aggiungerlo alla risposta come corpo e inviarlo.</p>
+<figure class="listing" id="listing-21-5">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024">use std::{
+    fs,
+    io::{BufReader, prelude::*},
+    net::{TcpListener, TcpStream},
+};
+// --snip--
+
+<span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn handle_connection(mut stream: TcpStream) {
+    let buf_reader = BufReader::new(&amp;stream);
+    let http_request: Vec&lt;_&gt; = buf_reader
+        .lines()
+        .map(|result| result.unwrap())
+        .take_while(|line| !line.is_empty())
+        .collect();
+
+    let status_line = "HTTP/1.1 200 OK";
+    let contents = fs::read_to_string("hello.html").unwrap();
+    let length = contents.len();
+
+    let response =
+        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+
+    stream.write_all(response.as_bytes()).unwrap();
+}</code></pre>
+<figcaption><a href="#listing-21-5">Listing 21-5</a>: Inviare il contenuto di <em>hello.html</em> come corpo della risposta</figcaption>
+</figure>
+<p>Abbiamo aggiunto <code>fs</code> all’istruzione <code>use</code> per portare il modulo del filesystem della libreria standard nell’ambito (scope). Il codice per leggere il contenuto di un file in una stringa dovrebbe sembrarti familiare; lo abbiamo usato quando abbiamo letto il contenuto di un file per il nostro progetto I/O nella Lista 12-4.</p>
+<p>Successivamente, usiamo <code>format!</code> per aggiungere il contenuto del file come corpo della risposta di successo. Per garantire una risposta HTTP valida, aggiungiamo l’header <code>Content-Length</code>, che è impostato alla dimensione del nostro corpo della risposta—in questo caso, la dimensione di <code>hello.html</code>.</p>
+<p>Esegui questo codice con <code>cargo run</code> e carica <em>127.0.0.1:7878</em> nel tuo browser; dovresti vedere il tuo HTML renderizzato!</p>
+<p>Attualmente, stiamo ignorando i dati della richiesta in <code>http_request</code> e stiamo semplicemente restituendo il contenuto del file HTML incondizionatamente. Ciò significa che se provi a richiedere <em>127.0.0.1:7878/something-else</em> nel tuo browser, otterrai comunque questa stessa risposta HTML. Al momento, il nostro server è molto limitato e non fa ciò che fanno la maggior parte dei server web. Vogliamo personalizzare le nostre risposte in base alla richiesta e inviare indietro il file HTML solo per una richiesta ben formata a _/.</p>
+<h3 id="validare-la-richiesta-e-rispondere-selettivamente"><a class="header" href="#validare-la-richiesta-e-rispondere-selettivamente">Validare la richiesta e rispondere selettivamente</a></h3>
+<p>Attualmente, il nostro server web restituirà l’HTML nel file indipendentemente da ciò che il client ha richiesto. Aggiungiamo la funzionalità per verificare che il browser stia richiedendo _/ prima di restituire il file HTML e per restituire un errore se il browser richiede qualcos’altro. Per questo dobbiamo modificare <code>handle_connection</code>, come mostrato nella Lista 21-6. Questo nuovo codice controlla il contenuto della richiesta ricevuta rispetto a come sappiamo che appare una richiesta per _/ e aggiunge blocchi <code>if</code> e <code>else</code> per trattare le richieste in modo diverso.</p>
+<figure class="listing" id="listing-21-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024"><span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span>// --snip--
+
+fn handle_connection(mut stream: TcpStream) {
+    let buf_reader = BufReader::new(&amp;stream);
+    let request_line = buf_reader.lines().next().unwrap().unwrap();
+
+    if request_line == "GET / HTTP/1.1" {
+        let status_line = "HTTP/1.1 200 OK";
+        let contents = fs::read_to_string("hello.html").unwrap();
+        let length = contents.len();
+
+        let response = format!(
+            "{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}"
+        );
+
+        stream.write_all(response.as_bytes()).unwrap();
+    } else {
+        // some other request
+    }
+}</code></pre>
+<figcaption><a href="#listing-21-6">Listing 21-6</a>: Gestire le richieste a <em>/</em> in modo diverso dalle altre richieste</figcaption>
+</figure>
+<p>Guarderemo solo la prima riga della richiesta HTTP, quindi piuttosto che leggere l’intera richiesta in un vettore, chiamiamo <code>next</code> per ottenere il primo elemento dall’iteratore. Il primo <code>unwrap</code> si occupa dell’<code>Option</code> e ferma il programma se l’iteratore non ha elementi. Il secondo <code>unwrap</code> gestisce il <code>Result</code> e ha lo stesso effetto dell’<code>unwrap</code> che era nella <code>map</code> aggiunta nella Lista 21-2.</p>
+<p>Successivamente, controlliamo la <code>request_line</code> per vedere se è uguale alla riga di richiesta di una richiesta GET al percorso _/. Se lo è, il blocco <code>if</code> restituisce il contenuto del nostro file HTML.</p>
+<p>Se la <code>request_line</code> <em>non</em> è uguale alla richiesta GET al percorso _/, significa che abbiamo ricevuto qualche altra richiesta. Aggiungeremo codice al blocco <code>else</code> tra poco per rispondere a tutte le altre richieste.</p>
+<p>Esegui questo codice ora e richiedi <em>127.0.0.1:7878</em>; dovresti ottenere l’HTML in <em>hello.html</em>. Se fai qualsiasi altra richiesta, come <em>127.0.0.1:7878/something-else</em>, otterrai un errore di connessione come quelli che hai visto quando eseguivi il codice nella Lista 21-1 e nella Lista 21-2.</p>
+<p>Ora aggiungiamo il codice nella Lista 21-7 al blocco <code>else</code> per restituire una risposta con il codice di stato 404, che segnala che il contenuto per la richiesta non è stato trovato. Restituiremo anche un po’ di HTML per una pagina da renderizzare nel browser indicando la risposta all’utente finale.</p>
+<figure class="listing" id="listing-21-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024"><span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn handle_connection(mut stream: TcpStream) {
+</span><span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span><span class="boring">
+</span><span class="boring">    if request_line == "GET / HTTP/1.1" {
+</span><span class="boring">        let status_line = "HTTP/1.1 200 OK";
+</span><span class="boring">        let contents = fs::read_to_string("hello.html").unwrap();
+</span><span class="boring">        let length = contents.len();
+</span><span class="boring">
+</span><span class="boring">        let response = format!(
+</span><span class="boring">            "{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}"
+</span><span class="boring">        );
+</span><span class="boring">
+</span><span class="boring">        stream.write_all(response.as_bytes()).unwrap();
+</span>    // --snip--
+    } else {
+        let status_line = "HTTP/1.1 404 NOT FOUND";
+        let contents = fs::read_to_string("404.html").unwrap();
+        let length = contents.len();
+
+        let response = format!(
+            "{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}"
+        );
+
+        stream.write_all(response.as_bytes()).unwrap();
+    }
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-21-7">Listing 21-7</a>: Rispondere con il codice di stato 404 e una pagina di errore se è stato richiesto qualcosa di diverso da <em>/</em></figcaption>
+</figure>
+<p>Qui, la nostra risposta ha una riga di stato con il codice di stato 404 e la frase di motivo <code>NOT FOUND</code>. Il corpo della risposta sarà l’HTML nel file <em>404.html</em>. Dovrai creare un file <em>404.html</em> accanto a <em>hello.html</em> per la pagina di errore; di nuovo, sentiti libero di usare qualsiasi HTML tu voglia, o usa l’HTML di esempio nella Lista 21-8.</p>
+<figure class="listing" id="listing-21-8">
+<span class="file-name">Filename: 404.html</span>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Hello!&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Oops!&lt;/h1&gt;
+    &lt;p&gt;Sorry, I don't know what you're asking for.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<figcaption><a href="#listing-21-8">Listing 21-8</a>: Contenuto di esempio per la pagina da inviare indietro con qualsiasi risposta 404</figcaption>
+</figure>
+<p>Con queste modifiche, esegui di nuovo il tuo server. Richiedere <em>127.0.0.1:7878</em> dovrebbe restituire il contenuto di <em>hello.html</em>, e qualsiasi altra richiesta, come <em>127.0.0.1:7878/foo</em>, dovrebbe restituire l’HTML di errore da <em>404.html</em>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="a-touch-of-refactoring"></a></p>
+<h3 id="refactoring"><a class="header" href="#refactoring">Refactoring</a></h3>
+<p>Al momento, i blocchi <code>if</code> e <code>else</code> hanno molta ripetizione: stanno entrambi leggendo file e scrivendo il contenuto dei file sul flusso. Le uniche differenze sono la riga di stato e il nome del file. Rendiamo il codice più conciso estraendo quelle differenze in righe <code>if</code> e <code>else</code> separate che assegneranno i valori della riga di stato e del nome del file a variabili; possiamo poi usare quelle variabili incondizionatamente nel codice per leggere il file e scrivere la risposta. La Lista 21-9 mostra il codice risultante dopo aver sostituito i grandi blocchi <code>if</code> e <code>else</code>.</p>
+<figure class="listing" id="listing-21-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust no_run edition2024"><span class="boring">use std::{
+</span><span class="boring">    fs,
+</span><span class="boring">    io::{BufReader, prelude::*},
+</span><span class="boring">    net::{TcpListener, TcpStream},
+</span><span class="boring">};
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
+</span><span class="boring">
+</span><span class="boring">    for stream in listener.incoming() {
+</span><span class="boring">        let stream = stream.unwrap();
+</span><span class="boring">
+</span><span class="boring">        handle_connection(stream);
+</span><span class="boring">    }
+</span><span class="boring">}
+</span>// --snip--
+
+fn handle_connection(mut stream: TcpStream) {
+    // --snip--
+<span class="boring">    let buf_reader = BufReader::new(&amp;stream);
+</span><span class="boring">    let request_line = buf_reader.lines().next().unwrap().unwrap();
+</span>
+    let (status_line, filename) = if request_line == "GET / HTTP/1.1" {
+        ("HTTP/1.1 200 OK", "hello.html")
+    } else {
+        ("HTTP/1.1 404 NOT FOUND", "404.html")
+    };
+
+    let contents = fs::read_to_string(filename).unwrap();
+    let length = contents.len();
+
+    let response =
+        format!("{status_line}\r\nContent-Length: {length}\r\n\r\n{contents}");
+
+    stream.write_all(response.as_bytes()).unwrap();
+}</code></pre>
+<figcaption><a href="#listing-21-9">Listing 21-9</a>: Refactoring dei blocchi <code>if</code> e <code>else</code> per contenere solo il codice che differisce tra i due casi</figcaption>
+</figure>
+<p>Ora i blocchi <code>if</code> e <code>else</code> restituiscono solo i valori appropriati per la riga di stato e il nome del file in una tupla; usiamo poi la destrutturazione per assegnare questi due valori a <code>status_line</code> e <code>filename</code> usando un pattern nell’istruzione <code>let</code>, come discusso nel Capitolo 19.</p>
+<p>Il codice precedentemente duplicato è ora fuori dai blocchi <code>if</code> e <code>else</code> e usa le variabili <code>status_line</code> e <code>filename</code>. Questo rende più facile vedere la differenza tra i due casi, e significa che abbiamo solo un posto da aggiornare nel codice se vogliamo cambiare come funzionano la lettura del file e la scrittura della risposta. Il comportamento del codice nella Lista 21-9 sarà lo stesso di quello nella Lista 21-7.</p>
+<p>Fantastico! Ora abbiamo un semplice server web in circa 40 righe di codice Rust che risponde a una richiesta con una pagina di contenuto e risponde a tutte le altre richieste con una risposta 404.</p>
+<p>Attualmente, il nostro server gira in un singolo thread, il che significa che può servire solo una richiesta alla volta. Esaminiamo come questo possa essere un problema simulando alcune richieste lente. Poi, lo sistemeremo in modo che il nostro server possa gestire più richieste contemporaneamente.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch21-00-final-project-a-web-server.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch21-02-multithreaded.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch21-00-final-project-a-web-server.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch21-02-multithreaded.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

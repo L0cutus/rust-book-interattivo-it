@@ -1,0 +1,449 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Definire un enum - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="definire-un-enum"><a class="header" href="#definire-un-enum">Definire un Enum</a></h2>
+<p>Mentre le struct ti offrono un modo per raggruppare campi e dati correlati, come un <code>Rectangle</code> con la sua <code>width</code> e <code>height</code>, gli enum ti offrono un modo per dire che un valore è uno di un insieme possibile di valori. Ad esempio, potremmo voler dire che <code>Rectangle</code> è uno di un insieme di forme possibili che include anche <code>Circle</code> e <code>Triangle</code>. Per fare ciò, Rust ci consente di codificare queste possibilità come un enum.</p>
+<p>Diamo un’occhiata a una situazione che potremmo voler esprimere nel codice e vediamo perché gli enum sono utili e più appropriati delle struct in questo caso. Supponiamo di dover lavorare con gli indirizzi IP. Attualmente, vengono utilizzati due standard principali per gli indirizzi IP: versione quattro e versione sei. Poiché queste sono le uniche possibilità per un indirizzo IP che il nostro programma incontrerà, possiamo <em>enumerare</em> tutte le varianti possibili, da cui il nome enumerazione.</p>
+<p>Qualsiasi indirizzo IP può essere un indirizzo di versione quattro o di versione sei, ma non entrambi contemporaneamente. Questa proprietà degli indirizzi IP rende appropriata la struttura dati enum perché un valore enum può essere solo una delle sue varianti. Sia gli indirizzi di versione quattro che quelli di versione sei sono ancora fondamentalmente indirizzi IP, quindi dovrebbero essere trattati come lo stesso tipo quando il codice gestisce situazioni che si applicano a qualsiasi tipo di indirizzo IP.</p>
+<p>Possiamo esprimere questo concetto nel codice definendo un’enumerazione <code>IpAddrKind</code> e elencando i possibili tipi che un indirizzo IP può essere, <code>V4</code> e <code>V6</code>. Queste sono le varianti dell’enum:</p>
+<pre class="playground"><code class="language-rust edition2024">enum IpAddrKind {
+    V4,
+    V6,
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let four = IpAddrKind::V4;
+</span><span class="boring">    let six = IpAddrKind::V6;
+</span><span class="boring">
+</span><span class="boring">    route(IpAddrKind::V4);
+</span><span class="boring">    route(IpAddrKind::V6);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn route(ip_kind: IpAddrKind) {}</span></code></pre>
+<p><code>IpAddrKind</code> è ora un tipo di dati personalizzato che possiamo usare altrove nel nostro codice.</p>
+<h3 id="valori-enum"><a class="header" href="#valori-enum">Valori Enum</a></h3>
+<p>Possiamo creare istanze di ciascuna delle due varianti di <code>IpAddrKind</code> in questo modo:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">enum IpAddrKind {
+</span><span class="boring">    V4,
+</span><span class="boring">    V6,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span>    let four = IpAddrKind::V4;
+    let six = IpAddrKind::V6;
+<span class="boring">
+</span><span class="boring">    route(IpAddrKind::V4);
+</span><span class="boring">    route(IpAddrKind::V6);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn route(ip_kind: IpAddrKind) {}</span></code></pre>
+<p>Nota che le varianti dell’enum sono raggruppate sotto il suo identificatore e usiamo i due punti doppi per separare i due. Questo è utile perché ora entrambi i valori <code>IpAddrKind::V4</code> e <code>IpAddrKind::V6</code> sono dello stesso tipo: <code>IpAddrKind</code>. Possiamo quindi, ad esempio, definire una funzione che accetta qualsiasi <code>IpAddrKind</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">enum IpAddrKind {
+</span><span class="boring">    V4,
+</span><span class="boring">    V6,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let four = IpAddrKind::V4;
+</span><span class="boring">    let six = IpAddrKind::V6;
+</span><span class="boring">
+</span><span class="boring">    route(IpAddrKind::V4);
+</span><span class="boring">    route(IpAddrKind::V6);
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn route(ip_kind: IpAddrKind) {}</code></pre>
+<p>E possiamo chiamare questa funzione con una delle due varianti:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">enum IpAddrKind {
+</span><span class="boring">    V4,
+</span><span class="boring">    V6,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let four = IpAddrKind::V4;
+</span><span class="boring">    let six = IpAddrKind::V6;
+</span><span class="boring">
+</span>    route(IpAddrKind::V4);
+    route(IpAddrKind::V6);
+<span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn route(ip_kind: IpAddrKind) {}</span></code></pre>
+<p>L’uso degli enum ha ancora più vantaggi. Pensando di più al nostro tipo di indirizzo IP, al momento non abbiamo un modo per memorizzare i <em>dati</em> effettivi dell’indirizzo IP; sappiamo solo di che <em>tipo</em> si tratta. Dato che hai appena imparato le struct nel Capitolo 5, potresti essere tentato di affrontare questo problema con le struct come mostrato nella Listing 6-1.</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {&#92;nenum IpAddrKind {&#92;n    V4,&#92;n    V6,&#92;n}&#92;n&#92;nstruct IpAddr {&#92;n    kind: IpAddrKind,&#92;n    address: String,&#92;n}&#92;n&#92;nlet home = IpAddr {&#92;n    kind: IpAddrKind::V4,&#92;n    address: String::from(&#92;&quot;127.0.0.1&#92;&quot;),&#92;n};&#92;n&#92;nlet loopback = IpAddr {&#92;n    kind: IpAddrKind::V6,&#92;n    address: String::from(&#92;&quot;::1&#92;&quot;),&#92;n};&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,21],&quot;interp&quot;:{&quot;state_locations&quot;:[287]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;interpreter&quot;]" data-responses="{&quot;interpreter&quot;:{&quot;Ok&quot;:{&quot;result&quot;:{&quot;type&quot;:&quot;Success&quot;},&quot;steps&quot;:[{&quot;heap&quot;:{&quot;locations&quot;:[{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:50},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:55},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}}]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:20},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;kind&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[],&quot;name&quot;:&quot;IpAddrKind&quot;,&quot;variant&quot;:&quot;V4&quot;}}],[&quot;address&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:9}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:0}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:null}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:2,&quot;line&quot;:14},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:11}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:50},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:55},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}},{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}}]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:20},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;kind&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[],&quot;name&quot;:&quot;IpAddrKind&quot;,&quot;variant&quot;:&quot;V4&quot;}}],[&quot;address&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:9}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:0}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:null}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;loopback&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;kind&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[],&quot;name&quot;:&quot;IpAddrKind&quot;,&quot;variant&quot;:&quot;V6&quot;}}],[&quot;address&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:3}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:1}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:null}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:2,&quot;line&quot;:19},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:16}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:20},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:20},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:20}},&quot;name&quot;:&quot;main&quot;}]}}]}}}" data-config="{}" data-no-interact="true"></div>
+
+<p>Qui abbiamo definito una struct <code>IpAddr</code> che ha due campi: un campo <code>kind</code> di tipo <code>IpAddrKind</code> (l’enum che abbiamo definito in precedenza) e un campo <code>address</code> di tipo <code>String</code>. Abbiamo due istanze di questa struct. La prima è <code>home</code>, e ha il valore <code>IpAddrKind::V4</code> come suo <code>kind</code> con dati di indirizzo associati <code>127.0.0.1</code>. La seconda istanza è <code>loopback</code>. Ha l’altra variante di <code>IpAddrKind</code> come suo valore <code>kind</code>, <code>V6</code>, e ha l’indirizzo <code>::1</code> associato ad essa. Abbiamo usato una struct per raggruppare i valori <code>kind</code> e <code>address</code> insieme, quindi ora la variante è associata al valore.</p>
+<p>Tuttavia, rappresentare lo stesso concetto usando solo un enum è più conciso: piuttosto che un enum dentro una struct, possiamo inserire i dati direttamente in ogni variante dell’enum. Questa nuova definizione dell’enum <code>IpAddr</code> dice che entrambe le varianti <code>V4</code> e <code>V6</code> avranno valori <code>String</code> associati:</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {    &#92;nenum IpAddr {&#92;n    V4(String),&#92;n    V6(String),&#92;n}&#92;n&#92;nlet home = IpAddr::V4(String::from(&#92;&quot;127.0.0.1&#92;&quot;));&#92;n&#92;nlet loopback = IpAddr::V6(String::from(&#92;&quot;::1&#92;&quot;));&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,10],&quot;interp&quot;:{&quot;state_locations&quot;:[163]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;interpreter&quot;]" data-responses="{&quot;interpreter&quot;:{&quot;Ok&quot;:{&quot;result&quot;:{&quot;type&quot;:&quot;Success&quot;},&quot;steps&quot;:[{&quot;heap&quot;:{&quot;locations&quot;:[{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:50},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:55},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}}]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:9}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:0}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V4&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:49,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:6}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:50},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:55},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:48},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:46},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}},{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}}]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:9}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:0}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:9}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V4&quot;}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;loopback&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:3}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:1}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V6&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:47,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:8}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:9}},&quot;name&quot;:&quot;main&quot;}]}}]}}}" data-config="{}" data-no-interact="true"></div>
+
+<p>Allegiamo i dati a ogni variante dell’enum direttamente, quindi non c’è bisogno di una struct extra. Qui è anche più facile vedere un altro dettaglio di come funzionano gli enum: il nome di ogni variante dell’enum che definiamo diventa anche una funzione che costruisce un’istanza dell’enum. Cioè, <code>IpAddr::V4()</code> è una chiamata di funzione che accetta un argomento <code>String</code> e restituisce un’istanza del tipo <code>IpAddr</code>. Otteniamo automaticamente questa funzione costruttore definita come risultato della definizione dell’enum.</p>
+<p>C’è un altro vantaggio nell’usare un enum piuttosto che una struct: ogni variante può avere tipi e quantità diverse di dati associati. Gli indirizzi IP di versione quattro avranno sempre quattro componenti numerici che avranno valori tra 0 e 255. Se volessimo memorizzare gli indirizzi <code>V4</code> come quattro valori <code>u8</code> ma ancora esprimere gli indirizzi <code>V6</code> come un singolo valore <code>String</code>, non potremmo farlo con una struct. Gli enum gestiscono questo caso con facilità:</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {&#92;nenum IpAddr {&#92;n    V4(u8, u8, u8, u8),&#92;n    V6(String),&#92;n}&#92;n&#92;nlet home = IpAddr::V4(127, 0, 0, 1);&#92;n&#92;nlet loopback = IpAddr::V6(String::from(&#92;&quot;::1&#92;&quot;));&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,10],&quot;interp&quot;:{&quot;state_locations&quot;:[154]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;interpreter&quot;]" data-responses="{&quot;interpreter&quot;:{&quot;Ok&quot;:{&quot;result&quot;:{&quot;type&quot;:&quot;Success&quot;},&quot;steps&quot;:[{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:127}],[&quot;1&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:0}],[&quot;2&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:0}],[&quot;3&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:1}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V4&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:36,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:6}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[{&quot;type&quot;:&quot;Array&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;All&quot;,&quot;value&quot;:[{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:58},{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:49}]}}]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;home&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:127}],[&quot;1&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:0}],[&quot;2&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:0}],[&quot;3&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:1}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V4&quot;}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;loopback&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:{&quot;type&quot;:&quot;String&quot;,&quot;value&quot;:{&quot;len&quot;:3}},&quot;fields&quot;:[[&quot;vec&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;buf&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;inner&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;ptr&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;pointer&quot;,{&quot;type&quot;:&quot;Pointer&quot;,&quot;value&quot;:{&quot;path&quot;:{&quot;parts&quot;:[{&quot;type&quot;:&quot;Index&quot;,&quot;value&quot;:0}],&quot;segment&quot;:{&quot;type&quot;:&quot;Heap&quot;,&quot;value&quot;:{&quot;index&quot;:0}}},&quot;range&quot;:null}}]],&quot;name&quot;:&quot;NonNull&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;Unique&quot;,&quot;variant&quot;:null}}],[&quot;cap&quot;,{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;UsizeNoHighBit&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVecInner&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;RawVec&quot;,&quot;variant&quot;:null}}],[&quot;len&quot;,{&quot;type&quot;:&quot;Uint&quot;,&quot;value&quot;:3}]],&quot;name&quot;:&quot;Vec&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;String&quot;,&quot;variant&quot;:null}}]],&quot;name&quot;:&quot;IpAddr&quot;,&quot;variant&quot;:&quot;V6&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:47,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:8}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:9}},&quot;name&quot;:&quot;main&quot;}]}}]}}}" data-config="{}" data-no-interact="true"></div>
+
+<p>Abbiamo mostrato diversi modi per definire strutture dati per memorizzare gli indirizzi IP di versione quattro e sei. Tuttavia, come si è scoperto, voler memorizzare gli indirizzi IP e codificare di che tipo sono è così comune che <a href="https://doc.rust-lang.org/std/net/enum.IpAddr.html">la libreria standard ha una definizione che possiamo usare!</a><!-- ignore --> Diamo un’occhiata a come la libreria standard definisce <code>IpAddr</code>. Ha esattamente l’enum e le varianti che abbiamo definito e usato, ma incorpora i dati dell’indirizzo all’interno delle varianti sotto forma di due diverse struct, che sono definite in modo diverso per ogni variante:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>struct Ipv4Addr {
+    // --snip--
+}
+
+struct Ipv6Addr {
+    // --snip--
+}
+
+enum IpAddr {
+    V4(Ipv4Addr),
+    V6(Ipv6Addr),
+}
+<span class="boring">}</span></code></pre>
+<p>Questo codice illustra che puoi mettere qualsiasi tipo di dati dentro una variante enum: stringhe, tipi numerici o struct, ad esempio. Puoi persino includere un altro enum! Inoltre, i tipi della libreria standard spesso non sono molto più complicati di quelli che potresti inventare tu.</p>
+<p>Nota che anche se la libreria standard contiene una definizione per <code>IpAddr</code>, possiamo comunque creare e usare la nostra definizione senza conflitti perché non abbiamo portato la definizione della libreria standard nel nostro ambito (scope). Parleremo di più sul portare i tipi nell’ambito nel Capitolo 7.</p>
+<p>Diamo un’occhiata a un altro esempio di enum nella Listing 6-2: questo ha una vasta gamma di tipi incorporati nelle sue varianti.</p>
+<figure class="listing" id="listing-6-2">
+<pre class="playground"><code class="language-rust edition2024">enum Message {
+    Quit,
+    Move { x: i32, y: i32 },
+    Write(String),
+    ChangeColor(i32, i32, i32),
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-6-2">Listing 6-2</a>: Un enum <code>Message</code> le cui varianti memorizzano quantità e tipi diversi di valori</figcaption>
+</figure>
+<p>Questo enum ha quattro varianti con tipi diversi:</p>
+<ul>
+<li><code>Quit</code>: Non ha alcun dato associato</li>
+<li><code>Move</code>: Ha campi denominati, come fa una struct</li>
+<li><code>Write</code>: Include una singola <code>String</code></li>
+<li><code>ChangeColor</code>: Include tre valori <code>i32</code></li>
+</ul>
+<p>Definire un enum con varianti come quelle nella Listing 6-2 è simile alla definizione di diverse definizioni di struct, tranne per il fatto che l’enum non usa la parola chiave <code>struct</code> e tutte le varianti sono raggruppate sotto il tipo <code>Message</code>. Le seguenti struct potrebbero contenere gli stessi dati che le varianti enum precedenti contengono:</p>
+<pre class="playground"><code class="language-rust edition2024">struct QuitMessage; // unit struct
+struct MoveMessage {
+    x: i32,
+    y: i32,
+}
+struct WriteMessage(String); // tuple struct
+struct ChangeColorMessage(i32, i32, i32); // tuple struct
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<p>Ma se avessimo usato le diverse struct, ognuna delle quali ha il proprio tipo, non potremmo definire così facilmente una funzione che accetta uno qualsiasi di questi tipi di messaggi come potremmo fare con l’enum <code>Message</code> definito nella Listing 6-2, che è un singolo tipo.</p>
+<p>C’è un’altra somiglianza tra enum e struct: proprio come siamo in grado di definire metodi sulle struct usando <code>impl</code>, siamo anche in grado di definire metodi sugli enum. Ecco un metodo chiamato <code>call</code> che potremmo definire sul nostro enum <code>Message</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span><span class="boring">    enum Message {
+</span><span class="boring">        Quit,
+</span><span class="boring">        Move { x: i32, y: i32 },
+</span><span class="boring">        Write(String),
+</span><span class="boring">        ChangeColor(i32, i32, i32),
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    impl Message {
+        fn call(&amp;self) {
+            // method body would be defined here
+        }
+    }
+
+    let m = Message::Write(String::from("hello"));
+    m.call();
+<span class="boring">}</span></code></pre>
+<p>Il corpo del metodo userebbe <code>self</code> per ottenere il valore su cui abbiamo chiamato il metodo. In questo esempio, abbiamo creato una variabile <code>m</code> che ha il valore <code>Message::Write(String::from("hello"))</code>, e questo è ciò che <code>self</code> sarà nel corpo del metodo <code>call</code> quando <code>m.call()</code> viene eseguito.</p>
+<p>Diamo un’occhiata a un altro enum nella libreria standard che è molto comune e utile: <code>Option</code>.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="the-option-enum-and-its-advantages-over-null-values"></a></p>
+<h3 id="lenum-option"><a class="header" href="#lenum-option">L’Enum <code>Option</code></a></h3>
+<p>Questa sezione esplora un caso di studio di <code>Option</code>, che è un altro enum definito dalla libreria standard. Il tipo <code>Option</code> codifica lo scenario molto comune in cui un valore potrebbe essere qualcosa, o potrebbe non essere nulla.</p>
+<p>Ad esempio, se richiedi il primo elemento in una lista non vuota, otterrai un valore. Se richiedi il primo elemento in una lista vuota, non otterrai nulla. Esprimere questo concetto in termini di sistema di tipi significa che il compilatore può verificare se hai gestito tutti i casi che dovresti gestire; questa funzionalità può prevenire bug che sono estremamente comuni in altri linguaggi di programmazione.</p>
+<p>Il design dei linguaggi di programmazione è spesso pensato in termini di quali funzionalità includi, ma anche le funzionalità che escludi sono importanti. Rust non ha la funzionalità null che molti altri linguaggi hanno. <em>Null</em> è un valore che significa che non c’è alcun valore lì. Nei linguaggi con null, le variabili possono sempre essere in uno di due stati: null o non-null.</p>
+<p>Nella sua presentazione del 2009 “Null References: The Billion Dollar Mistake”, Tony Hoare, l’inventore di null, ha detto questo:</p>
+<blockquote>
+<p>Lo chiamo il mio errore da un miliardo di dollari. A quel tempo, stavo progettando il primo sistema di tipi completo per i riferimenti in un linguaggio orientato agli oggetti. Il mio obiettivo era garantire che tutti gli usi dei riferimenti fossero assolutamente sicuri, con il controllo eseguito automaticamente dal compilatore. Ma non ho potuto resistere alla tentazione di inserire un riferimento null, semplicemente perché era così facile da implementare. Ciò ha portato a innumerevoli errori, vulnerabilità e crash di sistema, che probabilmente hanno causato un miliardo di dollari di dolore e danni negli ultimi quarant’anni.</p>
+</blockquote>
+<p>Il problema con i valori null è che se provi a usare un valore null come un valore non-null, otterrai un errore di qualche tipo. Poiché questa proprietà null o non-null è pervasiva, è estremamente facile commettere questo tipo di errore.</p>
+<p>Tuttavia, il concetto che null cerca di esprimere è ancora utile: un null è un valore che è attualmente non valido o assente per qualche motivo.</p>
+<p>Il problema non è davvero con il concetto ma con l’implementazione particolare. Come tale, Rust non ha null, ma ha un enum che può codificare il concetto di un valore presente o assente. Questo enum è <code>Option&lt;T&gt;</code>, ed è <a href="https://doc.rust-lang.org/std/option/enum.Option.html">definito dalla libreria standard</a><!-- ignore --> come segue:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>enum Option&lt;T&gt; {
+    None,
+    Some(T),
+}
+<span class="boring">}</span></code></pre>
+<p>L’enum <code>Option&lt;T&gt;</code> è così utile che è persino incluso nel prelude; non devi portarlo esplicitamente nell’ambito. Le sue varianti sono anche incluse nel prelude: puoi usare <code>Some</code> e <code>None</code> direttamente senza il prefisso <code>Option::</code>. L’enum <code>Option&lt;T&gt;</code> è ancora solo un normale enum, e <code>Some(T)</code> e <code>None</code> sono ancora varianti di tipo <code>Option&lt;T&gt;</code>.</p>
+<p>La sintassi <code>&lt;T&gt;</code> è una funzionalità di Rust di cui non abbiamo ancora parlato. È un parametro di tipo generico, e tratteremo i generici in modo più dettagliato nel Capitolo 10. Per ora, tutto ciò che devi sapere è che <code>&lt;T&gt;</code> significa che la variante <code>Some</code> dell’enum <code>Option</code> può contenere un pezzo di dati di qualsiasi tipo, e che ogni tipo concreto che viene usato al posto di <code>T</code> rende il tipo complessivo <code>Option&lt;T&gt;</code> un tipo diverso. Ecco alcuni esempi di utilizzo dei valori <code>Option</code> per contenere tipi numerici e tipi char:</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {&#92;nlet some_number = Some(5);&#92;nlet some_char = Some(&#39;e&#39;);&#92;n&#92;nlet absent_number: Option&lt;i32&gt; = None;&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,6],&quot;interp&quot;:{&quot;state_locations&quot;:[105]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;interpreter&quot;]" data-responses="{&quot;interpreter&quot;:{&quot;Ok&quot;:{&quot;result&quot;:{&quot;type&quot;:&quot;Success&quot;},&quot;steps&quot;:[{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;some_number&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Int&quot;,&quot;value&quot;:5}]],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;Some&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:26,&quot;line&quot;:1},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:1}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;some_number&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Int&quot;,&quot;value&quot;:5}]],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;Some&quot;}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;some_char&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:101}]],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;Some&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:26,&quot;line&quot;:2},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:2}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;some_number&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Int&quot;,&quot;value&quot;:5}]],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;Some&quot;}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;some_char&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[[&quot;0&quot;,{&quot;type&quot;:&quot;Char&quot;,&quot;value&quot;:101}]],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;Some&quot;}}},{&quot;moved_paths&quot;:[],&quot;name&quot;:&quot;absent_number&quot;,&quot;value&quot;:{&quot;type&quot;:&quot;Adt&quot;,&quot;value&quot;:{&quot;alloc_kind&quot;:null,&quot;fields&quot;:[],&quot;name&quot;:&quot;Option&quot;,&quot;variant&quot;:&quot;None&quot;}}}],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:4},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:4}},&quot;name&quot;:&quot;main&quot;}]}},{&quot;heap&quot;:{&quot;locations&quot;:[]},&quot;stack&quot;:{&quot;frames&quot;:[{&quot;body_span&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;locals&quot;:[],&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:5}},&quot;name&quot;:&quot;main&quot;}]}}]}}}" data-config="{}" data-no-interact="true"></div>
+
+<p>Il tipo di <code>some_number</code> è <code>Option&lt;i32&gt;</code>. Il tipo di <code>some_char</code> è <code>Option&lt;char&gt;</code>, che è un tipo diverso. Rust può dedurre questi tipi perché abbiamo specificato un valore dentro la variante <code>Some</code>. Per <code>absent_number</code>, Rust richiede che annotiamo il tipo complessivo <code>Option</code>: il compilatore non può dedurre il tipo che la variante <code>Some</code> corrispondente conterrà guardando solo un valore <code>None</code>. Qui, diciamo a Rust che intendiamo che <code>absent_number</code> sia di tipo <code>Option&lt;i32&gt;</code>.</p>
+<p>Quando abbiamo un valore <code>Some</code>, sappiamo che un valore è presente, e il valore è contenuto dentro <code>Some</code>. Quando abbiamo un valore <code>None</code>, in un certo senso significa la stessa cosa di null: non abbiamo un valore valido. Quindi, perché avere <code>Option&lt;T&gt;</code> è meglio che avere null?</p>
+<p>In breve, perché <code>Option&lt;T&gt;</code> e <code>T</code> (dove <code>T</code> può essere qualsiasi tipo) sono tipi diversi, il compilatore non ci permetterà di usare un valore <code>Option&lt;T&gt;</code> come se fosse sicuramente un valore valido. Ad esempio, questo codice non verrà compilato, perché sta cercando di aggiungere un <code>i8</code> a un <code>Option&lt;i8&gt;</code>:</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let x: i8 = 5;
+    let y: Option&lt;i8&gt; = Some(5);
+
+    let sum = x + y;
+<span class="boring">}</span></code></pre>
+<p>Se eseguiamo questo codice, otteniamo un messaggio di errore come questo:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling enums v0.1.0 (file:///projects/enums)
+error[E0277]: cannot add `Option&lt;i8&gt;` to `i8`
+ --&gt; src/main.rs:5:17
+  |
+5 |     let sum = x + y;
+  |                 ^ no implementation for `i8 + Option&lt;i8&gt;`
+  |
+  = help: the trait `Add&lt;Option&lt;i8&gt;&gt;` is not implemented for `i8`
+  = help: the following other types implement trait `Add&lt;Rhs&gt;`:
+            `&amp;i8` implements `Add&lt;i8&gt;`
+            `&amp;i8` implements `Add`
+            `i8` implements `Add&lt;&amp;i8&gt;`
+            `i8` implements `Add`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `enums` (bin "enums") due to 1 previous error
+</code></pre>
+<p>Intenso! In effetti, questo messaggio di errore significa che Rust non capisce come aggiungere un <code>i8</code> e un <code>Option&lt;i8&gt;</code>, perché sono tipi diversi. Quando abbiamo un valore di un tipo come <code>i8</code> in Rust, il compilatore garantirà che abbiamo sempre un valore valido. Possiamo procedere con sicurezza senza dover controllare per null prima di usare quel valore. Solo quando abbiamo un <code>Option&lt;i8&gt;</code> (o qualsiasi tipo di valore con cui stiamo lavorando) dobbiamo preoccuparci di non avere potenzialmente un valore, e il compilatore si assicurerà che gestiamo quel caso prima di usare il valore.</p>
+<p>In altre parole, devi convertire un <code>Option&lt;T&gt;</code> in un <code>T</code> prima di poter eseguire operazioni <code>T</code> con esso. Generalmente, questo aiuta a individuare uno dei problemi più comuni con null: assumere che qualcosa non sia null quando in realtà lo è.</p>
+<p>Eliminare il rischio di assumere erroneamente un valore non-null ti aiuta a essere più sicuro nel tuo codice. Per avere un valore che può potenzialmente essere null, devi optare esplicitamente rendendo il tipo di quel valore <code>Option&lt;T&gt;</code>. Quindi, quando usi quel valore, sei richiesto di gestire esplicitamente il caso in cui il valore è null. Ovunque un valore abbia un tipo che non è un <code>Option&lt;T&gt;</code>, <em>puoi</em> assumere in sicurezza che il valore non sia null. Questa è stata una decisione di progettazione deliberata per Rust per limitare la pervasività di null e aumentare la sicurezza del codice Rust.</p>
+<p>Quindi, come ottieni il valore <code>T</code> fuori da una variante <code>Some</code> quando hai un valore di tipo <code>Option&lt;T&gt;</code> in modo da poter usare quel valore? L’enum <code>Option&lt;T&gt;</code> ha un gran numero di metodi che sono utili in una varietà di situazioni; puoi consultarli nella <a href="https://doc.rust-lang.org/std/option/enum.Option.html">sua documentazione</a><!-- ignore -->. Diventare familiari con i metodi su <code>Option&lt;T&gt;</code> sarà estremamente utile nel tuo viaggio con Rust.</p>
+<p>In generale, per usare un valore <code>Option&lt;T&gt;</code>, vuoi avere codice che gestirà ogni variante. Vuoi del codice che verrà eseguito solo quando hai un valore <code>Some(T)</code>, e questo codice è autorizzato a usare il <code>T</code> interno. Vuoi che altro codice venga eseguito solo se hai un valore <code>None</code>, e quel codice non ha un valore <code>T</code> disponibile. L’espressione <code>match</code> è una costrutto di flusso di controllo che fa esattamente questo quando usata con gli enum: eseguirà codice diverso a seconda di quale variante dell’enum ha, e quel codice può usare i dati all’interno del valore corrispondente.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch06-01-defining-an-enum&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot; &#92;nRust non ha puntatori nulli, quindi la parola chiave `null` non esiste. Per rappresentare la possibilità che un oggetto sia nullo, si dovrebbe usare il tipo Option.&#92;n&quot;,&quot;id&quot;:&quot;770f09d3-110d-4505-b41a-2af422198d59&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:6},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn foo(x: &amp;i32) { &#92;n  println!(&#92;&quot;{x}&#92;&quot;);&#92;n}&#92;n&#92;nfn main() {&#92;n  let x = null;&#92;n  foo(x);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;È perfettamente legittimo avere struct che contengono tipi `Option` come campi (la domanda chiedeva quale affermazione **NON** fosse una ragione valida).&#92;nTuttavia, se la tua struttura dati ha invarianti come &#92;&quot;esattamente uno dei due campi opzionali deve essere `Some`&#92;&quot;,&#92;nè meglio garantire tale invariante utilizzando un enum.&#92;n&quot;,&quot;id&quot;:&quot;6226be11-31c3-4cac-b97c-515514a70af2&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;La struct contiene tipi `Option`, che sono destinati solo a incapsulare struct&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;La struct utilizza più spazio in memoria a runtime rispetto all&#39;enum&quot;,&quot;Nella struct sia `ok` che `err` potrebbero essere `None`, mentre nell&#39;enum almeno uno dei due deve essere presente&quot;,&quot;La struct è sintatticamente più prolissa da costruire rispetto all&#39;enum&quot;],&quot;prompt&quot;:&quot;Considera queste due rappresentazioni di un tipo `Result` che contiene un valore `T` se un calcolo ha successo, o un errore `E` se fallisce.&#92;n&#92;n```&#92;nstruct Result1&lt;T, E&gt; {&#92;n  ok: Option&lt;T&gt;,&#92;n  err: Option&lt;E&gt;,&#92;n}&#92;n&#92;nenum Result2&lt;T, E&gt; {&#92;n  Ok(T),&#92;n  Err(E)&#92;n}&#92;n```&#92;n&#92;nIn Rust, l&#39;enum `Result2` è considerato più idiomatico rispetto alla struct `Result1`. &#92;nQuale delle affermazioni seguenti **NON** è una ragione valida?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="aquascope/embed.iife.js"></script><link rel="stylesheet" type="text/css" href="aquascope/style.css">
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch06-00-enums.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch06-02-match.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch06-00-enums.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch06-02-match.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

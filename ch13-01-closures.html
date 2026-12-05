@@ -1,0 +1,639 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Closure - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
+<a id="closures-anonymous-functions-that-capture-their-environment"></a></p>
+<h2 id="closure"><a class="header" href="#closure">Closure</a></h2>
+<p>Le closure di Rust sono funzioni anonime che puoi salvare in una variabile o passare come argomenti ad altre funzioni. Puoi creare la closure in un punto e poi chiamarla altrove per valutarla in un contesto diverso. A differenza delle funzioni, le closure possono catturare valori dall’ambito (scope) in cui sono definite. Dimostreremo come queste caratteristiche delle closure consentano il riutilizzo del codice e la personalizzazione del comportamento.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-an-abstraction-of-behavior-with-closures"></a>
+<a id="refactoring-using-functions"></a>
+<a id="refactoring-with-closures-to-store-code"></a>
+<a id="capturing-the-environment-with-closures"></a></p>
+<h3 id="catturare-lambiente"><a class="header" href="#catturare-lambiente">Catturare l’ambiente</a></h3>
+<p>Esamineremo prima come possiamo usare le closure per catturare valori dall’ambiente in cui sono definite, per un uso successivo. Ecco lo scenario: di tanto in tanto, la nostra azienda di magliette regala una maglietta esclusiva in edizione limitata a qualcuno nella nostra mailing list come promozione. Le persone nella mailing list possono opzionalmente aggiungere il loro colore preferito al loro profilo. Se la persona scelta per la maglietta gratuita ha impostato il suo colore preferito, riceve una maglietta di quel colore. Se la persona non ha specificato un colore preferito, riceve qualsiasi colore l’azienda abbia attualmente in maggiore quantità.</p>
+<p>Ci sono molti modi per implementare questo. Per questo esempio, useremo un enum chiamato <code>ShirtColor</code> che ha le varianti <code>Red</code> e <code>Blue</code> (limitando il numero di colori disponibili per semplicità). Rappresentiamo l’inventario dell’azienda con una struct <code>Inventory</code> che ha un campo chiamato <code>shirts</code> che contiene un <code>Vec&lt;ShirtColor&gt;</code> che rappresenta i colori delle magliette attualmente in magazzino. Il metodo <code>giveaway</code> definito su <code>Inventory</code> riceve la preferenza opzionale del colore della maglietta del vincitore della maglietta gratuita e restituisce il colore della maglietta che la persona riceverà. Questa configurazione è mostrata nella Lista 13-1.</p>
+<figure class="listing" id="listing-13-1">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust noplayground">#[derive(Debug, PartialEq, Copy, Clone)]
+enum ShirtColor {
+    Red,
+    Blue,
+}
+
+struct Inventory {
+    shirts: Vec&lt;ShirtColor&gt;,
+}
+
+impl Inventory {
+    fn giveaway(&amp;self, user_preference: Option&lt;ShirtColor&gt;) -&gt; ShirtColor {
+        user_preference.unwrap_or_else(|| self.most_stocked())
+    }
+
+    fn most_stocked(&amp;self) -&gt; ShirtColor {
+        let mut num_red = 0;
+        let mut num_blue = 0;
+
+        for color in &amp;self.shirts {
+            match color {
+                ShirtColor::Red =&gt; num_red += 1,
+                ShirtColor::Blue =&gt; num_blue += 1,
+            }
+        }
+        if num_red &gt; num_blue {
+            ShirtColor::Red
+        } else {
+            ShirtColor::Blue
+        }
+    }
+}
+
+fn main() {
+    let store = Inventory {
+        shirts: vec![ShirtColor::Blue, ShirtColor::Red, ShirtColor::Blue],
+    };
+
+    let user_pref1 = Some(ShirtColor::Red);
+    let giveaway1 = store.giveaway(user_pref1);
+    println!(
+        "The user with preference {:?} gets {:?}",
+        user_pref1, giveaway1
+    );
+
+    let user_pref2 = None;
+    let giveaway2 = store.giveaway(user_pref2);
+    println!(
+        "The user with preference {:?} gets {:?}",
+        user_pref2, giveaway2
+    );
+}</code></pre>
+<figcaption><a href="#listing-13-1">Listing 13-1</a>: Situazione di giveaway dell’azienda di magliette</figcaption>
+</figure>
+<p>Il <code>store</code> definito in <code>main</code> ha due magliette blu e una maglietta rossa rimanenti da distribuire per questa promozione in edizione limitata. Chiamiamo il metodo <code>giveaway</code> per un utente con una preferenza per una maglietta rossa e per un utente senza alcuna preferenza.</p>
+<p>Ancora una volta, questo codice potrebbe essere implementato in molti modi e qui, per concentrarci sulle closure, ci siamo attenuti ai concetti che hai già imparato, ad eccezione del corpo del metodo <code>giveaway</code> che usa una closure. Nel metodo <code>giveaway</code>, otteniamo la preferenza dell’utente come parametro di tipo <code>Option&lt;ShirtColor&gt;</code> e chiamiamo il metodo <code>unwrap_or_else</code> su <code>user_preference</code>. Il <a href="https://doc.rust-lang.org/std/option/enum.Option.html#method.unwrap_or_else">metodo <code>unwrap_or_else</code> su <code>Option&lt;T&gt;</code></a><!-- ignore --> è definito dalla libreria standard. Prende un argomento: una closure senza argomenti che restituisce un valore <code>T</code> (lo stesso tipo memorizzato nella variante <code>Some</code> di <code>Option&lt;T&gt;</code>, in questo caso <code>ShirtColor</code>). Se l’<code>Option&lt;T&gt;</code> è la variante <code>Some</code>, <code>unwrap_or_else</code> restituisce il valore all’interno del <code>Some</code>. Se l’<code>Option&lt;T&gt;</code> è la variante <code>None</code>, <code>unwrap_or_else</code> chiama la closure e restituisce il valore restituito dalla closure.</p>
+<p>Specifichiamo l’espressione di closure <code>|| self.most_stocked()</code> come argomento per <code>unwrap_or_else</code>. Questa è una closure che non prende parametri di per sé (se la closure avesse parametri, apparirebbero tra le due barre verticali). Il corpo della closure chiama <code>self.most_stocked()</code>. Stiamo definendo la closure qui, e l’implementazione di <code>unwrap_or_else</code> valuterà la closure in seguito se il risultato è necessario.</p>
+<p>Eseguendo questo codice viene stampato quanto segue:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling shirt-company v0.1.0 (file:///projects/shirt-company)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `target/debug/shirt-company`
+The user with preference Some(Red) gets Red
+The user with preference None gets Blue
+</code></pre>
+<p>Un aspetto interessante qui è che abbiamo passato una closure che chiama <code>self.most_stocked()</code> sull’istanza corrente di <code>Inventory</code>. La libreria standard non aveva bisogno di sapere nulla sui tipi <code>Inventory</code> o <code>ShirtColor</code> che abbiamo definito, o sulla logica che vogliamo usare in questo scenario. La closure cattura un riferimento immutabile all’istanza <code>self</code> di <code>Inventory</code> e lo passa con il codice che specifichiamo al metodo <code>unwrap_or_else</code>. Le funzioni, d’altra parte, non sono in grado di catturare il loro ambiente in questo modo.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="closure-type-inference-and-annotation"></a></p>
+<h3 id="inferenza-e-annotazione-dei-tipi-di-closure"><a class="header" href="#inferenza-e-annotazione-dei-tipi-di-closure">Inferenza e annotazione dei tipi di closure</a></h3>
+<p>Ci sono altre differenze tra funzioni e closure. Le closure di solito non richiedono di annotare i tipi dei parametri o del valore restituito come fanno le funzioni <code>fn</code>. Le annotazioni di tipo sono richieste sulle funzioni perché i tipi fanno parte di un’interfaccia esplicita esposta agli utenti. Definire rigidamente questa interfaccia è importante per garantire che tutti siano d’accordo su quali tipi di valori una funzione usa e restituisce. Le closure, d’altra parte, non sono usate in un’interfaccia esposta in questo modo: sono memorizzate in variabili e sono usate senza nominarle ed esporle agli utenti della nostra libreria.</p>
+<p>Le closure sono tipicamente brevi e rilevanti solo all’interno di un contesto ristretto piuttosto che in qualsiasi scenario arbitrario. All’interno di questi contesti limitati, il compilatore può inferire i tipi dei parametri e il tipo di ritorno, simile a come è in grado di inferire i tipi della maggior parte delle variabili (ci sono rari casi in cui il compilatore ha bisogno anche di annotazioni di tipo per le closure).</p>
+<p>Come con le variabili, possiamo aggiungere annotazioni di tipo se vogliamo aumentare l’esplicità e la chiarezza al costo di essere più prolissi di quanto strettamente necessario. Annotare i tipi per una closure avrebbe l’aspetto della definizione mostrata nella Lista 13-2. In questo esempio, stiamo definendo una closure e memorizzandola in una variabile piuttosto che definendo la closure nel punto in cui la passiamo come argomento, come abbiamo fatto nella Lista 13-1.</p>
+<figure class="listing" id="listing-13-2">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::thread;
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn generate_workout(intensity: u32, random_number: u32) {
+</span>    let expensive_closure = |num: u32| -&gt; u32 {
+        println!("calculating slowly...");
+        thread::sleep(Duration::from_secs(2));
+        num
+    };
+<span class="boring">
+</span><span class="boring">    if intensity &lt; 25 {
+</span><span class="boring">        println!("Today, do {} pushups!", expensive_closure(intensity));
+</span><span class="boring">        println!("Next, do {} situps!", expensive_closure(intensity));
+</span><span class="boring">    } else {
+</span><span class="boring">        if random_number == 3 {
+</span><span class="boring">            println!("Take a break today! Remember to stay hydrated!");
+</span><span class="boring">        } else {
+</span><span class="boring">            println!(
+</span><span class="boring">                "Today, run for {} minutes!",
+</span><span class="boring">                expensive_closure(intensity)
+</span><span class="boring">            );
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let simulated_user_specified_value = 10;
+</span><span class="boring">    let simulated_random_number = 7;
+</span><span class="boring">
+</span><span class="boring">    generate_workout(simulated_user_specified_value, simulated_random_number);
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-13-2">Listing 13-2</a>: Aggiunta di annotazioni di tipo opzionali per i tipi di parametro e di valore restituito nella closure</figcaption>
+</figure>
+<p>Con le annotazioni di tipo aggiunte, la sintassi delle closure sembra più simile alla sintassi delle funzioni. Qui, definiamo una funzione che aggiunge 1 al suo parametro e una closure che ha lo stesso comportamento, per confronto. Abbiamo aggiunto alcuni spazi per allineare le parti rilevanti. Questo illustra come la sintassi delle closure è simile alla sintassi delle funzioni tranne che per l’uso delle barre verticali e la quantità di sintassi che è opzionale:</p>
+<pre><code class="language-rust ignore">fn  add_one_v1   (x: u32) -&gt; u32 { x + 1 }
+let add_one_v2 = |x: u32| -&gt; u32 { x + 1 };
+let add_one_v3 = |x|             { x + 1 };
+let add_one_v4 = |x|               x + 1  ;</code></pre>
+<p>La prima riga mostra una definizione di funzione e la seconda riga mostra una definizione di closure completamente annotata. Nella terza riga, rimuoviamo le annotazioni di tipo dalla definizione della closure. Nella quarta riga, rimuoviamo le parentesi graffe, che sono opzionali perché il corpo della closure ha solo un’espressione. Queste sono tutte definizioni valide che produrranno lo stesso comportamento quando vengono chiamate. Le righe <code>add_one_v3</code> e <code>add_one_v4</code> richiedono che le closure vengano valutate per poter compilare perché i tipi saranno inferiti dal loro utilizzo. Questo è simile a <code>let v = Vec::new();</code> che necessita di annotazioni di tipo o di valori di qualche tipo da inserire nel <code>Vec</code> affinché Rust possa inferire il tipo.</p>
+<p>Per le definizioni di closure, il compilatore inferirà un tipo concreto per ciascuno dei loro parametri e per il loro valore restituito. Ad esempio, la Lista 13-3 mostra la definizione di una breve closure che restituisce semplicemente il valore che riceve come parametro. Questa closure non è molto utile tranne che per gli scopi di questo esempio. Nota che non abbiamo aggiunto alcuna annotazione di tipo alla definizione. Poiché non ci sono annotazioni di tipo, possiamo chiamare la closure con qualsiasi tipo, cosa che abbiamo fatto qui con <code>String</code> la prima volta. Se poi proviamo a chiamare <code>example_closure</code> con un intero, otterremo un errore.</p>
+<figure class="listing" id="listing-13-3">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    let example_closure = |x| x;
+
+    let s = example_closure(String::from("hello"));
+    let n = example_closure(5);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-13-3">Listing 13-3</a>: Tentativo di chiamare una closure i cui tipi sono inferiti con due tipi diversi</figcaption>
+</figure>
+<p>Il compilatore ci dà questo errore:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+error[E0308]: mismatched types
+ --&gt; src/main.rs:5:29
+  |
+5 |     let n = example_closure(5);
+  |             --------------- ^ expected `String`, found integer
+  |             |
+  |             arguments to this function are incorrect
+  |
+note: expected because the closure was earlier called with an argument of type `String`
+ --&gt; src/main.rs:4:29
+  |
+4 |     let s = example_closure(String::from("hello"));
+  |             --------------- ^^^^^^^^^^^^^^^^^^^^^ expected because this argument is of type `String`
+  |             |
+  |             in this closure call
+note: closure parameter defined here
+ --&gt; src/main.rs:2:28
+  |
+2 |     let example_closure = |x| x;
+  |                            ^
+help: try using a conversion method
+  |
+5 |     let n = example_closure(5.to_string());
+  |                              ++++++++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `closure-example` (bin "closure-example") due to 1 previous error
+</code></pre>
+<p>La prima volta che chiamiamo <code>example_closure</code> con il valore <code>String</code>, il compilatore inferisce il tipo di <code>x</code> e il tipo di ritorno della closure come <code>String</code>. Quei tipi sono poi bloccati nella closure in <code>example_closure</code>, e otteniamo un errore di tipo quando proviamo successivamente a usare un tipo diverso con la stessa closure.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch13-01-closures-sec1&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;In teoria, Rust potrebbe fornire la deduzione dei tipi per le funzioni di primo livello. Linguaggi funzionali come Haskell e OCaml hanno questa caratteristica.&#92;nTuttavia, i progettisti di Rust hanno preso la decisione consapevole di richiedere annotazioni di tipo per le funzioni di primo livello per promuovere la chiarezza a livello di interfaccia: una funzione avrà sempre esattamente il tipo che dichiara di avere.&#92;n&quot;,&quot;id&quot;:&quot;e6cbd582-9692-4045-a984-8770a12e1b95&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Le funzioni di primo livello possono far parte dell&#39;interfaccia esterna di una libreria, mentre le closure non possono essere esposte direttamente&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;A causa del problema della fermata, è matematicamente impossibile per Rust dedurre i tipi delle funzioni di primo livello&quot;,&quot;Per compatibilità con le versioni precedenti di Rust&quot;,&quot;Qualsiasi cosa assegnabile a una variabile può avere il tipo dedotto, e le funzioni di primo livello non possono essere assegnate a una variabile&quot;],&quot;prompt&quot;:&quot;Quale delle seguenti opzioni descrive meglio la motivazione per cui Rust deduce i tipi degli argomenti/valori restituiti delle closure, ma non delle funzioni di primo livello?&#92;n&quot;}},{&quot;context&quot;:&quot;La toilet closure è simile a [`std::mem::drop`](https://doc.rust-lang.org/std/mem/fn.drop.html), ovvero una funzione che sposta un argomento e ne causa il drop.&#92;n&quot;,&quot;id&quot;:&quot;f844d1c2-3f63-4cdb-b16e-6e818e996e0d&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`f` causa l&#39;immediato drop di `s`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`f` non ha alcun effetto su `s`&quot;,&quot;`f` legge `s` e poi scarta il risultato&quot;,&quot;`f` cattura `s` nel suo ambiente&quot;],&quot;prompt&quot;:&quot;Rust consente il pattern matching negli argomenti delle closure, incluso l&#39;uso del trattino basso. Ad esempio, potresti scrivere quanto segue:&#92;n&#92;n```rust&#92;nlet f = |_| (); // a volte chiamata &#92;&quot;toilet closure&#92;&quot;&#92;nlet s = String::from(&#92;&quot;Hello&#92;&quot;);&#92;nf(s);&#92;n```&#92;n&#92;nQuale delle seguenti opzioni descrive meglio la relazione tra `f` e `s` in questo programma?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<h3 id="catturare-riferimenti-o-spostare-lownership"><a class="header" href="#catturare-riferimenti-o-spostare-lownership">Catturare riferimenti o spostare l’ownership</a></h3>
+<p>Le closure possono catturare valori dal loro ambiente in tre modi, che corrispondono direttamente ai tre modi in cui una funzione può prendere un parametro: prestito (borrowing) immutabile, prestito mutabile e assunzione di ownership. La closure deciderà quale di questi usare in base a ciò che il corpo della funzione fa con i valori catturati.</p>
+<p>Nella Lista 13-4, definiamo una closure che cattura un riferimento immutabile al vettore chiamato <code>list</code> perché ha bisogno solo di un riferimento immutabile per stampare il valore.</p>
+<figure class="listing" id="listing-13-4">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    let only_borrows = || println!("From closure: {list:?}");
+
+    println!("Before calling closure: {list:?}");
+    only_borrows();
+    println!("After calling closure: {list:?}");
+}</code></pre>
+<figcaption><a href="#listing-13-4">Listing 13-4</a>: Definizione e chiamata di una closure che cattura un riferimento immutabile</figcaption>
+</figure>
+<p>Questo esempio illustra anche che una variabile può legarsi a una definizione di closure, e possiamo successivamente chiamare la closure usando il nome della variabile e le parentesi come se il nome della variabile fosse un nome di funzione.</p>
+<p>Poiché possiamo avere più riferimenti immutabili a <code>list</code> allo stesso tempo, <code>list</code> è ancora accessibile dal codice prima della definizione della closure, dopo la definizione della closure ma prima che la closure venga chiamata, e dopo che la closure è stata chiamata. Questo codice compila, viene eseguito e stampa:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running `target/debug/closure-example`
+Before defining closure: [1, 2, 3]
+Before calling closure: [1, 2, 3]
+From closure: [1, 2, 3]
+After calling closure: [1, 2, 3]
+</code></pre>
+<p>Successivamente, nella Lista 13-5, modifichiamo il corpo della closure in modo che aggiunga un elemento al vettore <code>list</code>. La closure ora cattura un riferimento mutabile.</p>
+<figure class="listing" id="listing-13-5">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let mut list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    let mut borrows_mutably = || list.push(7);
+
+    borrows_mutably();
+    println!("After calling closure: {list:?}");
+}</code></pre>
+<figcaption><a href="#listing-13-5">Listing 13-5</a>: Definizione e chiamata di una closure che cattura un riferimento mutabile</figcaption>
+</figure>
+<p>Questo codice compila, viene eseguito e stampa:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling closure-example v0.1.0 (file:///projects/closure-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running `target/debug/closure-example`
+Before defining closure: [1, 2, 3]
+After calling closure: [1, 2, 3, 7]
+</code></pre>
+<p>Nota che non c’è più un <code>println!</code> tra la definizione e la chiamata della closure <code>borrows_mutably</code>: quando <code>borrows_mutably</code> è definita, cattura un riferimento mutabile a <code>list</code>. Non usiamo la closure di nuovo dopo che la closure è stata chiamata, quindi il prestito mutabile termina. Tra la definizione della closure e la chiamata della closure, un prestito immutabile per stampare non è consentito, perché nessun altro prestito è consentito quando c’è un prestito mutabile. Prova ad aggiungere un <code>println!</code> lì per vedere quale messaggio di errore ottieni!</p>
+<p>Se vuoi forzare la closure a prendere l’ownership dei valori che usa nell’ambiente anche se il corpo della closure non ha strettamente bisogno dell’ownership, puoi usare la parola chiave <code>move</code> prima della lista dei parametri.</p>
+<p>Questa tecnica è principalmente utile quando si passa una closure a un nuovo thread per spostare i dati in modo che siano di proprietà del nuovo thread. Discuteremo i thread e perché vorresti usarli in dettaglio nel Capitolo 16 quando parleremo di concorrenza, ma per ora, esploriamo brevemente l’avvio di un nuovo thread usando una closure che ha bisogno della parola chiave <code>move</code>. La Lista 13-6 mostra la Lista 13-4 modificata per stampare il vettore in un nuovo thread piuttosto che nel thread principale.</p>
+<figure class="listing" id="listing-13-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::thread;
+
+fn main() {
+    let list = vec![1, 2, 3];
+    println!("Before defining closure: {list:?}");
+
+    thread::spawn(move || println!("From thread: {list:?}"))
+        .join()
+        .unwrap();
+}</code></pre>
+<figcaption><a href="#listing-13-6">Listing 13-6</a>: Uso di <code>move</code> per forzare la closure per il thread a prendere l’ownership di <code>list</code></figcaption>
+</figure>
+<p>Avviamo un nuovo thread, dando al thread una closure da eseguire come argomento. Il corpo della closure stampa la lista. Nella Lista 13-4, la closure catturava solo <code>list</code> usando un riferimento immutabile perché quella era la minima quantità di accesso a <code>list</code> necessaria per stamparla. In questo esempio, anche se il corpo della closure ha ancora bisogno solo di un riferimento immutabile, dobbiamo specificare che <code>list</code> dovrebbe essere spostato nella closure mettendo la parola chiave <code>move</code> all’inizio della definizione della closure. Se il thread principale avesse eseguito più operazioni prima di chiamare <code>join</code> sul nuovo thread, il nuovo thread potrebbe finire prima che il resto del thread principale finisca, o il thread principale potrebbe finire per primo. Se il thread principale avesse mantenuto l’ownership di <code>list</code> ma fosse terminato prima del nuovo thread e avesse rilasciato <code>list</code>, il riferimento immutabile nel thread sarebbe stato invalido. Pertanto, il compilatore richiede che <code>list</code> sia spostato nella closure data al nuovo thread in modo che il riferimento sia valido. Prova a rimuovere la parola chiave <code>move</code> o a usare <code>list</code> nel thread principale dopo che la closure è definita per vedere quali errori del compilatore ottieni!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="storing-closures-using-generic-parameters-and-the-fn-traits"></a>
+<a id="limitations-of-the-cacher-implementation"></a>
+<a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
+<a id="moving-captured-values-out-of-closures-and-the-fn-traits"></a></p>
+<h3 id="spostare-i-valori-catturati-fuori-dalle-closure"><a class="header" href="#spostare-i-valori-catturati-fuori-dalle-closure">Spostare i valori catturati fuori dalle closure</a></h3>
+<p>Una volta che una closure ha catturato un riferimento o ha catturato l’ownership di un valore dall’ambiente in cui la closure è definita (influenzando così cosa, se qualcosa, viene spostato <em>dentro</em> la closure), il codice nel corpo della closure definisce cosa succede ai riferimenti o ai valori quando la closure viene valutata in seguito (influenzando così cosa, se qualcosa, viene spostato <em>fuori</em> dalla closure).</p>
+<p>Un corpo di closure può fare una delle seguenti cose: spostare un valore catturato fuori dalla closure, mutare il valore catturato, non spostare né mutare il valore, o non catturare nulla dall’ambiente per iniziare.</p>
+<p>Il modo in cui una closure cattura e gestisce i valori dall’ambiente influenza quali trait la closure implementa, e i trait sono il modo in cui funzioni e struct possono specificare quali tipi di closure possono usare. Le closure implementeranno automaticamente uno, due o tutti e tre di questi trait <code>Fn</code>, in modo additivo, a seconda di come il corpo della closure gestisce i valori:</p>
+<ul>
+<li><code>FnOnce</code> si applica alle closure che possono essere chiamate una volta. Tutte le closure implementano almeno questo trait perché tutte le closure possono essere chiamate. Una closure che sposta i valori catturati fuori dal suo corpo implementerà solo <code>FnOnce</code> e nessuno degli altri trait <code>Fn</code> perché può essere chiamata solo una volta.</li>
+<li><code>FnMut</code> si applica alle closure che non spostano i valori catturati fuori dal loro corpo ma potrebbero mutare i valori catturati. Queste closure possono essere chiamate più di una volta.</li>
+<li><code>Fn</code> si applica alle closure che non spostano i valori catturati fuori dal loro corpo e non mutano i valori catturati, così come alle closure che non catturano nulla dal loro ambiente. Queste closure possono essere chiamate più di una volta senza mutare il loro ambiente, il che è importante in casi come chiamare una closure più volte contemporaneamente.</li>
+</ul>
+<p>Diamo un’occhiata alla definizione del metodo <code>unwrap_or_else</code> su <code>Option&lt;T&gt;</code> che abbiamo usato nella Lista 13-1:</p>
+<pre><code class="language-rust ignore">impl&lt;T&gt; Option&lt;T&gt; {
+    pub fn unwrap_or_else&lt;F&gt;(self, f: F) -&gt; T
+    where
+        F: FnOnce() -&gt; T
+    {
+        match self {
+            Some(x) =&gt; x,
+            None =&gt; f(),
+        }
+    }
+}</code></pre>
+<p>Ricorda che <code>T</code> è il tipo generico che rappresenta il tipo del valore nella variante <code>Some</code> di un <code>Option</code>. Quel tipo <code>T</code> è anche il tipo di ritorno della funzione <code>unwrap_or_else</code>: il codice che chiama <code>unwrap_or_else</code> su un <code>Option&lt;String&gt;</code>, ad esempio, otterrà una <code>String</code>.</p>
+<p>Successivamente, nota che la funzione <code>unwrap_or_else</code> ha il parametro di tipo generico aggiuntivo <code>F</code>. Il tipo <code>F</code> è il tipo del parametro chiamato <code>f</code>, che è la closure che forniamo quando chiamiamo <code>unwrap_or_else</code>.</p>
+<p>Il vincolo di trait specificato sul tipo generico <code>F</code> è <code>FnOnce() -&gt; T</code>, il che significa che <code>F</code> deve essere in grado di essere chiamato una volta, non prendere argomenti e restituire un <code>T</code>. L’uso di <code>FnOnce</code> nel vincolo di trait esprime il vincolo che <code>unwrap_or_else</code> non chiamerà <code>f</code> più di una volta. Nel corpo di <code>unwrap_or_else</code>, possiamo vedere che se l’<code>Option</code> è <code>Some</code>, <code>f</code> non sarà chiamata. Se l’<code>Option</code> è <code>None</code>, <code>f</code> sarà chiamata una volta. Poiché tutte le closure implementano <code>FnOnce</code>, <code>unwrap_or_else</code> accetta tutti e tre i tipi di closure ed è il più flessibile possibile.</p>
+<blockquote>
+<p>Nota: Se ciò che vogliamo fare non richiede di catturare un valore dall’ambiente, possiamo usare il nome di una funzione piuttosto che una closure dove abbiamo bisogno di qualcosa che implementi uno dei trait <code>Fn</code>. Ad esempio, su un valore <code>Option&lt;Vec&lt;T&gt;&gt;</code>, potremmo chiamare <code>unwrap_or_else(Vec::new)</code> per ottenere un nuovo vettore vuoto se il valore è <code>None</code>. Il compilatore implementa automaticamente quale dei trait <code>Fn</code> è applicabile per una definizione di funzione.</p>
+</blockquote>
+<p>Ora diamo un’occhiata al metodo della libreria standard <code>sort_by_key</code>, definito sulle slice, per vedere come differisce da <code>unwrap_or_else</code> e perché <code>sort_by_key</code> usa <code>FnMut</code> invece di <code>FnOnce</code> per il vincolo di trait. La closure riceve un argomento sotto forma di riferimento all’elemento corrente nella slice considerata e restituisce un valore di tipo <code>K</code> che può essere ordinato. Questa funzione è utile quando si vuole ordinare una slice per un particolare attributo di ogni elemento. Nella Lista 13-7, abbiamo una lista di istanze <code>Rectangle</code> e usiamo <code>sort_by_key</code> per ordinarle per il loro attributo <code>width</code> dal basso verso l’alto.</p>
+<figure class="listing" id="listing-13-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    list.sort_by_key(|r| r.width);
+    println!("{list:#?}");
+}</code></pre>
+<figcaption><a href="#listing-13-7">Listing 13-7</a>: Uso di <code>sort_by_key</code> per ordinare i rettangoli per larghezza</figcaption>
+</figure>
+<p>Questo codice stampa:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running `target/debug/rectangles`
+[
+    Rectangle {
+        width: 3,
+        height: 5,
+    },
+    Rectangle {
+        width: 7,
+        height: 12,
+    },
+    Rectangle {
+        width: 10,
+        height: 1,
+    },
+]
+</code></pre>
+<p>La ragione per cui <code>sort_by_key</code> è definito per prendere una closure <code>FnMut</code> è che chiama la closure più volte: una volta per ogni elemento nella slice. La closure <code>|r| r.width</code> non cattura, muta o sposta nulla fuori dal suo ambiente, quindi soddisfa i requisiti del vincolo di trait.</p>
+<p>Al contrario, la Lista 13-8 mostra un esempio di una closure che implementa solo il trait <code>FnOnce</code>, perché sposta un valore fuori dall’ambiente. Il compilatore non ci permetterà di usare questa closure con <code>sort_by_key</code>.</p>
+<figure class="listing" id="listing-13-8">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    let mut sort_operations = vec![];
+    let value = String::from("closure called");
+
+    list.sort_by_key(|r| {
+        sort_operations.push(value);
+        r.width
+    });
+    println!("{list:#?}");
+}</code></pre>
+<figcaption><a href="#listing-13-8">Listing 13-8</a>: Tentativo di usare una closure <code>FnOnce</code> con <code>sort_by_key</code></figcaption>
+</figure>
+<p>Questo è un modo contorto e complicato (che non funziona) per provare a contare il numero di volte in cui <code>sort_by_key</code> chiama la closure quando ordina <code>list</code>. Questo codice tenta di fare questo conteggio spingendo <code>value</code>—una <code>String</code> dall’ambiente della closure—nel vettore <code>sort_operations</code>. La closure cattura <code>value</code> e poi sposta <code>value</code> fuori dalla closure trasferendo l’ownership di <code>value</code> al vettore <code>sort_operations</code>. Questa closure può essere chiamata una volta; provare a chiamarla una seconda volta non funzionerebbe, perché <code>value</code> non sarebbe più nell’ambiente per essere spinto di nuovo in <code>sort_operations</code>! Pertanto, questa closure implementa solo <code>FnOnce</code>. Quando proviamo a compilare questo codice, otteniamo questo errore che <code>value</code> non può essere spostato fuori dalla closure perché la closure deve implementare <code>FnMut</code>:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling rectangles v0.1.0 (file:///projects/rectangles)
+error[E0507]: cannot move out of `value`, a captured variable in an `FnMut` closure
+  --&gt; src/main.rs:18:30
+   |
+15 |     let value = String::from("closure called");
+   |         -----   ------------------------------ move occurs because `value` has type `String`, which does not implement the `Copy` trait
+   |         |
+   |         captured outer variable
+16 |
+17 |     list.sort_by_key(|r| {
+   |                      --- captured by this `FnMut` closure
+18 |         sort_operations.push(value);
+   |                              ^^^^^ `value` is moved here
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+18 |         sort_operations.push(value.clone());
+   |                                   ++++++++
+
+For more information about this error, try `rustc --explain E0507`.
+error: could not compile `rectangles` (bin "rectangles") due to 1 previous error
+</code></pre>
+<p>L’errore punta alla riga nel corpo della closure che sposta <code>value</code> fuori dall’ambiente. Per correggere questo, dobbiamo cambiare il corpo della closure in modo che non sposti valori fuori dall’ambiente. Mantenere un contatore nell’ambiente e incrementare il suo valore nel corpo della closure è un modo più diretto per contare il numero di volte in cui la closure viene chiamata. La closure nella Lista 13-9 funziona con <code>sort_by_key</code> perché cattura solo un riferimento mutabile al contatore <code>num_sort_operations</code> e può quindi essere chiamata più di una volta.</p>
+<figure class="listing" id="listing-13-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+fn main() {
+    let mut list = [
+        Rectangle { width: 10, height: 1 },
+        Rectangle { width: 3, height: 5 },
+        Rectangle { width: 7, height: 12 },
+    ];
+
+    let mut num_sort_operations = 0;
+    list.sort_by_key(|r| {
+        num_sort_operations += 1;
+        r.width
+    });
+    println!("{list:#?}, sorted in {num_sort_operations} operations");
+}</code></pre>
+<figcaption><a href="#listing-13-9">Listing 13-9</a>: L’uso di una closure <code>FnMut</code> con <code>sort_by_key</code> è consentito.</figcaption>
+</figure>
+<!-- TODO: consider adding a section on the use<> operator -->
+<p>In sintesi, i trait <code>Fn</code> sono importanti quando si definiscono o usano funzioni o tipi che fanno uso di closure. Nella prossima sezione, discuteremo gli iteratori. Molti metodi degli iteratori prendono argomenti closure, quindi tieni a mente questi dettagli sulle closure mentre continuiamo!</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch13-01-closures-sec2&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`add_suffix` effettua un prestito mutabile di `s` tra la sua definizione e il suo utilizzo, quindi la `println` (una lettura di `s`) non è valida.&#92;n&quot;,&quot;id&quot;:&quot;a055fa7c-89e2-467e-8458-62cbf3ffb8bf&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:5},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n    let mut s = String::from(&#92;&quot;Hello&#92;&quot;);&#92;n    let mut add_suffix = || s.push_str(&#92;&quot; world&#92;&quot;);&#92;n    println!(&#92;&quot;{s}&#92;&quot;);&#92;n    add_suffix();&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;Poiché `add_suffix` non cattura `s`, è possibile leggere `s` prima di modificarlo con `add_suffix`.&#92;n&quot;,&quot;id&quot;:&quot;266d3cb3-de76-4b91-bd13-c3d6cb9e7fd7&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;Hello&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n    let mut s = String::from(&#92;&quot;Hello&#92;&quot;);&#92;n    let add_suffix = |s: &amp;mut String| s.push_str(&#92;&quot; world&#92;&quot;);&#92;n    println!(&#92;&quot;{s}&#92;&quot;);&#92;n    add_suffix(&amp;mut s);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;`f` viene chiamata più volte, quindi `FnOnce` non è appropriata. Sia `Fn` che `FnMut` funzionano, ma `FnMut` è meno restrittiva, quindi `FnMut` è la scelta più appropriata.&#92;n&quot;,&quot;id&quot;:&quot;0f298680-d870-47a1-962c-1c668f75cb68&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`FnMut`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`Fn`&quot;,&quot;`FnOnce`&quot;],&quot;prompt&quot;:&quot;Considera la seguente API:&#92;n&#92;n```rust&#92;n/// Esegue una funzione con un riferimento mutabile a ogni elemento di un vettore&#92;nfn for_each_mut&lt;T, F: ___(&amp;mut T)&gt;(v: &amp;mut Vec&lt;T&gt;, mut f: F) {&#92;n    for x in v.iter_mut() {&#92;n        f(x);&#92;n    }&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti trait di funzione è più appropriata per riempire lo spazio vuoto?&#92;n&quot;}},{&quot;context&quot;:&quot;`pipeline` potrebbe essere chiamata più volte, quindi `FnOnce` non è appropriata.&#92;n`pipeline` accetta un riferimento immutabile a `self`; se `postprocess` fosse `FnMut`, non potrebbe essere chiamata all&#39;interno di `pipeline`.&#92;nPertanto, `Fn` è la scelta più appropriata in questo caso.&#92;n&quot;,&quot;id&quot;:&quot;65f574b1-b418-4abe-852e-8b14d88368a7&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`Fn`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`FnMut`&quot;,&quot;`FnOnce`&quot;],&quot;prompt&quot;:&quot;Considera la seguente API:&#92;n&#92;n```rust&#92;npub struct Analyzer&lt;F&gt; {&#92;n    postprocess: F&#92;n}&#92;n&#92;nimpl&lt;F: ___(i32) -&gt; i32&gt; Analyzer&lt;F&gt; {&#92;n    fn process(&amp;self, n: i32) -&gt; i32 { /* .. */ }&#92;n    pub fn pipeline(&amp;self, n: i32) -&gt; i32 {&#92;n        let n = self.process(n);&#92;n        (self.postprocess)(n)&#92;n    }&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti trait di funzione è più appropriata per riempire lo spazio vuoto?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch13-00-functional-features.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch13-02-iterators.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch13-00-functional-features.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch13-02-iterators.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

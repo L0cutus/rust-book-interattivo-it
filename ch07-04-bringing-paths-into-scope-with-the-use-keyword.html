@@ -1,0 +1,536 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Portare i percorsi nell&#x27;ambito con la parola chiave use - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="portare-i-percorsi-nellambito-scope-con-la-parola-chiave-use"><a class="header" href="#portare-i-percorsi-nellambito-scope-con-la-parola-chiave-use">Portare i percorsi nell’ambito (scope) con la parola chiave <code>use</code></a></h2>
+<p>Scrivere per esteso i percorsi per chiamare le funzioni può risultare scomodo e ripetitivo. Nella Lista 7-7, indipendentemente dal fatto che avessimo scelto il percorso assoluto o relativo alla funzione <code>add_to_waitlist</code>, ogni volta che volevamo chiamare <code>add_to_waitlist</code> dovevamo specificare anche <code>front_of_house</code> e <code>hosting</code>. Fortunatamente, esiste un modo per semplificare questo processo: possiamo creare un’abbreviazione per un percorso con la parola chiave <code>use</code> una sola volta e poi usare il nome più breve ovunque nell’ambito.</p>
+<p>Nella Lista 7-11, portiamo il modulo <code>crate::front_of_house::hosting</code> nell’ambito della funzione <code>eat_at_restaurant</code> in modo da dover specificare solo <code>hosting::add_to_waitlist</code> per chiamare la funzione <code>add_to_waitlist</code> in <code>eat_at_restaurant</code>.</p>
+<figure class="listing" id="listing-7-11">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+    }
+}
+
+use crate::front_of_house::hosting;
+
+pub fn eat_at_restaurant() {
+    hosting::add_to_waitlist();
+}</code></pre>
+<figcaption><a href="#listing-7-11">Listing 7-11</a>: Portare un modulo nell’ambito con <code>use</code></figcaption>
+</figure>
+<p>Aggiungere <code>use</code> e un percorso in un ambito è simile alla creazione di un collegamento simbolico nel file system. Aggiungendo <code>use crate::front_of_house::hosting</code> nella radice della crate, <code>hosting</code> diventa ora un nome valido in quell’ambito, proprio come se il modulo <code>hosting</code> fosse stato definito nella radice della crate. Anche i percorsi portati nell’ambito con <code>use</code> rispettano le regole di privacy, come qualsiasi altro percorso.</p>
+<p>Nota che <code>use</code> crea l’abbreviazione solo per l’ambito specifico in cui si trova la dichiarazione <code>use</code>. La Lista 7-12 sposta la funzione <code>eat_at_restaurant</code> in un nuovo modulo figlio chiamato <code>customer</code>, che si trova in un ambito diverso rispetto alla dichiarazione <code>use</code>, quindi il corpo della funzione non verrà compilato.</p>
+<figure class="listing" id="listing-7-12">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness does_not_compile ignore">mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+    }
+}
+
+use crate::front_of_house::hosting;
+
+mod customer {
+    pub fn eat_at_restaurant() {
+        hosting::add_to_waitlist();
+    }
+}</code></pre>
+<figcaption><a href="#listing-7-12">Listing 7-12</a>: Una dichiarazione <code>use</code> si applica solo all’ambito in cui si trova.</figcaption>
+</figure>
+<p>L’errore del compilatore mostra che l’abbreviazione non è più valida all’interno del modulo <code>customer</code>:</p>
+<pre><code class="language-console">$ cargo build
+   Compiling restaurant v0.1.0 (file:///projects/restaurant)
+error[E0433]: failed to resolve: use of unresolved module or unlinked crate `hosting`
+  --&gt; src/lib.rs:11:9
+   |
+11 |         hosting::add_to_waitlist();
+   |         ^^^^^^^ use of unresolved module or unlinked crate `hosting`
+   |
+   = help: if you wanted to use a crate named `hosting`, use `cargo add hosting` to add it to your `Cargo.toml`
+help: consider importing this module through its public re-export
+   |
+10 +     use crate::hosting;
+   |
+
+warning: unused import: `crate::front_of_house::hosting`
+ --&gt; src/lib.rs:7:5
+  |
+7 | use crate::front_of_house::hosting;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+For more information about this error, try `rustc --explain E0433`.
+warning: `restaurant` (lib) generated 1 warning
+error: could not compile `restaurant` (lib) due to 1 previous error; 1 warning emitted
+</code></pre>
+<p>Nota che c’è anche un avvertimento che indica che l’istruzione <code>use</code> non è più utilizzata nel suo ambito! Per risolvere questo problema, sposta l’istruzione <code>use</code> anche all’interno del modulo <code>customer</code>, oppure fai riferimento all’abbreviazione nel modulo genitore usando <code>super::hosting</code> all’interno del modulo figlio <code>customer</code>.</p>
+<h3 id="creare-percorsi-use-idiomatici"><a class="header" href="#creare-percorsi-use-idiomatici">Creare percorsi <code>use</code> idiomatici</a></h3>
+<p>Nella Lista 7-11, potresti esserti chiesto perché abbiamo specificato <code>use crate::front_of_house::hosting</code> e poi chiamato <code>hosting::add_to_waitlist</code> in <code>eat_at_restaurant</code>, invece di specificare il percorso <code>use</code> fino alla funzione <code>add_to_waitlist</code> per ottenere lo stesso risultato, come nella Lista 7-13.</p>
+<figure class="listing" id="listing-7-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+    }
+}
+
+use crate::front_of_house::hosting::add_to_waitlist;
+
+pub fn eat_at_restaurant() {
+    add_to_waitlist();
+}</code></pre>
+<figcaption><a href="#listing-7-13">Listing 7-13</a>: Portare la funzione <code>add_to_waitlist</code> nell’ambito con <code>use</code>, il che non è idiomatico</figcaption>
+</figure>
+<p>Sebbene sia la Lista 7-11 che la Lista 7-13 svolgano lo stesso compito, la Lista 7-11 è il modo idiomatico per portare una funzione nell’ambito con <code>use</code>. Portare il modulo genitore della funzione nell’ambito con <code>use</code> significa che dobbiamo specificare il modulo genitore quando chiamiamo la funzione. Specificare il modulo genitore quando si chiama la funzione rende chiaro che la funzione non è definita localmente, minimizzando al contempo la ripetizione del percorso completo. Il codice nella Lista 7-13 non è chiaro su dove sia definito <code>add_to_waitlist</code>.</p>
+<p>D’altra parte, quando si portano in ambito struct, enum e altri elementi con <code>use</code>, è idiomatico specificare il percorso completo. La Lista 7-14 mostra il modo idiomatico per portare la struct <code>HashMap</code> della libreria standard nell’ambito di una crate binaria.</p>
+<figure class="listing" id="listing-7-14">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::collections::HashMap;
+
+fn main() {
+    let mut map = HashMap::new();
+    map.insert(1, 2);
+}</code></pre>
+<figcaption><a href="#listing-7-14">Listing 7-14</a>: Portare <code>HashMap</code> nell’ambito in modo idiomatico</figcaption>
+</figure>
+<p>Non c’è una ragione forte dietro questa idiomia: è semplicemente la convenzione che è emersa, e le persone si sono abituate a leggere e scrivere codice Rust in questo modo.</p>
+<p>L’eccezione a questa idiomia è se stiamo portando in ambito due elementi con lo stesso nome tramite dichiarazioni <code>use</code>, perché Rust non lo consente. La Lista 7-15 mostra come portare in ambito due tipi <code>Result</code> che hanno lo stesso nome ma moduli genitori diversi, e come riferirsi a loro.</p>
+<figure class="listing" id="listing-7-15">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::fmt;
+use std::io;
+
+fn function1() -&gt; fmt::Result {
+    // --snip--
+<span class="boring">    Ok(())
+</span>}
+
+fn function2() -&gt; io::Result&lt;()&gt; {
+    // --snip--
+<span class="boring">    Ok(())
+</span>}</code></pre>
+<figcaption><a href="#listing-7-15">Listing 7-15</a>: Portare in ambito due tipi con lo stesso nome richiede l’uso dei loro moduli genitori.</figcaption>
+</figure>
+<p>Come puoi vedere, usare i moduli genitori distingue i due tipi <code>Result</code>. Se invece avessimo specificato <code>use std::fmt::Result</code> e <code>use std::io::Result</code>, avremmo due tipi <code>Result</code> nello stesso ambito, e Rust non saprebbe a quale dei due ci riferiamo quando usiamo <code>Result</code>.</p>
+<h3 id="fornire-nuovi-nomi-con-la-parola-chiave-as"><a class="header" href="#fornire-nuovi-nomi-con-la-parola-chiave-as">Fornire nuovi nomi con la parola chiave <code>as</code></a></h3>
+<p>C’è un’altra soluzione al problema di portare in ambito due tipi con lo stesso nome con <code>use</code>: dopo il percorso, possiamo specificare <code>as</code> e un nuovo nome locale, o <em>alias</em>, per il tipo. La Lista 7-16 mostra un altro modo per scrivere il codice della Lista 7-15 rinominando uno dei due tipi <code>Result</code> usando <code>as</code>.</p>
+<figure class="listing" id="listing-7-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::fmt::Result;
+use std::io::Result as IoResult;
+
+fn function1() -&gt; Result {
+    // --snip--
+<span class="boring">    Ok(())
+</span>}
+
+fn function2() -&gt; IoResult&lt;()&gt; {
+    // --snip--
+<span class="boring">    Ok(())
+</span>}</code></pre>
+<figcaption><a href="#listing-7-16">Listing 7-16</a>: Rinominare un tipo quando viene portato in ambito con la parola chiave <code>as</code></figcaption>
+</figure>
+<p>Nella seconda istruzione <code>use</code>, abbiamo scelto il nuovo nome <code>IoResult</code> per il tipo <code>std::io::Result</code>, che non entrerà in conflitto con il <code>Result</code> di <code>std::fmt</code> che abbiamo anche portato in ambito. La Lista 7-15 e la Lista 7-16 sono considerate idiomatiche, quindi la scelta spetta a te!</p>
+<h3 id="riesportare-nomi-con-pub-use"><a class="header" href="#riesportare-nomi-con-pub-use">Riesportare nomi con <code>pub use</code></a></h3>
+<p>Quando portiamo un nome in ambito con la parola chiave <code>use</code>, il nome è privato per l’ambito in cui l’abbiamo importato. Per consentire al codice esterno a quell’ambito di riferirsi a quel nome come se fosse stato definito in quell’ambito, possiamo combinare <code>pub</code> e <code>use</code>. Questa tecnica è chiamata <em>riesportazione</em> perché portiamo un elemento in ambito ma rendiamo anche quell’elemento disponibile affinché altri possano portarlo nei loro ambiti.</p>
+<p>La Lista 7-17 mostra il codice della Lista 7-11 con <code>use</code> nel modulo radice cambiato in <code>pub use</code>.</p>
+<figure class="listing" id="listing-7-17">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">mod front_of_house {
+    pub mod hosting {
+        pub fn add_to_waitlist() {}
+    }
+}
+
+pub use crate::front_of_house::hosting;
+
+pub fn eat_at_restaurant() {
+    hosting::add_to_waitlist();
+}</code></pre>
+<figcaption><a href="#listing-7-17">Listing 7-17</a>: Rendere un nome disponibile per qualsiasi codice da un nuovo ambito con <code>pub use</code></figcaption>
+</figure>
+<p>Prima di questa modifica, il codice esterno avrebbe dovuto chiamare la funzione <code>add_to_waitlist</code> usando il percorso <code>restaurant::front_of_house::hosting::add_to_waitlist()</code>, il che avrebbe anche richiesto che il modulo <code>front_of_house</code> fosse marcato come <code>pub</code>. Ora che questa <code>pub use</code> ha riesportato il modulo <code>hosting</code> dal modulo radice, il codice esterno può usare il percorso <code>restaurant::hosting::add_to_waitlist()</code> invece.</p>
+<p>La riesportazione è utile quando la struttura interna del tuo codice è diversa da come i programmatori che chiamano il tuo codice penserebbero al dominio. Ad esempio, in questa metafora del ristorante, le persone che gestiscono il ristorante pensano in termini di “sala” e “cucina”. Ma i clienti che visitano un ristorante probabilmente non penseranno alle parti del ristorante in questi termini. Con <code>pub use</code>, possiamo scrivere il nostro codice con una struttura ma esporne una diversa. Facendo ciò, rendiamo la nostra libreria ben organizzata sia per i programmatori che lavorano sulla libreria sia per i programmatori che la chiamano. Esamineremo un altro esempio di <code>pub use</code> e di come influisce sulla documentazione della tua crate in <a href="ch14-02-publishing-to-crates-io.html#exporting-a-convenient-public-api-with-pub-use">“Esportare un’API pubblica conveniente”</a><!-- ignore --> nel Capitolo 14.</p>
+<h3 id="utilizzare-pacchetti-esterni"><a class="header" href="#utilizzare-pacchetti-esterni">Utilizzare pacchetti esterni</a></h3>
+<p>Nel Capitolo 2, abbiamo programmato un progetto di gioco a indovinare che usava un pacchetto esterno chiamato <code>rand</code> per ottenere numeri casuali. Per usare <code>rand</code> nel nostro progetto, abbiamo aggiunto questa riga a <em>Cargo.toml</em>:</p>
+<!-- When updating the version of `rand` used, also update the version of
+`rand` used in these files so they all match:
+* ch02-00-guessing-game-tutorial.md
+* ch14-03-cargo-workspaces.md
+-->
+<figure class="listing">
+<span class="file-name">Filename: Cargo.toml</span>
+<pre><code class="language-toml">rand = "0.8.5"
+</code></pre>
+</figure>
+<p>Aggiungere <code>rand</code> come dipendenza in <em>Cargo.toml</em> dice a Cargo di scaricare il pacchetto <code>rand</code> e le sue dipendenze da <a href="https://crates.io/">crates.io</a> e rendere <code>rand</code> disponibile al nostro progetto.</p>
+<p>Poi, per portare le definizioni di <code>rand</code> nell’ambito del nostro pacchetto, abbiamo aggiunto una riga <code>use</code> che inizia con il nome della crate, <code>rand</code>, e abbiamo elencato gli elementi che volevamo portare in ambito. Ricorda che in <a href="ch02-00-guessing-game-tutorial.html#generating-a-random-number">“Generare un numero casuale”</a><!-- ignore --> nel Capitolo 2, abbiamo portato il trait <code>Rng</code> in ambito e chiamato la funzione <code>rand::thread_rng</code>:</p>
+<pre><code class="language-rust ignore"><span class="boring">use std::io;
+</span><span class="boring">
+</span>use rand::Rng;
+
+fn main() {
+<span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span>    let secret_number = rand::thread_rng().gen_range(1..=100);
+<span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span>}</code></pre>
+<p>I membri della comunità Rust hanno reso disponibili molti pacchetti su <a href="https://crates.io/">crates.io</a>, e includerne uno nel tuo pacchetto comporta gli stessi passaggi: elencarli nel file <em>Cargo.toml</em> del tuo pacchetto e usare <code>use</code> per portare gli elementi dalle loro crate in ambito.</p>
+<p>Nota che anche la libreria standard <code>std</code> è una crate esterna al nostro pacchetto. Poiché la libreria standard viene distribuita con il linguaggio Rust, non dobbiamo modificare <em>Cargo.toml</em> per includere <code>std</code>. Ma dobbiamo riferirci ad essa con <code>use</code> per portare gli elementi da lì nell’ambito del nostro pacchetto. Ad esempio, con <code>HashMap</code> useremmo questa riga:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::collections::HashMap;
+<span class="boring">}</span></code></pre>
+<p>Questo è un percorso assoluto che inizia con <code>std</code>, il nome della crate della libreria standard.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="using-nested-paths-to-clean-up-large-use-lists"></a></p>
+<h3 id="utilizzare-percorsi-annidati-per-ripulire-le-liste-use"><a class="header" href="#utilizzare-percorsi-annidati-per-ripulire-le-liste-use">Utilizzare percorsi annidati per ripulire le liste <code>use</code></a></h3>
+<p>Se stiamo usando più elementi definiti nella stessa crate o nello stesso modulo, elencare ogni elemento su una riga separata può occupare molto spazio verticale nei nostri file. Ad esempio, queste due istruzioni <code>use</code> che avevamo nel gioco a indovinare nella Lista 2-4 portano elementi da <code>std</code> in ambito:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use rand::Rng;
+</span>// --snip--
+use std::cmp::Ordering;
+use std::io;
+// --snip--
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">
+</span><span class="boring">    match guess.cmp(&amp;secret_number) {
+</span><span class="boring">        Ordering::Less =&gt; println!("Too small!"),
+</span><span class="boring">        Ordering::Greater =&gt; println!("Too big!"),
+</span><span class="boring">        Ordering::Equal =&gt; println!("You win!"),
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>Invece, possiamo usare percorsi annidati per portare gli stessi elementi in ambito in una sola riga. Lo facciamo specificando la parte comune del percorso, seguita da due punti, e poi parentesi graffe attorno a una lista delle parti dei percorsi che differiscono, come mostrato nella Lista 7-18.</p>
+<figure class="listing" id="listing-7-18">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use rand::Rng;
+</span>// --snip--
+use std::{cmp::Ordering, io};
+// --snip--
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    println!("Guess the number!");
+</span><span class="boring">
+</span><span class="boring">    let secret_number = rand::thread_rng().gen_range(1..=100);
+</span><span class="boring">
+</span><span class="boring">    println!("The secret number is: {secret_number}");
+</span><span class="boring">
+</span><span class="boring">    println!("Please input your guess.");
+</span><span class="boring">
+</span><span class="boring">    let mut guess = String::new();
+</span><span class="boring">
+</span><span class="boring">    io::stdin()
+</span><span class="boring">        .read_line(&amp;mut guess)
+</span><span class="boring">        .expect("Failed to read line");
+</span><span class="boring">
+</span><span class="boring">    let guess: u32 = guess.trim().parse().expect("Please type a number!");
+</span><span class="boring">
+</span><span class="boring">    println!("You guessed: {guess}");
+</span><span class="boring">
+</span><span class="boring">    match guess.cmp(&amp;secret_number) {
+</span><span class="boring">        Ordering::Less =&gt; println!("Too small!"),
+</span><span class="boring">        Ordering::Greater =&gt; println!("Too big!"),
+</span><span class="boring">        Ordering::Equal =&gt; println!("You win!"),
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-7-18">Listing 7-18</a>: Specificare un percorso annidato per portare in ambito più elementi con lo stesso prefisso</figcaption>
+</figure>
+<p>In programmi più grandi, portare in ambito molti elementi dalla stessa crate o modulo usando percorsi annidati può ridurre notevolmente il numero di separate istruzioni <code>use</code> necessarie!</p>
+<p>Possiamo usare un percorso annidato a qualsiasi livello di un percorso, il che è utile quando si combinano due istruzioni <code>use</code> che condividono un sottopercorso. Ad esempio, la Lista 7-19 mostra due istruzioni <code>use</code>: una che porta <code>std::io</code> in ambito e una che porta <code>std::io::Write</code> in ambito.</p>
+<figure class="listing" id="listing-7-19">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::io;
+use std::io::Write;</code></pre>
+<figcaption><a href="#listing-7-19">Listing 7-19</a>: Due istruzioni <code>use</code> dove una è un sottopercorso dell’altra</figcaption>
+</figure>
+<p>La parte comune di questi due percorsi è <code>std::io</code>, ed è il primo percorso completo. Per unire questi due percorsi in una singola istruzione <code>use</code>, possiamo usare <code>self</code> nel percorso annidato, come mostrato nella Lista 7-20.</p>
+<figure class="listing" id="listing-7-20">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::io::{self, Write};</code></pre>
+<figcaption><a href="#listing-7-20">Listing 7-20</a>: Combinare i percorsi della Lista 7-19 in una singola istruzione <code>use</code></figcaption>
+</figure>
+<p>Questa riga porta <code>std::io</code> e <code>std::io::Write</code> in ambito.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="the-glob-operator"></a></p>
+<h3 id="importare-elementi-con-loperatore-glob"><a class="header" href="#importare-elementi-con-loperatore-glob">Importare elementi con l’operatore glob</a></h3>
+<p>Se vogliamo portare in ambito <em>tutti</em> gli elementi pubblici definiti in un percorso, possiamo specificare quel percorso seguito dall’operatore glob <code>*</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>use std::collections::*;
+<span class="boring">}</span></code></pre>
+<p>Questa istruzione <code>use</code> porta tutti gli elementi pubblici definiti in <code>std::collections</code> nell’ambito corrente. Fai attenzione quando usi l’operatore glob! Glob può rendere più difficile capire quali nomi sono in ambito e dove è stato definito un nome usato nel tuo programma. Inoltre, se la dipendenza cambia le sue definizioni, anche ciò che hai importato cambia, il che può portare a errori del compilatore quando aggiorni la dipendenza se questa aggiunge una definizione con lo stesso nome di una tua definizione nello stesso ambito, ad esempio.</p>
+<p>L’operatore glob è spesso usato durante i test per portare tutto ciò che è sotto test nel modulo <code>tests</code>; ne parleremo in <a href="ch11-01-writing-tests.html#how-to-write-tests">“Come scrivere test”</a><!-- ignore --> nel Capitolo 11. L’operatore glob è anche talvolta usato come parte del pattern prelude: consulta la <a href="https://doc.rust-lang.org/std/prelude/index.html#other-preludes">documentazione della libreria standard</a><!-- ignore --> per maggiori informazioni su quel pattern.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch07-04-use&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`use` consente di fare riferimento agli elementi nel percorso utilizzato con nomi più brevi rispetto a quando non si usa `use`, riducendo la verbosità dei riferimenti.&#92;n&quot;,&quot;id&quot;:&quot;a162c2c8-aadf-4963-a997-02a1035f2459&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`use` riduce la verbosità nel riferirsi agli elementi del percorso utilizzato&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`use` copia il contenuto di un elemento da un modulo a un altro&quot;,&quot;`use` consente l&#39;accesso agli elementi aggirando le normali regole di privacy&quot;,&quot;`use` indica al compilatore che un elemento verrà utilizzato e deve essere ottimizzato&quot;],&quot;prompt&quot;:&quot;Quale delle seguenti affermazioni descrive meglio la funzione della parola chiave `use`?&quot;}},{&quot;context&quot;:&quot;Ci sono due percorsi per `a`: `parent::a` e `a`. Non ci sono percorsi per `b`, perché è privato. Ci sono tre percorsi per `c`:&#92;n`parent::child::c`, `child::c`, `alias::c`.&#92;n&quot;,&quot;id&quot;:&quot;eccc2099-9880-4628-8474-f1d55e2a4a4a&quot;,&quot;type&quot;:&quot;ShortAnswer&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;5&quot;},&quot;prompt&quot;:{&quot;prompt&quot;:&quot;Considera questo modulo e questa istruzione `use`:&#92;n&#92;n```&#92;npub mod parent {&#92;n  pub fn a() {}&#92;n  fn b() {}&#92;n  pub mod child {&#92;n    pub fn c() {}&#92;n  }&#92;n}&#92;n&#92;nfn main() {&#92;n  use parent::{*, child as alias};&#92;n  // ...&#92;n}&#92;n```&#92;n&#92;nAll&#39;interno di `main`, qual è il numero totale di percorsi che possono riferirsi a `a`, `b` o `c` (esclusi quelli che usano `self`, `super` o `crate`)?&#92;nScrivi la risposta come una cifra, ad esempio 0 o 1. Ad esempio, se gli unici due percorsi validi fossero `a` e `parent::b`, la risposta sarebbe 2.&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch07-05-separating-modules-into-different-files.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch07-05-separating-modules-into-different-files.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

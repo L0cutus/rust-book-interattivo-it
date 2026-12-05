@@ -1,0 +1,511 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>La costruzione di flusso di controllo match - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="the-match-control-flow-operator"></a></p>
+<h2 id="la-struttura-di-controllo-del-flusso-match"><a class="header" href="#la-struttura-di-controllo-del-flusso-match">La struttura di controllo del flusso <code>match</code></a></h2>
+<p>Rust possiede una struttura di controllo del flusso estremamente potente chiamata <code>match</code>, che ti consente di confrontare un valore con una serie di pattern e poi eseguire codice in base al pattern che corrisponde. I pattern possono essere composti da valori letterali, nomi di variabili, caratteri jolly e molte altre cose; il <a href="ch19-00-patterns.html">Capitolo 19</a><!-- ignore --> copre tutti i diversi tipi di pattern e cosa fanno. La potenza di <code>match</code> deriva dall’espressività dei pattern e dal fatto che il compilatore conferma che tutti i casi possibili siano gestiti.</p>
+<p>Pensa a un’espressione <code>match</code> come a una macchina per ordinare le monete: le monete scivolano lungo una pista con fori di dimensioni diverse lungo il percorso, e ogni moneta cade attraverso il primo foro che incontra in cui si adatta. Allo stesso modo, i valori passano attraverso ogni pattern in un <code>match</code>, e al primo pattern in cui il valore “si adatta”, il valore cade nel blocco di codice associato da utilizzare durante l’esecuzione.</p>
+<p>Parlando di monete, usiamole come esempio con <code>match</code>! Possiamo scrivere una funzione che prende una moneta statunitense sconosciuta e, in modo simile alla macchina per contare, determina quale moneta è e restituisce il suo valore in centesimi, come mostrato nella Lista 6-3.</p>
+<figure class="listing" id="listing-6-3">
+<pre class="playground"><code class="language-rust edition2024">enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter,
+}
+
+fn value_in_cents(coin: Coin) -&gt; u8 {
+    match coin {
+        Coin::Penny =&gt; 1,
+        Coin::Nickel =&gt; 5,
+        Coin::Dime =&gt; 10,
+        Coin::Quarter =&gt; 25,
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-6-3">Listing 6-3</a>: Un enum e un’espressione <code>match</code> che ha le varianti dell’enum come suoi pattern</figcaption>
+</figure>
+<p>Analizziamo il <code>match</code> nella funzione <code>value_in_cents</code>. Per prima cosa, elenchiamo la parola chiave <code>match</code> seguita da un’espressione, che in questo caso è il valore <code>coin</code>. Questo sembra molto simile a un’espressione condizionale usata con <code>if</code>, ma c’è una grande differenza: con <code>if</code>, la condizione deve valutare a un valore booleano, ma qui può essere di qualsiasi tipo. Il tipo di <code>coin</code> in questo esempio è l’enum <code>Coin</code> che abbiamo definito nella prima riga.</p>
+<p>Successivamente ci sono i rami del <code>match</code>. Un ramo ha due parti: un pattern e del codice. Il primo ramo qui ha un pattern che è il valore <code>Coin::Penny</code> e poi l’operatore <code>=&gt;</code> che separa il pattern e il codice da eseguire. Il codice in questo caso è solo il valore <code>1</code>. Ogni ramo è separato dal successivo da una virgola.</p>
+<p>Quando l’espressione <code>match</code> viene eseguita, confronta il valore risultante con il pattern di ogni ramo, in ordine. Se un pattern corrisponde al valore, viene eseguito il codice associato a quel pattern. Se quel pattern non corrisponde al valore, l’esecuzione continua al ramo successivo, proprio come in una macchina per ordinare le monete. Possiamo avere tutti i rami di cui abbiamo bisogno: nella Lista 6-3, il nostro <code>match</code> ha quattro rami.</p>
+<p>Il codice associato a ogni ramo è un’espressione, e il valore risultante dell’espressione nel ramo corrispondente è il valore che viene restituito per l’intera espressione <code>match</code>.</p>
+<p>In genere non usiamo le parentesi graffe se il codice del ramo match è breve, come nella Lista 6-3 dove ogni ramo restituisce semplicemente un valore. Se vuoi eseguire più righe di codice in un ramo match, devi usare le parentesi graffe, e la virgola che segue il ramo diventa opzionale. Ad esempio, il seguente codice stampa “Lucky penny!” ogni volta che il metodo viene chiamato con una <code>Coin::Penny</code>, ma restituisce comunque l’ultimo valore del blocco, <code>1</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">enum Coin {
+</span><span class="boring">    Penny,
+</span><span class="boring">    Nickel,
+</span><span class="boring">    Dime,
+</span><span class="boring">    Quarter,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn value_in_cents(coin: Coin) -&gt; u8 {
+    match coin {
+        Coin::Penny =&gt; {
+            println!("Lucky penny!");
+            1
+        }
+        Coin::Nickel =&gt; 5,
+        Coin::Dime =&gt; 10,
+        Coin::Quarter =&gt; 25,
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<h3 id="pattern-che-legano-valori"><a class="header" href="#pattern-che-legano-valori">Pattern che legano valori</a></h3>
+<p>Un’altra caratteristica utile dei rami match è che possono legarsi alle parti dei valori che corrispondono al pattern. Questo è il modo in cui possiamo estrarre valori dalle varianti enum.</p>
+<p>Come esempio, cambiamo una delle nostre varianti enum per contenere dati al suo interno. Dal 1999 al 2008, gli Stati Uniti hanno coniato monete da 25 centesimi (quarters) con design diversi per ciascuno dei 50 stati su un lato. Nessun’altra moneta aveva design statali, quindi solo le monete da 25 centesimi hanno questo valore extra. Possiamo aggiungere queste informazioni al nostro <code>enum</code> modificando la variante <code>Quarter</code> per includere un valore <code>UsState</code> memorizzato al suo interno, come abbiamo fatto nella Lista 6-4.</p>
+<figure class="listing" id="listing-6-4">
+<pre class="playground"><code class="language-rust edition2024">#[derive(Debug)] // so we can inspect the state in a minute
+enum UsState {
+    Alabama,
+    Alaska,
+    // --snip--
+}
+
+enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter(UsState),
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-6-4">Listing 6-4</a>: Un enum <code>Coin</code> in cui la variante <code>Quarter</code> contiene anche un valore <code>UsState</code></figcaption>
+</figure>
+<p>Immaginiamo che un amico stia cercando di collezionare tutte le 50 monete da 25 centesimi degli stati. Mentre ordiniamo il nostro spicciolo per tipo di moneta, chiameremo anche il nome dello stato associato a ogni moneta da 25 centesimi, così che se è una che il nostro amico non ha, può aggiungerla alla sua collezione.</p>
+<p>Nell’espressione match per questo codice, aggiungiamo una variabile chiamata <code>state</code> al pattern che corrisponde ai valori della variante <code>Coin::Quarter</code>. Quando una <code>Coin::Quarter</code> corrisponde, la variabile <code>state</code> si legherà al valore dello stato di quella moneta. Quindi, possiamo usare <code>state</code> nel codice per quel ramo, così:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#[derive(Debug)]
+</span><span class="boring">enum UsState {
+</span><span class="boring">    Alabama,
+</span><span class="boring">    Alaska,
+</span><span class="boring">    // --snip--
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">enum Coin {
+</span><span class="boring">    Penny,
+</span><span class="boring">    Nickel,
+</span><span class="boring">    Dime,
+</span><span class="boring">    Quarter(UsState),
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn value_in_cents(coin: Coin) -&gt; u8 {
+    match coin {
+        Coin::Penny =&gt; 1,
+        Coin::Nickel =&gt; 5,
+        Coin::Dime =&gt; 10,
+        Coin::Quarter(state) =&gt; {
+            println!("State quarter from {state:?}!");
+            25
+        }
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    value_in_cents(Coin::Quarter(UsState::Alaska));
+</span><span class="boring">}</span></code></pre>
+<p>Se chiamassimo <code>value_in_cents(Coin::Quarter(UsState::Alaska))</code>, <code>coin</code> sarebbe <code>Coin::Quarter(UsState::Alaska)</code>. Quando confrontiamo quel valore con ciascuno dei rami match, nessuno corrisponde finché non raggiungiamo <code>Coin::Quarter(state)</code>. A quel punto, il legame per <code>state</code> sarà il valore <code>UsState::Alaska</code>. Possiamo quindi usare quel legame nell’espressione <code>println!</code>, ottenendo così il valore dello stato interno dalla variante enum <code>Coin</code> per <code>Quarter</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="matching-with-optiont"></a></p>
+<h3 id="il-pattern-match-per-optiont"><a class="header" href="#il-pattern-match-per-optiont">Il pattern <code>match</code> per <code>Option&lt;T&gt;</code></a></h3>
+<p>Nella sezione precedente, volevamo ottenere il valore <code>T</code> interno dal caso <code>Some</code> quando usavamo <code>Option&lt;T&gt;</code>; possiamo anche gestire <code>Option&lt;T&gt;</code> usando <code>match</code>, come abbiamo fatto con l’enum <code>Coin</code>! Invece di confrontare monete, confronteremo le varianti di <code>Option&lt;T&gt;</code>, ma il modo in cui funziona l’espressione <code>match</code> rimane lo stesso.</p>
+<p>Diciamo che vogliamo scrivere una funzione che prende un <code>Option&lt;i32&gt;</code> e, se c’è un valore all’interno, aggiunge 1 a quel valore. Se non c’è un valore all’interno, la funzione dovrebbe restituire il valore <code>None</code> e non tentare di eseguire alcuna operazione.</p>
+<p>Questa funzione è molto facile da scrivere, grazie a <code>match</code>, e assomiglierà alla Lista 6-5.</p>
+<figure class="listing" id="listing-6-5">
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    fn plus_one(x: Option&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+        match x {
+            None =&gt; None,
+            Some(i) =&gt; Some(i + 1),
+        }
+    }
+
+    let five = Some(5);
+    let six = plus_one(five);
+    let none = plus_one(None);
+<span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-6-5">Listing 6-5</a>: A function that uses a <code>match</code> expression on an <code>Option&lt;i32&gt;</code></figcaption>
+</figure>
+<p>Esaminiamo più in dettaglio la prima esecuzione di <code>plus_one</code>. Quando chiamiamo <code>plus_one(five)</code>, la variabile <code>x</code> nel corpo di <code>plus_one</code> avrà il valore <code>Some(5)</code>. Confrontiamo quindi questo valore con ogni ramo match:</p>
+<pre><code class="language-rust ignore"><span class="boring">fn main() {
+</span><span class="boring">    fn plus_one(x: Option&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+</span><span class="boring">        match x {
+</span>            None =&gt; None,
+<span class="boring">            Some(i) =&gt; Some(i + 1),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    let five = Some(5);
+</span><span class="boring">    let six = plus_one(five);
+</span><span class="boring">    let none = plus_one(None);
+</span><span class="boring">}</span></code></pre>
+<p>Il valore <code>Some(5)</code> non corrisponde al pattern <code>None</code>, quindi continuiamo al ramo successivo:</p>
+<pre><code class="language-rust ignore"><span class="boring">fn main() {
+</span><span class="boring">    fn plus_one(x: Option&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+</span><span class="boring">        match x {
+</span><span class="boring">            None =&gt; None,
+</span>            Some(i) =&gt; Some(i + 1),
+<span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    let five = Some(5);
+</span><span class="boring">    let six = plus_one(five);
+</span><span class="boring">    let none = plus_one(None);
+</span><span class="boring">}</span></code></pre>
+<p><code>Some(5)</code> corrisponde a <code>Some(i)</code>? Sì! Abbiamo la stessa variante. <code>i</code> si lega al valore contenuto in <code>Some</code>, quindi <code>i</code> assume il valore <code>5</code>. Il codice nel ramo match viene quindi eseguito, quindi aggiungiamo 1 al valore di <code>i</code> e creiamo un nuovo valore <code>Some</code> con il nostro totale <code>6</code> all’interno.</p>
+<p>Ora consideriamo la seconda chiamata di <code>plus_one</code> nella Lista 6-5, dove <code>x</code> è <code>None</code>. Entriamo nel <code>match</code> e confrontiamo con il primo ramo:</p>
+<pre><code class="language-rust ignore"><span class="boring">fn main() {
+</span><span class="boring">    fn plus_one(x: Option&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+</span><span class="boring">        match x {
+</span>            None =&gt; None,
+<span class="boring">            Some(i) =&gt; Some(i + 1),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    let five = Some(5);
+</span><span class="boring">    let six = plus_one(five);
+</span><span class="boring">    let none = plus_one(None);
+</span><span class="boring">}</span></code></pre>
+<p>Corrisponde! Non c’è alcun valore a cui aggiungere, quindi il programma si ferma e restituisce il valore <code>None</code> sul lato destro di <code>=&gt;</code>. Poiché il primo ramo ha corrisposto, nessun altro ramo viene confrontato.</p>
+<p>Combinare <code>match</code> ed enum è utile in molte situazioni. Vedrai questo pattern spesso nel codice Rust: <code>match</code> contro un enum, lega una variabile ai dati interni, e poi esegui codice in base ad essi. È un po’ complicato all’inizio, ma una volta che ci si abitua, si vorrà averlo in tutti i linguaggi. È costantemente un preferito dagli utenti.</p>
+<h3 id="i-match-sono-esaustivi"><a class="header" href="#i-match-sono-esaustivi">I match sono esaustivi</a></h3>
+<p>C’è un altro aspetto di <code>match</code> di cui dobbiamo discutere: i pattern dei rami devono coprire tutte le possibilità. Considera questa versione della nostra funzione <code>plus_one</code>, che ha un bug e non compila:</p>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">fn main() {
+</span>    fn plus_one(x: Option&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+        match x {
+            Some(i) =&gt; Some(i + 1),
+        }
+    }
+<span class="boring">
+</span><span class="boring">    let five = Some(5);
+</span><span class="boring">    let six = plus_one(five);
+</span><span class="boring">    let none = plus_one(None);
+</span><span class="boring">}</span></code></pre>
+<p>Non abbiamo gestito il caso <code>None</code>, quindi questo codice causerà un bug. Per fortuna, è un bug che Rust sa come catturare. Se proviamo a compilare questo codice, otterremo questo errore:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling enums v0.1.0 (file:///projects/enums)
+error[E0004]: non-exhaustive patterns: `None` not covered
+ --&gt; src/main.rs:3:15
+  |
+3 |         match x {
+  |               ^ pattern `None` not covered
+  |
+note: `Option&lt;i32&gt;` defined here
+ --&gt; /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/option.rs:593:1
+ ::: /rustc/1159e78c4747b02ef996e55082b704c09b970588/library/core/src/option.rs:597:5
+  |
+  = note: not covered
+  = note: the matched value is of type `Option&lt;i32&gt;`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+  |
+4 ~             Some(i) =&gt; Some(i + 1),
+5 ~             None =&gt; todo!(),
+  |
+
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `enums` (bin "enums") due to 1 previous error
+</code></pre>
+<p>Rust sa che non abbiamo coperto ogni possibile caso e sa anche quale pattern abbiamo dimenticato! I match in Rust sono <em>esaustivi</em>: dobbiamo esaurire ogni ultima possibilità affinché il codice sia valido. Specialmente nel caso di <code>Option&lt;T&gt;</code>, quando Rust ci impedisce di dimenticare di gestire esplicitamente il caso <code>None</code>, ci protegge dall’assumere che abbiamo un valore quando potremmo avere null, rendendo così impossibile l’errore da un miliardo di dollari discusso in precedenza.</p>
+<h3 id="pattern-catch-all-e-il-segnaposto-_"><a class="header" href="#pattern-catch-all-e-il-segnaposto-_">Pattern catch-all e il segnaposto <code>_</code></a></h3>
+<p>Usando gli enum, possiamo anche intraprendere azioni speciali per alcuni valori particolari, ma per tutti gli altri valori intraprendere un’azione predefinita. Immagina di implementare un gioco in cui, se ottieni un 3 al lancio dei dadi, il tuo giocatore non si muove ma ottiene invece un nuovo cappello elegante. Se ottieni un 7, il tuo giocatore perde un cappello elegante. Per tutti gli altri valori, il tuo giocatore si muove di quel numero di caselle sulla plancia di gioco. Ecco un <code>match</code> che implementa quella logica, con il risultato del lancio dei dadi codificato piuttosto che un valore casuale, e tutta l’altra logica rappresentata da funzioni senza corpi perché implementarle effettivamente è fuori dall’ambito (scope) di questo esempio:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let dice_roll = 9;
+    match dice_roll {
+        3 =&gt; add_fancy_hat(),
+        7 =&gt; remove_fancy_hat(),
+        other =&gt; move_player(other),
+    }
+
+    fn add_fancy_hat() {}
+    fn remove_fancy_hat() {}
+    fn move_player(num_spaces: u8) {}
+<span class="boring">}</span></code></pre>
+<p>Per i primi due rami, i pattern sono i valori letterali <code>3</code> e <code>7</code>. Per l’ultimo ramo che copre ogni altro valore possibile, il pattern è la variabile che abbiamo scelto di chiamare <code>other</code>. Il codice che viene eseguito per il ramo <code>other</code> usa la variabile passandola alla funzione <code>move_player</code>.</p>
+<p>Questo codice compila, anche se non abbiamo elencato tutti i valori possibili che un <code>u8</code> può avere, perché l’ultimo pattern corrisponderà a tutti i valori non specificati. Questo pattern catch-all soddisfa il requisito che <code>match</code> debba essere esaustivo. Nota che dobbiamo mettere il ramo catch-all per ultimo perché i pattern sono valutati in ordine. Se avessimo messo il ramo catch-all prima, gli altri rami non verrebbero mai eseguiti, quindi Rust ci avvertirà se aggiungiamo rami dopo un catch-all!</p>
+<p>Rust ha anche un pattern che possiamo usare quando vogliamo un catch-all ma non vogliamo <em>usare</em> il valore nel pattern catch-all: <code>_</code> è un pattern speciale che corrisponde a qualsiasi valore e non si lega a quel valore. Questo dice a Rust che non useremo il valore, quindi Rust non ci avvertirà su una variabile non utilizzata.</p>
+<p>Cambiamo le regole del gioco: ora, se ottieni qualsiasi cosa diversa da un 3 o un 7, devi rilanciare. Non abbiamo più bisogno di usare il valore catch-all, quindi possiamo cambiare il nostro codice per usare <code>_</code> invece della variabile chiamata <code>other</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let dice_roll = 9;
+    match dice_roll {
+        3 =&gt; add_fancy_hat(),
+        7 =&gt; remove_fancy_hat(),
+        _ =&gt; reroll(),
+    }
+
+    fn add_fancy_hat() {}
+    fn remove_fancy_hat() {}
+    fn reroll() {}
+<span class="boring">}</span></code></pre>
+<p>Questo esempio soddisfa anche il requisito di esaustività perché stiamo ignorando esplicitamente tutti gli altri valori nell’ultimo ramo; non abbiamo dimenticato nulla.</p>
+<p>Infine, cambiamo di nuovo le regole del gioco in modo che non accada nient’altro al tuo turno se ottieni qualsiasi cosa diversa da un 3 o un 7. Possiamo esprimerlo usando il valore unit (il tipo di tupla vuota che abbiamo menzionato nella sezione <a href="ch03-02-data-types.html#the-tuple-type">“Il tipo Tuple”</a><!-- ignore -->) come codice che va con il ramo <code>_</code>:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">fn main() {
+</span>    let dice_roll = 9;
+    match dice_roll {
+        3 =&gt; add_fancy_hat(),
+        7 =&gt; remove_fancy_hat(),
+        _ =&gt; (),
+    }
+
+    fn add_fancy_hat() {}
+    fn remove_fancy_hat() {}
+<span class="boring">}</span></code></pre>
+<p>Qui, stiamo dicendo esplicitamente a Rust che non useremo nessun altro valore che non corrisponda a un pattern in un ramo precedente, e non vogliamo eseguire alcun codice in questo caso.</p>
+<p>C’è altro sui pattern e sul matching che tratteremo nel <a href="ch19-00-patterns.html">Capitolo 19</a><!-- ignore -->.</p>
+<!-- BEGIN INTERVENTION: 1e4f082c-ffa4-4d33-8726-2dbcd72e1aa2 -->
+<h3 id="come-i-match-interagiscono-con-lownership"><a class="header" href="#come-i-match-interagiscono-con-lownership">Come i match interagiscono con l’ownership</a></h3>
+<p>Se un enum contiene dati non copiabili come una String, dovresti fare attenzione a se un match sposterà o presterà (borrow) quei dati. Ad esempio, questo programma che usa un <code>Option&lt;String&gt;</code> compila:</p>
+<div class="aquascope-embed" data-code="&quot; fn main() {&#92;nlet opt: Option&lt;String&gt; = &#92;n    Some(String::from(&#92;&quot;Hello world&#92;&quot;));&#92;n&#92;nmatch opt {&#92;n    Some(_) =&gt; println!(&#92;&quot;Some!&#92;&quot;),&#92;n    None =&gt; println!(&#92;&quot;None!&#92;&quot;)&#92;n};&#92;n&#92;nprintln!(&#92;&quot;{:?}&#92;&quot;, opt);&#92;n }&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,11],&quot;interp&quot;:{&quot;state_locations&quot;:[]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;permissions&quot;]" data-responses="{&quot;permissions&quot;:[{&quot;Ok&quot;:{&quot;body_range&quot;:{&quot;end&quot;:{&quot;column&quot;:2,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:1,&quot;line&quot;:0}},&quot;boundaries&quot;:[{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:9,&quot;line&quot;:4}},{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:17,&quot;line&quot;:9}}],&quot;loan_points&quot;:{&quot;0&quot;:{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:9}},&quot;1&quot;:{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:9}}},&quot;loan_regions&quot;:{&quot;0&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:9}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:0}},&quot;1&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:9}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:1}}},&quot;move_points&quot;:{},&quot;move_regions&quot;:{},&quot;steps&quot;:[{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:22,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:22,&quot;line&quot;:9}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:2,&quot;line&quot;:7},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:1,&quot;line&quot;:7}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:9},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:9}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:2},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:38,&quot;line&quot;:2}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:7,&quot;line&quot;:1},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:4,&quot;line&quot;:1}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:7},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:4}}}]}]}}]}" data-config="{&quot;boundaries&quot;:&quot;true&quot;,&quot;stepper&quot;:&quot;true&quot;}" data-no-interact="true"></div>
+
+<p>Ma se sostituiamo il segnaposto in <code>Some(_)</code> con un nome di variabile, come <code>Some(s)</code>, allora il programma NON compila:</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {&#92;nlet opt: Option&lt;String&gt; = &#92;n    Some(String::from(&#92;&quot;Hello world&#92;&quot;));&#92;n&#92;nmatch opt {&#92;n    // _ became s&#92;n    Some(s) =&gt; println!(&#92;&quot;Some: {}&#92;&quot;, s),&#92;n    None =&gt; println!(&#92;&quot;None!&#92;&quot;)&#92;n};&#92;n&#92;nprintln!(&#92;&quot;{:?}&#92;&quot;, opt);&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,12],&quot;interp&quot;:{&quot;state_locations&quot;:[]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[11]}}" data-operations="[&quot;permissions&quot;]" data-responses="{&quot;permissions&quot;:[{&quot;Ok&quot;:{&quot;body_range&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:11},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;boundaries&quot;:[{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:9,&quot;line&quot;:4}},{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}},{&quot;actual&quot;:{&quot;drop&quot;:false,&quot;read&quot;:false,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_moved&quot;:3,&quot;path_uninitialized&quot;:true,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}}],&quot;loan_points&quot;:{&quot;0&quot;:{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}},&quot;1&quot;:{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:10}},&quot;2&quot;:{&quot;end&quot;:{&quot;column&quot;:37,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}},&quot;3&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}},&quot;loan_regions&quot;:{&quot;0&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:0}},&quot;1&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:10}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:1}},&quot;2&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:37,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:2}},&quot;3&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:3}}},&quot;move_points&quot;:{},&quot;move_regions&quot;:{},&quot;steps&quot;:[{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:39,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:39,&quot;line&quot;:6}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:3},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:3},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:2},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:38,&quot;line&quot;:2}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:7,&quot;line&quot;:1},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:4,&quot;line&quot;:1}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:4}}}]}]}}]}" data-config="{&quot;boundaries&quot;:&quot;true&quot;,&quot;shouldFail&quot;:&quot;true&quot;,&quot;stepper&quot;:&quot;true&quot;}" data-no-interact="true"></div>
+
+<p><code>opt</code> è un enum semplice — il suo tipo è <code>Option&lt;String&gt;</code> e non un riferimento come <code>&amp;Option&lt;String&gt;</code>. Pertanto, un match su <code>opt</code> sposterà i campi non ignorati come <code>s</code>. Nota come <code>opt</code> perde i permessi di lettura e proprietà prima nel secondo programma rispetto al primo. Dopo l’espressione match, i dati all’interno di <code>opt</code> sono stati spostati, quindi è illegale leggere <code>opt</code> nella <code>println</code>.</p>
+<p>Se vogliamo dare un’occhiata a <code>opt</code> senza spostarne i contenuti, la soluzione idiomatica è fare il match su un riferimento:</p>
+<div class="aquascope-embed" data-code="&quot;fn main() {&#92;nlet opt: Option&lt;String&gt; = &#92;n    Some(String::from(&#92;&quot;Hello world&#92;&quot;));&#92;n&#92;n// opt became &amp;opt&#92;nmatch &amp;opt {&#92;n    Some(s) =&gt; println!(&#92;&quot;Some: {}&#92;&quot;, s),&#92;n    None =&gt; println!(&#92;&quot;None!&#92;&quot;)&#92;n};&#92;n&#92;nprintln!(&#92;&quot;{:?}&#92;&quot;, opt);&#92;n}&quot;" data-annotations="{&quot;hidden_lines&quot;:[1,12],&quot;interp&quot;:{&quot;state_locations&quot;:[]},&quot;stepper&quot;:{&quot;focused_lines&quot;:[],&quot;focused_paths&quot;:{}},&quot;boundaries&quot;:{&quot;focused_lines&quot;:[]}}" data-operations="[&quot;permissions&quot;]" data-responses="{&quot;permissions&quot;:[{&quot;Ok&quot;:{&quot;body_range&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:11},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:0}},&quot;boundaries&quot;:[{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:7,&quot;line&quot;:5}},{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:true,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}},{&quot;actual&quot;:{&quot;drop&quot;:true,&quot;read&quot;:true,&quot;write&quot;:false},&quot;data&quot;:{&quot;is_live&quot;:true,&quot;path_uninitialized&quot;:false,&quot;type_copyable&quot;:false,&quot;type_droppable&quot;:true,&quot;type_writeable&quot;:false},&quot;expected&quot;:{&quot;drop&quot;:false,&quot;read&quot;:true,&quot;write&quot;:false},&quot;location&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}}],&quot;loan_points&quot;:{&quot;0&quot;:{&quot;end&quot;:{&quot;column&quot;:10,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:6,&quot;line&quot;:5}},&quot;1&quot;:{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}},&quot;2&quot;:{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:10}},&quot;3&quot;:{&quot;end&quot;:{&quot;column&quot;:37,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}},&quot;4&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}},&quot;loan_regions&quot;:{&quot;0&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:10,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:6,&quot;line&quot;:5}},{&quot;end&quot;:{&quot;column&quot;:33,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:31,&quot;line&quot;:6}},{&quot;end&quot;:{&quot;column&quot;:37,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:0}},&quot;1&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:20,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:17,&quot;line&quot;:10}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:1}},&quot;2&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:10}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:2}},&quot;3&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:37,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:36,&quot;line&quot;:6}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:3}},&quot;4&quot;:{&quot;refined_ranges&quot;:[{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}],&quot;refiner_point&quot;:{&quot;Loan&quot;:4}}},&quot;move_points&quot;:{},&quot;move_regions&quot;:{},&quot;steps&quot;:[{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:29,&quot;line&quot;:7},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:29,&quot;line&quot;:7}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:10,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:6,&quot;line&quot;:5}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:29,&quot;line&quot;:7},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:12,&quot;line&quot;:7}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:12,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:12,&quot;line&quot;:5}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:5}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:0},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:10,&quot;line&quot;:5},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:6,&quot;line&quot;:5}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:22,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:22,&quot;line&quot;:10}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:2,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:1,&quot;line&quot;:8}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:1},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:1},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:1},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:1},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;read&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:21,&quot;line&quot;:10},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:10}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:39,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:39,&quot;line&quot;:6}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;Low&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:6},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:15,&quot;line&quot;:6}}}]},{&quot;location&quot;:{&quot;end&quot;:{&quot;column&quot;:38,&quot;line&quot;:2},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:38,&quot;line&quot;:2}},&quot;state&quot;:[{&quot;from&quot;:{&quot;end&quot;:{&quot;column&quot;:7,&quot;line&quot;:1},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:4,&quot;line&quot;:1}},&quot;state&quot;:[[&quot;opt&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}],[&quot;opt@Some.0&quot;,{&quot;is_live&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;loan_drop_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_read_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;loan_write_refined&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_moved&quot;:{&quot;type&quot;:&quot;None&quot;},&quot;path_uninitialized&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false},&quot;permissions&quot;:{&quot;drop&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;read&quot;:{&quot;type&quot;:&quot;High&quot;,&quot;value&quot;:true},&quot;write&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}},&quot;type_droppable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:true},&quot;type_writeable&quot;:{&quot;type&quot;:&quot;None&quot;,&quot;value&quot;:false}}]],&quot;to&quot;:{&quot;end&quot;:{&quot;column&quot;:1,&quot;line&quot;:8},&quot;filename&quot;:{&quot;private_use_as_methods_instead&quot;:0},&quot;start&quot;:{&quot;column&quot;:0,&quot;line&quot;:5}}}]}]}}]}" data-config="{&quot;boundaries&quot;:&quot;true&quot;,&quot;stepper&quot;:&quot;true&quot;}" data-no-interact="true"></div>
+
+<p>Rust “spingerà verso il basso” il riferimento dall’enum esterno, <code>&amp;Option&lt;String&gt;</code>, al campo interno, <code>&amp;String</code>. Pertanto <code>s</code> ha tipo <code>&amp;String</code>, e <code>opt</code> può essere usato dopo il match. Per capire meglio questo meccanismo di “spinta verso il basso”, vedi la sezione sulle <a href="https://doc.rust-lang.org/reference/patterns.html#binding-modes">modalità di binding</a> nella Rust Reference.</p>
+<!-- END INTERVENTION -->
+<div class="quiz-placeholder" data-quiz-name="&quot;ch06-02-match&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot; &#92;nOgni match viene valutato dall&#39;alto verso il basso. Sia il secondo che il terzo pattern sono applicabili, quindi viene usato il secondo.&#92;n&quot;,&quot;id&quot;:&quot;5b6e4016-c089-4cb3-96a7-ca9f88694488&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;5&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;enum Location {&#92;n  Point(i32),&#92;n  Range(i32, i32)&#92;n}&#92;n&#92;nfn main() {&#92;n  let l: Location = Location::Range(0, 5);&#92;n  let n = match l {&#92;n    Location::Point(_) =&gt; -1,&#92;n    Location::Range(_, 5) =&gt; 5,&#92;n    Location::Range(0, _) =&gt; 0,&#92;n    _ =&gt; -2&#92;n  };&#92;n  println!(&#92;&quot;{n}&#92;&quot;);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;Questa funzione &#92;&quot;scarta&#92;&quot; (unwraps) l&#39;option consumandone l&#39;ownership e recuperando il valore al suo interno, ma se non esiste alcun valore, ripiega restituendo `other`.&#92;nQuesta è una funzione reale della libreria standard!&#92;n&quot;,&quot;id&quot;:&quot;f7c361e0-733a-4d48-9809-736e3c1e2b67&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Restituisce l&#39;oggetto contenuto in `self` se esiste, altrimenti restituisce `other`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Restituisce un nuovo option contenente l&#39;oggetto dentro `self` se esiste, altrimenti `other`&quot;,&quot;Inserisce `other` in `self` se `self` non contiene già un valore&quot;,&quot;Restituisce un riferimento all&#39;oggetto dentro `self` se esiste, altrimenti `other`&quot;],&quot;prompt&quot;:&quot;Considera questo metodo implementato per il tipo `Option`:&#92;n&#92;n```&#92;nimpl&lt;T&gt; Option&lt;T&gt; {&#92;n  fn unwrap_or(self, other: T) -&gt; T {&#92;n    match self {&#92;n      Some(t) =&gt; t,&#92;n      None =&gt; other&#92;n    }&#92;n  }&#92;n}&#92;n```&#92;n&#92;nQuale frase descrive meglio il comportamento di questa funzione?&#92;n&quot;}},{&quot;context&quot;:&quot;Il ramo del match `Either::Right(s)` sposta il campo `s`, quindi `x` non può essere usato nella `println`.&#92;n&quot;,&quot;id&quot;:&quot;1e4f082c-ffa4-4d33-8726-2dbcd72e1aa2&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:13},&quot;prompt&quot;:{&quot;program&quot;:&quot;#[derive(Debug)]&#92;nenum Either {&#92;n  Left(usize),&#92;n  Right(String)&#92;n}&#92;n&#92;nfn main() {&#92;n  let x = Either::Right(String::from(&#92;&quot;Hello world&#92;&quot;));&#92;n  let value = match x {&#92;n    Either::Left(n) =&gt; n,&#92;n    Either::Right(s) =&gt; s.len()&#92;n  };&#92;n  println!(&#92;&quot;{x:?} {value}&#92;&quot;);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;Il `match` e l&#39;`if` svolgono la stessa funzione qui. Un match è come un `if` specializzato che verifica l&#39;uguaglianza dell&#39;oggetto su cui si fa il match.&#92;n&quot;,&quot;id&quot;:&quot;6e012d34-5c59-443e-85d9-385f0d7dee13&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Tutti gli input&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Nessun input&quot;,&quot;Alcuni, ma non tutti gli input&quot;],&quot;prompt&quot;:&quot;Considera queste due implementazioni di una funzione per decrementare due volte un numero senza segno.&#92;n&#92;n```&#92;nfn decr_twice_v1(n: u32) -&gt; Option&lt;u32&gt; {&#92;n  match n {&#92;n    0 =&gt; None,&#92;n    1 =&gt; None,&#92;n    n2 =&gt; Some(n2 - 2)&#92;n  }&#92;n}&#92;n&#92;nfn decr_twice_v2(n: u32) -&gt; Option&lt;u32&gt; {&#92;n  if n == 0 {&#92;n    None&#92;n  } else if n == 1 {&#92;n    None&#92;n  } else {&#92;n    Some(n - 2)&#92;n  }&#92;n}&#92;n```&#92;n&#92;nLe funzioni hanno lo stesso comportamento per:&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="aquascope/embed.iife.js"></script><link rel="stylesheet" type="text/css" href="aquascope/style.css">
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch06-01-defining-an-enum.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch06-03-if-let.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch06-01-defining-an-enum.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch06-03-if-let.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

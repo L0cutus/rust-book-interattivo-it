@@ -1,0 +1,547 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Pubblicare una crate su Crates.io - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="pubblicare-una-crate-su-cratesio"><a class="header" href="#pubblicare-una-crate-su-cratesio">Pubblicare una crate su Crates.io</a></h2>
+<p>Abbiamo usato pacchetti da <a href="https://crates.io/">crates.io</a><!-- ignore --> come dipendenze del nostro progetto, ma puoi anche condividere il tuo codice con altre persone pubblicando i tuoi pacchetti. Il registro delle crate su <a href="https://crates.io/">crates.io</a><!-- ignore --> distribuisce il codice sorgente dei tuoi pacchetti, quindi ospita principalmente codice open source.</p>
+<p>Rust e Cargo offrono funzionalità che rendono i tuoi pacchetti pubblicati più facili da trovare e usare. Discuteremo alcune di queste funzionalità e poi spiegheremo come pubblicare un pacchetto.</p>
+<h3 id="creare-commenti-di-documentazione-utili"><a class="header" href="#creare-commenti-di-documentazione-utili">Creare commenti di documentazione utili</a></h3>
+<p>Documentare accuratamente i tuoi pacchetti aiuterà gli altri utenti a sapere come e quando usarli, quindi vale la pena investire tempo nella scrittura della documentazione. Nel Capitolo 3, abbiamo discusso come commentare il codice Rust usando due barre, <code>//</code>. Rust ha anche un tipo particolare di commento per la documentazione, noto convenientemente come <em>commento di documentazione</em>, che genererà documentazione HTML. L’HTML mostra il contenuto dei commenti di documentazione per gli elementi dell’API pubblica destinati ai programmatori interessati a sapere come <em>usare</em> la tua crate, piuttosto che come la tua crate è <em>implementata</em>.</p>
+<p>I commenti di documentazione usano tre barre, <code>///</code>, invece di due e supportano la notazione Markdown per formattare il testo. Posiziona i commenti di documentazione appena prima dell’elemento che stanno documentando. La Listing 14-1 mostra i commenti di documentazione per una funzione <code>add_one</code> in una crate chiamata <code>my_crate</code>.</p>
+<figure class="listing" id="listing-14-1">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore">/// Adds one to the number given.
+///
+/// # Examples
+///
+/// ```
+/// let arg = 5;
+/// let answer = my_crate::add_one(arg);
+///
+/// assert_eq!(6, answer);
+/// ```
+pub fn add_one(x: i32) -&gt; i32 {
+    x + 1
+}</code></pre>
+<figcaption><a href="#listing-14-1">Listing 14-1</a>: Un commento di documentazione per una funzione</figcaption>
+</figure>
+<p>Qui, diamo una descrizione di ciò che fa la funzione <code>add_one</code>, iniziamo una sezione con l’intestazione <code>Examples</code> e poi forniamo codice che dimostra come usare la funzione <code>add_one</code>. Possiamo generare la documentazione HTML da questo commento di documentazione eseguendo <code>cargo doc</code>. Questo comando esegue lo strumento <code>rustdoc</code> distribuito con Rust e mette la documentazione HTML generata nella directory <em>target/doc</em>.</p>
+<p>Per comodità, eseguire <code>cargo doc --open</code> costruirà l’HTML per la documentazione della tua crate attuale (così come la documentazione per tutte le dipendenze della tua crate) e aprirà il risultato in un browser web. Naviga fino alla funzione <code>add_one</code> e vedrai come il testo nei commenti di documentazione viene renderizzato, come mostrato nella Figura 14-1.</p>
+<img alt="Documentazione HTML renderizzata per la funzione `add_one` di `my_crate`" src="img/trpl14-01.png" class="center" />
+<p><span class="caption">Figura 14-1: La documentazione HTML per la funzione <code>add_one</code></span></p>
+<h4 id="sezioni-comunemente-usate"><a class="header" href="#sezioni-comunemente-usate">Sezioni comunemente usate</a></h4>
+<p>Abbiamo usato l’intestazione Markdown <code># Examples</code> nella Listing 14-1 per creare una sezione nell’HTML con il titolo “Examples”. Ecco alcune altre sezioni che gli autori delle crate usano comunemente nella loro documentazione:</p>
+<ul>
+<li><strong>Panics</strong>: Questi sono gli scenari in cui la funzione documentata potrebbe andare in panic. I chiamanti della funzione che non vogliono che i loro programmi vadano in panic dovrebbero assicurarsi di non chiamare la funzione in queste situazioni.</li>
+<li><strong>Errors</strong>: Se la funzione restituisce un <code>Result</code>, descrivere i tipi di errori che potrebbero verificarsi e quali condizioni potrebbero causare il ritorno di quegli errori può essere utile per i chiamanti, così che possano scrivere codice per gestire i diversi tipi di errori in modi diversi.</li>
+<li><strong>Safety</strong>: Se la funzione è <code>unsafe</code> da chiamare (discutiamo l’unsafe nel Capitolo 20), dovrebbe esserci una sezione che spiega perché la funzione è unsafe e che copre gli invarianti che la funzione si aspetta che i chiamanti rispettino.</li>
+</ul>
+<p>La maggior parte dei commenti di documentazione non ha bisogno di tutte queste sezioni, ma questa è una buona checklist per ricordarti gli aspetti del tuo codice di cui gli utenti saranno interessati a sapere.</p>
+<h4 id="commenti-di-documentazione-come-test"><a class="header" href="#commenti-di-documentazione-come-test">Commenti di documentazione come test</a></h4>
+<p>Aggiungere blocchi di codice di esempio nei tuoi commenti di documentazione può aiutare a dimostrare come usare la tua libreria e ha un bonus aggiuntivo: eseguire <code>cargo test</code> eseguirà gli esempi di codice nella tua documentazione come test! Niente è meglio di una documentazione con esempi. Ma niente è peggio di esempi che non funzionano perché il codice è cambiato da quando la documentazione è stata scritta. Se eseguiamo <code>cargo test</code> con la documentazione per la funzione <code>add_one</code> dalla Listing 14-1, vedremo una sezione nei risultati dei test che assomiglia a questa:</p>
+<!-- manual-regeneration
+cd listings/ch14-more-about-cargo/listing-14-01/
+cargo test
+copy just the doc-tests section below
+-->
+<pre><code class="language-text">   Doc-tests my_crate
+
+running 1 test
+test src/lib.rs - add_one (line 5) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+</code></pre>
+<p>Ora, se modifichiamo sia la funzione che l’esempio in modo che l’<code>assert_eq!</code> nell’esempio vada in panic, ed eseguiamo di nuovo <code>cargo test</code>, vedremo che i doc test rilevano che l’esempio e il codice non sono sincronizzati tra loro!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="commenting-contained-items"></a></p>
+<h4 id="commenti-per-elementi-contenuti"><a class="header" href="#commenti-per-elementi-contenuti">Commenti per elementi contenuti</a></h4>
+<p>Lo stile del commento di documentazione <code>//!</code> aggiunge documentazione all’elemento che <em>contiene</em> i commenti piuttosto che agli elementi che <em>seguono</em> i commenti. Tipicamente usiamo questi commenti di documentazione all’interno del file radice della crate (<em>src/lib.rs</em> per convenzione) o all’interno di un modulo per documentare la crate o il modulo nel suo insieme.</p>
+<p>Per esempio, per aggiungere documentazione che descrive lo scopo della crate <code>my_crate</code> che contiene la funzione <code>add_one</code>, aggiungiamo commenti di documentazione che iniziano con <code>//!</code> all’inizio del file <em>src/lib.rs</em>, come mostrato nella Listing 14-2.</p>
+<figure class="listing" id="listing-14-2">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore">//! # My Crate
+//!
+//! `my_crate` is a collection of utilities to make performing certain
+//! calculations more convenient.
+
+/// Adds one to the number given.
+// --snip--
+<span class="boring">///
+</span><span class="boring">/// # Examples
+</span><span class="boring">///
+</span><span class="boring">/// ```
+</span><span class="boring">/// let arg = 5;
+</span><span class="boring">/// let answer = my_crate::add_one(arg);
+</span><span class="boring">///
+</span><span class="boring">/// assert_eq!(6, answer);
+</span><span class="boring">/// ```
+</span><span class="boring">pub fn add_one(x: i32) -&gt; i32 {
+</span><span class="boring">    x + 1
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-14-2">Listing 14-2</a>: La documentazione per la crate <code>my_crate</code> nel suo insieme</figcaption>
+</figure>
+<p>Nota che non c’è codice dopo l’ultima riga che inizia con <code>//!</code>. Poiché abbiamo iniziato i commenti con <code>//!</code> invece di <code>///</code>, stiamo documentando l’elemento che contiene questo commento piuttosto che un elemento che segue questo commento. In questo caso, quell’elemento è il file <em>src/lib.rs</em>, che è la radice della crate. Questi commenti descrivono l’intera crate.</p>
+<p>Quando eseguiamo <code>cargo doc --open</code>, questi commenti verranno visualizzati nella pagina principale della documentazione per <code>my_crate</code> sopra l’elenco degli elementi pubblici nella crate, come mostrato nella Figura 14-2.</p>
+<p>I commenti di documentazione all’interno degli elementi sono utili per descrivere crate e moduli in particolare. Usali per spiegare lo scopo generale del contenitore per aiutare i tuoi utenti a capire l’organizzazione della crate.</p>
+<img alt="Documentazione HTML renderizzata con un commento per la crate nel suo insieme" src="img/trpl14-02.png" class="center" />
+<p><span class="caption">Figura 14-2: La documentazione renderizzata per <code>my_crate</code>, incluso il commento che descrive la crate nel suo insieme</span></p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch14-02-publishing-to-crates-io-sec1&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;`//!` è appropriato per la documentazione a livello di modulo, mentre `///` serve per documentare singoli elementi come le funzioni.&#92;n&quot;,&quot;id&quot;:&quot;e2df0a8a-7bdd-40a3-9918-e4a856978cbb&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;`//!`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`///`&quot;,&quot;`//`&quot;],&quot;prompt&quot;:&quot;Supponiamo che tu stia pubblicando una libreria e voglia scrivere la documentazione dell&#39;intera libreria all&#39;inizio del file `lib.rs`.&#92;nLa documentazione deve essere preceduta dalla seguente sintassi di commento:&#92;n&quot;}},{&quot;context&quot;:&quot;L&#39;esempio errato verrà eseguito come doc-test e causerà il fallimento di `cargo test`.&#92;n&quot;,&quot;id&quot;:&quot;cfb65011-0578-4032-8aaa-b346b091602b&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Sì&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;No&quot;],&quot;prompt&quot;:&quot;Supponiamo che tu stia creando una libreria `worldly` con la seguente funzione in `lib.rs`:&#92;n&#92;n    /// Adds the string &#92;&quot;world&#92;&quot; to `s`.&#92;n    ///&#92;n    /// # Example&#92;n    /// ```&#92;n    /// let mut s = String::new();&#92;n    /// worldly::add_world(&amp;mut s);&#92;n    /// assert_eq!(s, &#92;&quot;Hello world&#92;&quot;);&#92;n    /// ```&#92;n    pub fn add_world(s: &amp;mut String) {&#92;n        s.push_str(&#92;&quot;world&#92;&quot;);&#92;n    }&#92;n&#92;n    #[test]&#92;n    fn test_add_world() {&#92;n        let mut s = String::new();&#92;n        add_world(&amp;mut s);&#92;n        assert_eq!(s, &#92;&quot;world&#92;&quot;);&#92;n    }&#92;n&#92;nSe esegui `cargo test`, qualche test fallirà?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="exporting-a-convenient-public-api-with-pub-use"></a></p>
+<h3 id="esportare-unapi-pubblica-conveniente"><a class="header" href="#esportare-unapi-pubblica-conveniente">Esportare un’API pubblica conveniente</a></h3>
+<p>La struttura della tua API pubblica è una considerazione importante quando pubblichi una crate. Le persone che usano la tua crate hanno meno familiarità con la struttura rispetto a te e potrebbero avere difficoltà a trovare i pezzi che vogliono usare se la tua crate ha una gerarchia di moduli ampia.</p>
+<p>Nel Capitolo 7, abbiamo trattato come rendere pubblici gli elementi usando la parola chiave <code>pub</code>, e come portare gli elementi in un ambito (scope) con la parola chiave <code>use</code>. Tuttavia, la struttura che ha senso per te mentre sviluppi una crate potrebbe non essere molto conveniente per i tuoi utenti. Potresti voler organizzare le tue struct in una gerarchia contenente più livelli, ma poi le persone che vogliono usare un tipo che hai definito in profondità nella gerarchia potrebbero avere difficoltà a scoprire che quel tipo esiste. Potrebbero anche essere infastidite dal dover inserire <code>use my_crate::some_module::another_module::UsefulType;</code> piuttosto che <code>use my_crate::UsefulType;</code>.</p>
+<p>La buona notizia è che se la struttura <em>non</em> è comoda da usare da un’altra libreria, non devi riorganizzare la tua organizzazione interna: invece, puoi riesportare gli elementi per creare una struttura pubblica diversa dalla tua struttura privata usando <code>pub use</code>. La <em>riesportazione</em> prende un elemento pubblico in una posizione e lo rende pubblico in un’altra posizione, come se fosse definito nell’altra posizione invece.</p>
+<p>Per esempio, supponiamo di aver creato una libreria chiamata <code>art</code> per modellare concetti artistici. All’interno di questa libreria ci sono due moduli: un modulo <code>kinds</code> contenente due enum chiamate <code>PrimaryColor</code> e <code>SecondaryColor</code> e un modulo <code>utils</code> contenente una funzione chiamata <code>mix</code>, come mostrato nella Listing 14-3.</p>
+<figure class="listing" id="listing-14-3">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground test_harness">//! # Art
+//!
+//! A library for modeling artistic concepts.
+
+pub mod kinds {
+    /// The primary colors according to the RYB color model.
+    pub enum PrimaryColor {
+        Red,
+        Yellow,
+        Blue,
+    }
+
+    /// The secondary colors according to the RYB color model.
+    pub enum SecondaryColor {
+        Orange,
+        Green,
+        Purple,
+    }
+}
+
+pub mod utils {
+    use crate::kinds::*;
+
+    /// Combines two primary colors in equal amounts to create
+    /// a secondary color.
+    pub fn mix(c1: PrimaryColor, c2: PrimaryColor) -&gt; SecondaryColor {
+        // --snip--
+<span class="boring">        unimplemented!();
+</span>    }
+}</code></pre>
+<figcaption><a href="#listing-14-3">Listing 14-3</a>: Una libreria <code>art</code> con elementi organizzati nei moduli <code>kinds</code> e <code>utils</code></figcaption>
+</figure>
+<p>La Figura 14-3 mostra come apparirebbe la pagina principale della documentazione per questa crate generata da <code>cargo doc</code>.</p>
+<img alt="Documentazione renderizzata per la crate `art` che elenca i moduli `kinds` e `utils`" src="img/trpl14-03.png" class="center" />
+<p><span class="caption">Figura 14-3: La pagina principale della documentazione per <code>art</code> che elenca i moduli <code>kinds</code> e <code>utils</code></span></p>
+<p>Nota che i tipi <code>PrimaryColor</code> e <code>SecondaryColor</code> non sono elencati nella pagina principale, né lo è la funzione <code>mix</code>. Dobbiamo cliccare su <code>kinds</code> e <code>utils</code> per vederli.</p>
+<p>Un’altra crate che dipende da questa libreria avrebbe bisogno di istruzioni <code>use</code> che portino gli elementi da <code>art</code> nell’ambito, specificando la struttura del modulo attualmente definita. La Listing 14-4 mostra un esempio di una crate che usa gli elementi <code>PrimaryColor</code> e <code>mix</code> dalla crate <code>art</code>.</p>
+<figure class="listing" id="listing-14-4">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use art::kinds::PrimaryColor;
+use art::utils::mix;
+
+fn main() {
+    let red = PrimaryColor::Red;
+    let yellow = PrimaryColor::Yellow;
+    mix(red, yellow);
+}</code></pre>
+<figcaption><a href="#listing-14-4">Listing 14-4</a>: Una crate che usa gli elementi della crate <code>art</code> con la sua struttura interna esportata</figcaption>
+</figure>
+<p>L’autore del codice nella Listing 14-4, che usa la crate <code>art</code>, ha dovuto capire che <code>PrimaryColor</code> è nel modulo <code>kinds</code> e <code>mix</code> è nel modulo <code>utils</code>. La struttura dei moduli della crate <code>art</code> è più rilevante per gli sviluppatori che lavorano sulla crate <code>art</code> che per quelli che la usano. La struttura interna non contiene alcuna informazione utile per qualcuno che cerca di capire come usare la crate <code>art</code>, ma piuttosto causa confusione perché gli sviluppatori che la usano devono capire dove guardare, e devono specificare i nomi dei moduli nelle istruzioni <code>use</code>.</p>
+<p>Per rimuovere l’organizzazione interna dall’API pubblica, possiamo modificare il codice della crate <code>art</code> nella Listing 14-3 per aggiungere istruzioni <code>pub use</code> per riesportare gli elementi al livello superiore, come mostrato nella Listing 14-5.</p>
+<figure class="listing" id="listing-14-5">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore">//! # Art
+//!
+//! A library for modeling artistic concepts.
+
+pub use self::kinds::PrimaryColor;
+pub use self::kinds::SecondaryColor;
+pub use self::utils::mix;
+
+pub mod kinds {
+    // --snip--
+<span class="boring">    /// The primary colors according to the RYB color model.
+</span><span class="boring">    pub enum PrimaryColor {
+</span><span class="boring">        Red,
+</span><span class="boring">        Yellow,
+</span><span class="boring">        Blue,
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    /// The secondary colors according to the RYB color model.
+</span><span class="boring">    pub enum SecondaryColor {
+</span><span class="boring">        Orange,
+</span><span class="boring">        Green,
+</span><span class="boring">        Purple,
+</span><span class="boring">    }
+</span>}
+
+pub mod utils {
+    // --snip--
+<span class="boring">    use crate::kinds::*;
+</span><span class="boring">
+</span><span class="boring">    /// Combines two primary colors in equal amounts to create
+</span><span class="boring">    /// a secondary color.
+</span><span class="boring">    pub fn mix(c1: PrimaryColor, c2: PrimaryColor) -&gt; SecondaryColor {
+</span><span class="boring">        SecondaryColor::Orange
+</span><span class="boring">    }
+</span>}</code></pre>
+<figcaption><a href="#listing-14-5">Listing 14-5</a>: Aggiungere istruzioni <code>pub use</code> per riesportare gli elementi</figcaption>
+</figure>
+<p>La documentazione dell’API che <code>cargo doc</code> genera per questa crate ora elencherà e collegherà le riesportazioni nella pagina principale, come mostrato nella Figura 14-4, rendendo i tipi <code>PrimaryColor</code> e <code>SecondaryColor</code> e la funzione <code>mix</code> più facili da trovare.</p>
+<img alt="Documentazione renderizzata per la crate `art` con le riesportazioni nella pagina principale" src="img/trpl14-04.png" class="center" />
+<p><span class="caption">Figura 14-4: La pagina principale della documentazione per <code>art</code> che elenca le riesportazioni</span></p>
+<p>Gli utenti della crate <code>art</code> possono ancora vedere e usare la struttura interna dalla Listing 14-3 come dimostrato nella Listing 14-4, oppure possono usare la struttura più conveniente nella Listing 14-5, come mostrato nella Listing 14-6.</p>
+<figure class="listing" id="listing-14-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use art::PrimaryColor;
+use art::mix;
+
+fn main() {
+    // --snip--
+<span class="boring">    let red = PrimaryColor::Red;
+</span><span class="boring">    let yellow = PrimaryColor::Yellow;
+</span><span class="boring">    mix(red, yellow);
+</span>}</code></pre>
+<figcaption><a href="#listing-14-6">Listing 14-6</a>: Un programma che usa gli elementi riesportati dalla crate <code>art</code></figcaption>
+</figure>
+<p>Nei casi in cui ci sono molti moduli annidati, riesportare i tipi al livello superiore con <code>pub use</code> può fare una differenza significativa nell’esperienza delle persone che usano la crate. Un altro uso comune di <code>pub use</code> è riesportare le definizioni di una dipendenza nella crate attuale per rendere le definizioni di quella crate parte dell’API pubblica della tua crate.</p>
+<p>Creare una struttura di API pubblica utile è più un’arte che una scienza, e puoi iterare per trovare l’API che funziona meglio per i tuoi utenti. Scegliere <code>pub use</code> ti dà flessibilità su come strutturi la tua crate internamente e disaccoppia quella struttura interna da ciò che presenti ai tuoi utenti. Guarda un po’ di codice delle crate che hai installato per vedere se la loro struttura interna differisce dalla loro API pubblica.</p>
+<h3 id="configurare-un-account-su-cratesio"><a class="header" href="#configurare-un-account-su-cratesio">Configurare un account su Crates.io</a></h3>
+<p>Prima di poter pubblicare qualsiasi crate, devi creare un account su <a href="https://crates.io/">crates.io</a><!-- ignore --> e ottenere un token API. Per farlo, visita la pagina principale su <a href="https://crates.io/">crates.io</a><!-- ignore --> e accedi tramite un account GitHub. (L’account GitHub è attualmente un requisito, ma il sito potrebbe supportare altri modi di creare un account in futuro.) Una volta effettuato l’accesso, visita le impostazioni del tuo account su <a href="https://crates.io/me/">https://crates.io/me/</a><!-- ignore --> e recupera la tua chiave API. Poi, esegui il comando <code>cargo login</code> e incolla la tua chiave API quando richiesto, così:</p>
+<pre><code class="language-console">$ cargo login
+abcdefghijklmnopqrstuvwxyz012345
+</code></pre>
+<p>Questo comando informerà Cargo del tuo token API e lo memorizzerà localmente in <em>~/.cargo/credentials.toml</em>. Nota che questo token è un segreto: non condividerlo con nessun altro. Se lo condividi con qualcuno per qualsiasi motivo, dovresti revocarlo e generare un nuovo token su <a href="https://crates.io/">crates.io</a><!-- ignore -->.</p>
+<h3 id="aggiungere-metadati-a-una-nuova-crate"><a class="header" href="#aggiungere-metadati-a-una-nuova-crate">Aggiungere metadati a una nuova crate</a></h3>
+<p>Supponiamo di avere una crate che vuoi pubblicare. Prima di pubblicare, dovrai aggiungere alcuni metadati nella sezione <code>[package]</code> del file <em>Cargo.toml</em> della crate.</p>
+<p>La tua crate avrà bisogno di un nome univoco. Mentre lavori su una crate localmente, puoi chiamare la crate come preferisci. Tuttavia, i nomi delle crate su <a href="https://crates.io/">crates.io</a><!-- ignore --> sono assegnati su base first-come, first-served. Una volta che un nome di crate è stato preso, nessun altro può pubblicare una crate con quel nome. Prima di tentare di pubblicare una crate, cerca il nome che vuoi usare. Se il nome è stato usato, dovrai trovare un altro nome e modificare il campo <code>name</code> nel file <em>Cargo.toml</em> sotto la sezione <code>[package]</code> per usare il nuovo nome per la pubblicazione, così:</p>
+<p><span class="filename">Nome file: Cargo.toml</span></p>
+<pre><code class="language-toml">[package]
+name = "guessing_game"
+</code></pre>
+<p>Anche se hai scelto un nome univoco, quando esegui <code>cargo publish</code> per pubblicare la crate a questo punto, riceverai un avvertimento e poi un errore:</p>
+<!-- manual-regeneration
+Create a new package with an unregistered name, making no further modifications
+  to the generated package, so it is missing the description and license fields.
+cargo publish
+copy just the relevant lines below
+-->
+<pre><code class="language-console">$ cargo publish
+    Updating crates.io index
+warning: manifest has no description, license, license-file, documentation, homepage or repository.
+See https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info.
+--snip--
+error: failed to publish to registry at https://crates.io
+
+Caused by:
+  the remote server responded with an error (status 400 Bad Request): missing or empty metadata fields: description, license. Please see https://doc.rust-lang.org/cargo/reference/manifest.html for more information on configuring these fields
+</code></pre>
+<p>Questo risulta in un errore perché ti mancano alcune informazioni cruciali: una descrizione e una licenza sono richieste affinché le persone sappiano cosa fa la tua crate e a quali condizioni possono usarla. In <em>Cargo.toml</em>, aggiungi una descrizione che sia solo una o due frasi, perché apparirà con la tua crate nei risultati di ricerca. Per il campo <code>license</code>, devi dare un <em>valore identificatore di licenza</em>. Il <a href="https://spdx.org/licenses/">Linux Foundation’s Software Package Data Exchange (SPDX)</a> elenca gli identificatori che puoi usare per questo valore. Per esempio, per specificare che hai licenziato la tua crate usando la Licenza MIT, aggiungi l’identificatore <code>MIT</code>:</p>
+<p><span class="filename">Nome file: Cargo.toml</span></p>
+<pre><code class="language-toml">[package]
+name = "guessing_game"
+license = "MIT"
+</code></pre>
+<p>Se vuoi usare una licenza che non appare nella SPDX, devi mettere il testo di quella licenza in un file, includere il file nel tuo progetto, e poi usare <code>license-file</code> per specificare il nome di quel file invece di usare la chiave <code>license</code>.</p>
+<p>Le indicazioni su quale licenza sia appropriata per il tuo progetto sono oltre l’ambito di questo libro. Molte persone nella comunità Rust licenziano i loro progetti nello stesso modo in cui Rust usa una doppia licenza di <code>MIT OR Apache-2.0</code>. Questa pratica dimostra che puoi anche specificare più identificatori di licenza separati da <code>OR</code> per avere più licenze per il tuo progetto.</p>
+<p>Con un nome univoco, la versione, la tua descrizione e una licenza aggiunti, il file <em>Cargo.toml</em> per un progetto pronto per la pubblicazione potrebbe assomigliare a questo:</p>
+<p><span class="filename">Nome file: Cargo.toml</span></p>
+<pre><code class="language-toml">[package]
+name = "guessing_game"
+version = "0.1.0"
+edition = "2024"
+description = "A fun game where you guess what number the computer has chosen."
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+</code></pre>
+<p><a href="https://doc.rust-lang.org/cargo/">La documentazione di Cargo</a> descrive altri metadati che puoi specificare per garantire che altri possano scoprire e usare la tua crate più facilmente.</p>
+<h3 id="pubblicare-su-cratesio"><a class="header" href="#pubblicare-su-cratesio">Pubblicare su Crates.io</a></h3>
+<p>Ora che hai creato un account, salvato il tuo token API, scelto un nome per la tua crate e specificato i metadati richiesti, sei pronto per pubblicare! Pubblicare una crate carica una versione specifica su <a href="https://crates.io/">crates.io</a><!-- ignore --> per l’uso da parte di altri.</p>
+<p>Fai attenzione, perché una pubblicazione è <em>permanente</em>. La versione non può mai essere sovrascritta, e il codice non può essere cancellato tranne in certe circostanze. Un obiettivo principale di Crates.io è agire come un archivio permanente di codice affinché le build di tutti i progetti che dipendono dalle crate da <a href="https://crates.io/">crates.io</a><!-- ignore --> continuino a funzionare. Permettere la cancellazione delle versioni renderebbe impossibile raggiungere quell’obiettivo. Tuttavia, non c’è limite al numero di versioni di crate che puoi pubblicare.</p>
+<p>Esegui di nuovo il comando <code>cargo publish</code>. Dovrebbe avere successo ora:</p>
+<!-- manual-regeneration
+go to some valid crate, publish a new version
+cargo publish
+copy just the relevant lines below
+-->
+<pre><code class="language-console">$ cargo publish
+    Updating crates.io index
+   Packaging guessing_game v0.1.0 (file:///projects/guessing_game)
+    Packaged 6 files, 1.2KiB (895.0B compressed)
+   Verifying guessing_game v0.1.0 (file:///projects/guessing_game)
+   Compiling guessing_game v0.1.0
+(file:///projects/guessing_game/target/package/guessing_game-0.1.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s
+   Uploading guessing_game v0.1.0 (file:///projects/guessing_game)
+    Uploaded guessing_game v0.1.0 to registry `crates-io`
+note: waiting for `guessing_game v0.1.0` to be available at registry
+`crates-io`.
+You may press ctrl-c to skip waiting; the crate should be available shortly.
+   Published guessing_game v0.1.0 at registry `crates-io`
+</code></pre>
+<p>Congratulazioni! Ora hai condiviso il tuo codice con la comunità Rust, e chiunque può facilmente aggiungere la tua crate come dipendenza del loro progetto.</p>
+<h3 id="pubblicare-una-nuova-versione-di-una-crate-esistente"><a class="header" href="#pubblicare-una-nuova-versione-di-una-crate-esistente">Pubblicare una nuova versione di una crate esistente</a></h3>
+<p>Quando hai apportato modifiche alla tua crate e sei pronto per rilasciare una nuova versione, cambi il valore <code>version</code> specificato nel tuo file <em>Cargo.toml</em> e ripubblichi. Usa le <a href="https://semver.org/">regole di Versionamento Semantico</a> per decidere quale sia un appropriato numero di versione successivo, basato sui tipi di modifiche che hai apportato. Poi, esegui <code>cargo publish</code> per caricare la nuova versione.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="removing-versions-from-cratesio-with-cargo-yank"></a>
+<a id="deprecating-versions-from-cratesio-with-cargo-yank"></a></p>
+<h3 id="deprecare-versioni-da-cratesio"><a class="header" href="#deprecare-versioni-da-cratesio">Deprecare versioni da Crates.io</a></h3>
+<p>Sebbene tu non possa rimuovere versioni precedenti di una crate, puoi impedire a qualsiasi progetto futuro di aggiungerle come nuova dipendenza. Questo è utile quando una versione di una crate è rotta per una ragione o per l’altra. In tali situazioni, Cargo supporta lo yanking di una versione di crate.</p>
+<p>Lo <em>yanking</em> di una versione impedisce a nuovi progetti di dipendere da quella versione mentre permette a tutti i progetti esistenti che dipendono da essa di continuare. Essenzialmente, uno yank significa che tutti i progetti con un <em>Cargo.lock</em> non si romperanno, e qualsiasi futuro file <em>Cargo.lock</em> generato non userà la versione yanked.</p>
+<p>Per yankare una versione di una crate, nella directory della crate che hai precedentemente pubblicato, esegui <code>cargo yank</code> e specifica quale versione vuoi yankare. Per esempio, se abbiamo pubblicato una crate chiamata <code>guessing_game</code> versione 1.0.1 e vogliamo yankarla, allora eseguiremmo il seguente nella directory del progetto per <code>guessing_game</code>:</p>
+<!-- manual-regeneration:
+cargo yank carol-test --version 2.1.0
+cargo yank carol-test --version 2.1.0 --undo
+-->
+<pre><code class="language-console">$ cargo yank --vers 1.0.1
+    Updating crates.io index
+        Yank guessing_game@1.0.1
+</code></pre>
+<p>Aggiungendo <code>--undo</code> al comando, puoi anche annullare uno yank e permettere ai progetti di iniziare a dipendere di nuovo da una versione:</p>
+<pre><code class="language-console">$ cargo yank --vers 1.0.1 --undo
+    Updating crates.io index
+      Unyank guessing_game@1.0.1
+</code></pre>
+<p>Uno yank <em>non</em> cancella alcun codice. Non può, per esempio, cancellare segreti caricati accidentalmente. Se ciò accade, devi reimpostare quei segreti immediatamente.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch14-02-publishing-to-crates-io-sec2&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Crates.io non consente di sovrascrivere le versioni pubblicate. La migliore opzione in queste situazioni è ritirare (yank) la versione con il bug e poi pubblicare una nuova versione come `v0.1.1`.&#92;n&quot;,&quot;id&quot;:&quot;7e4eeb62-55c2-443b-a8cc-fba060501245&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;È impossibile sovrascrivere una crate pubblicata a una data versione&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Aggiungi il flag `--overwrite-published` al comando `cargo publish`&quot;,&quot;Accedi a Crates.io ed elimina `v0.1.0` della crate pubblicata&quot;,&quot;Esegui `cargo yank` e poi esegui `cargo publish`&quot;],&quot;prompt&quot;:&quot;Supponiamo di pubblicare una libreria `foobar v0.1.0`. Dopo aver eseguito `cargo publish`, ti rendi conto che c&#39;è un bug in una delle tue funzioni. Quale delle seguenti opzioni descrive meglio come sovrascrivere la crate pubblicata alla stessa versione `v0.1.0`?&#92;n&quot;}},{&quot;context&quot;:&quot;Aggiungere documentazione alle funzioni pubbliche è certamente raccomandato, ma non è richiesto per impostazione predefinita. Nota che se vuoi che Rust consideri il codice non documentato come un errore, puoi aggiungere la seguente istruzione alla radice della tua libreria:&#92;n&#92;n```&#92;n#![deny(missing_docs)]&#92;n```&#92;n&quot;,&quot;id&quot;:&quot;84ac16a8-2460-4baf-8913-06da6e3603e6&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Aggiungere documentazione a ogni funzione pubblica della crate&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Aggiungere una licenza alla sezione `[package]` di `Cargo.toml`&quot;,&quot;Registrarsi e accedere a Crates.io&quot;,&quot;Selezionare un nome per la crate che non sia già registrato su Crates.io&quot;],&quot;prompt&quot;:&quot;Quale dei seguenti passaggi NON è richiesto per pubblicare una crate su Crates.io?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch14-01-release-profiles.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch14-03-cargo-workspaces.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch14-01-release-profiles.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch14-03-cargo-workspaces.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

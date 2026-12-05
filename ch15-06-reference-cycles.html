@@ -1,0 +1,549 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>I cicli di riferimenti possono causare perdite di memoria - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="i-cicli-di-riferimenti-possono-causare-perdite-di-memoria"><a class="header" href="#i-cicli-di-riferimenti-possono-causare-perdite-di-memoria">I cicli di riferimenti possono causare perdite di memoria</a></h2>
+<p>Le garanzie di sicurezza della memoria di Rust rendono difficile, ma non impossibile, creare accidentalmente memoria che non viene mai liberata (nota come <em>memory leak</em>). Prevenire completamente le perdite di memoria non è una delle garanzie di Rust, il che significa che le perdite di memoria sono sicure per la memoria in Rust. Possiamo vedere che Rust consente le perdite di memoria utilizzando <code>Rc&lt;T&gt;</code> e <code>RefCell&lt;T&gt;</code>: è possibile creare riferimenti in cui gli elementi si riferiscono l’uno all’altro in un ciclo. Questo crea perdite di memoria perché il conteggio dei riferimenti di ogni elemento nel ciclo non raggiungerà mai 0 e i valori non verranno mai eliminati.</p>
+<h3 id="creare-un-ciclo-di-riferimenti"><a class="header" href="#creare-un-ciclo-di-riferimenti">Creare un ciclo di riferimenti</a></h3>
+<p>Diamo un’occhiata a come potrebbe verificarsi un ciclo di riferimenti e come prevenirlo, partendo dalla definizione dell’enum <code>List</code> e di un metodo <code>tail</code> nel Listato 15-25.</p>
+<figure class="listing" id="listing-15-25">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use crate::List::{Cons, Nil};
+use std::cell::RefCell;
+use std::rc::Rc;
+
+#[derive(Debug)]
+enum List {
+    Cons(i32, RefCell&lt;Rc&lt;List&gt;&gt;),
+    Nil,
+}
+
+impl List {
+    fn tail(&amp;self) -&gt; Option&lt;&amp;RefCell&lt;Rc&lt;List&gt;&gt;&gt; {
+        match self {
+            Cons(_, item) =&gt; Some(item),
+            Nil =&gt; None,
+        }
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-15-25">Listing 15-25</a>: A cons list definition that holds a <code>RefCell&lt;T&gt;</code> in modo da poter modificare ciò a cui fa riferimento una variante <code>Cons</code></figcaption>
+</figure>
+<p>Stiamo usando un’altra variante della definizione di <code>List</code> del Listato 15-5. Il secondo elemento nella variante <code>Cons</code> è ora <code>RefCell&lt;Rc&lt;List&gt;&gt;</code>, il che significa che invece di avere la possibilità di modificare il valore <code>i32</code> come abbiamo fatto nel Listato 15-24, vogliamo modificare il valore <code>List</code> a cui punta una variante <code>Cons</code>. Stiamo anche aggiungendo un metodo <code>tail</code> per renderci comodo accedere al secondo elemento se abbiamo una variante <code>Cons</code>.</p>
+<p>Nel Listato 15-26, stiamo aggiungendo una funzione <code>main</code> che utilizza le definizioni del Listato 15-25. Questo codice crea una lista in <code>a</code> e una lista in <code>b</code> che punta alla lista in <code>a</code>. Quindi, modifica la lista in <code>a</code> per farla puntare a <code>b</code>, creando un ciclo di riferimenti. Ci sono istruzioni <code>println!</code> lungo il percorso per mostrare quali sono i conteggi dei riferimenti in vari punti di questo processo.</p>
+<figure class="listing" id="listing-15-26">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use crate::List::{Cons, Nil};
+</span><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::Rc;
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">enum List {
+</span><span class="boring">    Cons(i32, RefCell&lt;Rc&lt;List&gt;&gt;),
+</span><span class="boring">    Nil,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl List {
+</span><span class="boring">    fn tail(&amp;self) -&gt; Option&lt;&amp;RefCell&lt;Rc&lt;List&gt;&gt;&gt; {
+</span><span class="boring">        match self {
+</span><span class="boring">            Cons(_, item) =&gt; Some(item),
+</span><span class="boring">            Nil =&gt; None,
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let a = Rc::new(Cons(5, RefCell::new(Rc::new(Nil))));
+
+    println!("a initial rc count = {}", Rc::strong_count(&amp;a));
+    println!("a next item = {:?}", a.tail());
+
+    let b = Rc::new(Cons(10, RefCell::new(Rc::clone(&amp;a))));
+
+    println!("a rc count after b creation = {}", Rc::strong_count(&amp;a));
+    println!("b initial rc count = {}", Rc::strong_count(&amp;b));
+    println!("b next item = {:?}", b.tail());
+
+    if let Some(link) = a.tail() {
+        *link.borrow_mut() = Rc::clone(&amp;b);
+    }
+
+    println!("b rc count after changing a = {}", Rc::strong_count(&amp;b));
+    println!("a rc count after changing a = {}", Rc::strong_count(&amp;a));
+
+    // Uncomment the next line to see that we have a cycle;
+    // it will overflow the stack.
+    // println!("a next item = {:?}", a.tail());
+}</code></pre>
+<figcaption><a href="#listing-15-26">Listing 15-26</a>: Creare un ciclo di riferimenti di due valori <code>List</code> che si puntano a vicenda</figcaption>
+</figure>
+<p>Creiamo un’istanza <code>Rc&lt;List&gt;</code> che contiene un valore <code>List</code> nella variabile <code>a</code> con una lista iniziale di <code>5, Nil</code>. Quindi creiamo un’istanza <code>Rc&lt;List&gt;</code> che contiene un altro valore <code>List</code> nella variabile <code>b</code> che contiene il valore <code>10</code> e punta alla lista in <code>a</code>.</p>
+<p>Modifichiamo <code>a</code> in modo che punti a <code>b</code> invece che a <code>Nil</code>, creando un ciclo. Lo facciamo usando il metodo <code>tail</code> per ottenere un riferimento al <code>RefCell&lt;Rc&lt;List&gt;&gt;</code> in <code>a</code>, che mettiamo nella variabile <code>link</code>. Quindi, usiamo il metodo <code>borrow_mut</code> sul <code>RefCell&lt;Rc&lt;List&gt;&gt;</code> per cambiare il valore interno da un <code>Rc&lt;List&gt;</code> che contiene un valore <code>Nil</code> all’<code>Rc&lt;List&gt;</code> in <code>b</code>.</p>
+<p>Quando eseguiamo questo codice, mantenendo l’ultima <code>println!</code> commentata per il momento, otterremo questo output:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling cons-list v0.1.0 (file:///projects/cons-list)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running `target/debug/cons-list`
+a initial rc count = 1
+a next item = Some(RefCell { value: Nil })
+a rc count after b creation = 2
+b initial rc count = 1
+b next item = Some(RefCell { value: Cons(5, RefCell { value: Nil }) })
+b rc count after changing a = 2
+a rc count after changing a = 2
+</code></pre>
+<p>Il conteggio dei riferimenti delle istanze <code>Rc&lt;List&gt;</code> sia in <code>a</code> che in <code>b</code> è 2 dopo aver cambiato la lista in <code>a</code> per farla puntare a <code>b</code>. Alla fine di <code>main</code>, Rust elimina la variabile <code>b</code>, il che diminuisce il conteggio dei riferimenti dell’istanza <code>Rc&lt;List&gt;</code> di <code>b</code> da 2 a 1. La memoria che <code>Rc&lt;List&gt;</code> ha sull’heap non verrà eliminata a questo punto perché il suo conteggio dei riferimenti è 1, non 0. Quindi, Rust elimina <code>a</code>, il che diminuisce anche il conteggio dei riferimenti dell’istanza <code>Rc&lt;List&gt;</code> di <code>a</code> da 2 a 1. Anche la memoria di questa istanza non può essere eliminata, perché l’altra istanza <code>Rc&lt;List&gt;</code> fa ancora riferimento ad essa. La memoria allocata per la lista rimarrà non raccolta per sempre. Per visualizzare questo ciclo di riferimenti, abbiamo creato il diagramma nella Figura 15-4.</p>
+<img alt="Un rettangolo etichettato &#39;a&#39; che punta a un rettangolo contenente l&#39;intero 5. Un rettangolo etichettato &#39;b&#39; che punta a un rettangolo contenente l&#39;intero 10. Il rettangolo contenente 5 punta al rettangolo contenente 10, e il rettangolo contenente 10 punta di nuovo al rettangolo contenente 5, creando un ciclo." src="img/trpl15-04.svg" class="center" />
+<p><span class="caption">Figura 15-4: Un ciclo di riferimenti delle liste <code>a</code> e <code>b</code> che si puntano a vicenda</span></p>
+<p>Se si rimuove il commento dall’ultima <code>println!</code> e si esegue il programma, Rust cercherà di stampare questo ciclo con <code>a</code> che punta a <code>b</code> che punta ad <code>a</code> e così via fino a quando non sovraccaricherà lo stack.</p>
+<p>Rispetto a un programma del mondo reale, le conseguenze della creazione di un ciclo di riferimenti in questo esempio non sono molto gravi: subito dopo aver creato il ciclo di riferimenti, il programma termina. Tuttavia, se un programma più complesso avesse allocato molta memoria in un ciclo e l’avesse mantenuta per molto tempo, il programma utilizzerebbe più memoria del necessario e potrebbe sopraffare il sistema, esaurendo la memoria disponibile.</p>
+<p>Creare cicli di riferimenti non è facile, ma non è nemmeno impossibile. Se si hanno valori <code>RefCell&lt;T&gt;</code> che contengono valori <code>Rc&lt;T&gt;</code> o combinazioni nidificate simili di tipi con mutabilità interna e conteggio dei riferimenti, è necessario assicurarsi di non creare cicli; non ci si può affidare a Rust per individuarli. La creazione di un ciclo di riferimenti sarebbe un bug logico nel proprio programma che si dovrebbe minimizzare utilizzando test automatizzati, revisioni del codice e altre pratiche di sviluppo software.</p>
+<p>Un’altra soluzione per evitare i cicli di riferimenti è riorganizzare le proprie strutture dati in modo che alcuni riferimenti esprimano l’ownership e altri no. Di conseguenza, si possono avere cicli composti da alcune relazioni di ownership e alcune relazioni di non-ownership, e solo le relazioni di ownership influenzano se un valore può essere eliminato o meno. Nel Listato 15-25, vogliamo sempre che le varianti <code>Cons</code> possiedano la loro lista, quindi riorganizzare la struttura dati non è possibile. Diamo un’occhiata a un esempio utilizzando grafi composti da nodi genitore e nodi figlio per vedere quando le relazioni di non-ownership sono un modo appropriato per prevenire i cicli di riferimenti.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="preventing-reference-cycles-turning-an-rct-into-a-weakt"></a></p>
+<h3 id="prevenire-i-cicli-di-riferimenti-usando-weakt"><a class="header" href="#prevenire-i-cicli-di-riferimenti-usando-weakt">Prevenire i cicli di riferimenti usando <code>Weak&lt;T&gt;</code></a></h3>
+<p>Finora, abbiamo dimostrato che chiamare <code>Rc::clone</code> aumenta il <code>strong_count</code> di un’istanza <code>Rc&lt;T&gt;</code>, e un’istanza <code>Rc&lt;T&gt;</code> viene pulita solo se il suo <code>strong_count</code> è 0. È possibile creare anche un riferimento debole al valore all’interno di un’istanza <code>Rc&lt;T&gt;</code> chiamando <code>Rc::downgrade</code> e passando un riferimento all’<code>Rc&lt;T&gt;</code>. I <em>riferimenti forti</em> sono il modo in cui si può condividere l’ownership di un’istanza <code>Rc&lt;T&gt;</code>. I <em>riferimenti deboli</em> non esprimono una relazione di ownership e il loro conteggio non influenza quando un’istanza <code>Rc&lt;T&gt;</code> viene pulita. Non causeranno un ciclo di riferimenti, perché qualsiasi ciclo che coinvolge alcuni riferimenti deboli verrà interrotto una volta che il conteggio dei riferimenti forti dei valori coinvolti è 0.</p>
+<p>Quando si chiama <code>Rc::downgrade</code>, si ottiene un puntatore intelligente di tipo <code>Weak&lt;T&gt;</code>. Invece di aumentare il <code>strong_count</code> nell’istanza <code>Rc&lt;T&gt;</code> di 1, chiamare <code>Rc::downgrade</code> aumenta il <code>weak_count</code> di 1. Il tipo <code>Rc&lt;T&gt;</code> usa <code>weak_count</code> per tenere traccia di quanti riferimenti <code>Weak&lt;T&gt;</code> esistono, simile a <code>strong_count</code>. La differenza è che il <code>weak_count</code> non deve essere 0 affinché l’istanza <code>Rc&lt;T&gt;</code> venga pulita.</p>
+<p>Poiché il valore a cui <code>Weak&lt;T&gt;</code> fa riferimento potrebbe essere stato eliminato, per fare qualsiasi cosa con il valore a cui un <code>Weak&lt;T&gt;</code> sta puntando, si deve assicurarsi che il valore esista ancora. Si fa ciò chiamando il metodo <code>upgrade</code> su un’istanza <code>Weak&lt;T&gt;</code>, che restituirà un <code>Option&lt;Rc&lt;T&gt;&gt;</code>. Si otterrà un risultato <code>Some</code> se il valore <code>Rc&lt;T&gt;</code> non è stato ancora eliminato e un risultato <code>None</code> se il valore <code>Rc&lt;T&gt;</code> è stato eliminato. Poiché <code>upgrade</code> restituisce un <code>Option&lt;Rc&lt;T&gt;&gt;</code>, Rust si assicurerà che i casi <code>Some</code> e <code>None</code> siano gestiti, e non ci sarà un puntatore non valido.</p>
+<p>Come esempio, invece di usare una lista i cui elementi conoscono solo l’elemento successivo, creeremo un albero i cui elementi conoscono i loro elementi figli <em>e</em> i loro elementi genitore.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="creating-a-tree-data-structure-a-node-with-child-nodes"></a></p>
+<h4 id="creare-una-struttura-dati-ad-albero"><a class="header" href="#creare-una-struttura-dati-ad-albero">Creare una struttura dati ad albero</a></h4>
+<p>Per iniziare, costruiremo un albero con nodi che conoscono i loro nodi figli. Creeremo una struct chiamata <code>Node</code> che contiene il proprio valore <code>i32</code> così come i riferimenti ai suoi valori <code>Node</code> figli:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">use std::cell::RefCell;
+use std::rc::Rc;
+
+#[derive(Debug)]
+struct Node {
+    value: i32,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let leaf = Rc::new(Node {
+</span><span class="boring">        value: 3,
+</span><span class="boring">        children: RefCell::new(vec![]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    let branch = Rc::new(Node {
+</span><span class="boring">        value: 5,
+</span><span class="boring">        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+</span><span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<p>Vogliamo che un <code>Node</code> possieda i suoi figli, e vogliamo condividere quell’ownership con le variabili in modo da poter accedere a ogni <code>Node</code> nell’albero direttamente. Per fare ciò, definiamo gli elementi <code>Vec&lt;T&gt;</code> come valori di tipo <code>Rc&lt;Node&gt;</code>. Vogliamo anche modificare quali nodi sono figli di un altro nodo, quindi abbiamo un <code>RefCell&lt;T&gt;</code> in <code>children</code> attorno al <code>Vec&lt;Rc&lt;Node&gt;&gt;</code>.</p>
+<p>Successivamente, useremo la nostra definizione di struct e creeremo un’istanza <code>Node</code> chiamata <code>leaf</code> con il valore <code>3</code> e senza figli, e un’altra istanza chiamata <code>branch</code> con il valore <code>5</code> e <code>leaf</code> come uno dei suoi figli, come mostrato nel Listato 15-27.</p>
+<figure class="listing" id="listing-15-27">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::Rc;
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        children: RefCell::new(vec![]),
+    });
+
+    let branch = Rc::new(Node {
+        value: 5,
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+}</code></pre>
+<figcaption><a href="#listing-15-27">Listing 15-27</a>: Creare un nodo <code>leaf</code> senza figli e un nodo <code>branch</code> con <code>leaf</code> come uno dei suoi figli</figcaption>
+</figure>
+<p>Cloniamo l’<code>Rc&lt;Node&gt;</code> in <code>leaf</code> e lo memorizziamo in <code>branch</code>, il che significa che il <code>Node</code> in <code>leaf</code> ha ora due proprietari: <code>leaf</code> e <code>branch</code>. Possiamo passare da <code>branch</code> a <code>leaf</code> attraverso <code>branch.children</code>, ma non c’è modo di passare da <code>leaf</code> a <code>branch</code>. Il motivo è che <code>leaf</code> non ha un riferimento a <code>branch</code> e non sa che sono correlati. Vogliamo che <code>leaf</code> sappia che <code>branch</code> è il suo genitore. Lo faremo dopo.</p>
+<h4 id="aggiungere-un-riferimento-da-un-figlio-al-suo-genitore"><a class="header" href="#aggiungere-un-riferimento-da-un-figlio-al-suo-genitore">Aggiungere un riferimento da un figlio al suo genitore</a></h4>
+<p>Per rendere il nodo figlio consapevole del suo genitore, dobbiamo aggiungere un campo <code>parent</code> alla nostra definizione di struct <code>Node</code>. Il problema sta nel decidere quale dovrebbe essere il tipo di <code>parent</code>. Sappiamo che non può contenere un <code>Rc&lt;T&gt;</code>, perché ciò creerebbe un ciclo di riferimenti con <code>leaf.parent</code> che punta a <code>branch</code> e <code>branch.children</code> che punta a <code>leaf</code>, il che causerebbe che i loro valori <code>strong_count</code> non siano mai 0.</p>
+<p>Pensando alle relazioni in un altro modo, un nodo genitore dovrebbe possedere i suoi figli: se un nodo genitore viene eliminato, i suoi nodi figli dovrebbero essere eliminati anche loro. Tuttavia, un figlio non dovrebbe possedere il suo genitore: se eliminiamo un nodo figlio, il genitore dovrebbe ancora esistere. Questo è un caso per i riferimenti deboli!</p>
+<p>Quindi, invece di <code>Rc&lt;T&gt;</code>, faremo in modo che il tipo di <code>parent</code> usi <code>Weak&lt;T&gt;</code>, specificamente un <code>RefCell&lt;Weak&lt;Node&gt;&gt;</code>. Ora la nostra definizione di struct <code>Node</code> assomiglia a questa:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">use std::cell::RefCell;
+use std::rc::{Rc, Weak};
+
+#[derive(Debug)]
+struct Node {
+    value: i32,
+    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let leaf = Rc::new(Node {
+</span><span class="boring">        value: 3,
+</span><span class="boring">        parent: RefCell::new(Weak::new()),
+</span><span class="boring">        children: RefCell::new(vec![]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+</span><span class="boring">
+</span><span class="boring">    let branch = Rc::new(Node {
+</span><span class="boring">        value: 5,
+</span><span class="boring">        parent: RefCell::new(Weak::new()),
+</span><span class="boring">        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+</span><span class="boring">    });
+</span><span class="boring">
+</span><span class="boring">    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+</span><span class="boring">
+</span><span class="boring">    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+</span><span class="boring">}</span></code></pre>
+<p>Un nodo sarà in grado di riferirsi al suo nodo genitore ma non ne possiede il genitore. Nel Listato 15-28, aggiorniamo <code>main</code> per usare questa nuova definizione in modo che il nodo <code>leaf</code> abbia un modo per riferirsi al suo genitore, <code>branch</code>.</p>
+<figure class="listing" id="listing-15-28">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::{Rc, Weak};
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+
+    let branch = Rc::new(Node {
+        value: 5,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+    });
+
+    *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+}</code></pre>
+<figcaption><a href="#listing-15-28">Listing 15-28</a>: Un nodo <code>leaf</code> con un riferimento debole al suo nodo genitore, <code>branch</code></figcaption>
+</figure>
+<p>La creazione del nodo <code>leaf</code> è simile al Listato 15-27 con l’eccezione del campo <code>parent</code>: <code>leaf</code> inizia senza un genitore, quindi creiamo una nuova istanza di riferimento <code>Weak&lt;Node&gt;</code> vuota.</p>
+<p>A questo punto, quando proviamo a ottenere un riferimento al genitore di <code>leaf</code> usando il metodo <code>upgrade</code>, otteniamo un valore <code>None</code>. Lo vediamo nell’output della prima istruzione <code>println!</code>:</p>
+<pre><code class="language-text">leaf parent = None
+</code></pre>
+<p>Quando creiamo il nodo <code>branch</code>, avrà anche un nuovo riferimento <code>Weak&lt;Node&gt;</code> nel campo <code>parent</code> perché <code>branch</code> non ha un nodo genitore. Abbiamo ancora <code>leaf</code> come uno dei figli di <code>branch</code>. Una volta che abbiamo l’istanza <code>Node</code> in <code>branch</code>, possiamo modificare <code>leaf</code> per dargli un riferimento <code>Weak&lt;Node&gt;</code> al suo genitore. Usiamo il metodo <code>borrow_mut</code> sul <code>RefCell&lt;Weak&lt;Node&gt;&gt;</code> nel campo <code>parent</code> di <code>leaf</code>, e poi usiamo la funzione <code>Rc::downgrade</code> per creare un riferimento <code>Weak&lt;Node&gt;</code> a <code>branch</code> dall’<code>Rc&lt;Node&gt;</code> in <code>branch</code>.</p>
+<p>Quando stampiamo di nuovo il genitore di <code>leaf</code>, questa volta otterremo una variante <code>Some</code> che contiene <code>branch</code>: ora <code>leaf</code> può accedere al suo genitore! Quando stampiamo <code>leaf</code>, evitiamo anche il ciclo che alla fine è terminato con un overflow dello stack come avevamo nel Listato 15-26; i riferimenti <code>Weak&lt;Node&gt;</code> sono stampati come <code>(Weak)</code>:</p>
+<pre><code class="language-text">leaf parent = Some(Node { value: 5, parent: RefCell { value: (Weak) },
+children: RefCell { value: [Node { value: 3, parent: RefCell { value: (Weak) },
+children: RefCell { value: [] } }] } })
+</code></pre>
+<p>La mancanza di output infinito indica che questo codice non ha creato un ciclo di riferimenti. Possiamo anche capirlo guardando i valori che otteniamo chiamando <code>Rc::strong_count</code> e <code>Rc::weak_count</code>.</p>
+<h4 id="visualizzare-le-modifiche-a-strong_count-e-weak_count"><a class="header" href="#visualizzare-le-modifiche-a-strong_count-e-weak_count">Visualizzare le modifiche a <code>strong_count</code> e <code>weak_count</code></a></h4>
+<p>Diamo un’occhiata a come i valori <code>strong_count</code> e <code>weak_count</code> delle istanze <code>Rc&lt;Node&gt;</code> cambiano creando un nuovo ambito (scope) interno e spostando la creazione di <code>branch</code> in quell’ambito. Facendo così, possiamo vedere cosa succede quando <code>branch</code> viene creato e poi eliminato quando esce dall’ambito. Le modifiche sono mostrate nel Listato 15-29.</p>
+<figure class="listing" id="listing-15-29">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">use std::cell::RefCell;
+</span><span class="boring">use std::rc::{Rc, Weak};
+</span><span class="boring">
+</span><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Node {
+</span><span class="boring">    value: i32,
+</span><span class="boring">    parent: RefCell&lt;Weak&lt;Node&gt;&gt;,
+</span><span class="boring">    children: RefCell&lt;Vec&lt;Rc&lt;Node&gt;&gt;&gt;,
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let leaf = Rc::new(Node {
+        value: 3,
+        parent: RefCell::new(Weak::new()),
+        children: RefCell::new(vec![]),
+    });
+
+    println!(
+        "leaf strong = {}, weak = {}",
+        Rc::strong_count(&amp;leaf),
+        Rc::weak_count(&amp;leaf),
+    );
+
+    {
+        let branch = Rc::new(Node {
+            value: 5,
+            parent: RefCell::new(Weak::new()),
+            children: RefCell::new(vec![Rc::clone(&amp;leaf)]),
+        });
+
+        *leaf.parent.borrow_mut() = Rc::downgrade(&amp;branch);
+
+        println!(
+            "branch strong = {}, weak = {}",
+            Rc::strong_count(&amp;branch),
+            Rc::weak_count(&amp;branch),
+        );
+
+        println!(
+            "leaf strong = {}, weak = {}",
+            Rc::strong_count(&amp;leaf),
+            Rc::weak_count(&amp;leaf),
+        );
+    }
+
+    println!("leaf parent = {:?}", leaf.parent.borrow().upgrade());
+    println!(
+        "leaf strong = {}, weak = {}",
+        Rc::strong_count(&amp;leaf),
+        Rc::weak_count(&amp;leaf),
+    );
+}</code></pre>
+<figcaption><a href="#listing-15-29">Listing 15-29</a>: Creare <code>branch</code> in un ambito interno ed esaminare i conteggi dei riferimenti forti e deboli</figcaption>
+</figure>
+<p>Dopo che <code>leaf</code> è stato creato, il suo <code>Rc&lt;Node&gt;</code> ha un conteggio forte di 1 e un conteggio debole di 0. Nell’ambito interno, creiamo <code>branch</code> e lo associamo a <code>leaf</code>, a quel punto quando stampiamo i conteggi, l’<code>Rc&lt;Node&gt;</code> in <code>branch</code> avrà un conteggio forte di 1 e un conteggio debole di 1 (per <code>leaf.parent</code> che punta a <code>branch</code> con un <code>Weak&lt;Node&gt;</code>). Quando stampiamo i conteggi in <code>leaf</code>, vedremo che avrà un conteggio forte di 2 perché <code>branch</code> ha ora un clone dell’<code>Rc&lt;Node&gt;</code> di <code>leaf</code> memorizzato in <code>branch.children</code> ma avrà ancora un conteggio debole di 0.</p>
+<p>Quando l’ambito interno termina, <code>branch</code> esce dall’ambito e il conteggio forte dell’<code>Rc&lt;Node&gt;</code> diminuisce a 0, quindi il suo <code>Node</code> viene eliminato. Il conteggio debole di 1 da <code>leaf.parent</code> non ha alcuna influenza sul fatto che il <code>Node</code> venga eliminato o meno, quindi non otteniamo alcuna perdita di memoria!</p>
+<p>Se proviamo ad accedere al genitore di <code>leaf</code> dopo la fine dell’ambito, otterremo di nuovo <code>None</code>. Alla fine del programma, l’<code>Rc&lt;Node&gt;</code> in <code>leaf</code> ha un conteggio forte di 1 e un conteggio debole di 0 perché la variabile <code>leaf</code> è ora di nuovo l’unico riferimento all’<code>Rc&lt;Node&gt;</code>.</p>
+<p>Tutta la logica che gestisce i conteggi e l’eliminazione dei valori è integrata in <code>Rc&lt;T&gt;</code> e <code>Weak&lt;T&gt;</code> e nelle loro implementazioni del trait <code>Drop</code>. Specificando che la relazione da un figlio al suo genitore dovrebbe essere un riferimento <code>Weak&lt;T&gt;</code> nella definizione di <code>Node</code>, si è in grado di avere nodi genitore che puntano a nodi figlio e viceversa senza creare un ciclo di riferimenti e perdite di memoria.</p>
+<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<p>Questo capitolo ha trattato come utilizzare i puntatori intelligenti per fare diverse garanzie e compromessi rispetto a quelli che Rust fa per impostazione predefinita con i riferimenti regolari. Il tipo <code>Box&lt;T&gt;</code> ha una dimensione nota e punta ai dati allocati sull’heap. Il tipo <code>Rc&lt;T&gt;</code> tiene traccia del numero di riferimenti ai dati sull’heap in modo che i dati possano avere più proprietari. Il tipo <code>RefCell&lt;T&gt;</code> con la sua mutabilità interna ci dà un tipo che possiamo usare quando abbiamo bisogno di un tipo immutabile ma dobbiamo cambiare un valore interno di quel tipo; applica anche le regole del prestito (borrowing) a runtime invece che a tempo di compilazione.</p>
+<p>Sono stati discussi anche i trait <code>Deref</code> e <code>Drop</code>, che abilitano gran parte della funzionalità dei puntatori intelligenti. Abbiamo esplorato i cicli di riferimenti che possono causare perdite di memoria e come prevenirli usando <code>Weak&lt;T&gt;</code>.</p>
+<p>Se questo capitolo ha stuzzicato il tuo interesse e vuoi implementare i tuoi puntatori intelligenti, dai un’occhiata a <a href="https://doc.rust-lang.org/nomicon/index.html">“The Rustonomicon”</a> per ulteriori informazioni utili.</p>
+<p>Successivamente, parleremo della concorrenza in Rust. Imparerai anche alcuni nuovi puntatori intelligenti.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch15-06-reference-cycles&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;I tre riferimenti forti sono `r1`, `r5` e `r6`. L&#39;unico riferimento debole è `r4`, che viene eliminato alla fine di `main`.&#92;n`r2` viene eliminato alla fine del suo ambito (scope).&#92;n&quot;,&quot;id&quot;:&quot;e3a093e2-4809-4aa1-95b4-427833d8d23d&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;3 1&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;use std::rc::Rc;&#92;nfn main() {&#92;n    let r1 = Rc::new(0);&#92;n    let r4 = {&#92;n        let r2 = Rc::clone(&amp;r1);&#92;n        Rc::downgrade(&amp;r2)&#92;n    };&#92;n    let r5 = Rc::clone(&amp;r1);&#92;n    let r6 = r4.upgrade();&#92;n    println!(&#92;&quot;{} {}&#92;&quot;, Rc::strong_count(&amp;r1), Rc::weak_count(&amp;r1));&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch15-05-interior-mutability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch16-00-concurrency.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch15-05-interior-mutability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch16-00-concurrency.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

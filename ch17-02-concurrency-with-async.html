@@ -1,0 +1,622 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Applicare la concorrenza con Async - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <!-- Old headings. Do not remove or links may break. -->
+<p><a id="concurrency-with-async"></a></p>
+<h2 id="applicare-la-concorrenza-con-async"><a class="header" href="#applicare-la-concorrenza-con-async">Applicare la concorrenza con Async</a></h2>
+<p>In questa sezione, applicheremo <code>async</code> ad alcune delle stesse sfide di concorrenza che abbiamo affrontato con i thread nel Capitolo 16. Poiché abbiamo già discusso molte delle idee chiave in quel capitolo, qui ci concentreremo su ciò che differenzia i thread dai future.</p>
+<p>In molti casi, le API per lavorare con la concorrenza usando <code>async</code> sono molto simili a quelle per l’uso dei thread. In altri casi, finiscono per essere piuttosto diverse. Anche quando le API <em>sembrano</em> simili tra thread e <code>async</code>, spesso hanno comportamenti diversi e quasi sempre presentano caratteristiche di prestazioni differenti.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="counting"></a></p>
+<h3 id="creare-un-nuovo-task-con-spawn_task"><a class="header" href="#creare-un-nuovo-task-con-spawn_task">Creare un nuovo task con <code>spawn_task</code></a></h3>
+<p>La prima operazione che abbiamo affrontato nella sezione <a href="ch16-01-threads.html#creating-a-new-thread-with-spawn">“Creare un nuovo thread con <code>spawn</code>”</a><!-- ignore --> del Capitolo 16 era contare fino a due su due thread separati. Facciamo la stessa cosa usando <code>async</code>. La crate <code>trpl</code> fornisce una funzione <code>spawn_task</code> che sembra molto simile all’API <code>thread::spawn</code>, e una funzione <code>sleep</code> che è una versione <code>async</code> dell’API <code>thread::sleep</code>. Possiamo usarle insieme per implementare l’esempio di conteggio, come mostrato nella Lista 17-6.</p>
+<figure class="listing" id="listing-17-6">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span>use std::time::Duration;
+
+fn main() {
+    trpl::block_on(async {
+        trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        });
+
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+    });
+}</code></pre>
+<figcaption><a href="#listing-17-6">Listing 17-6</a>: Creare un nuovo task per stampare una cosa mentre il task principale ne stampa un’altra</figcaption>
+</figure>
+<p>Come punto di partenza, impostiamo la nostra funzione <code>main</code> con <code>trpl::block_on</code> in modo che la nostra funzione di livello superiore possa essere <code>async</code>.</p>
+<blockquote>
+<p>Nota: Da questo punto in avanti nel capitolo, ogni esempio includerà esattamente questo stesso codice di wrapping con <code>trpl::block_on</code> in <code>main</code>, quindi spesso lo ometteremo proprio come facciamo con <code>main</code>. Ricordati di includerlo nel tuo codice!</p>
+</blockquote>
+<p>Scriviamo quindi due cicli all’interno di quel blocco, ciascuno contenente una chiamata <code>trpl::sleep</code>, che attende mezzo secondo (500 millisecondi) prima di inviare il messaggio successivo. Mettiamo un ciclo nel corpo di un <code>trpl::spawn_task</code> e l’altro in un ciclo <code>for</code> di livello superiore. Aggiungiamo anche un <code>await</code> dopo le chiamate <code>sleep</code>.</p>
+<p>Questo codice si comporta in modo simile all’implementazione basata sui thread, incluso il fatto che potresti vedere i messaggi apparire in un ordine diverso nel tuo terminale quando lo esegui:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">hi number 1 from the second task!
+hi number 1 from the first task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+</code></pre>
+<p>Questa versione si ferma non appena il ciclo <code>for</code> nel corpo del blocco <code>async</code> principale termina, perché il task generato da <code>spawn_task</code> viene chiuso quando la funzione <code>main</code> termina. Se vuoi che venga eseguito fino al completamento del task, dovrai usare un join handle per attendere il completamento del primo task. Con i thread, abbiamo usato il metodo <code>join</code> per “bloccare” fino a quando il thread non aveva finito di eseguire. Nella Lista 17-7, possiamo usare <code>await</code> per fare la stessa cosa, perché l’handle del task stesso è un future. Il suo tipo <code>Output</code> è un <code>Result</code>, quindi lo facciamo anche <code>unwrap</code> dopo averlo atteso.</p>
+<figure class="listing" id="listing-17-7">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let handle = trpl::spawn_task(async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        });
+
+        for i in 1..5 {
+            println!("hi number {i} from the second task!");
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+
+        handle.await.unwrap();
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-7">Listing 17-7</a>: Usare <code>await</code> con un join handle per eseguire un task fino al completamento</figcaption>
+</figure>
+<p>Questa versione aggiornata viene eseguita fino a quando <em>entrambi</em> i cicli finiscono:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">hi number 1 from the second task!
+hi number 1 from the first task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+hi number 6 from the first task!
+hi number 7 from the first task!
+hi number 8 from the first task!
+hi number 9 from the first task!
+</code></pre>
+<p>Finora, sembra che <code>async</code> e i thread ci offrano risultati simili, solo con una sintassi diversa: usare <code>await</code> invece di chiamare <code>join</code> sull’handle di join, e attendere le chiamate <code>sleep</code>.</p>
+<p>La differenza più grande è che non abbiamo dovuto generare un altro thread del sistema operativo per fare questo. In effetti, non abbiamo nemmeno bisogno di generare un task qui. Poiché i blocchi <code>async</code> vengono compilati in future anonimi, possiamo mettere ogni ciclo in un blocco <code>async</code> e far sì che il runtime li esegua entrambi fino al completamento usando la funzione <code>trpl::join</code>.</p>
+<p>Nella sezione <a href="ch16-01-threads.html#waiting-for-all-threads-to-finish">“Attendere che tutti i thread finiscano”</a><!-- ignore --> del Capitolo 16, abbiamo mostrato come usare il metodo <code>join</code> sul tipo <code>JoinHandle</code> restituito quando si chiama <code>std::thread::spawn</code>. La funzione <code>trpl::join</code> è simile, ma per i future. Quando gli dai due future, produce un singolo nuovo future il cui output è una tupla contenente l’output di ciascun future che hai passato una volta che <em>entrambi</em> sono completati. Quindi, nella Lista 17-8, usiamo <code>trpl::join</code> per attendere che sia <code>fut1</code> che <code>fut2</code> finiscano. Non attendiamo <code>fut1</code> e <code>fut2</code>, ma invece il nuovo future prodotto da <code>trpl::join</code>. Ignoriamo l’output, perché è solo una tupla contenente due valori unit.</p>
+<figure class="listing" id="listing-17-8">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let fut1 = async {
+            for i in 1..10 {
+                println!("hi number {i} from the first task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let fut2 = async {
+            for i in 1..5 {
+                println!("hi number {i} from the second task!");
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        trpl::join(fut1, fut2).await;
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-8">Listing 17-8</a>: Usare <code>trpl::join</code> per attendere due future anonimi</figcaption>
+</figure>
+<p>Quando eseguiamo questo, vediamo entrambi i future eseguire fino al completamento:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">hi number 1 from the first task!
+hi number 1 from the second task!
+hi number 2 from the first task!
+hi number 2 from the second task!
+hi number 3 from the first task!
+hi number 3 from the second task!
+hi number 4 from the first task!
+hi number 4 from the second task!
+hi number 5 from the first task!
+hi number 6 from the first task!
+hi number 7 from the first task!
+hi number 8 from the first task!
+hi number 9 from the first task!
+</code></pre>
+<p>Ora, vedrai esattamente lo stesso ordine ogni volta, il che è molto diverso da ciò che abbiamo visto con i thread e con <code>trpl::spawn_task</code> nella Lista 17-7. Questo perché la funzione <code>trpl::join</code> è <em>equa</em> (fair), il che significa che controlla ciascun future con la stessa frequenza, alternandosi tra loro, e non lascia mai che uno prenda il sopravvento se l’altro è pronto. Con i thread, il sistema operativo decide quale thread controllare e per quanto tempo lasciarlo eseguire. Con Rust <code>async</code>, il runtime decide quale task controllare. (In pratica, i dettagli si complicano perché un runtime <code>async</code> potrebbe usare thread del sistema operativo sotto il cofano come parte del modo in cui gestisce la concorrenza, quindi garantire l’equità può richiedere più lavoro per un runtime, ma è comunque possibile!) I runtime non devono garantire l’equità per qualsiasi operazione data, e spesso offrono API diverse per permetterti di scegliere se vuoi o meno l’equità.</p>
+<p>Prova alcune di queste varianti nell’attesa dei future e vedi cosa fanno:</p>
+<ul>
+<li>Rimuovi il blocco <code>async</code> da attorno a uno o entrambi i cicli.</li>
+<li>Attendi ogni blocco <code>async</code> immediatamente dopo averlo definito.</li>
+<li>Avvolgi solo il primo ciclo in un blocco <code>async</code>, e attendi il future risultante dopo il corpo del secondo ciclo.</li>
+</ul>
+<p>Per una sfida extra, prova a capire quale sarà l’output in ciascun caso <em>prima</em> di eseguire il codice!</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="message-passing"></a>
+<a id="counting-up-on-two-tasks-using-message-passing"></a></p>
+<h3 id="inviare-dati-tra-due-task-usando-il-passaggio-di-messaggi"><a class="header" href="#inviare-dati-tra-due-task-usando-il-passaggio-di-messaggi">Inviare dati tra due task usando il passaggio di messaggi</a></h3>
+<p>Condividere dati tra future sarà anche familiare: useremo di nuovo il passaggio di messaggi, ma questa volta con versioni <code>async</code> dei tipi e delle funzioni. Percorreremo un sentiero leggermente diverso rispetto a quello che abbiamo fatto nella sezione <a href="ch16-02-message-passing.html">“Trasferire dati tra thread con il passaggio di messaggi”</a><!-- ignore --> del Capitolo 16 per illustrare alcune delle differenze chiave tra la concorrenza basata sui thread e quella basata sui future. Nella Lista 17-9, inizieremo con un solo blocco <code>async</code>, <em>non</em> generando un task separato come abbiamo fatto generando un thread separato.</p>
+<figure class="listing" id="listing-17-9">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let val = String::from("hi");
+        tx.send(val).unwrap();
+
+        let received = rx.recv().await.unwrap();
+        println!("received '{received}'");
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-9">Listing 17-9</a>: Creare un canale async e assegnare le due metà a <code>tx</code> e <code>rx</code></figcaption>
+</figure>
+<p>Qui, usiamo <code>trpl::channel</code>, una versione <code>async</code> dell’API del canale multi-produttore, singolo-consumatore che abbiamo usato con i thread nel Capitolo 16. La versione <code>async</code> dell’API è solo leggermente diversa dalla versione basata sui thread: usa un ricevitore <code>rx</code> mutabile invece che immutabile, e il suo metodo <code>recv</code> produce un future che dobbiamo attendere invece di produrre il valore direttamente. Ora possiamo inviare messaggi dal mittente al ricevitore. Nota che non dobbiamo generare un thread separato o nemmeno un task; abbiamo solo bisogno di attendere la chiamata <code>rx.recv</code>.</p>
+<p>Il metodo <code>Receiver::recv</code> sincrono in <code>std::mpsc::channel</code> blocca fino a quando non riceve un messaggio. Il metodo <code>trpl::Receiver::recv</code> non lo fa, perché è <code>async</code>. Invece di bloccare, restituisce il controllo al runtime fino a quando non viene ricevuto un messaggio o il lato di invio del canale si chiude. Al contrario, non attendiamo la chiamata <code>send</code>, perché non blocca. Non ne ha bisogno, perché il canale in cui stiamo inviando è illimitato.</p>
+<blockquote>
+<p>Nota: Poiché tutto questo codice <code>async</code> viene eseguito in un blocco <code>async</code> in una chiamata <code>trpl::block_on</code>, tutto al suo interno può evitare di bloccare. Tuttavia, il codice <em>fuori</em> da esso bloccherà sul ritorno della funzione <code>block_on</code>. Questo è il punto centrale della funzione <code>trpl::block_on</code>: ti permette di <em>scegliere</em> dove bloccare su un certo insieme di codice <code>async</code>, e quindi dove passare tra codice sincrono e <code>async</code>.</p>
+</blockquote>
+<p>Nota due cose su questo esempio. Primo, il messaggio arriverà immediatamente. Secondo, sebbene usiamo un future qui, non c’è ancora concorrenza. Tutto nella lista accade in sequenza, proprio come accadrebbe se non ci fossero future coinvolti.</p>
+<p>Affrontiamo la prima parte inviando una serie di messaggi e dormendo tra uno e l’altro, come mostrato nella Lista 17-10.</p>
+<!-- We cannot test this one because it never stops! -->
+<figure class="listing" id="listing-17-10">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let vals = vec![
+            String::from("hi"),
+            String::from("from"),
+            String::from("the"),
+            String::from("future"),
+        ];
+
+        for val in vals {
+            tx.send(val).unwrap();
+            trpl::sleep(Duration::from_millis(500)).await;
+        }
+
+        while let Some(value) = rx.recv().await {
+            println!("received '{value}'");
+        }
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-10">Listing 17-10</a>: Inviare e ricevere più messaggi sul canale async e dormire con un <code>await</code> tra ogni messaggio</figcaption>
+</figure>
+<p>Oltre a inviare i messaggi, dobbiamo riceverli. In questo caso, poiché sappiamo quanti messaggi stanno arrivando, potremmo farlo manualmente chiamando <code>rx.recv().await</code> quattro volte. Nel mondo reale, però, staremo generalmente aspettando un numero <em>sconosciuto</em> di messaggi, quindi dobbiamo continuare ad aspettare finché non determiniamo che non ci sono più messaggi.</p>
+<p>Nella Lista 16-10, abbiamo usato un ciclo <code>for</code> per elaborare tutti gli elementi ricevuti da un canale sincrono. Rust non ha ancora un modo per usare un ciclo <code>for</code> con una serie di elementi <em>prodotti in modo asincrono</em>, quindi dobbiamo usare un ciclo che non abbiamo mai visto prima: il ciclo condizionale <code>while let</code>. Questa è la versione a ciclo della costruzione <code>if let</code> che abbiamo visto nella sezione <a href="ch06-03-if-let.html">“Controllo di flusso conciso con <code>if let</code> e <code>let...else</code>”</a><!-- ignore --> del Capitolo 6. Il ciclo continuerà a eseguire finché il pattern che specifica continua a corrispondere al valore.</p>
+<p>La chiamata <code>rx.recv</code> produce un future, che attendiamo. Il runtime metterà in pausa il future fino a quando non è pronto. Una volta che un messaggio arriva, il future si risolverà in <code>Some(message)</code> ogni volta che un messaggio arriva. Quando il canale si chiude, indipendentemente dal fatto che <em>alcuni</em> messaggi siano arrivati o meno, il future si risolverà invece in <code>None</code> per indicare che non ci sono più valori e quindi dovremmo smettere di interrogare, cioè smettere di attendere.</p>
+<p>Il ciclo <code>while let</code> mette insieme tutto questo. Se il risultato della chiamata <code>rx.recv().await</code> è <code>Some(message)</code>, otteniamo accesso al messaggio e possiamo usarlo nel corpo del ciclo, proprio come potremmo fare con <code>if let</code>. Se il risultato è <code>None</code>, il ciclo termina. Ogni volta che il ciclo completa, raggiunge di nuovo il punto di attesa, quindi il runtime lo mette di nuovo in pausa fino a quando non arriva un altro messaggio.</p>
+<p>Il codice ora invia e riceve con successo tutti i messaggi. Sfortunatamente, ci sono ancora un paio di problemi. Per prima cosa, i messaggi non arrivano a intervalli di mezzo secondo. Arrivano tutti in una volta, 2 secondi (2.000 millisecondi) dopo aver avviato il programma. Per un’altra cosa, questo programma non esce mai! Invece, aspetta per sempre nuovi messaggi. Dovrai spegnerlo usando <kbd>ctrl</kbd>-<kbd>C</kbd>.</p>
+<h4 id="il-codice-allinterno-di-un-blocco-async-viene-eseguito-linearmente"><a class="header" href="#il-codice-allinterno-di-un-blocco-async-viene-eseguito-linearmente">Il codice all’interno di un blocco async viene eseguito linearmente</a></h4>
+<p>Iniziamo esaminando perché i messaggi arrivano tutti in una volta dopo l’intero ritardo, piuttosto che arrivare con ritardi tra uno e l’altro. All’interno di un dato blocco <code>async</code>, l’ordine in cui le parole chiave <code>await</code> appaiono nel codice è anche l’ordine in cui vengono eseguite quando il programma viene eseguito.</p>
+<p>C’è solo un blocco <code>async</code> nella Lista 17-10, quindi tutto al suo interno viene eseguito linearmente. Non c’è ancora concorrenza. Tutte le chiamate <code>tx.send</code> accadono, intervallate da tutte le chiamate <code>trpl::sleep</code> e dai loro punti di attesa associati. Solo allora il ciclo <code>while let</code> arriva a passare attraverso uno qualsiasi dei punti di <code>await</code> sulle chiamate <code>recv</code>.</p>
+<p>Per ottenere il comportamento che vogliamo, dove il ritardo del sonno accade tra ogni messaggio, dobbiamo mettere le operazioni <code>tx</code> e <code>rx</code> nei loro blocchi <code>async</code> separati, come mostrato nella Lista 17-11. Quindi il runtime può eseguire ciascuno di essi separatamente usando <code>trpl::join</code>, proprio come nella Lista 17-8. Ancora una volta, attendiamo il risultato della chiamata a <code>trpl::join</code>, non i singoli future. Se avessimo atteso i singoli future in sequenza, saremmo tornati a un flusso sequenziale, esattamente ciò che stiamo cercando di <em>non</em> fare.</p>
+<!-- We cannot test this one because it never stops! -->
+<figure class="listing" id="listing-17-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span><span class="boring">        let (tx, mut rx) = trpl::channel();
+</span><span class="boring">
+</span>        let tx_fut = async {
+            let vals = vec![
+                String::from("hi"),
+                String::from("from"),
+                String::from("the"),
+                String::from("future"),
+            ];
+
+            for val in vals {
+                tx.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let rx_fut = async {
+            while let Some(value) = rx.recv().await {
+                println!("received '{value}'");
+            }
+        };
+
+        trpl::join(tx_fut, rx_fut).await;
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-11">Listing 17-11</a>: Separare <code>send</code> e <code>recv</code> nei loro blocchi <code>async</code> e attendere i future per quei blocchi</figcaption>
+</figure>
+<p>Con il codice aggiornato nella Lista 17-11, i messaggi vengono stampati a intervalli di 500 millisecondi, piuttosto che tutti in fretta dopo 2 secondi.</p>
+<h4 id="spostare-lownership-in-un-blocco-async"><a class="header" href="#spostare-lownership-in-un-blocco-async">Spostare l’ownership in un blocco async</a></h4>
+<p>Il programma comunque non esce mai, a causa del modo in cui il ciclo <code>while let</code> interagisce con <code>trpl::join</code>:</p>
+<ul>
+<li>Il future restituito da <code>trpl::join</code> completa solo una volta che <em>entrambi</em> i future passati ad esso sono completati.</li>
+<li>Il future <code>tx_fut</code> completa una volta che finisce di dormire dopo aver inviato l’ultimo messaggio in <code>vals</code>.</li>
+<li>Il future <code>rx_fut</code> non completerà fino a quando il ciclo <code>while let</code> non termina.</li>
+<li>Il ciclo <code>while let</code> non terminerà fino a quando attendere <code>rx.recv</code> non produce <code>None</code>.</li>
+<li>Attendere <code>rx.recv</code> restituirà <code>None</code> solo una volta che l’altra estremità del canale è chiusa.</li>
+<li>Il canale si chiuderà solo se chiamiamo <code>rx.close</code> o quando il lato mittente, <code>tx</code>, viene rilasciato (dropped).</li>
+<li>Non chiamiamo <code>rx.close</code> da nessuna parte, e <code>tx</code> non verrà rilasciato fino a quando il blocco <code>async</code> più esterno passato a <code>trpl::block_on</code> non termina.</li>
+<li>Il blocco non può terminare perché è bloccato sul completamento di <code>trpl::join</code>, il che ci riporta all’inizio di questa lista.</li>
+</ul>
+<p>Al momento, il blocco <code>async</code> dove inviamo i messaggi solo <em>prende in prestito</em> (borrows) <code>tx</code> perché inviare un messaggio non richiede l’ownership, ma se potessimo <em>spostare</em> (move) <code>tx</code> in quel blocco <code>async</code>, verrebbe rilasciato una volta che quel blocco termina. Nella sezione <a href="ch13-01-closures.html#capturing-references-or-moving-ownership">“Catturare riferimenti o spostare l’ownership”</a><!-- ignore --> del Capitolo 13, hai imparato come usare la parola chiave <code>move</code> con le closure, e, come discusso nella sezione <a href="ch16-01-threads.html#using-move-closures-with-threads">“Usare closure <code>move</code> con i thread”</a><!-- ignore --> del Capitolo 16, spesso dobbiamo spostare i dati nelle closure quando lavoriamo con i thread. Le stesse dinamiche di base si applicano ai blocchi <code>async</code>, quindi la parola chiave <code>move</code> funziona con i blocchi <code>async</code> proprio come fa con le closure.</p>
+<p>Nella Lista 17-12, cambiamo il blocco usato per inviare i messaggi da <code>async</code> a <code>async move</code>.</p>
+<figure class="listing" id="listing-17-12">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let tx_fut = async move {
+            // --snip--
+<span class="boring">            let vals = vec![
+</span><span class="boring">                String::from("hi"),
+</span><span class="boring">                String::from("from"),
+</span><span class="boring">                String::from("the"),
+</span><span class="boring">                String::from("future"),
+</span><span class="boring">            ];
+</span><span class="boring">
+</span><span class="boring">            for val in vals {
+</span><span class="boring">                tx.send(val).unwrap();
+</span><span class="boring">                trpl::sleep(Duration::from_millis(500)).await;
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        let rx_fut = async {
+</span><span class="boring">            while let Some(value) = rx.recv().await {
+</span><span class="boring">                println!("received '{value}'");
+</span><span class="boring">            }
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        trpl::join(tx_fut, rx_fut).await;
+</span><span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-12">Listing 17-12</a>: Una revisione del codice dalla Lista 17-11 che si spegne correttamente quando completo</figcaption>
+</figure>
+<p>Quando eseguiamo <em>questa</em> versione del codice, si spegne elegantemente dopo che l’ultimo messaggio è stato inviato e ricevuto. Successivamente, vediamo cosa dovrebbe cambiare per inviare dati da più di un future.</p>
+<h4 id="unire-un-numero-di-future-con-la-macro-join"><a class="header" href="#unire-un-numero-di-future-con-la-macro-join">Unire un numero di future con la macro <code>join!</code></a></h4>
+<p>Questo canale <code>async</code> è anche un canale multi-produttore, quindi possiamo chiamare <code>clone</code> su <code>tx</code> se vogliamo inviare messaggi da più future, come mostrato nella Lista 17-13.</p>
+<figure class="listing" id="listing-17-13">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">extern crate trpl; // required for mdbook test
+</span><span class="boring">
+</span><span class="boring">use std::time::Duration;
+</span><span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    trpl::block_on(async {
+</span>        let (tx, mut rx) = trpl::channel();
+
+        let tx1 = tx.clone();
+        let tx1_fut = async move {
+            let vals = vec![
+                String::from("hi"),
+                String::from("from"),
+                String::from("the"),
+                String::from("future"),
+            ];
+
+            for val in vals {
+                tx1.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(500)).await;
+            }
+        };
+
+        let rx_fut = async {
+            while let Some(value) = rx.recv().await {
+                println!("received '{value}'");
+            }
+        };
+
+        let tx_fut = async move {
+            let vals = vec![
+                String::from("more"),
+                String::from("messages"),
+                String::from("for"),
+                String::from("you"),
+            ];
+
+            for val in vals {
+                tx.send(val).unwrap();
+                trpl::sleep(Duration::from_millis(1500)).await;
+            }
+        };
+
+        trpl::join!(tx1_fut, tx_fut, rx_fut);
+<span class="boring">    });
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-17-13">Listing 17-13</a>: Usare più produttori con blocchi async</figcaption>
+</figure>
+<p>Prima, cloniamo <code>tx</code>, creando <code>tx1</code> fuori dal primo blocco <code>async</code>. Spostiamo <code>tx1</code> in quel blocco proprio come abbiamo fatto prima con <code>tx</code>. Poi, più tardi, spostiamo l’originale <code>tx</code> in un <em>nuovo</em> blocco <code>async</code>, dove inviamo più messaggi con un ritardo leggermente più lento. Capita che mettiamo questo nuovo blocco <code>async</code> dopo il blocco <code>async</code> per ricevere i messaggi, ma potrebbe andare prima altrettanto bene. La chiave è l’ordine in cui i future vengono attesi, non in cui vengono creati.</p>
+<p>Entrambi i blocchi <code>async</code> per inviare i messaggi devono essere blocchi <code>async move</code> in modo che sia <code>tx</code> che <code>tx1</code> vengano rilasciati quando quei blocchi finiscono. Altrimenti, finiremo di nuovo nello stesso ciclo infinito in cui abbiamo iniziato.</p>
+<p>Infine, passiamo da <code>trpl::join</code> a <code>trpl::join!</code> per gestire il future aggiuntivo: la macro <code>join!</code> attende un numero arbitrario di future dove conosciamo il numero di future al momento della compilazione. Discuteremo l’attesa di una raccolta di un numero sconosciuto di future più avanti in questo capitolo.</p>
+<p>Ora vediamo tutti i messaggi da entrambi i future di invio, e poiché i future di invio usano ritardi leggermente diversi dopo l’invio, i messaggi vengono anche ricevuti a quegli intervalli diversi:</p>
+<!-- Not extracting output because changes to this output aren't significant;
+the changes are likely to be due to the threads running differently rather than
+changes in the compiler -->
+<pre><code class="language-text">received 'hi'
+received 'more'
+received 'from'
+received 'the'
+received 'messages'
+received 'future'
+received 'for'
+received 'you'
+</code></pre>
+<p>Abbiamo esplorato come usare il passaggio di messaggi per inviare dati tra future, come il codice all’interno di un blocco <code>async</code> viene eseguito sequenzialmente, come spostare l’ownership in un blocco <code>async</code>, e come unire più future. Successivamente, discutiamo come e perché dire al runtime che può passare a un altro task.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;async-02-concurrency-with-async&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Questo programma ha un comportamento deterministico. Le stampe non vengono eseguite finché i blocchi async non vengono attesi.&#92;nI blocchi vengono attesi nell&#39;ordine `c`/`b`/`a`, quindi il programma stamperà solo `CBA`.&#92;n&quot;,&quot;id&quot;:&quot;8f62c158-525a-43a2-aa6a-0cc106cada10&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;`CBA`&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`ABC`&quot;,&quot;`BCA`&quot;,&quot;`ACB`&quot;],&quot;prompt&quot;:&quot;Considera la seguente funzione:&#92;n&#92;n```rust&#92;nasync fn print_letters() {&#92;n  let a = async { print!(&#92;&quot;A&#92;&quot;); };&#92;n  let b = async { print!(&#92;&quot;B&#92;&quot;); };&#92;n  let c = async { print!(&#92;&quot;C&#92;&quot;); };&#92;n  c.await;&#92;n  b.await;&#92;n  a.await;&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti stringhe può essere stampata dopo l&#39;esecuzione di `print_letters().await`?&#92;n&quot;}},{&quot;context&quot;:&quot;Il primitivo ipotetico `wait_all` è simile a `join` ma con meno garanzie. Data solo la specifica di questo problema, qualsiasi interlacciamento dei&#92;ndue futuri è valido. L&#39;unico output non valido è quello che inverte l&#39;ordine di esecuzione del programma, ovvero `DABC`, che stamperebbe `D` prima di `C`.&#92;n&quot;,&quot;id&quot;:&quot;4b28f13e-9781-4d29-b886-7639fa527f36&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;`ABCD`&quot;,&quot;`CADB`&quot;,&quot;`ACBD`&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`DABC`&quot;],&quot;prompt&quot;:&quot;Supponiamo di avere una funzione helper `wait_all(a, b)` con il seguente comportamento:&#92;n* `wait_all` garantisce che `a` e `b` vengano eseguiti fino al completamento.&#92;n* `wait_all` non fornisce alcuna garanzia riguardo all&#39;equità o all&#39;ordine di esecuzione iniziale.&#92;n&#92;nDato il seguente codice:&#92;n&#92;n```rust&#92;nasync fn print_letters() {&#92;n  let fut1 = async { &#92;n    print!(&#92;&quot;A&#92;&quot;);&#92;n    sleep().await;&#92;n    print!(&#92;&quot;B&#92;&quot;);&#92;n  };&#92;n  let fut2 = async {&#92;n    print!(&#92;&quot;C&#92;&quot;);&#92;n    sleep().await;&#92;n    print!(&#92;&quot;D&#92;&quot;);&#92;n  }&#92;n  wait_all(fut1, fut2).await;&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti stringhe può essere stampata dopo l&#39;esecuzione di `print_letters().await`?&#92;n&quot;}},{&quot;context&quot;:&quot;Poiché il canale è non bloccante, possiamo creare un futuro di ricezione prima dell&#39;invio senza andare in loop all&#39;infinito.&#92;n&quot;,&quot;id&quot;:&quot;e23b7c48-3780-44e7-8ea4-df35032548a1&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Il programma stampa `0` ed esce&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Il programma stampa `0` e va in loop all&#39;infinito&quot;,&quot;Il programma non stampa nulla e va in loop all&#39;infinito&quot;,&quot;Il programma va in panic&quot;],&quot;prompt&quot;:&quot;Supponiamo di avere un canale di passaggio di messaggi `channel()` che è non bloccante e *limitato*,&#92;nil che significa che `send` restituisce un futuro che si completa quando c&#39;è capacità nel canale.&#92;nSupponiamo anche di avere una funzione `join(a, b)` che attende *equamente* entrambi i suoi argomenti fino al completamento. Dato questo codice async:&#92;n&#92;n```rust&#92;nlet (tx, mut rx) = channel(16);&#92;nlet recv_fut = rx.recv();&#92;nlet send_fut = tx.send(0);&#92;nlet (n, _) = join(recv_fut, send_fut).await;&#92;nprintln!(&#92;&quot;{}&#92;&quot;, n.unwrap());&#92;n```&#92;n&#92;nCosa accadrà come risultato dell&#39;esecuzione di questo codice?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch17-01-futures-and-syntax.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch17-03-more-futures.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch17-01-futures-and-syntax.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch17-03-more-futures.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

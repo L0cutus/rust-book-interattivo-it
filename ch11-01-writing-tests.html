@@ -1,0 +1,1040 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Come scrivere i test - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="come-scrivere-test"><a class="header" href="#come-scrivere-test">Come scrivere test</a></h2>
+<p>I <em>test</em> sono funzioni Rust che verificano che il codice non di test funzioni nel modo previsto. I corpi delle funzioni di test in genere eseguono queste tre azioni:</p>
+<ul>
+<li>Configurano i dati o lo stato necessari.</li>
+<li>Eseguono il codice che si desidera testare.</li>
+<li>Affermano che i risultati siano quelli attesi.</li>
+</ul>
+<p>Diamo un’occhiata alle funzionalità che Rust fornisce specificamente per scrivere test che eseguono queste azioni, tra cui l’attributo <code>test</code>, alcune macro e l’attributo <code>should_panic</code>.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="the-anatomy-of-a-test-function"></a></p>
+<h3 id="struttura-delle-funzioni-di-test"><a class="header" href="#struttura-delle-funzioni-di-test">Struttura delle funzioni di test</a></h3>
+<p>Nella sua forma più semplice, un test in Rust è una funzione annotata con l’attributo <code>test</code>. Gli attributi sono metadati su parti di codice Rust; un esempio è l’attributo <code>derive</code> che abbiamo usato con gli struct nel Capitolo 5. Per trasformare una funzione in una funzione di test, aggiungi <code>#[test]</code> sulla riga prima di <code>fn</code>. Quando esegui i tuoi test con il comando <code>cargo test</code>, Rust compila un binario di esecuzione dei test che esegue le funzioni annotate e riporta se ogni funzione di test passa o fallisce.</p>
+<p>Ogni volta che creiamo un nuovo progetto di libreria con Cargo, viene generato automaticamente per noi un modulo di test contenente una funzione di test. Questo modulo ti fornisce un modello per scrivere i tuoi test, così non devi cercare ogni volta la struttura e la sintassi esatte quando inizi un nuovo progetto. Puoi aggiungere tutte le funzioni di test aggiuntive e tutti i moduli di test che desideri!</p>
+<p>Esploreremo alcuni aspetti del funzionamento dei test sperimentando il test modello prima di testare effettivamente qualsiasi codice. Poi, scriveremo alcuni test reali che chiamano codice che abbiamo scritto e affermano che il suo comportamento è corretto.</p>
+<p>Creiamo un nuovo progetto di libreria chiamato <code>adder</code> che sommarà due numeri:</p>
+<pre><code class="language-console">$ cargo new adder --lib
+     Created library `adder` project
+$ cd adder
+</code></pre>
+<p>Il contenuto del file <em>src/lib.rs</em> nella tua libreria <code>adder</code> dovrebbe essere simile alla Lista 11-1.</p>
+<figure class="listing" id="listing-11-1">
+<span class="file-name">Filename: src/lib.rs</span>
+<!-- manual-regeneration
+cd listings/ch11-writing-automated-tests
+rm -rf listing-11-01
+cargo new listing-11-01 --lib --name adder
+cd listing-11-01
+echo "$ cargo test" > output.txt
+RUSTFLAGS="-A unused_variables -A dead_code" RUST_TEST_THREADS=1 cargo test >> output.txt 2>&1
+git diff output.txt # commit any relevant changes; discard irrelevant ones
+cd ../../..
+-->
+<pre><code class="language-rust noplayground">pub fn add(left: u64, right: u64) -&gt; u64 {
+    left + right
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_works() {
+        let result = add(2, 2);
+        assert_eq!(result, 4);
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-1">Listing 11-1</a>: Il codice generato automaticamente da <code>cargo new</code></figcaption>
+</figure>
+<p>Il file inizia con una funzione di esempio <code>add</code> così da avere qualcosa da testare.</p>
+<p>Per ora, concentriamoci esclusivamente sulla funzione <code>it_works</code>. Nota l’annotazione <code>#[test]</code>: questo attributo indica che questa è una funzione di test, quindi l’esecutore dei test sa di trattare questa funzione come un test. Potremmo anche avere funzioni non di test nel modulo <code>tests</code> per aiutare a configurare scenari comuni o eseguire operazioni comuni, quindi dobbiamo sempre indicare quali funzioni sono test.</p>
+<p>Il corpo della funzione di esempio usa la macro <code>assert_eq!</code> per affermare che <code>result</code>, che contiene il risultato della chiamata a <code>add</code> con 2 e 2, è uguale a 4. Questa affermazione serve come esempio del formato per un test tipico. Eseguiamolo per vedere che questo test passa.</p>
+<p>Il comando <code>cargo test</code> esegue tutti i test nel nostro progetto, come mostrato nella Lista 11-2.</p>
+<figure class="listing" id="listing-11-2">
+<pre><code class="language-console">$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src/lib.rs (target/debug/deps/adder-01ad14159ff659ab)
+
+running 1 test
+test tests::it_works ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<figcaption><a href="#listing-11-2">Listing 11-2</a>: L’output dell’esecuzione del test generato automaticamente</figcaption>
+</figure>
+<p>Cargo ha compilato ed eseguito il test. Vediamo la riga <code>running 1 test</code>. La riga successiva mostra il nome della funzione di test generata, chiamata <code>tests::it_works</code>, e che il risultato dell’esecuzione di quel test è <code>ok</code>. Il riepilogo complessivo <code>test result: ok.</code> significa che tutti i test sono passati, e la parte che recita <code>1 passed; 0 failed</code> totalizza il numero di test che sono passati o falliti.</p>
+<p>È possibile marcare un test come ignorato in modo che non venga eseguito in una particolare istanza; tratteremo questo argomento nella sezione <a href="ch11-02-running-tests.html#ignoring-tests-unless-specifically-requested">“Ignorare i test a meno che non siano specificamente richiesti”</a><!-- ignore --> più avanti in questo capitolo. Poiché non l’abbiamo fatto qui, il riepilogo mostra <code>0 ignored</code>. Possiamo anche passare un argomento al comando <code>cargo test</code> per eseguire solo i test il cui nome corrisponde a una stringa; questo è chiamato <em>filtraggio</em>, e lo tratteremo nella sezione <a href="ch11-02-running-tests.html#running-a-subset-of-tests-by-name">“Eseguire un sottoinsieme di test per nome”</a><!-- ignore -->. Qui, non abbiamo filtrato i test in esecuzione, quindi la fine del riepilogo mostra <code>0 filtered out</code>.</p>
+<p>La statistica <code>0 measured</code> è per i test di benchmark che misurano le prestazioni. I test di benchmark sono, al momento della stesura di questo testo, disponibili solo in Rust nightly. Vedi <a href="https://doc.rust-lang.org/unstable-book/library-features/test.html">la documentazione sui test di benchmark</a> per saperne di più.</p>
+<p>La parte successiva dell’output del test che inizia con <code>Doc-tests adder</code> riguarda i risultati di eventuali test della documentazione. Non abbiamo ancora test della documentazione, ma Rust può compilare qualsiasi esempio di codice che appare nella nostra documentazione API. Questa funzionalità aiuta a mantenere sincronizzati la tua documentazione e il tuo codice! Discuteremo come scrivere test della documentazione nella sezione <a href="ch14-02-publishing-to-crates-io.html#documentation-comments-as-tests">“Commenti della documentazione come test”</a><!-- ignore --> del Capitolo 14. Per ora, ignoreremo l’output di <code>Doc-tests</code>.</p>
+<p>Iniziamo a personalizzare il test secondo le nostre esigenze. Per prima cosa, cambia il nome della funzione <code>it_works</code> in un nome diverso, come <code>exploration</code>, così:</p>
+<p><span class="filename">Filename: src/lib.rs</span></p>
+<pre><code class="language-rust noplayground">pub fn add(left: u64, right: u64) -&gt; u64 {
+    left + right
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exploration() {
+        let result = add(2, 2);
+        assert_eq!(result, 4);
+    }
+}</code></pre>
+<p>Poi, esegui di nuovo <code>cargo test</code>. L’output ora mostra <code>exploration</code> invece di <code>it_works</code>:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running unittests src/lib.rs (target/debug/deps/adder-92948b65e88960b4)
+
+running 1 test
+test tests::exploration ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<p>Ora aggiungeremo un altro test, ma questa volta creeremo un test che fallisce! I test falliscono quando qualcosa nella funzione di test va in panic. Ogni test viene eseguito in un nuovo thread, e quando il thread principale vede che un thread di test è morto, il test viene marcato come fallito. Nel Capitolo 9, abbiamo parlato di come il modo più semplice per andare in panic sia chiamare la macro <code>panic!</code>. Inserisci il nuovo test come una funzione chiamata <code>another</code>, così il tuo file <em>src/lib.rs</em> sarà simile alla Lista 11-3.</p>
+<figure class="listing" id="listing-11-3">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust panics noplayground">pub fn add(left: u64, right: u64) -&gt; u64 {
+    left + right
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exploration() {
+        let result = add(2, 2);
+        assert_eq!(result, 4);
+    }
+
+    #[test]
+    fn another() {
+        panic!("Make this test fail");
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-3">Listing 11-3</a>: Aggiunta di un secondo test che fallirà perché chiamiamo la macro <code>panic!</code></figcaption>
+</figure>
+<p>Esegui di nuovo i test usando <code>cargo test</code>. L’output dovrebbe essere simile alla Lista 11-4, che mostra che il nostro test <code>exploration</code> è passato e <code>another</code> è fallito.</p>
+<figure class="listing" id="listing-11-4">
+<pre><code class="language-console">$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
+     Running unittests src/lib.rs (target/debug/deps/adder-92948b65e88960b4)
+
+running 2 tests
+test tests::another ... FAILED
+test tests::exploration ... ok
+
+failures:
+
+---- tests::another stdout ----
+
+thread 'tests::another' panicked at src/lib.rs:17:9:
+Make this test fail
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::another
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<figcaption><a href="#listing-11-4">Listing 11-4</a>: Risultati dei test quando un test passa e un test fallisce</figcaption>
+</figure>
+<!-- manual-regeneration
+rg panicked listings/ch11-writing-automated-tests/listing-11-03/output.txt
+check the line number of the panic matches the line number in the following paragraph
+ -->
+<p>Invece di <code>ok</code>, la riga <code>test tests::another</code> mostra <code>FAILED</code>. Due nuove sezioni appaiono tra i risultati individuali e il riepilogo: la prima mostra il motivo dettagliato per ogni fallimento del test. In questo caso, otteniamo i dettagli che <code>tests::another</code> è fallito perché è andato in panic con il messaggio <code>Make this test fail</code> alla riga 17 nel file <em>src/lib.rs</em>. La sezione successiva elenca solo i nomi di tutti i test falliti, il che è utile quando ci sono molti test e molti output dettagliati di test falliti. Possiamo usare il nome di un test fallito per eseguire solo quel test per debuggarlo più facilmente; parleremo più avanti dei modi per eseguire i test nella sezione <a href="ch11-02-running-tests.html#controlling-how-tests-are-run">“Controllare come vengono eseguiti i test”</a><!-- ignore -->.</p>
+<p>La riga di riepilogo viene visualata alla fine: nel complesso, il nostro risultato del test è <code>FAILED</code>. Abbiamo avuto un test passato e un test fallito.</p>
+<p>Ora che hai visto come appaiono i risultati dei test in diversi scenari, diamo un’occhiata ad alcune macro diverse da <code>panic!</code> che sono utili nei test.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="checking-results-with-the-assert-macro"></a></p>
+<h3 id="verificare-i-risultati-con-assert"><a class="header" href="#verificare-i-risultati-con-assert">Verificare i risultati con <code>assert!</code></a></h3>
+<p>La macro <code>assert!</code>, fornita dalla libreria standard, è utile quando vuoi assicurarti che una certa condizione in un test valuti a <code>true</code>. Passiamo alla macro <code>assert!</code> un argomento che valuta a un Booleano. Se il valore è <code>true</code>, non succede nulla e il test passa. Se il valore è <code>false</code>, la macro <code>assert!</code> chiama <code>panic!</code> per causare il fallimento del test. Usare la macro <code>assert!</code> ci aiuta a verificare che il nostro codice funzioni nel modo in cui intendiamo.</p>
+<p>Nel Capitolo 5, Lista 5-15, abbiamo usato uno struct <code>Rectangle</code> e un metodo <code>can_hold</code>, che sono ripetuti qui nella Lista 11-5. Mettiamo questo codice nel file <em>src/lib.rs</em>, poi scriviamo alcuni test per esso usando la macro <code>assert!</code>.</p>
+<figure class="listing" id="listing-11-5">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">#[derive(Debug)]
+struct Rectangle {
+    width: u32,
+    height: u32,
+}
+
+impl Rectangle {
+    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+        self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-5">Listing 11-5</a>: Lo struct <code>Rectangle</code> e il suo metodo <code>can_hold</code> dal Capitolo 5</figcaption>
+</figure>
+<p>Il metodo <code>can_hold</code> restituisce un Booleano, il che significa che è un caso d’uso perfetto per la macro <code>assert!</code>. Nella Lista 11-6, scriviamo un test che esercita il metodo <code>can_hold</code> creando un’istanza di <code>Rectangle</code> che ha una larghezza di 8 e un’altezza di 7 e affermando che può contenere un’altra istanza di <code>Rectangle</code> che ha una larghezza di 5 e un’altezza di 1.</p>
+<figure class="listing" id="listing-11-6">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Rectangle {
+</span><span class="boring">    width: u32,
+</span><span class="boring">    height: u32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Rectangle {
+</span><span class="boring">    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+</span><span class="boring">        self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn larger_can_hold_smaller() {
+        let larger = Rectangle {
+            width: 8,
+            height: 7,
+        };
+        let smaller = Rectangle {
+            width: 5,
+            height: 1,
+        };
+
+        assert!(larger.can_hold(&amp;smaller));
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-6">Listing 11-6</a>: Un test per <code>can_hold</code> che verifica se un rettangolo più grande può effettivamente contenere un rettangolo più piccolo</figcaption>
+</figure>
+<p>Nota la riga <code>use super::*;</code> all’interno del modulo <code>tests</code>. Il modulo <code>tests</code> è un modulo regolare che segue le usuali regole di visibilità che abbiamo trattato nel Capitolo 7 nella sezione <a href="ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html">“Percorsi per riferirsi a un elemento nell’albero dei moduli”</a><!-- ignore -->. Poiché il modulo <code>tests</code> è un modulo interno, dobbiamo portare il codice sotto test nel modulo esterno nell’ambito (scope) del modulo interno. Usiamo un glob qui, quindi tutto ciò che definiamo nel modulo esterno è disponibile per questo modulo <code>tests</code>.</p>
+<p>Abbiamo chiamato il nostro test <code>larger_can_hold_smaller</code>, e abbiamo creato le due istanze di <code>Rectangle</code> di cui abbiamo bisogno. Poi, abbiamo chiamato la macro <code>assert!</code> e le abbiamo passato il risultato della chiamata a <code>larger.can_hold(&amp;smaller)</code>. Questa espressione dovrebbe restituire <code>true</code>, quindi il nostro test dovrebbe passare. Vediamo!</p>
+<pre><code class="language-console">$ cargo test
+   Compiling rectangle v0.1.0 (file:///projects/rectangle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src/lib.rs (target/debug/deps/rectangle-6584c4561e48942e)
+
+running 1 test
+test tests::larger_can_hold_smaller ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rectangle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<p>Passa! Aggiungiamo un altro test, questa volta affermando che un rettangolo più piccolo non può contenere un rettangolo più grande:</p>
+<p><span class="filename">Filename: src/lib.rs</span></p>
+<pre><code class="language-rust noplayground"><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Rectangle {
+</span><span class="boring">    width: u32,
+</span><span class="boring">    height: u32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Rectangle {
+</span><span class="boring">    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+</span><span class="boring">        self.width &gt; other.width &amp;&amp; self.height &gt; other.height
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn larger_can_hold_smaller() {
+        // --snip--
+<span class="boring">        let larger = Rectangle {
+</span><span class="boring">            width: 8,
+</span><span class="boring">            height: 7,
+</span><span class="boring">        };
+</span><span class="boring">        let smaller = Rectangle {
+</span><span class="boring">            width: 5,
+</span><span class="boring">            height: 1,
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        assert!(larger.can_hold(&amp;smaller));
+</span>    }
+
+    #[test]
+    fn smaller_cannot_hold_larger() {
+        let larger = Rectangle {
+            width: 8,
+            height: 7,
+        };
+        let smaller = Rectangle {
+            width: 5,
+            height: 1,
+        };
+
+        assert!(!smaller.can_hold(&amp;larger));
+    }
+}</code></pre>
+<p>Poiché il risultato corretto della funzione <code>can_hold</code> in questo caso è <code>false</code>, dobbiamo negare quel risultato prima di passarlo alla macro <code>assert!</code>. Di conseguenza, il nostro test passerà se <code>can_hold</code> restituisce <code>false</code>:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling rectangle v0.1.0 (file:///projects/rectangle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src/lib.rs (target/debug/deps/rectangle-6584c4561e48942e)
+
+running 2 tests
+test tests::larger_can_hold_smaller ... ok
+test tests::smaller_cannot_hold_larger ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rectangle
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<p>Due test che passano! Ora vediamo cosa succede ai nostri risultati dei test quando introduciamo un bug nel nostro codice. Cambieremo l’implementazione del metodo <code>can_hold</code> sostituendo il segno di maggiore (<code>&gt;</code>) con un segno di minore (<code>&lt;</code>) quando confronta le larghezze:</p>
+<pre><code class="language-rust not_desired_behavior noplayground"><span class="boring">#[derive(Debug)]
+</span><span class="boring">struct Rectangle {
+</span><span class="boring">    width: u32,
+</span><span class="boring">    height: u32,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+impl Rectangle {
+    fn can_hold(&amp;self, other: &amp;Rectangle) -&gt; bool {
+        self.width &lt; other.width &amp;&amp; self.height &gt; other.height
+    }
+}
+<span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    fn larger_can_hold_smaller() {
+</span><span class="boring">        let larger = Rectangle {
+</span><span class="boring">            width: 8,
+</span><span class="boring">            height: 7,
+</span><span class="boring">        };
+</span><span class="boring">        let smaller = Rectangle {
+</span><span class="boring">            width: 5,
+</span><span class="boring">            height: 1,
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        assert!(larger.can_hold(&amp;smaller));
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    fn smaller_cannot_hold_larger() {
+</span><span class="boring">        let larger = Rectangle {
+</span><span class="boring">            width: 8,
+</span><span class="boring">            height: 7,
+</span><span class="boring">        };
+</span><span class="boring">        let smaller = Rectangle {
+</span><span class="boring">            width: 5,
+</span><span class="boring">            height: 1,
+</span><span class="boring">        };
+</span><span class="boring">
+</span><span class="boring">        assert!(!smaller.can_hold(&amp;larger));
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Eseguire i test ora produce il seguente output:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling rectangle v0.1.0 (file:///projects/rectangle)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src/lib.rs (target/debug/deps/rectangle-6584c4561e48942e)
+
+running 2 tests
+test tests::larger_can_hold_smaller ... FAILED
+test tests::smaller_cannot_hold_larger ... ok
+
+failures:
+
+---- tests::larger_can_hold_smaller stdout ----
+
+thread 'tests::larger_can_hold_smaller' panicked at src/lib.rs:28:9:
+assertion failed: larger.can_hold(&amp;smaller)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::larger_can_hold_smaller
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>I nostri test hanno individuato il bug! Poiché <code>larger.width</code> è <code>8</code> e <code>smaller.width</code> è <code>5</code>, il confronto delle larghezze in <code>can_hold</code> ora restituisce <code>false</code>: 8 non è minore di 5.</p>
+<!-- Old headings. Do not remove or links may break. -->
+<p><a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a></p>
+<h3 id="testare-luguaglianza-con-assert_eq-e-assert_ne"><a class="header" href="#testare-luguaglianza-con-assert_eq-e-assert_ne">Testare l’uguaglianza con <code>assert_eq!</code> e <code>assert_ne!</code></a></h3>
+<p>Un modo comune per verificare la funzionalità è testare l’uguaglianza tra il risultato del codice sotto test e il valore che ti aspetti che il codice restituisca. Potresti farlo usando la macro <code>assert!</code> e passandole un’espressione che usa l’operatore <code>==</code>. Tuttavia, questo è un test così comune che la libreria standard fornisce una coppia di macro—<code>assert_eq!</code> e <code>assert_ne!</code>—per eseguire questo test in modo più conveniente. Queste macro confrontano due argomenti per uguaglianza o disuguaglianza, rispettivamente. Stamperanno anche i due valori se l’affermazione fallisce, il che rende più facile vedere <em>perché</em> il test è fallito; al contrario, la macro <code>assert!</code> indica solo che ha ottenuto un valore <code>false</code> per l’espressione <code>==</code>, senza stampare i valori che hanno portato al valore <code>false</code>.</p>
+<p>Nella Lista 11-7, scriviamo una funzione chiamata <code>add_two</code> che aggiunge <code>2</code> al suo parametro, e poi testiamo questa funzione usando la macro <code>assert_eq!</code>.</p>
+<figure class="listing" id="listing-11-7">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub fn add_two(a: u64) -&gt; u64 {
+    a + 2
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_adds_two() {
+        let result = add_two(2);
+        assert_eq!(result, 4);
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-7">Listing 11-7</a>: Testare la funzione <code>add_two</code> usando la macro <code>assert_eq!</code></figcaption>
+</figure>
+<p>Verifichiamo che passi!</p>
+<pre><code class="language-console">$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running unittests src/lib.rs (target/debug/deps/adder-92948b65e88960b4)
+
+running 1 test
+test tests::it_adds_two ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests adder
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<p>Creiamo una variabile chiamata <code>result</code> che contiene il risultato della chiamata a <code>add_two(2)</code>. Poi, passiamo <code>result</code> e <code>4</code> come argomenti alla macro <code>assert_eq!</code>. La riga di output per questo test è <code>test tests::it_adds_two ... ok</code>, e il testo <code>ok</code> indica che il nostro test è passato!</p>
+<p>Introduciamo un bug nel nostro codice per vedere come appare <code>assert_eq!</code> quando fallisce. Cambia l’implementazione della funzione <code>add_two</code> per aggiungere invece <code>3</code>:</p>
+<pre><code class="language-rust not_desired_behavior noplayground">pub fn add_two(a: u64) -&gt; u64 {
+    a + 3
+}
+<span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    fn it_adds_two() {
+</span><span class="boring">        let result = add_two(2);
+</span><span class="boring">        assert_eq!(result, 4);
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Esegui di nuovo i test:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling adder v0.1.0 (file:///projects/adder)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
+     Running unittests src/lib.rs (target/debug/deps/adder-92948b65e88960b4)
+
+running 1 test
+test tests::it_adds_two ... FAILED
+
+failures:
+
+---- tests::it_adds_two stdout ----
+
+thread 'tests::it_adds_two' panicked at src/lib.rs:12:9:
+assertion `left == right` failed
+  left: 5
+ right: 4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::it_adds_two
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Il nostro test ha individuato il bug! Il test <code>tests::it_adds_two</code> è fallito, e il messaggio ci dice che l’affermazione fallita era <code>left == right</code> e quali sono i valori di <code>left</code> e <code>right</code>. Questo messaggio ci aiuta a iniziare il debug: l’argomento <code>left</code>, dove avevamo il risultato della chiamata a <code>add_two(2)</code>, era <code>5</code>, ma l’argomento <code>right</code> era <code>4</code>. Puoi immaginare che questo sarebbe particolarmente utile quando abbiamo molti test in corso.</p>
+<p>Nota che in alcuni linguaggi e framework di test, i parametri per le funzioni di affermazione di uguaglianza sono chiamati <code>expected</code> e <code>actual</code>, e l’ordine in cui specifichiamo gli argomenti conta. Tuttavia, in Rust, sono chiamati <code>left</code> e <code>right</code>, e l’ordine in cui specifichiamo il valore che ci aspettiamo e il valore che il codice produce non conta. Potremmo scrivere l’affermazione in questo test come <code>assert_eq!(4, result)</code>, il che risulterebbe nello stesso messaggio di fallimento che mostra <code>assertion `left == right` failed</code>.</p>
+<p>La macro <code>assert_ne!</code> passerà se i due valori che le diamo non sono uguali e fallirà se sono uguali. Questa macro è più utile nei casi in cui non siamo sicuri di quale sarà un valore, ma sappiamo cosa il valore <em>non</em> dovrebbe essere. Ad esempio, se stiamo testando una funzione che è garantita per cambiare il suo input in qualche modo, ma il modo in cui l’input viene cambiato dipende dal giorno della settimana in cui eseguiamo i nostri test, la cosa migliore da affermare potrebbe essere che l’output della funzione non è uguale all’input.</p>
+<p>Sotto la superficie, le macro <code>assert_eq!</code> e <code>assert_ne!</code> usano gli operatori <code>==</code> e <code>!=</code>, rispettivamente. Quando le affermazioni falliscono, queste macro stampano i loro argomenti usando la formattazione debug, il che significa che i valori confrontati devono implementare i trait <code>PartialEq</code> e <code>Debug</code>. Tutti i tipi primitivi e la maggior parte dei tipi della libreria standard implementano questi trait. Per gli struct e gli enum che definisci tu stesso, dovrai implementare <code>PartialEq</code> per affermare l’uguaglianza di quei tipi. Dovrai anche implementare <code>Debug</code> per stampare i valori quando l’affermazione fallisce. Poiché entrambi i trait sono derivabili, come menzionato nella Lista 5-12 nel Capitolo 5, questo è di solito semplice come aggiungere l’annotazione <code>#[derive(PartialEq, Debug)]</code> alla definizione del tuo struct o enum. Vedi l’Appendice C, <a href="appendix-03-derivable-traits.html">“Trait derivabili”</a><!-- ignore --> per maggiori dettagli su questi e altri trait derivabili.</p>
+<h3 id="aggiungere-messaggi-di-fallimento-personalizzati"><a class="header" href="#aggiungere-messaggi-di-fallimento-personalizzati">Aggiungere messaggi di fallimento personalizzati</a></h3>
+<p>Puoi anche aggiungere un messaggio personalizzato da stampare con il messaggio di fallimento come argomenti opzionali alle macro <code>assert!</code>, <code>assert_eq!</code> e <code>assert_ne!</code>. Qualsiasi argomento specificato dopo gli argomenti obbligatori viene passato alla macro <code>format!</code> (discusso in <a href="ch08-02-strings.html#concatenating-with--or-format">“Concatenare con <code>+</code> o <code>format!</code>”</a><!-- ignore --> nel Capitolo 8), quindi puoi passare una stringa di formato che contiene segnaposto <code>{}</code> e valori da inserire in quei segnaposto. I messaggi personalizzati sono utili per documentare cosa significa un’affermazione; quando un test fallisce, avrai un’idea migliore di quale sia il problema con il codice.</p>
+<p>Ad esempio, supponiamo che abbiamo una funzione che saluta le persone per nome e vogliamo testare che il nome che passiamo alla funzione appaia nell’output:</p>
+<p><span class="filename">Filename: src/lib.rs</span></p>
+<pre><code class="language-rust noplayground">pub fn greeting(name: &amp;str) -&gt; String {
+    format!("Hello {name}!")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn greeting_contains_name() {
+        let result = greeting("Carol");
+        assert!(result.contains("Carol"));
+    }
+}</code></pre>
+<p>I requisiti per questo programma non sono ancora stati concordati, e siamo abbastanza sicuri che il testo <code>Hello</code> all’inizio del saluto cambierà. Abbiamo deciso che non vogliamo dover aggiornare il test quando i requisiti cambiano, quindi invece di controllare l’uguaglianza esatta con il valore restituito dalla funzione <code>greeting</code>, affermeremo semplicemente che l’output contiene il testo del parametro di input.</p>
+<p>Ora introduciamo un bug in questo codice cambiando <code>greeting</code> per escludere <code>name</code> per vedere come appare il fallimento del test predefinito:</p>
+<pre><code class="language-rust not_desired_behavior noplayground">pub fn greeting(name: &amp;str) -&gt; String {
+    String::from("Hello!")
+}
+<span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    fn greeting_contains_name() {
+</span><span class="boring">        let result = greeting("Carol");
+</span><span class="boring">        assert!(result.contains("Carol"));
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Eseguire questo test produce il seguente output:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling greeter v0.1.0 (file:///projects/greeter)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.91s
+     Running unittests src/lib.rs (target/debug/deps/greeter-170b942eb5bf5e3a)
+
+running 1 test
+test tests::greeting_contains_name ... FAILED
+
+failures:
+
+---- tests::greeting_contains_name stdout ----
+
+thread 'tests::greeting_contains_name' panicked at src/lib.rs:12:9:
+assertion failed: result.contains("Carol")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::greeting_contains_name
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Questo risultato indica solo che l’affermazione è fallita e su quale riga si trova l’affermazione. Un messaggio di fallimento più utile stamperebbe il valore dalla funzione <code>greeting</code>. Aggiungiamo un messaggio di fallimento personalizzato composto da una stringa di formato con un segnaposto riempito con il valore effettivo che abbiamo ottenuto dalla funzione <code>greeting</code>:</p>
+<pre><code class="language-rust ignore"><span class="boring">pub fn greeting(name: &amp;str) -&gt; String {
+</span><span class="boring">    String::from("Hello!")
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span>    #[test]
+    fn greeting_contains_name() {
+        let result = greeting("Carol");
+        assert!(
+            result.contains("Carol"),
+            "Greeting did not contain name, value was `{result}`"
+        );
+    }
+<span class="boring">}</span></code></pre>
+<p>Ora quando eseguiamo il test, otterremo un messaggio di errore più informativo:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling greeter v0.1.0 (file:///projects/greeter)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.93s
+     Running unittests src/lib.rs (target/debug/deps/greeter-170b942eb5bf5e3a)
+
+running 1 test
+test tests::greeting_contains_name ... FAILED
+
+failures:
+
+---- tests::greeting_contains_name stdout ----
+
+thread 'tests::greeting_contains_name' panicked at src/lib.rs:12:9:
+Greeting did not contain name, value was `Hello!`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::greeting_contains_name
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Possiamo vedere il valore che abbiamo effettivamente ottenuto nell’output del test, il che ci aiuterebbe a debuggare cosa è successo invece di cosa ci aspettavamo che succedesse.</p>
+<h3 id="verificare-i-panic-con-should_panic"><a class="header" href="#verificare-i-panic-con-should_panic">Verificare i panic con <code>should_panic</code></a></h3>
+<p>Oltre a verificare i valori restituiti, è importante verificare che il nostro codice gestisca le condizioni di errore come ci aspettiamo. Ad esempio, considera il tipo <code>Guess</code> che abbiamo creato nel Capitolo 9, Lista 9-13. Altro codice che usa <code>Guess</code> dipende dalla garanzia che le istanze di <code>Guess</code> conterranno solo valori tra 1 e 100. Possiamo scrivere un test che assicuri che tentare di creare un’istanza di <code>Guess</code> con un valore fuori da quell’intervallo vada in panic.</p>
+<p>Facciamo questo aggiungendo l’attributo <code>should_panic</code> alla nostra funzione di test. Il test passa se il codice all’interno della funzione va in panic; il test fallisce se il codice all’interno della funzione non va in panic.</p>
+<p>La Lista 11-8 mostra un test che verifica che le condizioni di errore di <code>Guess::new</code> accadano quando ci aspettiamo che accada.</p>
+<figure class="listing" id="listing-11-8">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct Guess {
+    value: i32,
+}
+
+impl Guess {
+    pub fn new(value: i32) -&gt; Guess {
+        if value &lt; 1 || value &gt; 100 {
+            panic!("Guess value must be between 1 and 100, got {value}.");
+        }
+
+        Guess { value }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[should_panic]
+    fn greater_than_100() {
+        Guess::new(200);
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-8">Listing 11-8</a>: Testare che una condizione causerà un <code>panic!</code></figcaption>
+</figure>
+<p>Mettiamo l’attributo <code>#[should_panic]</code> dopo l’attributo <code>#[test]</code> e prima della funzione di test a cui si applica. Vediamo il risultato quando questo test passa:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running unittests src/lib.rs (target/debug/deps/guessing_game-57d70c3acb738f4d)
+
+running 1 test
+test tests::greater_than_100 - should panic ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests guessing_game
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+</code></pre>
+<p>Sembra buono! Ora introduciamo un bug nel nostro codice rimuovendo la condizione che la funzione <code>new</code> vada in panic se il valore è maggiore di 100:</p>
+<pre><code class="language-rust not_desired_behavior noplayground"><span class="boring">pub struct Guess {
+</span><span class="boring">    value: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+impl Guess {
+    pub fn new(value: i32) -&gt; Guess {
+        if value &lt; 1 {
+            panic!("Guess value must be between 1 and 100, got {value}.");
+        }
+
+        Guess { value }
+    }
+}
+<span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    #[should_panic]
+</span><span class="boring">    fn greater_than_100() {
+</span><span class="boring">        Guess::new(200);
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Quando eseguiamo il test nella Lista 11-8, fallirà:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running unittests src/lib.rs (target/debug/deps/guessing_game-57d70c3acb738f4d)
+
+running 1 test
+test tests::greater_than_100 - should panic ... FAILED
+
+failures:
+
+---- tests::greater_than_100 stdout ----
+note: test did not panic as expected at src/lib.rs:21:8
+
+failures:
+    tests::greater_than_100
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Non otteniamo un messaggio molto utile in questo caso, ma quando guardiamo la funzione di test, vediamo che è annotata con <code>#[should_panic]</code>. Il fallimento che abbiamo ottenuto significa che il codice nella funzione di test non ha causato un panic.</p>
+<p>I test che usano <code>should_panic</code> possono essere imprecisi. Un test <code>should_panic</code> passerebbe anche se il test va in panic per una ragione diversa da quella che ci aspettavamo. Per rendere i test <code>should_panic</code> più precisi, possiamo aggiungere un parametro opzionale <code>expected</code> all’attributo <code>should_panic</code>. L’ambiente di test assicurerà che il messaggio di fallimento contenga il testo fornito. Ad esempio, considera il codice modificato per <code>Guess</code> nella Lista 11-9 dove la funzione <code>new</code> va in panic con messaggi diversi a seconda che il valore sia troppo piccolo o troppo grande.</p>
+<figure class="listing" id="listing-11-9">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Guess {
+</span><span class="boring">    value: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span>// --snip--
+
+impl Guess {
+    pub fn new(value: i32) -&gt; Guess {
+        if value &lt; 1 {
+            panic!(
+                "Guess value must be greater than or equal to 1, got {value}."
+            );
+        } else if value &gt; 100 {
+            panic!(
+                "Guess value must be less than or equal to 100, got {value}."
+            );
+        }
+
+        Guess { value }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[should_panic(expected = "less than or equal to 100")]
+    fn greater_than_100() {
+        Guess::new(200);
+    }
+}</code></pre>
+<figcaption><a href="#listing-11-9">Listing 11-9</a>: Testare per un <code>panic!</code> con un messaggio di panic contenente una sottostringa specificata</figcaption>
+</figure>
+<p>Questo test passerà perché il valore che mettiamo nel parametro <code>expected</code> dell’attributo <code>should_panic</code> è una sottostringa del messaggio con cui la funzione <code>Guess::new</code> va in panic. Avremmo potuto specificare l’intero messaggio di panic che ci aspettiamo, che in questo caso sarebbe <code>Guess value must be less than or equal to 100, got 200</code>. Cosa scegli di specificare dipende da quanto del messaggio di panic è unico o dinamico e da quanto vuoi che il tuo test sia preciso. In questo caso, una sottostringa del messaggio di panic è sufficiente per assicurare che il codice nella funzione di test esegua il caso <code>else if value &gt; 100</code>.</p>
+<p>Per vedere cosa succede quando un test <code>should_panic</code> con un messaggio <code>expected</code> fallisce, introduciamo di nuovo un bug nel nostro codice scambiando i corpi dei blocchi <code>if value &lt; 1</code> e <code>else if value &gt; 100</code>:</p>
+<pre><code class="language-rust ignore not_desired_behavior"><span class="boring">pub struct Guess {
+</span><span class="boring">    value: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Guess {
+</span><span class="boring">    pub fn new(value: i32) -&gt; Guess {
+</span>        if value &lt; 1 {
+            panic!(
+                "Guess value must be less than or equal to 100, got {value}."
+            );
+        } else if value &gt; 100 {
+            panic!(
+                "Guess value must be greater than or equal to 1, got {value}."
+            );
+        }
+<span class="boring">
+</span><span class="boring">        Guess { value }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">#[cfg(test)]
+</span><span class="boring">mod tests {
+</span><span class="boring">    use super::*;
+</span><span class="boring">
+</span><span class="boring">    #[test]
+</span><span class="boring">    #[should_panic(expected = "less than or equal to 100")]
+</span><span class="boring">    fn greater_than_100() {
+</span><span class="boring">        Guess::new(200);
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<p>Questa volta quando eseguiamo il test <code>should_panic</code>, fallirà:</p>
+<pre><code class="language-console">$ cargo test
+   Compiling guessing_game v0.1.0 (file:///projects/guessing_game)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
+     Running unittests src/lib.rs (target/debug/deps/guessing_game-57d70c3acb738f4d)
+
+running 1 test
+test tests::greater_than_100 - should panic ... FAILED
+
+failures:
+
+---- tests::greater_than_100 stdout ----
+
+thread 'tests::greater_than_100' panicked at src/lib.rs:12:13:
+Guess value must be greater than or equal to 1, got 200.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: panic did not contain expected string
+      panic message: "Guess value must be greater than or equal to 1, got 200."
+ expected substring: "less than or equal to 100"
+
+failures:
+    tests::greater_than_100
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+</code></pre>
+<p>Il messaggio di fallimento indica che questo test ha effettivamente fatto panic come ci aspettavamo, ma il messaggio di panic non includeva la stringa attesa <code>less than or equal to 100</code>. Il messaggio di panic che abbiamo ottenuto in questo caso era <code>Guess value must be greater than or equal to 1, got 200</code>. Ora possiamo iniziare a capire dove è il nostro bug!</p>
+<h3 id="usare-resultt-e-nei-test"><a class="header" href="#usare-resultt-e-nei-test">Usare <code>Result&lt;T, E&gt;</code> nei test</a></h3>
+<p>Tutti i nostri test finora vanno in panic quando falliscono. Possiamo anche scrivere test che usano <code>Result&lt;T, E&gt;</code>! Ecco il test dalla Lista 11-1, riscritto per usare <code>Result&lt;T, E&gt;</code> e restituire un <code>Err</code> invece di andare in panic:</p>
+<pre><code class="language-rust noplayground"><span class="boring">pub fn add(left: u64, right: u64) -&gt; u64 {
+</span><span class="boring">    left + right
+</span><span class="boring">}
+</span><span class="boring">
+</span>#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_works() -&gt; Result&lt;(), String&gt; {
+        let result = add(2, 2);
+
+        if result == 4 {
+            Ok(())
+        } else {
+            Err(String::from("two plus two does not equal four"))
+        }
+    }
+}</code></pre>
+<p>La funzione <code>it_works</code> ora ha il tipo di ritorno <code>Result&lt;(), String&gt;</code>. Nel corpo della funzione, invece di chiamare la macro <code>assert_eq!</code>, restituiamo <code>Ok(())</code> quando il test passa e un <code>Err</code> con una <code>String</code> all’interno quando il test fallisce.</p>
+<p>Scrivere test in modo che restituiscano un <code>Result&lt;T, E&gt;</code> ti permette di usare l’operatore punto interrogativo nel corpo dei test, il che può essere un modo conveniente per scrivere test che dovrebbero fallire se qualsiasi operazione al loro interno restituisce una variante <code>Err</code>.</p>
+<p>Non puoi usare l’annotazione <code>#[should_panic]</code> sui test che usano <code>Result&lt;T, E&gt;</code>. Per affermare che un’operazione restituisce una variante <code>Err</code>, <em>non</em> usare l’operatore punto interrogativo sul valore <code>Result&lt;T, E&gt;</code>. Invece, usa <code>assert!(value.is_err())</code>.</p>
+<p>Ora che conosci diversi modi per scrivere test, diamo un’occhiata a cosa succede quando eseguiamo i nostri test ed esploriamo le diverse opzioni che possiamo usare con <code>cargo test</code>.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch11-01-writing-tests&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Informa l&#39;harness di test di cargo di trattare la funzione come un test e non come codice di libreria.&#92;n&quot;,&quot;id&quot;:&quot;7a7bb518-b06e-4756-9510-6a8d0d1c84fa&quot;,&quot;type&quot;:&quot;ShortAnswer&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;#[test]&quot;},&quot;prompt&quot;:{&quot;prompt&quot;:&quot;Qual è l&#39;annotazione che aggiungi a una funzione per indicare che è un unit test?&quot;}},{&quot;context&quot;:&quot;`should_err` non esiste in Rust &amp;mdash; qualsiasi test che restituisce un `Result` deve restituire `Ok` per essere considerato superato.&#92;n&quot;,&quot;id&quot;:&quot;cd77485f-723a-4978-8da6-c4ca3df44c44&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;```&#92;n#[test]&#92;n#[should_err]&#92;nfn test() -&gt; Result&lt;usize, String&gt; {&#92;n  f(0)&#92;n}&#92;n```&#92;n  &quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;```&#92;n#[test]&#92;nfn test() {&#92;n  assert!(f(0).is_err());&#92;n}&#92;n```&#92;n  &quot;,&quot;```&#92;n#[test]&#92;n#[should_panic]&#92;nfn test() { &#92;n  f(0).unwrap();&#92;n}&#92;n```&#92;n  &quot;,&quot;```&#92;n#[test]&#92;nfn test() {&#92;n  assert!(match f(0) {&#92;n    Ok(_) =&gt; false,&#92;n    Err(_) =&gt; true&#92;n  });  &#92;n}&#92;n```&#92;n  &quot;],&quot;prompt&quot;:&quot;Supponiamo di avere una funzione con questa firma:&#92;n&#92;n```&#92;nfn f(x: usize) -&gt; Result&lt;usize, String&gt;;&#92;n```&#92;n&#92;nE vuoi verificare che `f(0)` debba restituire `Err(_)`. &#92;nQuale delle seguenti NON è un modo valido per effettuare questo test?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch11-00-testing.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch11-02-running-tests.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch11-00-testing.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch11-02-running-tests.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

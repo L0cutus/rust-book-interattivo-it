@@ -1,0 +1,772 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Trait avanzati - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="trait-avanzati"><a class="header" href="#trait-avanzati">Trait avanzati</a></h2>
+<p>Abbiamo trattato i trait per la prima volta nella sezione <a href="ch10-02-traits.html">“Definire comportamenti condivisi con i trait”</a><!-- ignore --> del Capitolo 10, ma non abbiamo discusso i dettagli più avanzati. Ora che sai di più su Rust, possiamo addentrarci nei dettagli più complessi.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="specifying-placeholder-types-in-trait-definitions-with-associated-types"></a>
+<a id="associated-types"></a></p>
+<h3 id="definire-trait-con-tipi-associati"><a class="header" href="#definire-trait-con-tipi-associati">Definire trait con tipi associati</a></h3>
+<p>I <em>tipi associati</em> collegano un segnaposto di tipo a un trait in modo che le definizioni dei metodi del trait possano utilizzare questi segnaposto nelle loro firme. L’implementatore di un trait specificherà il tipo concreto da usare al posto del segnaposto per l’implementazione particolare. In questo modo, possiamo definire un trait che utilizza alcuni tipi senza dover sapere esattamente quali siano fino a quando il trait non viene implementato.</p>
+<p>Abbiamo descritto la maggior parte delle funzionalità avanzate in questo capitolo come raramente necessarie. I tipi associati sono una via di mezzo: vengono usati meno frequentemente delle funzionalità spiegate nel resto del libro, ma più comunemente rispetto a molte delle altre funzionalità discusse in questo capitolo.</p>
+<p>Un esempio di un trait con un tipo associato è il trait <code>Iterator</code> fornito dalla libreria standard. Il tipo associato si chiama <code>Item</code> e rappresenta il tipo dei valori su cui il tipo che implementa il trait <code>Iterator</code> sta iterando. La definizione del trait <code>Iterator</code> è mostrata nella Lista 20-13.</p>
+<figure class="listing" id="listing-20-13">
+<pre><code class="language-rust noplayground">pub trait Iterator {
+    type Item;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;
+}</code></pre>
+<figcaption><a href="#listing-20-13">Listing 20-13</a>: La definizione del trait <code>Iterator</code> che ha un tipo associato <code>Item</code></figcaption>
+</figure>
+<p>Il tipo <code>Item</code> è un segnaposto, e la definizione del metodo <code>next</code> mostra che restituirà valori di tipo <code>Option&lt;Self::Item&gt;</code>. Gli implementatori del trait <code>Iterator</code> specificheranno il tipo concreto per <code>Item</code>, e il metodo <code>next</code> restituirà un <code>Option</code> contenente un valore di quel tipo concreto.</p>
+<p>I tipi associati potrebbero sembrare un concetto simile ai generici, in quanto questi ultimi ci permettono di definire una funzione senza specificare quali tipi può gestire. Per esaminare la differenza tra i due concetti, daremo un’occhiata a un’implementazione del trait <code>Iterator</code> su un tipo chiamato <code>Counter</code> che specifica che il tipo <code>Item</code> è <code>u32</code>:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">struct Counter {
+</span><span class="boring">    count: u32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Counter {
+</span><span class="boring">    fn new() -&gt; Counter {
+</span><span class="boring">        Counter { count: 0 }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Iterator for Counter {
+    type Item = u32;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        // --snip--
+<span class="boring">        if self.count &lt; 5 {
+</span><span class="boring">            self.count += 1;
+</span><span class="boring">            Some(self.count)
+</span><span class="boring">        } else {
+</span><span class="boring">            None
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>Questa sintassi sembra paragonabile a quella dei generici. Quindi, perché non definire semplicemente il trait <code>Iterator</code> con i generici, come mostrato nella Lista 20-14?</p>
+<figure class="listing" id="listing-20-14">
+<pre><code class="language-rust noplayground">pub trait Iterator&lt;T&gt; {
+    fn next(&amp;mut self) -&gt; Option&lt;T&gt;;
+}</code></pre>
+<figcaption><a href="#listing-20-14">Listing 20-14</a>: Una definizione ipotetica del trait <code>Iterator</code> usando i generici</figcaption>
+</figure>
+<p>La differenza è che quando si usano i generici, come nella Lista 20-14, dobbiamo annotare i tipi in ogni implementazione; poiché possiamo anche implementare <code>Iterator&lt;String&gt; for Counter</code> o qualsiasi altro tipo, potremmo avere più implementazioni di <code>Iterator</code> per <code>Counter</code>. In altre parole, quando un trait ha un parametro generico, può essere implementato per un tipo più volte, cambiando i tipi concreti dei parametri di tipo generico ogni volta. Quando usiamo il metodo <code>next</code> su <code>Counter</code>, dovremmo fornire annotazioni di tipo per indicare quale implementazione di <code>Iterator</code> vogliamo usare.</p>
+<p>Con i tipi associati, non abbiamo bisogno di annotare i tipi, perché non possiamo implementare un trait su un tipo più volte. Nella Lista 20-13 con la definizione che usa i tipi associati, possiamo scegliere quale sarà il tipo di <code>Item</code> solo una volta perché può esserci solo un <code>impl Iterator for Counter</code>. Non dobbiamo specificare che vogliamo un iteratore di valori <code>u32</code> ogni volta che chiamiamo <code>next</code> su <code>Counter</code>.</p>
+<p>I tipi associati diventano anche parte del contratto del trait: gli implementatori del trait devono fornire un tipo da usare al posto del segnaposto del tipo associato. I tipi associati spesso hanno un nome che descrive come verrà usato il tipo, e documentare il tipo associato nella documentazione dell’API è una buona pratica.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="default-generic-type-parameters-and-operator-overloading"></a></p>
+<h3 id="usare-parametri-di-tipo-generico-di-default-e-sovraccarico-degli-operatori"><a class="header" href="#usare-parametri-di-tipo-generico-di-default-e-sovraccarico-degli-operatori">Usare parametri di tipo generico di default e sovraccarico degli operatori</a></h3>
+<p>Quando usiamo i parametri di tipo generico, possiamo specificare un tipo concreto di default per il tipo generico. Questo elimina la necessità per gli implementatori del trait di specificare un tipo concreto se il tipo di default funziona. Si specifica un tipo di default quando si dichiara un tipo generico con la sintassi <code>&lt;PlaceholderType=ConcreteType&gt;</code>.</p>
+<p>Un ottimo esempio di una situazione in cui questa tecnica è utile è con il <em>sovraccarico degli operatori</em>, in cui si personalizza il comportamento di un operatore (come <code>+</code>) in situazioni particolari.</p>
+<p>Rust non ti permette di creare i tuoi operatori o di sovraccaricare operatori arbitrari. Ma puoi sovraccaricare le operazioni e i trait corrispondenti elencati in <code>std::ops</code> implementando i trait associati all’operatore. Ad esempio, nella Lista 20-15, sovraccarichiamo l’operatore <code>+</code> per sommare due istanze di <code>Point</code>. Lo facciamo implementando il trait <code>Add</code> su una struct <code>Point</code>.</p>
+<figure class="listing" id="listing-20-15">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::ops::Add;
+
+#[derive(Debug, Copy, Clone, PartialEq)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl Add for Point {
+    type Output = Point;
+
+    fn add(self, other: Point) -&gt; Point {
+        Point {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}
+
+fn main() {
+    assert_eq!(
+        Point { x: 1, y: 0 } + Point { x: 2, y: 3 },
+        Point { x: 3, y: 3 }
+    );
+}</code></pre>
+<figcaption><a href="#listing-20-15">Listing 20-15</a>: Implementare il trait <code>Add</code> per sovraccaricare l’operatore <code>+</code> per le istanze di <code>Point</code></figcaption>
+</figure>
+<p>Il metodo <code>add</code> somma i valori <code>x</code> di due istanze di <code>Point</code> e i valori <code>y</code> di due istanze di <code>Point</code> per creare un nuovo <code>Point</code>. Il trait <code>Add</code> ha un tipo associato chiamato <code>Output</code> che determina il tipo restituito dal metodo <code>add</code>.</p>
+<p>Il tipo generico di default in questo codice è all’interno del trait <code>Add</code>. Ecco la sua definizione:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>trait Add&lt;Rhs=Self&gt; {
+    type Output;
+
+    fn add(self, rhs: Rhs) -&gt; Self::Output;
+}
+<span class="boring">}</span></code></pre>
+<p>Questo codice dovrebbe sembrarti generalmente familiare: un trait con un metodo e un tipo associato. La parte nuova è <code>Rhs=Self</code>: questa sintassi è chiamata <em>parametri di tipo di default</em>. Il parametro di tipo generico <code>Rhs</code> (abbreviazione di “right-hand side”, lato destro) definisce il tipo del parametro <code>rhs</code> nel metodo <code>add</code>. Se non specifichiamo un tipo concreto per <code>Rhs</code> quando implementiamo il trait <code>Add</code>, il tipo di <code>Rhs</code> sarà di default <code>Self</code>, che sarà il tipo su cui stiamo implementando <code>Add</code>.</p>
+<p>Quando abbiamo implementato <code>Add</code> per <code>Point</code>, abbiamo usato il default per <code>Rhs</code> perché volevamo sommare due istanze di <code>Point</code>. Vediamo un esempio di implementazione del trait <code>Add</code> in cui vogliamo personalizzare il tipo <code>Rhs</code> invece di usare il default.</p>
+<p>Abbiamo due struct, <code>Millimeters</code> e <code>Meters</code>, che contengono valori in unità diverse. Questo sottile involucro di un tipo esistente in un’altra struct è noto come <em>pattern newtype</em>, che descriviamo in dettaglio nella sezione <a href="ch20-02-advanced-traits.html#implementing-external-traits-with-the-newtype-pattern">“Implementare trait esterni con il pattern Newtype”</a><!-- ignore -->. Vogliamo sommare valori in millimetri a valori in metri e far sì che l’implementazione di <code>Add</code> esegua la conversione correttamente. Possiamo implementare <code>Add</code> per <code>Millimeters</code> con <code>Meters</code> come <code>Rhs</code>, come mostrato nella Lista 20-16.</p>
+<figure class="listing" id="listing-20-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">use std::ops::Add;
+
+struct Millimeters(u32);
+struct Meters(u32);
+
+impl Add&lt;Meters&gt; for Millimeters {
+    type Output = Millimeters;
+
+    fn add(self, other: Meters) -&gt; Millimeters {
+        Millimeters(self.0 + (other.0 * 1000))
+    }
+}</code></pre>
+<figcaption><a href="#listing-20-16">Listing 20-16</a>: Implementare il trait <code>Add</code> su <code>Millimeters</code> per sommare <code>Millimeters</code> e <code>Meters</code></figcaption>
+</figure>
+<p>Per sommare <code>Millimeters</code> e <code>Meters</code>, specifichiamo <code>impl Add&lt;Meters&gt;</code> per impostare il valore del parametro di tipo <code>Rhs</code> invece di usare il default <code>Self</code>.</p>
+<p>Userai i parametri di tipo di default in due modi principali:</p>
+<ol>
+<li>Per estendere un tipo senza rompere il codice esistente</li>
+<li>Per consentire la personalizzazione in casi specifici di cui la maggior parte degli utenti non avrà bisogno</li>
+</ol>
+<p>Il trait <code>Add</code> della libreria standard è un esempio del secondo scopo: di solito sommi due tipi simili, ma il trait <code>Add</code> fornisce la possibilità di personalizzare oltre questo. Usare un parametro di tipo di default nella definizione del trait <code>Add</code> significa che non devi specificare il parametro extra la maggior parte delle volte. In altre parole, non è necessario un po’ di boilerplate di implementazione, rendendo il trait più facile da usare.</p>
+<p>Il primo scopo è simile al secondo ma al contrario: se vuoi aggiungere un parametro di tipo a un trait esistente, puoi dargli un default per consentire l’estensione della funzionalità del trait senza rompere il codice di implementazione esistente.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"></a>
+<a id="disambiguating-between-methods-with-the-same-name"></a></p>
+<h3 id="disambiguare-tra-metodi-con-lo-stesso-nome"><a class="header" href="#disambiguare-tra-metodi-con-lo-stesso-nome">Disambiguare tra metodi con lo stesso nome</a></h3>
+<p>Niente in Rust impedisce a un trait di avere un metodo con lo stesso nome di un metodo di un altro trait, né Rust ti impedisce di implementare entrambi i trait su un tipo. È anche possibile implementare un metodo direttamente sul tipo con lo stesso nome dei metodi dei trait.</p>
+<p>Quando chiami metodi con lo stesso nome, dovrai dire a Rust quale vuoi usare. Considera il codice nella Lista 20-17 dove abbiamo definito due trait, <code>Pilot</code> e <code>Wizard</code>, che hanno entrambi un metodo chiamato <code>fly</code>. Poi implementiamo entrambi i trait su un tipo <code>Human</code> che ha già un metodo chiamato <code>fly</code> implementato su di esso. Ogni metodo <code>fly</code> fa qualcosa di diverso.</p>
+<figure class="listing" id="listing-20-17">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">trait Pilot {
+    fn fly(&amp;self);
+}
+
+trait Wizard {
+    fn fly(&amp;self);
+}
+
+struct Human;
+
+impl Pilot for Human {
+    fn fly(&amp;self) {
+        println!("This is your captain speaking.");
+    }
+}
+
+impl Wizard for Human {
+    fn fly(&amp;self) {
+        println!("Up!");
+    }
+}
+
+impl Human {
+    fn fly(&amp;self) {
+        println!("*waving arms furiously*");
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-20-17">Listing 20-17</a>: Due trait sono definiti per avere un metodo <code>fly</code> e sono implementati sul tipo <code>Human</code>, e un metodo <code>fly</code> è implementato direttamente su <code>Human</code>.</figcaption>
+</figure>
+<p>Quando chiamiamo <code>fly</code> su un’istanza di <code>Human</code>, il compilatore chiama di default il metodo che è implementato direttamente sul tipo, come mostrato nella Lista 20-18.</p>
+<figure class="listing" id="listing-20-18">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Pilot {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">trait Wizard {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Human;
+</span><span class="boring">
+</span><span class="boring">impl Pilot for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("This is your captain speaking.");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Wizard for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("Up!");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("*waving arms furiously*");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let person = Human;
+    person.fly();
+}</code></pre>
+<figcaption><a href="#listing-20-18">Listing 20-18</a>: Chiamare <code>fly</code> su un’istanza di <code>Human</code></figcaption>
+</figure>
+<p>Eseguendo questo codice verrà stampato <code>*waving arms furiously*</code>, mostrando che Rust ha chiamato il metodo <code>fly</code> implementato direttamente su <code>Human</code>.</p>
+<p>Per chiamare i metodi <code>fly</code> dal trait <code>Pilot</code> o dal trait <code>Wizard</code>, dobbiamo usare una sintassi più esplicita per specificare quale metodo <code>fly</code> intendiamo. La Lista 20-19 dimostra questa sintassi.</p>
+<figure class="listing" id="listing-20-19">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Pilot {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">trait Wizard {
+</span><span class="boring">    fn fly(&amp;self);
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Human;
+</span><span class="boring">
+</span><span class="boring">impl Pilot for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("This is your captain speaking.");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Wizard for Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("Up!");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Human {
+</span><span class="boring">    fn fly(&amp;self) {
+</span><span class="boring">        println!("*waving arms furiously*");
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    let person = Human;
+    Pilot::fly(&amp;person);
+    Wizard::fly(&amp;person);
+    person.fly();
+}</code></pre>
+<figcaption><a href="#listing-20-19">Listing 20-19</a>: Specificare quale metodo <code>fly</code> del trait vogliamo chiamare</figcaption>
+</figure>
+<p>Specificare il nome del trait prima del nome del metodo chiarisce a Rust quale implementazione di <code>fly</code> vogliamo chiamare. Potremmo anche scrivere <code>Human::fly(&amp;person)</code>, che è equivalente a <code>person.fly()</code> che abbiamo usato nella Lista 20-19, ma è un po’ più lungo da scrivere se non abbiamo bisogno di disambiguare.</p>
+<p>Eseguendo questo codice viene stampato quanto segue:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running `target/debug/traits-example`
+This is your captain speaking.
+Up!
+*waving arms furiously*
+</code></pre>
+<p>Poiché il metodo <code>fly</code> prende un parametro <code>self</code>, se avessimo due <em>tipi</em> che implementano entrambi un <em>trait</em>, Rust potrebbe capire quale implementazione di un trait usare in base al tipo di <code>self</code>.</p>
+<p>Tuttavia, le funzioni associate che non sono metodi non hanno un parametro <code>self</code>. Quando ci sono più tipi o trait che definiscono funzioni non-metodo con lo stesso nome della funzione, Rust non sa sempre a quale tipo ti riferisci a meno che tu non usi la sintassi completamente qualificata. Ad esempio, nella Lista 20-20, creiamo un trait per un rifugio per animali che vuole chiamare tutti i cuccioli di cane Spot. Creiamo un trait <code>Animal</code> con una funzione associata non-metodo <code>baby_name</code>. Il trait <code>Animal</code> è implementato per la struct <code>Dog</code>, sulla quale forniamo anche una funzione associata non-metodo <code>baby_name</code> direttamente.</p>
+<figure class="listing" id="listing-20-20">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">trait Animal {
+    fn baby_name() -&gt; String;
+}
+
+struct Dog;
+
+impl Dog {
+    fn baby_name() -&gt; String {
+        String::from("Spot")
+    }
+}
+
+impl Animal for Dog {
+    fn baby_name() -&gt; String {
+        String::from("puppy")
+    }
+}
+
+fn main() {
+    println!("A baby dog is called a {}", Dog::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-20">Listing 20-20</a>: Un trait con una funzione associata e un tipo con una funzione associata dello stesso nome che implementa anche il trait</figcaption>
+</figure>
+<p>Implementiamo il codice per chiamare tutti i cuccioli Spot nella funzione associata <code>baby_name</code> che è definita su <code>Dog</code>. Il tipo <code>Dog</code> implementa anche il trait <code>Animal</code>, che descrive le caratteristiche che tutti gli animali hanno. I cuccioli di cane sono chiamati puppies, e questo è espresso nell’implementazione del trait <code>Animal</code> su <code>Dog</code> nella funzione <code>baby_name</code> associata al trait <code>Animal</code>.</p>
+<p>In <code>main</code>, chiamiamo la funzione <code>Dog::baby_name</code>, che chiama la funzione associata definita su <code>Dog</code> direttamente. Questo codice stampa quanto segue:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+     Running `target/debug/traits-example`
+A baby dog is called a Spot
+</code></pre>
+<p>Questa uscita non è ciò che volevamo. Vogliamo chiamare la funzione <code>baby_name</code> che fa parte del trait <code>Animal</code> che abbiamo implementato su <code>Dog</code> in modo che il codice stampi <code>A baby dog is called a puppy</code>. La tecnica di specificare il nome del trait che abbiamo usato nella Lista 20-19 non aiuta qui; se cambiamo <code>main</code> nel codice della Lista 20-21, otterremo un errore di compilazione.</p>
+<figure class="listing" id="listing-20-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">trait Animal {
+</span><span class="boring">    fn baby_name() -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Dog;
+</span><span class="boring">
+</span><span class="boring">impl Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("Spot")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Animal for Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("puppy")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    println!("A baby dog is called a {}", Animal::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-21">Listing 20-21</a>: Tentativo di chiamare la funzione <code>baby_name</code> dal trait <code>Animal</code>, ma Rust non sa quale implementazione usare</figcaption>
+</figure>
+<p>Poiché <code>Animal::baby_name</code> non ha un parametro <code>self</code>, e potrebbero esserci altri tipi che implementano il trait <code>Animal</code>, Rust non può capire quale implementazione di <code>Animal::baby_name</code> vogliamo. Otterremo questo errore del compilatore:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+error[E0790]: cannot call associated function on trait without specifying the corresponding `impl` type
+  --&gt; src/main.rs:20:43
+   |
+ 2 |     fn baby_name() -&gt; String;
+   |     ------------------------- `Animal::baby_name` defined here
+...
+20 |     println!("A baby dog is called a {}", Animal::baby_name());
+   |                                           ^^^^^^^^^^^^^^^^^^^ cannot call associated function of trait
+   |
+help: use the fully-qualified path to the only available implementation
+   |
+20 |     println!("A baby dog is called a {}", &lt;Dog as Animal&gt;::baby_name());
+   |                                           +++++++       +
+
+For more information about this error, try `rustc --explain E0790`.
+error: could not compile `traits-example` (bin "traits-example") due to 1 previous error
+</code></pre>
+<p>Per disambiguare e dire a Rust che vogliamo usare l’implementazione di <code>Animal</code> per <code>Dog</code> invece dell’implementazione di <code>Animal</code> per qualche altro tipo, dobbiamo usare la sintassi completamente qualificata. La Lista 20-22 dimostra come usare la sintassi completamente qualificata.</p>
+<figure class="listing" id="listing-20-22">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait Animal {
+</span><span class="boring">    fn baby_name() -&gt; String;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Dog;
+</span><span class="boring">
+</span><span class="boring">impl Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("Spot")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Animal for Dog {
+</span><span class="boring">    fn baby_name() -&gt; String {
+</span><span class="boring">        String::from("puppy")
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>fn main() {
+    println!("A baby dog is called a {}", &lt;Dog as Animal&gt;::baby_name());
+}</code></pre>
+<figcaption><a href="#listing-20-22">Listing 20-22</a>: Usare la sintassi completamente qualificata per specificare che vogliamo chiamare la funzione <code>baby_name</code> dal trait <code>Animal</code> come implementato su <code>Dog</code></figcaption>
+</figure>
+<p>Stiamo fornendo a Rust un’annotazione di tipo dentro le parentesi angolari, che indica che vogliamo chiamare il metodo <code>baby_name</code> dal trait <code>Animal</code> come implementato su <code>Dog</code> dicendo che vogliamo trattare il tipo <code>Dog</code> come un <code>Animal</code> per questa chiamata di funzione. Questo codice ora stamperà ciò che vogliamo:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running `target/debug/traits-example`
+A baby dog is called a puppy
+</code></pre>
+<p>In generale, la sintassi completamente qualificata è definita come segue:</p>
+<pre><code class="language-rust ignore">&lt;Type as Trait&gt;::function(receiver_if_method, next_arg, ...);</code></pre>
+<p>Per le funzioni associate che non sono metodi, non ci sarebbe un <code>receiver</code>: ci sarebbe solo l’elenco degli altri argomenti. Potresti usare la sintassi completamente qualificata ovunque tu chiami funzioni o metodi. Tuttavia, ti è permesso omettere qualsiasi parte di questa sintassi che Rust può capire da altre informazioni nel programma. Devi usare questa sintassi più verbosa solo nei casi in cui ci sono più implementazioni che usano lo stesso nome e Rust ha bisogno di aiuto per identificare quale implementazione vuoi chiamare.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="using-supertraits-to-require-one-traits-functionality-within-another-trait"></a></p>
+<h3 id="usare-i-supertrait"><a class="header" href="#usare-i-supertrait">Usare i supertrait</a></h3>
+<p>A volte potresti scrivere una definizione di trait che dipende da un altro trait: per far sì che un tipo implementi il primo trait, vuoi richiedere che quel tipo implementi anche il secondo trait. Lo faresti così che la tua definizione di trait possa fare uso degli elementi associati del secondo trait. Il trait su cui la tua definizione di trait si basa è chiamato <em>supertrait</em> del tuo trait.</p>
+<p>Ad esempio, diciamo che vogliamo creare un trait <code>OutlinePrint</code> con un metodo <code>outline_print</code> che stamperà un dato valore formattato in modo che sia incorniciato da asterischi. Cioè, data una struct <code>Point</code> che implementa il trait <code>Display</code> della libreria standard per risultare in <code>(x, y)</code>, quando chiamiamo <code>outline_print</code> su un’istanza di <code>Point</code> che ha <code>1</code> per <code>x</code> e <code>3</code> per <code>y</code>, dovrebbe stampare quanto segue:</p>
+<pre><code class="language-text">**********
+*        *
+* (1, 3) *
+*        *
+**********
+</code></pre>
+<p>Nell’implementazione del metodo <code>outline_print</code>, vogliamo usare la funzionalità del trait <code>Display</code>. Pertanto, dobbiamo specificare che il trait <code>OutlinePrint</code> funzionerà solo per i tipi che implementano anche <code>Display</code> e forniscono la funzionalità di cui <code>OutlinePrint</code> ha bisogno. Possiamo farlo nella definizione del trait specificando <code>OutlinePrint: Display</code>. Questa tecnica è simile all’aggiunta di un vincolo di trait al trait. La Lista 20-23 mostra un’implementazione del trait <code>OutlinePrint</code>.</p>
+<figure class="listing" id="listing-20-23">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::fmt;
+
+trait OutlinePrint: fmt::Display {
+    fn outline_print(&amp;self) {
+        let output = self.to_string();
+        let len = output.len();
+        println!("{}", "*".repeat(len + 4));
+        println!("*{}*", " ".repeat(len + 2));
+        println!("* {output} *");
+        println!("*{}*", " ".repeat(len + 2));
+        println!("{}", "*".repeat(len + 4));
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {}</span></code></pre>
+<figcaption><a href="#listing-20-23">Listing 20-23</a>: Implementare il trait <code>OutlinePrint</code> che richiede la funzionalità da <code>Display</code></figcaption>
+</figure>
+<p>Poiché abbiamo specificato che <code>OutlinePrint</code> richiede il trait <code>Display</code>, possiamo usare la funzione <code>to_string</code> che è implementata automaticamente per qualsiasi tipo che implementa <code>Display</code>. Se provassimo a usare <code>to_string</code> senza aggiungere i due punti e specificare il trait <code>Display</code> dopo il nome del trait, otterremmo un errore che dice che non è stato trovato alcun metodo chiamato <code>to_string</code> per il tipo <code>&amp;Self</code> nell’ambito (scope) corrente.</p>
+<p>Vediamo cosa succede quando proviamo a implementare <code>OutlinePrint</code> su un tipo che non implementa <code>Display</code>, come la struct <code>Point</code>:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">use std::fmt;
+</span><span class="boring">
+</span><span class="boring">trait OutlinePrint: fmt::Display {
+</span><span class="boring">    fn outline_print(&amp;self) {
+</span><span class="boring">        let output = self.to_string();
+</span><span class="boring">        let len = output.len();
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("* {output} *");
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>struct Point {
+    x: i32,
+    y: i32,
+}
+
+impl OutlinePrint for Point {}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let p = Point { x: 1, y: 3 };
+</span><span class="boring">    p.outline_print();
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>Otteniamo un errore che dice che <code>Display</code> è richiesto ma non implementato:</p>
+<pre><code class="language-console">$ cargo run
+   Compiling traits-example v0.1.0 (file:///projects/traits-example)
+error[E0277]: `Point` doesn't implement `std::fmt::Display`
+  --&gt; src/main.rs:20:23
+   |
+20 | impl OutlinePrint for Point {}
+   |                       ^^^^^ the trait `std::fmt::Display` is not implemented for `Point`
+   |
+note: required by a bound in `OutlinePrint`
+  --&gt; src/main.rs:3:21
+   |
+ 3 | trait OutlinePrint: fmt::Display {
+   |                     ^^^^^^^^^^^^ required by this bound in `OutlinePrint`
+
+error[E0277]: `Point` doesn't implement `std::fmt::Display`
+  --&gt; src/main.rs:24:7
+   |
+24 |     p.outline_print();
+   |       ^^^^^^^^^^^^^ the trait `std::fmt::Display` is not implemented for `Point`
+   |
+note: required by a bound in `OutlinePrint::outline_print`
+  --&gt; src/main.rs:3:21
+   |
+ 3 | trait OutlinePrint: fmt::Display {
+   |                     ^^^^^^^^^^^^ required by this bound in `OutlinePrint::outline_print`
+ 4 |     fn outline_print(&amp;self) {
+   |        ------------- required by a bound in this associated function
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `traits-example` (bin "traits-example") due to 2 previous errors
+</code></pre>
+<p>Per correggere questo, implementiamo <code>Display</code> su <code>Point</code> e soddisfiamo il vincolo che <code>OutlinePrint</code> richiede, così:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">trait OutlinePrint: fmt::Display {
+</span><span class="boring">    fn outline_print(&amp;self) {
+</span><span class="boring">        let output = self.to_string();
+</span><span class="boring">        let len = output.len();
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("* {output} *");
+</span><span class="boring">        println!("*{}*", " ".repeat(len + 2));
+</span><span class="boring">        println!("{}", "*".repeat(len + 4));
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Point {
+</span><span class="boring">    x: i32,
+</span><span class="boring">    y: i32,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl OutlinePrint for Point {}
+</span><span class="boring">
+</span>use std::fmt;
+
+impl fmt::Display for Point {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, "({}, {})", self.x, self.y)
+    }
+}
+<span class="boring">
+</span><span class="boring">fn main() {
+</span><span class="boring">    let p = Point { x: 1, y: 3 };
+</span><span class="boring">    p.outline_print();
+</span><span class="boring">}</span></code></pre>
+</figure>
+<p>Poi, implementare il trait <code>OutlinePrint</code> su <code>Point</code> compilerà con successo, e possiamo chiamare <code>outline_print</code> su un’istanza di <code>Point</code> per visualizzarla all’interno di un contorno di asterischi.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="using-the-newtype-pattern-to-implement-external-traits-on-external-types"></a>
+<a id="using-the-newtype-pattern-to-implement-external-traits"></a></p>
+<h3 id="implementare-trait-esterni-con-il-pattern-newtype"><a class="header" href="#implementare-trait-esterni-con-il-pattern-newtype">Implementare trait esterni con il pattern Newtype</a></h3>
+<p>Nella sezione <a href="ch10-02-traits.html#implementing-a-trait-on-a-type">“Implementare un trait su un tipo”</a><!-- ignore --> del Capitolo 10, abbiamo menzionato la regola dell’orfano che afferma che ci è permesso implementare un trait su un tipo solo se il trait o il tipo, o entrambi, sono locali alla nostra crate. È possibile aggirare questa restrizione usando il pattern newtype, che comporta la creazione di un nuovo tipo in una tuple struct. (Abbiamo trattato le tuple struct nella sezione <a href="ch05-01-defining-structs.html#creating-different-types-with-tuple-structs">“Creare tipi diversi con le tuple struct”</a><!-- ignore --> del Capitolo 5.) La tuple struct avrà un campo e sarà un sottile involucro attorno al tipo per cui vogliamo implementare un trait. Poi, il tipo involucro è locale alla nostra crate, e possiamo implementare il trait sull’involucro. <em>Newtype</em> è un termine che ha origine dal linguaggio di programmazione Haskell. Non c’è penalità di prestazioni a runtime per l’uso di questo pattern, e il tipo involucro è eliso al momento della compilazione.</p>
+<p>Come esempio, diciamo che vogliamo implementare <code>Display</code> su <code>Vec&lt;T&gt;</code>, cosa che la regola dell’orfano ci impedisce di fare direttamente perché il trait <code>Display</code> e il tipo <code>Vec&lt;T&gt;</code> sono definiti fuori dalla nostra crate. Possiamo creare una struct <code>Wrapper</code> che contiene un’istanza di <code>Vec&lt;T&gt;</code>; poi, possiamo implementare <code>Display</code> su <code>Wrapper</code> e usare il valore <code>Vec&lt;T&gt;</code>, come mostrato nella Lista 20-24.</p>
+<figure class="listing" id="listing-20-24">
+<span class="file-name">Filename: src/main.rs</span>
+<pre class="playground"><code class="language-rust edition2024">use std::fmt;
+
+struct Wrapper(Vec&lt;String&gt;);
+
+impl fmt::Display for Wrapper {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter) -&gt; fmt::Result {
+        write!(f, "[{}]", self.0.join(", "))
+    }
+}
+
+fn main() {
+    let w = Wrapper(vec![String::from("hello"), String::from("world")]);
+    println!("w = {w}");
+}</code></pre>
+<figcaption><a href="#listing-20-24">Listing 20-24</a>: Creating a <code>Wrapper</code> type around <code>Vec&lt;String&gt;</code> per implementare <code>Display</code></figcaption>
+</figure>
+<p>L’implementazione di <code>Display</code> usa <code>self.0</code> per accedere al <code>Vec&lt;T&gt;</code> interno perché <code>Wrapper</code> è una tuple struct e <code>Vec&lt;T&gt;</code> è l’elemento all’indice 0 nella tupla. Poi, possiamo usare la funzionalità del trait <code>Display</code> su <code>Wrapper</code>.</p>
+<p>Lo svantaggio dell’uso di questa tecnica è che <code>Wrapper</code> è un nuovo tipo, quindi non ha i metodi del valore che contiene. Dovremmo implementare tutti i metodi di <code>Vec&lt;T&gt;</code> direttamente su <code>Wrapper</code> in modo che i metodi delegino a <code>self.0</code>, il che ci permetterebbe di trattare <code>Wrapper</code> esattamente come un <code>Vec&lt;T&gt;</code>. Se volessimo che il nuovo tipo avesse ogni metodo che il tipo interno ha, implementare il trait <code>Deref</code> su <code>Wrapper</code> per restituire il tipo interno sarebbe una soluzione (abbiamo discusso l’implementazione del trait <code>Deref</code> nella sezione <a href="ch15-02-deref.html#treating-smart-pointers-like-regular-references">“Trattare i puntatori intelligenti come riferimenti regolari”</a><!-- ignore --> del Capitolo 15). Se non volessimo che il tipo <code>Wrapper</code> avesse tutti i metodi del tipo interno, ad esempio per limitare il comportamento del tipo <code>Wrapper</code>, dovremmo implementare manualmente solo i metodi che vogliamo.</p>
+<p>Questo pattern newtype è utile anche quando i trait non sono coinvolti. Cambiamo focus e diamo un’occhiata ad alcuni modi avanzati per interagire con il sistema di tipi di Rust.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch19-03-advanced-traits&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;È vero che un tipo associato non può attualmente avere un valore predefinito, ma questo non è il&#92;nmotivo principale per cui `Rhs` è un parametro di tipo nel trait `Add`.&#92;n&quot;,&quot;id&quot;:&quot;7859b06e-72ba-4c07-a3e2-b4f8cb7fd903&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Un tipo `T` dovrebbe poter essere sommato a molti altri tipi `S`, ma l&#39;operazione `T + S` dovrebbe sempre avere un unico tipo di output&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;L&#39;operazione di addizione prende `Rhs` come input e produce `Output` come output, e i parametri di tipo sono usati per l&#39;input mentre i tipi associati sono usati per l&#39;output&quot;,&quot;Un trait può avere un solo tipo associato, quindi `Rhs` deve essere un parametro di tipo per `Add`&quot;,&quot;Un tipo associato non può avere un valore predefinito, mentre un parametro di tipo di un trait può averne uno&quot;],&quot;prompt&quot;:&quot;Ricorda la definizione del trait `Add`:&#92;n&#92;n```&#92;ntrait Add&lt;Rhs=Self&gt; {&#92;n    type Output;&#92;n    fn add(self, rhs: Rhs) -&gt; Self::Output;&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti affermazioni descrive meglio perché `Output` è un tipo associato, mentre `Rhs` è un parametro di tipo?&#92;n&quot;}},{&quot;context&quot;:&quot;Una tale progettazione non avrebbe molto senso perché `add&lt;Rhs&gt;` non avrebbe alcuna informazione sulla&#92;nstruttura di `Rhs`, quindi sarebbe impossibile implementare qualsiasi funzione di addizione sensata in questo modo.&#92;n&quot;,&quot;id&quot;:&quot;d2c77d93-3887-40a2-b93a-501aa315d676&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Se `Rhs` fosse un parametro di tipo a livello di funzione, la definizione di `add` non potrebbe assumere alcuna struttura per `Rhs`&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Il type-checker esegue in modo più efficiente quando `Rhs` è un parametro di tipo a livello di trait piuttosto che a livello di funzione&quot;,&quot;`Rhs` non può avere un tipo predefinito come parametro di tipo a livello di funzione&quot;,&quot;La generazione del codice per la funzione `add` richiederebbe tempo aggiuntivo per la monomorfizzazione a causa del parametro di tipo a livello di funzione&quot;],&quot;prompt&quot;:&quot;Ricorda la definizione del trait `Add`:&#92;n&#92;n```&#92;ntrait Add&lt;Rhs=Self&gt; {&#92;n    type Output;&#92;n    fn add(self, rhs: Rhs) -&gt; Self::Output;&#92;n}&#92;n```&#92;n&#92;nQuale delle seguenti affermazioni descrive meglio perché `Rhs` è un parametro di tipo del trait `Add` anziché della funzione `add`? Cioè, perché `Add` non è progettato in questo modo:&#92;n&#92;n```&#92;ntrait Add {&#92;n    type Output;&#92;n    fn add&lt;Rhs&gt;(self, rhs: Rhs) -&gt; Self::Output;&#92;n}&#92;n```&#92;n&quot;}},{&quot;context&quot;:&quot;Quando solo una delle due implementazioni di trait in conflitto viene importata, Rust usa&#92;nl&#39;implementazione importata. La sintassi completamente qualificata non è necessaria qui.&#92;n&quot;,&quot;id&quot;:&quot;79db9ca4-693f-4e62-8b8d-356b51a63006&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;1&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;mod inner {&#92;n    pub trait A {&#92;n        fn f(&amp;self) -&gt; usize { 0 }&#92;n    }&#92;n    pub trait B {&#92;n        fn f(&amp;self) -&gt; usize { 1 }&#92;n    }&#92;n    pub struct P;&#92;n    impl A for P {}&#92;n    impl B for P {}&#92;n}&#92;nfn main() {&#92;n    use inner::{P, B};    &#92;n    println!(&#92;&quot;{}&#92;&quot;, P.f());    &#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;La regola dell&#39;orfano stabilisce che un trait non può essere implementato per un tipo se entrambi sono&#92;ndefiniti in un crate esterno, rendendo necessario un newtype. Se il trait o il tipo sono&#92;ndefiniti localmente, un newtype non è necessario.&#92;n&quot;,&quot;id&quot;:&quot;cb7e4d54-e95b-4153-99d6-e8f380e4f8b4&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;`Trait` è definito in un crate esterno e `T` è definito in un crate esterno&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;`Trait` è definito nel crate locale e `T` è definito in un crate esterno&quot;,&quot;`Trait` è definito in un crate esterno e `T` è definito nel crate locale&quot;,&quot;`Trait` è definito nel crate locale e `T` è definito nel crate locale&quot;],&quot;prompt&quot;:&quot;Considera l&#39;implementazione di un trait `Trait` per un tipo `T`. In quale delle seguenti situazioni&#92;ndevi avvolgere `T` in un newtype?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch20-01-unsafe-rust.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch20-03-advanced-types.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch20-01-unsafe-rust.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch20-03-advanced-types.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Tipi di dati - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="tipi-di-dati"><a class="header" href="#tipi-di-dati">Tipi di dati</a></h2>
+<p>Ogni valore in Rust è di un certo <em>tipo di dati</em>, che indica a Rust quale tipo di dati viene specificato, in modo che sappia come lavorarci. Esamineremo due sottoinsiemi di tipi di dati: scalari e composti.</p>
+<p>Tieni presente che Rust è un linguaggio a <em>tipizzazione statica</em>, il che significa che deve conoscere i tipi di tutte le variabili al momento della compilazione. Il compilatore di solito può dedurre quale tipo vogliamo usare in base al valore e a come lo utilizziamo. Nei casi in cui sono possibili molti tipi, come quando abbiamo convertito una <code>String</code> in un tipo numerico usando <code>parse</code> nella sezione <a href="ch02-00-guessing-game-tutorial.html#comparing-the-guess-to-the-secret-number">“Confrontare il tentativo con il numero segreto”</a><!-- ignore --> del Capitolo 2, dobbiamo aggiungere un’annotazione di tipo, come questa:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let guess: u32 = "42".parse().expect("Not a number!");
+<span class="boring">}</span></code></pre>
+<p>Se non aggiungiamo l’annotazione di tipo <code>: u32</code> mostrata nel codice precedente, Rust visualizzerà il seguente errore, il che significa che il compilatore ha bisogno di più informazioni da noi per sapere quale tipo vogliamo usare:</p>
+<pre><code class="language-console">$ cargo build
+   Compiling no_type_annotations v0.1.0 (file:///projects/no_type_annotations)
+error[E0284]: type annotations needed
+ --&gt; src/main.rs:2:9
+  |
+2 |     let guess = "42".parse().expect("Not a number!");
+  |         ^^^^^        ----- type must be known at this point
+  |
+  = note: cannot satisfy `&lt;_ as FromStr&gt;::Err == _`
+help: consider giving `guess` an explicit type
+  |
+2 |     let guess: /* Type */ = "42".parse().expect("Not a number!");
+  |              ++++++++++++
+
+For more information about this error, try `rustc --explain E0284`.
+error: could not compile `no_type_annotations` (bin "no_type_annotations") due to 1 previous error
+</code></pre>
+<p>Vedrai diverse annotazioni di tipo per altri tipi di dati.</p>
+<h3 id="tipi-scalari"><a class="header" href="#tipi-scalari">Tipi scalari</a></h3>
+<p>Un tipo <em>scalare</em> rappresenta un singolo valore. Rust ha quattro tipi scalari primari: interi, numeri in virgola mobile, booleani e caratteri. Potresti riconoscerli da altri linguaggi di programmazione. Vediamo come funzionano in Rust.</p>
+<h4 id="tipi-interi"><a class="header" href="#tipi-interi">Tipi interi</a></h4>
+<p>Un <em>intero</em> è un numero senza componente frazionaria. Abbiamo usato un tipo intero nel Capitolo 2, il tipo <code>u32</code>. Questa dichiarazione di tipo indica che il valore associato dovrebbe essere un intero senza segno (i tipi di interi con segno iniziano con <code>i</code> invece di <code>u</code>) che occupa 32 bit di spazio. La Tabella 3-1 mostra i tipi interi integrati in Rust. Possiamo usare una qualsiasi di queste varianti per dichiarare il tipo di un valore intero.</p>
+<p><span class="caption">Tabella 3-1: Tipi interi in Rust</span></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Lunghezza</th><th>Con segno</th><th>Senza segno</th></tr>
+</thead>
+<tbody>
+<tr><td>8 bit</td><td><code>i8</code></td><td><code>u8</code></td></tr>
+<tr><td>16 bit</td><td><code>i16</code></td><td><code>u16</code></td></tr>
+<tr><td>32 bit</td><td><code>i32</code></td><td><code>u32</code></td></tr>
+<tr><td>64 bit</td><td><code>i64</code></td><td><code>u64</code></td></tr>
+<tr><td>128 bit</td><td><code>i128</code></td><td><code>u128</code></td></tr>
+<tr><td>Dipendente dall’architettura</td><td><code>isize</code></td><td><code>usize</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Ogni variante può essere con segno o senza segno e ha una dimensione esplicita. <em>Con segno</em> e <em>senza segno</em> si riferiscono alla possibilità che il numero sia negativo—in altre parole, se il numero deve avere un segno (con segno) o se sarà sempre positivo e può quindi essere rappresentato senza segno (senza segno). È come scrivere numeri su carta: quando il segno conta, un numero viene mostrato con un segno più o meno; tuttavia, quando è sicuro assumere che il numero sia positivo, viene mostrato senza segno. I numeri con segno sono memorizzati utilizzando la rappresentazione in <a href="https://en.wikipedia.org/wiki/Two%27s_complement">complemento a due</a><!-- ignore -->.</p>
+<p>Ogni variante con segno può memorizzare numeri da −(2<sup>n − 1</sup>) a 2<sup>n − 1</sup> − 1 inclusi, dove <em>n</em> è il numero di bit utilizzati dalla variante. Quindi, un <code>i8</code> può memorizzare numeri da −(2<sup>7</sup>) a 2<sup>7</sup> − 1, che equivale a −128 a 127. Le varianti senza segno possono memorizzare numeri da 0 a 2<sup>n</sup> − 1, quindi un <code>u8</code> può memorizzare numeri da 0 a 2<sup>8</sup> − 1, che equivale a 0 a 255.</p>
+<p>Inoltre, i tipi <code>isize</code> e <code>usize</code> dipendono dall’architettura del computer su cui è in esecuzione il tuo programma: 64 bit se sei su un’architettura a 64 bit e 32 bit se sei su un’architettura a 32 bit.</p>
+<p>Puoi scrivere letterali interi in uno qualsiasi dei formati mostrati nella Tabella 3-2. Nota che i letterali numerici che possono essere di più tipi numerici consentono un suffisso di tipo, come <code>57u8</code>, per designare il tipo. I letterali numerici possono anche usare <code>_</code> come separatore visivo per rendere il numero più leggibile, come <code>1_000</code>, che avrà lo stesso valore di se avessi specificato <code>1000</code>.</p>
+<p><span class="caption">Tabella 3-2: Letterali interi in Rust</span></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Letterali numerici</th><th>Esempio</th></tr>
+</thead>
+<tbody>
+<tr><td>Decimale</td><td><code>98_222</code></td></tr>
+<tr><td>Esadecimale</td><td><code>0xff</code></td></tr>
+<tr><td>Ottale</td><td><code>0o77</code></td></tr>
+<tr><td>Binario</td><td><code>0b1111_0000</code></td></tr>
+<tr><td>Byte (solo <code>u8</code>)</td><td><code>b'A'</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Quindi, come fai a sapere quale tipo di intero usare? Se non sei sicuro, i default di Rust sono generalmente un buon punto di partenza: i tipi interi sono impostati su <code>i32</code> per default. La situazione principale in cui useresti <code>isize</code> o <code>usize</code> è quando si indicizza una qualche raccolta.</p>
+<section class="note" aria-role="note">
+<h5 id="overflow-degli-interi"><a class="header" href="#overflow-degli-interi">Overflow degli interi</a></h5>
+<p>Supponiamo di avere una variabile di tipo <code>u8</code> che può contenere valori tra 0 e 255. Se provi a cambiare la variabile in un valore al di fuori di quell’intervallo, come 256, si verificherà un <em>overflow degli interi</em>, che può portare a uno di due comportamenti. Quando compili in modalità debug, Rust include controlli per l’overflow degli interi che causano il <em>panic</em> del tuo programma a runtime se questo comportamento si verifica. Rust usa il termine <em>panicking</em> quando un programma esce con un errore; discuteremo i panic più approfonditamente nella sezione <a href="ch09-01-unrecoverable-errors-with-panic.html">“Errori irrecuperabili con <code>panic!</code>”</a><!-- ignore --> del Capitolo 9.</p>
+<p>Quando compili in modalità release con il flag <code>--release</code>, Rust <em>non</em> include controlli per l’overflow degli interi che causano panic. Invece, se si verifica un overflow, Rust esegue un <em>wrapping in complemento a due</em>. In breve, i valori maggiori del valore massimo che il tipo può contenere “fanno il giro” fino al minimo dei valori che il tipo può contenere. Nel caso di un <code>u8</code>, il valore 256 diventa 0, il valore 257 diventa 1, e così via. Il programma non andrà in panic, ma la variabile avrà un valore che probabilmente non è quello che ti aspettavi. Affidarsi al comportamento di wrapping dell’overflow degli interi è considerato un errore.</p>
+<p>Per gestire esplicitamente la possibilità di overflow, puoi usare queste famiglie di metodi forniti dalla libreria standard per i tipi numerici primitivi:</p>
+<ul>
+<li>Wrapping in tutte le modalità con i metodi <code>wrapping_*</code>, come <code>wrapping_add</code>.</li>
+<li>Restituire il valore <code>None</code> se c’è overflow con i metodi <code>checked_*</code>.</li>
+<li>Restituire il valore e un booleano che indica se c’è stato overflow con i metodi <code>overflowing_*</code>.</li>
+<li>Saturare al valore minimo o massimo con i metodi <code>saturating_*</code>.</li>
+</ul>
+</section>
+<h4 id="tipi-in-virgola-mobile"><a class="header" href="#tipi-in-virgola-mobile">Tipi in virgola mobile</a></h4>
+<p>Rust ha anche due tipi primitivi per i <em>numeri in virgola mobile</em>, che sono numeri con punti decimali. I tipi in virgola mobile di Rust sono <code>f32</code> e <code>f64</code>, che sono rispettivamente di 32 bit e 64 bit. Il tipo predefinito è <code>f64</code> perché sulle CPU moderne è approssimativamente veloce quanto <code>f32</code> ma è capace di maggiore precisione. Tutti i tipi in virgola mobile sono con segno.</p>
+<p>Ecco un esempio che mostra i numeri in virgola mobile in azione:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x = 2.0; // f64
+
+    let y: f32 = 3.0; // f32
+}</code></pre>
+<p>I numeri in virgola mobile sono rappresentati secondo lo standard IEEE-754.</p>
+<h4 id="operazioni-numeriche"><a class="header" href="#operazioni-numeriche">Operazioni numeriche</a></h4>
+<p>Rust supporta le operazioni matematiche di base che ti aspetteresti per tutti i tipi numerici: addizione, sottrazione, moltiplicazione, divisione e resto. La divisione intera tronca verso zero all’intero più vicino. Il codice seguente mostra come useresti ogni operazione numerica in un’istruzione <code>let</code>:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    // addition
+    let sum = 5 + 10;
+
+    // subtraction
+    let difference = 95.5 - 4.3;
+
+    // multiplication
+    let product = 4 * 30;
+
+    // division
+    let quotient = 56.7 / 32.2;
+    let truncated = -5 / 3; // Results in -1
+
+    // remainder
+    let remainder = 43 % 5;
+}</code></pre>
+<p>Ogni espressione in queste istruzioni usa un operatore matematico e viene valutata in un singolo valore, che viene poi associato a una variabile. L’<a href="appendix-02-operators.html">Appendice B</a><!-- ignore --> contiene un elenco di tutti gli operatori forniti da Rust.</p>
+<h4 id="il-tipo-booleano"><a class="header" href="#il-tipo-booleano">Il tipo Booleano</a></h4>
+<p>Come nella maggior parte degli altri linguaggi di programmazione, un tipo booleano in Rust ha due possibili valori: <code>true</code> e <code>false</code>. I booleani sono di un byte. Il tipo booleano in Rust è specificato usando <code>bool</code>. Per esempio:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let t = true;
+
+    let f: bool = false; // with explicit type annotation
+}</code></pre>
+<p>Il modo principale per usare i valori booleani è attraverso le condizioni, come un’espressione <code>if</code>. Tratteremo come funzionano le espressioni <code>if</code> in Rust nella sezione <a href="ch03-05-control-flow.html#control-flow">“Flusso di controllo”</a><!-- ignore -->.</p>
+<h4 id="il-tipo-carattere"><a class="header" href="#il-tipo-carattere">Il tipo Carattere</a></h4>
+<p>Il tipo <code>char</code> di Rust è il tipo alfabetico più primitivo del linguaggio. Ecco alcuni esempi di dichiarazione di valori <code>char</code>:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let c = 'z';
+    let z: char = 'ℤ'; // with explicit type annotation
+    let heart_eyed_cat = '😻';
+}</code></pre>
+<p>Nota che specifichiamo i letterali <code>char</code> con apici singoli, a differenza dei letterali stringa, che usano apici doppi. Il tipo <code>char</code> di Rust è di 4 byte e rappresenta un valore scalare Unicode, il che significa che può rappresentare molto più che solo ASCII. Lettere accentate; caratteri cinesi, giapponesi e coreani; emoji; e spazi a larghezza zero sono tutti valori <code>char</code> validi in Rust. I valori scalari Unicode vanno da <code>U+0000</code> a <code>U+D7FF</code> e da <code>U+E000</code> a <code>U+10FFFF</code> inclusi. Tuttavia, un “carattere” non è davvero un concetto in Unicode, quindi la tua intuizione umana su cosa sia un “carattere” potrebbe non coincidere con cosa sia un <code>char</code> in Rust. Discuteremo questo argomento in dettaglio in <a href="ch08-02-strings.html#storing-utf-8-encoded-text-with-strings">“Memorizzare testo codificato UTF-8 con le stringhe”</a><!-- ignore --> nel Capitolo 8.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch03-02-data-types-sec1-scalar&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;In generale, un numero con segno di *n* bit può rappresentare numeri compresi tra -(2&lt;sup&gt;n - 1&lt;/sup&gt;) e 2&lt;sup&gt;n - 1&lt;/sup&gt; - 1.&#92;n&quot;,&quot;id&quot;:&quot;e582f00a-2f28-46e4-ae1b-77fd223cca4f&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;2&lt;sup&gt;127&lt;/sup&gt; - 1&quot;},&quot;prompt&quot;:{&quot;answerIndex&quot;:3,&quot;distractors&quot;:[&quot;2&lt;sup&gt;128&lt;/sup&gt;&quot;,&quot;2&lt;sup&gt;128&lt;/sup&gt; - 1&quot;,&quot;2&lt;sup&gt;127&lt;/sup&gt;&quot;],&quot;prompt&quot;:&quot;Il numero più grande rappresentabile dal tipo `i128` è:&quot;}},{&quot;context&quot;:&quot;Questa espressione provoca un panic in modalità debug e restituisce 255 in modalità release.&#92;n&quot;,&quot;id&quot;:&quot;3a92246b-a43c-4658-980b-335d7632ddcb&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:&quot;Dipende dalla modalità del compilatore.&quot;},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;Provoca sempre un panic.&quot;,&quot;Restituisce sempre 255.&quot;],&quot;prompt&quot;:&quot;Se `x : u8 = 0`, cosa succede calcolando `x - 1`?&quot;}},{&quot;context&quot;:&quot;Il tipo `fsize` non esiste. I numeri in virgola mobile devono essere o `f32` o `f64`.&#92;n&quot;,&quot;id&quot;:&quot;9bcac1a1-d2df-4a51-b399-7fd8a6042cc2&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:2},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n  let x: fsize = 2.0;&#92;n  println!(&#92;&quot;{x}&#92;&quot;);&#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<h3 id="tipi-composti"><a class="header" href="#tipi-composti">Tipi composti</a></h3>
+<p>I <em>tipi composti</em> possono raggruppare più valori in un unico tipo. Rust ha due tipi composti primitivi: tuple e array.</p>
+<h4 id="il-tipo-tuple"><a class="header" href="#il-tipo-tuple">Il tipo Tuple</a></h4>
+<p>Una <em>tuple</em> è un modo generale per raggruppare un certo numero di valori di tipi diversi in un unico tipo composto. Le tuple hanno una lunghezza fissa: una volta dichiarate, non possono crescere o ridursi in dimensione.</p>
+<p>Creiamo una tuple scrivendo un elenco di valori separati da virgole all’interno di parentesi. Ogni posizione nella tuple ha un tipo, e i tipi dei diversi valori nella tuple non devono essere gli stessi. Abbiamo aggiunto annotazioni di tipo opzionali in questo esempio:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let tup: (i32, f64, u8) = (500, 6.4, 1);
+}</code></pre>
+<p>La variabile <code>tup</code> è associata all’intera tuple perché una tuple è considerata un singolo elemento composto. Per ottenere i singoli valori da una tuple, possiamo usare il pattern matching per destrutturare un valore tuple, come questo:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let tup = (500, 6.4, 1);
+
+    let (x, y, z) = tup;
+
+    println!("The value of y is: {y}");
+}</code></pre>
+<p>Questo programma prima crea una tuple e la associa alla variabile <code>tup</code>. Poi usa un pattern con <code>let</code> per prendere <code>tup</code> e trasformarlo in tre variabili separate, <code>x</code>, <code>y</code> e <code>z</code>. Questo è chiamato <em>destrutturazione</em> perché rompe la singola tuple in tre parti. Infine, il programma stampa il valore di <code>y</code>, che è <code>6.4</code>.</p>
+<p>Possiamo anche accedere a un elemento della tuple direttamente usando un punto (<code>.</code>) seguito dall’indice del valore che vogliamo accedere. Per esempio:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let x: (i32, f64, u8) = (500, 6.4, 1);
+
+    let five_hundred = x.0;
+
+    let six_point_four = x.1;
+
+    let one = x.2;
+}</code></pre>
+<p>Questo programma crea la tuple <code>x</code> e poi accede a ogni elemento della tuple usando i loro rispettivi indici. Come nella maggior parte dei linguaggi di programmazione, il primo indice in una tuple è 0.</p>
+<p>La tuple senza alcun valore ha un nome speciale, <em>unit</em>. Questo valore e il suo tipo corrispondente sono entrambi scritti <code>()</code> e rappresentano un valore vuoto o un tipo di ritorno vuoto. Le espressioni restituiscono implicitamente il valore unit se non restituiscono alcun altro valore.</p>
+<p>Inoltre, possiamo modificare singoli elementi di una tuple mutabile. Per esempio:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let mut x: (i32, i32) = (1, 2);
+    x.0 = 0;
+    x.1 += 5;
+}</code></pre>
+<p>Questo programma imposta il primo elemento a zero e aggiunge cinque al secondo elemento. Il valore finale di <code>x</code> è <code>(0, 7)</code>.</p>
+<h4 id="il-tipo-array"><a class="header" href="#il-tipo-array">Il tipo Array</a></h4>
+<p>Un altro modo per avere una raccolta di più valori è con un <em>array</em>. A differenza di una tuple, ogni elemento di un array deve avere lo stesso tipo. A differenza degli array in alcuni altri linguaggi, gli array in Rust hanno una lunghezza fissa.</p>
+<p>Scriviamo i valori in un array come un elenco separato da virgole all’interno di parentesi quadre:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let a = [1, 2, 3, 4, 5];
+}</code></pre>
+<p>Gli array sono utili quando vuoi che i tuoi dati siano allocati sullo stack, come gli altri tipi che abbiamo visto finora, piuttosto che sull’heap (discuteremo lo stack e l’heap più nel <a href="ch04-01-what-is-ownership.html">Capitolo 4</a><!-- ignore -->) o quando vuoi assicurarti di avere sempre un numero fisso di elementi. Tuttavia, un array non è flessibile come il tipo vector. Un vector è un tipo di raccolta simile fornito dalla libreria standard che <em>è</em> consentito crescere o ridursi in dimensione perché i suoi contenuti vivono sull’heap. Se non sei sicuro se usare un array o un vector, probabilmente dovresti usare un vector. Il <a href="ch08-01-vectors.html">Capitolo 8</a><!-- ignore --> discute i vector più in dettaglio.</p>
+<p>Tuttavia, gli array sono più utili quando sai che il numero di elementi non dovrà cambiare. Per esempio, se stessi usando i nomi dei mesi in un programma, probabilmente useresti un array piuttosto che un vector perché sai che conterrà sempre 12 elementi:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let months = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"];
+<span class="boring">}</span></code></pre>
+<p>Scrivi il tipo di un array usando parentesi quadre con il tipo di ogni elemento, un punto e virgola, e poi il numero di elementi nell’array, così:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let a: [i32; 5] = [1, 2, 3, 4, 5];
+<span class="boring">}</span></code></pre>
+<p>Qui, <code>i32</code> è il tipo di ogni elemento. Dopo il punto e virgola, il numero <code>5</code> indica che l’array contiene cinque elementi.</p>
+<p>Puoi anche inizializzare un array per contenere lo stesso valore per ogni elemento specificando il valore iniziale, seguito da un punto e virgola, e poi la lunghezza dell’array tra parentesi quadre, come mostrato qui:</p>
+<pre class="playground"><code class="language-rust edition2024"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>let a = [3; 5];
+<span class="boring">}</span></code></pre>
+<p>L’array chiamato <code>a</code> conterrà <code>5</code> elementi che saranno tutti impostati al valore <code>3</code> inizialmente. Questo è lo stesso che scrivere <code>let a = [3, 3, 3, 3, 3];</code> ma in modo più conciso.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="accessing-array-elements"></a></p>
+<h4 id="accesso-agli-elementi-dellarray"><a class="header" href="#accesso-agli-elementi-dellarray">Accesso agli elementi dell’array</a></h4>
+<p>Un array è un singolo blocco di memoria di dimensione nota e fissa che può essere allocato sullo stack. Puoi accedere agli elementi di un array usando l’indicizzazione, così:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre class="playground"><code class="language-rust edition2024">fn main() {
+    let a = [1, 2, 3, 4, 5];
+
+    let first = a[0];
+    let second = a[1];
+}</code></pre>
+<p>In questo esempio, la variabile chiamata <code>first</code> otterrà il valore <code>1</code> perché questo è il valore all’indice <code>[0]</code> nell’array. La variabile chiamata <code>second</code> otterrà il valore <code>2</code> dall’indice <code>[1]</code> nell’array.</p>
+<h4 id="accesso-non-valido-agli-elementi-dellarray"><a class="header" href="#accesso-non-valido-agli-elementi-dellarray">Accesso non valido agli elementi dell’array</a></h4>
+<p>Vediamo cosa succede se provi ad accedere a un elemento di un array che è oltre la fine dell’array. Supponiamo di eseguire questo codice, simile al gioco di indovinare nel Capitolo 2, per ottenere un indice dell’array dall’utente:</p>
+<p><span class="filename">Nome file: src/main.rs</span></p>
+<pre><code class="language-rust ignore panics">use std::io;
+
+fn main() {
+    let a = [1, 2, 3, 4, 5];
+
+    println!("Please enter an array index.");
+
+    let mut index = String::new();
+
+    io::stdin()
+        .read_line(&amp;mut index)
+        .expect("Failed to read line");
+
+    let index: usize = index
+        .trim()
+        .parse()
+        .expect("Index entered was not a number");
+
+    let element = a[index];
+
+    println!("The value of the element at index {index} is: {element}");
+}</code></pre>
+<p>Questo codice compila con successo. Se esegui questo codice usando <code>cargo run</code> e inserisci <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code> o <code>4</code>, il programma stamperà il valore corrispondente a quell’indice nell’array. Se invece inserisci un numero oltre la fine dell’array, come <code>10</code>, vedrai un output come questo:</p>
+<!-- manual-regeneration
+cd listings/ch03-common-programming-concepts/no-listing-15-invalid-array-access
+cargo run
+10
+-->
+<pre><code class="language-console">thread 'main' panicked at src/main.rs:19:19:
+index out of bounds: the len is 5 but the index is 10
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre>
+<p>Il programma ha generato un errore a runtime nel punto in cui è stato usato un valore non valido nell’operazione di indicizzazione. Il programma è uscito con un messaggio di errore e non ha eseguito l’istruzione <code>println!</code> finale. Quando tenti di accedere a un elemento usando l’indicizzazione, Rust controllerà che l’indice specificato sia minore della lunghezza dell’array. Se l’indice è maggiore o uguale alla lunghezza, Rust andrà in panic. Questo controllo deve avvenire a runtime, specialmente in questo caso, perché il compilatore non può assolutamente sapere quale valore l’utente inserirà quando eseguirà il codice in seguito.</p>
+<p>Questo è un esempio dei principi di sicurezza della memoria di Rust in azione. In molti linguaggi a basso livello, questo tipo di controllo non viene fatto, e quando fornisci un indice errato, può essere acceduta memoria non valida. Rust ti protegge da questo tipo di errore uscendo immediatamente invece di permettere l’accesso alla memoria e continuando. Il Capitolo 9 discute di più sulla gestione degli errori di Rust e su come puoi scrivere codice leggibile e sicuro che non va in panic né permette accessi a memoria non valida.</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch03-02-data-types-sec2-compound&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;Un array può contenere solo elementi di un singolo tipo. La sintassi `[message, 100]` crea un array con due elementi.&#92;nLa variabile `message` è una stringa, mentre la costante `100` è un numero.&#92;n&quot;,&quot;id&quot;:&quot;30212501-00d5-4ef6-838f-3df5112ee7ed&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:false,&quot;lineNumber&quot;:3},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n  let message = &#92;&quot;The temperature today is:&#92;&quot;;&#92;n  let x = [message, 100];&#92;n  println!(&#92;&quot;{} {}&#92;&quot;, x[0], x[1]);&#92;n}&#92;n&quot;}},{&quot;context&quot;:&quot;La sintassi `[x; y]` dichiara un array con `y` copie del valore `x`. La sintassi `(a, b)` destruttura `t` e associa `a` a `[1; 2]`.&#92;nLa sintassi `t.1` si riferisce al secondo elemento di `t`, che è `[3; 4]`.&#92;n&quot;,&quot;id&quot;:&quot;4e632a23-24cc-4c29-8935-cf6b62c3764b&quot;,&quot;type&quot;:&quot;Tracing&quot;,&quot;answer&quot;:{&quot;doesCompile&quot;:true,&quot;stdout&quot;:&quot;4&quot;},&quot;prompt&quot;:{&quot;program&quot;:&quot;fn main() {&#92;n  let t = ([1; 2], [3; 4]);&#92;n  let (a, b) = t;&#92;n  println!(&#92;&quot;{}&#92;&quot;, a[0] + t.1[0]); &#92;n}&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch03-01-variables-and-mutability.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch03-03-how-functions-work.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch03-01-variables-and-mutability.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch03-03-how-functions-work.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

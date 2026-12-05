@@ -1,0 +1,862 @@
+<!DOCTYPE HTML>
+<html lang="it" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Implementare un pattern di progettazione orientato agli oggetti - Il linguaggio di programmazione Rust (traduzione automatica)</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-2459343d.css">
+        <link rel="stylesheet" href="css/chrome-ae938929.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="ferris-d33b75bf.css">
+        <link rel="stylesheet" href="theme/semantic-notes-9b5766c0.css">
+        <link rel="stylesheet" href="theme/listing-cab26221.css">
+        <link rel="stylesheet" href="theme/2018-edition-4e126c62.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-4e73ada0.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-0057afed.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Il linguaggio di programmazione Rust (traduzione automatica)</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+                        <a href="https://github.com/L0cutus/rust-book-interattivo-it" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h2 id="implementare-un-pattern-di-progettazione-orientato-agli-oggetti"><a class="header" href="#implementare-un-pattern-di-progettazione-orientato-agli-oggetti">Implementare un pattern di progettazione orientato agli oggetti</a></h2>
+<p>Il <em>pattern state</em> è un pattern di progettazione orientato agli oggetti. Il fulcro del pattern consiste nel definire un insieme di stati che un valore può avere internamente. Gli stati sono rappresentati da un insieme di <em>oggetti stato</em>, e il comportamento del valore cambia in base al suo stato. Lavoreremo su un esempio di una struct <code>blog post</code> che ha un campo per contenere il suo stato, che sarà un oggetto stato dall’insieme “draft”, “review” o “published”.</p>
+<p>Gli oggetti stato condividono funzionalità: in Rust, ovviamente, usiamo struct e trait invece di oggetti ed ereditarietà. Ogni oggetto stato è responsabile del proprio comportamento e di determinare quando dovrebbe cambiare in un altro stato. Il valore che contiene un oggetto stato non sa nulla dei diversi comportamenti degli stati o di quando effettuare la transizione tra gli stati.</p>
+<p>Il vantaggio dell’utilizzo del pattern state è che, quando i requisiti aziendali del programma cambiano, non dovremo modificare il codice del valore che contiene lo stato né il codice che utilizza il valore. Dovremo solo aggiornare il codice all’interno di uno degli oggetti stato per cambiarne le regole o forse aggiungere più oggetti stato.</p>
+<p>Prima, implementeremo il pattern state in un modo più tradizionale orientato agli oggetti. Poi, useremo un approccio un po’ più naturale in Rust. Addentriamoci nell’implementazione incrementale di un flusso di lavoro per i post del blog usando il pattern state.</p>
+<p>La funzionalità finale avrà questo aspetto:</p>
+<ol>
+<li>Un post del blog inizia come una bozza vuota.</li>
+<li>Quando la bozza è pronta, viene richiesta una revisione del post.</li>
+<li>Quando il post viene approvato, viene pubblicato.</li>
+<li>Solo i post del blog pubblicati restituiscono contenuti da stampare, in modo che i post non approvati non possano essere pubblicati accidentalmente.</li>
+</ol>
+<p>Qualsiasi altra modifica tentata su un post non dovrebbe avere alcun effetto. Ad esempio, se proviamo ad approvare un post del blog in bozza prima di aver richiesto una revisione, il post dovrebbe rimanere una bozza non pubblicata.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="a-traditional-object-oriented-attempt"></a></p>
+<h3 id="tentativo-in-stile-orientato-agli-oggetti-tradizionale"><a class="header" href="#tentativo-in-stile-orientato-agli-oggetti-tradizionale">Tentativo in stile orientato agli oggetti tradizionale</a></h3>
+<p>Ci sono infiniti modi per strutturare il codice per risolvere lo stesso problema, ognuno con diversi compromessi. L’implementazione di questa sezione è più in stile orientato agli oggetti tradizionale, che è possibile scrivere in Rust, ma non sfrutta alcuni dei punti di forza di Rust. Più tardi, dimostreremo una soluzione diversa che utilizza ancora il pattern di progettazione orientato agli oggetti ma è strutturata in un modo che potrebbe sembrare meno familiare ai programmatori con esperienza orientata agli oggetti. Confronteremo le due soluzioni per sperimentare i compromessi nel progettare codice Rust diversamente dal codice in altri linguaggi.</p>
+<p>La Listing 18-11 mostra questo flusso di lavoro in forma di codice: questo è un esempio di utilizzo dell’API che implementeremo in una crate di libreria chiamata <code>blog</code>. Questo non compilerà ancora perché non abbiamo implementato la crate <code>blog</code>.</p>
+<figure class="listing" id="listing-18-11">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore does_not_compile">use blog::Post;
+
+fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+    assert_eq!("", post.content());
+
+    post.request_review();
+    assert_eq!("", post.content());
+
+    post.approve();
+    assert_eq!("I ate a salad for lunch today", post.content());
+}</code></pre>
+<figcaption><a href="#listing-18-11">Listing 18-11</a>: Codice che dimostra il comportamento desiderato che vogliamo che la nostra crate <code>blog</code> abbia</figcaption>
+</figure>
+<p>Vogliamo permettere all’utente di creare un nuovo post del blog in bozza con <code>Post::new</code>. Vogliamo permettere di aggiungere testo al post del blog. Se proviamo a ottenere il contenuto del post immediatamente, prima dell’approvazione, non dovremmo ottenere alcun testo perché il post è ancora una bozza. Abbiamo aggiunto <code>assert_eq!</code> nel codice a scopo dimostrativo. Un eccellente test unitario per questo sarebbe asserire che un post del blog in bozza restituisce una stringa vuota dal metodo <code>content</code>, ma non scriveremo test per questo esempio.</p>
+<p>Successivamente, vogliamo abilitare una richiesta di revisione del post, e vogliamo che <code>content</code> restituisca una stringa vuota mentre si attende la revisione. Quando il post riceve l’approvazione, dovrebbe essere pubblicato, il che significa che il testo del post verrà restituito quando <code>content</code> viene chiamato.</p>
+<p>Nota che l’unico tipo con cui interagiamo dalla crate è il tipo <code>Post</code>. Questo tipo utilizzerà il pattern state e conterrà un valore che sarà uno di tre oggetti stato che rappresentano i vari stati in cui un post può trovarsi: bozza, revisione o pubblicato. Il passaggio da uno stato all’altro sarà gestito internamente all’interno del tipo <code>Post</code>. Gli stati cambiano in risposta ai metodi chiamati dagli utenti della nostra libreria sull’istanza di <code>Post</code>, ma non devono gestire direttamente i cambi di stato. Inoltre, gli utenti non possono commettere errori con gli stati, come pubblicare un post prima che sia stato revisionato.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="defining-post-and-creating-a-new-instance-in-the-draft-state"></a></p>
+<h4 id="definire-post-e-creare-una-nuova-istanza"><a class="header" href="#definire-post-e-creare-una-nuova-istanza">Definire <code>Post</code> e creare una nuova istanza</a></h4>
+<p>Iniziamo l’implementazione della libreria! Sappiamo di aver bisogno di una struct pubblica <code>Post</code> che contenga del contenuto, quindi inizieremo con la definizione della struct e una funzione pubblica associata <code>new</code> per creare un’istanza di <code>Post</code>, come mostrato nella Listing 18-12. Creeremo anche un trait privato <code>State</code> che definirà il comportamento che tutti gli oggetti stato per un <code>Post</code> devono avere.</p>
+<p>Poi, <code>Post</code> conterrà un trait object di <code>Box&lt;dyn State&gt;</code> dentro un <code>Option&lt;T&gt;</code> in un campo privato chiamato <code>state</code> per contenere l’oggetto stato. Vedrai perché l’<code>Option&lt;T&gt;</code> è necessario tra poco.</p>
+<figure class="listing" id="listing-18-12">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct Post {
+    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+    content: String,
+}
+
+impl Post {
+    pub fn new() -&gt; Post {
+        Post {
+            state: Some(Box::new(Draft {})),
+            content: String::new(),
+        }
+    }
+}
+
+trait State {}
+
+struct Draft {}
+
+impl State for Draft {}</code></pre>
+<figcaption><a href="#listing-18-12">Listing 18-12</a>: Definizione di una struct <code>Post</code> e di una funzione <code>new</code> che crea una nuova istanza di <code>Post</code>, un trait <code>State</code> e una struct <code>Draft</code></figcaption>
+</figure>
+<p>Il trait <code>State</code> definisce il comportamento condiviso da diversi stati del post. Gli oggetti stato sono <code>Draft</code>, <code>PendingReview</code> e <code>Published</code>, e tutti implementeranno il trait <code>State</code>. Per ora, il trait non ha metodi, e inizieremo definendo solo lo stato <code>Draft</code> perché è lo stato in cui vogliamo che un post inizi.</p>
+<p>Quando creiamo un nuovo <code>Post</code>, impostiamo il suo campo <code>state</code> su un valore <code>Some</code> che contiene un <code>Box</code>. Questo <code>Box</code> punta a una nuova istanza della struct <code>Draft</code>. Questo assicura che ogni volta che creiamo una nuova istanza di <code>Post</code>, inizierà come una bozza. Poiché il campo <code>state</code> di <code>Post</code> è privato, non c’è modo di creare un <code>Post</code> in qualsiasi altro stato! Nella funzione <code>Post::new</code>, impostiamo il campo <code>content</code> su un nuovo <code>String</code> vuoto.</p>
+<h4 id="memorizzare-il-testo-del-contenuto-del-post"><a class="header" href="#memorizzare-il-testo-del-contenuto-del-post">Memorizzare il testo del contenuto del post</a></h4>
+<p>Abbiamo visto nella Listing 18-11 che vogliamo poter chiamare un metodo chiamato <code>add_text</code> e passargli un <code>&amp;str</code> che viene poi aggiunto come contenuto testuale del post del blog. Implementiamo questo come un metodo, piuttosto che esporre il campo <code>content</code> come <code>pub</code>, così che più tardi possiamo implementare un metodo che controllerà come i dati del campo <code>content</code> vengono letti. Il metodo <code>add_text</code> è piuttosto semplice, quindi aggiungiamo l’implementazione nella Listing 18-13 al blocco <code>impl Post</code>.</p>
+<figure class="listing" id="listing-18-13">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn add_text(&amp;mut self, text: &amp;str) {
+        self.content.push_str(text);
+    }
+}
+<span class="boring">
+</span><span class="boring">trait State {}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {}</span></code></pre>
+<figcaption><a href="#listing-18-13">Listing 18-13</a>: Implementazione del metodo <code>add_text</code> per aggiungere testo al <code>content</code> di un post</figcaption>
+</figure>
+<p>Il metodo <code>add_text</code> prende un riferimento mutabile a <code>self</code> perché stiamo modificando l’istanza di <code>Post</code> su cui stiamo chiamando <code>add_text</code>. Poi chiamiamo <code>push_str</code> sullo <code>String</code> in <code>content</code> e passiamo l’argomento <code>text</code> da aggiungere al <code>content</code> salvato. Questo comportamento non dipende dallo stato in cui si trova il post, quindi non fa parte del pattern state. Il metodo <code>add_text</code> non interagisce affatto con il campo <code>state</code>, ma fa parte del comportamento che vogliamo supportare.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="ensuring-the-content-of-a-draft-post-is-empty"></a></p>
+<h4 id="assicurarsi-che-il-contenuto-di-un-post-in-bozza-sia-vuoto"><a class="header" href="#assicurarsi-che-il-contenuto-di-un-post-in-bozza-sia-vuoto">Assicurarsi che il contenuto di un post in bozza sia vuoto</a></h4>
+<p>Anche dopo aver chiamato <code>add_text</code> e aggiunto del contenuto al nostro post, vogliamo ancora che il metodo <code>content</code> restituisca una slice di stringa vuota perché il post è ancora nello stato di bozza, come mostrato dal primo <code>assert_eq!</code> nella Listing 18-11. Per ora, implementiamo il metodo <code>content</code> con la cosa più semplice che soddisferà questo requisito: restituire sempre una slice di stringa vuota. Cambieremo questo più tardi quando implementeremo la capacità di cambiare lo stato di un post in modo che possa essere pubblicato. Finora, i post possono essere solo nello stato di bozza, quindi il contenuto del post dovrebbe sempre essere vuoto. La Listing 18-14 mostra questa implementazione segnaposto.</p>
+<figure class="listing" id="listing-18-14">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn content(&amp;self) -&gt; &amp;str {
+        ""
+    }
+}
+<span class="boring">
+</span><span class="boring">trait State {}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {}</span></code></pre>
+<figcaption><a href="#listing-18-14">Listing 18-14</a>: Aggiunta di un’implementazione segnaposto per il metodo <code>content</code> su <code>Post</code> che restituisce sempre una slice di stringa vuota</figcaption>
+</figure>
+<p>Con questo metodo <code>content</code> aggiunto, tutto nella Listing 18-11 fino al primo <code>assert_eq!</code> funziona come previsto.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="requesting-a-review-of-the-post-changes-its-state"></a>
+<a id="requesting-a-review-changes-the-posts-state"></a></p>
+<h4 id="richiedere-una-revisione-che-cambia-lo-stato-del-post"><a class="header" href="#richiedere-una-revisione-che-cambia-lo-stato-del-post">Richiedere una revisione, che cambia lo stato del post</a></h4>
+<p>Successivamente, dobbiamo aggiungere funzionalità per richiedere una revisione di un post, che dovrebbe cambiare il suo stato da <code>Draft</code> a <code>PendingReview</code>. La Listing 18-15 mostra questo codice.</p>
+<figure class="listing" id="listing-18-15">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        ""
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn request_review(&amp;mut self) {
+        if let Some(s) = self.state.take() {
+            self.state = Some(s.request_review())
+        }
+    }
+}
+
+trait State {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+}
+
+struct Draft {}
+
+impl State for Draft {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        Box::new(PendingReview {})
+    }
+}
+
+struct PendingReview {}
+
+impl State for PendingReview {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-15">Listing 18-15</a>: Implementazione dei metodi <code>request_review</code> su <code>Post</code> e sul trait <code>State</code></figcaption>
+</figure>
+<p>Diamo a <code>Post</code> un metodo pubblico chiamato <code>request_review</code> che prenderà un riferimento mutabile a <code>self</code>. Poi, chiamiamo un metodo interno <code>request_review</code> sullo stato corrente di <code>Post</code>, e questo secondo metodo <code>request_review</code> consuma lo stato corrente e restituisce un nuovo stato.</p>
+<p>Aggiungiamo il metodo <code>request_review</code> al trait <code>State</code>; tutti i tipi che implementano il trait dovranno ora implementare il metodo <code>request_review</code>. Nota che invece di avere <code>self</code>, <code>&amp;self</code> o <code>&amp;mut self</code> come primo parametro del metodo, abbiamo <code>self: Box&lt;Self&gt;</code>. Questa sintassi significa che il metodo è valido solo quando chiamato su un <code>Box</code> che contiene il tipo. Questa sintassi prende l’ownership di <code>Box&lt;Self&gt;</code>, invalidando il vecchio stato in modo che il valore dello stato di <code>Post</code> possa trasformarsi in un nuovo stato.</p>
+<p>Per consumare il vecchio stato, il metodo <code>request_review</code> deve prendere l’ownership del valore dello stato. È qui che entra in gioco l’<code>Option</code> nel campo <code>state</code> di <code>Post</code>: chiamiamo il metodo <code>take</code> per estrarre il valore <code>Some</code> dal campo <code>state</code> e lasciare un <code>None</code> al suo posto perché Rust non ci permette di avere campi non popolati nelle struct. Questo ci permette di spostare il valore <code>state</code> fuori da <code>Post</code> piuttosto che prenderlo in prestito. Poi, imposteremo il valore <code>state</code> del post al risultato di questa operazione.</p>
+<p>Dobbiamo impostare <code>state</code> su <code>None</code> temporaneamente piuttosto che impostarlo direttamente con codice come <code>self.state = self.state.request_review();</code> per ottenere l’ownership del valore <code>state</code>. Questo assicura che <code>Post</code> non possa usare il vecchio valore <code>state</code> dopo che l’abbiamo trasformato in un nuovo stato.</p>
+<p>Il metodo <code>request_review</code> su <code>Draft</code> restituisce una nuova istanza boxed di una nuova struct <code>PendingReview</code>, che rappresenta lo stato quando un post è in attesa di revisione. La struct <code>PendingReview</code> implementa anche il metodo <code>request_review</code> ma non fa alcuna trasformazione. Piuttosto, restituisce se stessa perché quando richiediamo una revisione su un post già nello stato <code>PendingReview</code>, dovrebbe rimanere nello stato <code>PendingReview</code>.</p>
+<p>Ora possiamo iniziare a vedere i vantaggi del pattern state: il metodo <code>request_review</code> su <code>Post</code> è lo stesso indipendentemente dal suo valore <code>state</code>. Ogni stato è responsabile delle proprie regole.</p>
+<p>Lasciamo il metodo <code>content</code> su <code>Post</code> così com’è, restituendo una slice di stringa vuota. Ora possiamo avere un <code>Post</code> nello stato <code>PendingReview</code> così come nello stato <code>Draft</code>, ma vogliamo lo stesso comportamento nello stato <code>PendingReview</code>. La Listing 18-11 ora funziona fino alla seconda chiamata <code>assert_eq!</code>!</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="adding-the-approve-method-that-changes-the-behavior-of-content"></a>
+<a id="adding-approve-to-change-the-behavior-of-content"></a></p>
+<h4 id="aggiungere-approve-per-cambiare-il-comportamento-di-content"><a class="header" href="#aggiungere-approve-per-cambiare-il-comportamento-di-content">Aggiungere <code>approve</code> per cambiare il comportamento di <code>content</code></a></h4>
+<p>Il metodo <code>approve</code> sarà simile al metodo <code>request_review</code>: imposterà <code>state</code> al valore che lo stato attuale dice che dovrebbe avere quando quello stato è approvato, come mostrato nella Listing 18-16.</p>
+<figure class="listing" id="listing-18-16">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        ""
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn approve(&amp;mut self) {
+        if let Some(s) = self.state.take() {
+            self.state = Some(s.approve())
+        }
+    }
+}
+
+trait State {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+}
+
+struct Draft {}
+
+impl State for Draft {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}
+
+struct PendingReview {}
+
+impl State for PendingReview {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        Box::new(Published {})
+    }
+}
+
+struct Published {}
+
+impl State for Published {
+    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+
+    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+        self
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-16">Listing 18-16</a>: Implementazione del metodo <code>approve</code> su <code>Post</code> e sul trait <code>State</code></figcaption>
+</figure>
+<p>Aggiungiamo il metodo <code>approve</code> al trait <code>State</code> e aggiungiamo una nuova struct che implementa <code>State</code>, lo stato <code>Published</code>.</p>
+<p>Simile al modo in cui <code>request_review</code> su <code>PendingReview</code> funziona, se chiamiamo il metodo <code>approve</code> su un <code>Draft</code>, non avrà alcun effetto perché <code>approve</code> restituirà <code>self</code>. Quando chiamiamo <code>approve</code> su <code>PendingReview</code>, restituisce una nuova istanza boxed della struct <code>Published</code>. La struct <code>Published</code> implementa il trait <code>State</code>, e per entrambi i metodi <code>request_review</code> e <code>approve</code>, restituisce se stessa perché il post dovrebbe rimanere nello stato <code>Published</code> in quei casi.</p>
+<p>Ora dobbiamo aggiornare il metodo <code>content</code> su <code>Post</code>. Vogliamo che il valore restituito da <code>content</code> dipenda dallo stato attuale di <code>Post</code>, quindi faremo delegare a <code>Post</code> un metodo <code>content</code> definito sul suo <code>state</code>, come mostrato nella Listing 18-17.</p>
+<figure class="listing" id="listing-18-17">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust ignore does_not_compile"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl Post {
+    // --snip--
+<span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn content(&amp;self) -&gt; &amp;str {
+        self.state.as_ref().unwrap().content(self)
+    }
+    // --snip--
+<span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn approve(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.approve())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span>}
+<span class="boring">
+</span><span class="boring">trait State {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct PendingReview {}
+</span><span class="boring">
+</span><span class="boring">impl State for PendingReview {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(Published {})
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct Published {}
+</span><span class="boring">
+</span><span class="boring">impl State for Published {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}</span></code></pre>
+<figcaption><a href="#listing-18-17">Listing 18-17</a>: Aggiornamento del metodo <code>content</code> su <code>Post</code> per delegare a un metodo <code>content</code> su <code>State</code></figcaption>
+</figure>
+<p>Poiché l’obiettivo è mantenere tutte queste regole all’interno delle struct che implementano <code>State</code>, chiamiamo un metodo <code>content</code> sul valore in <code>state</code> e passiamo l’istanza del post (cioè <code>self</code>) come argomento. Poi, restituiamo il valore restituito dall’uso del metodo <code>content</code> sul valore <code>state</code>.</p>
+<p>Chiamiamo il metodo <code>as_ref</code> sull’<code>Option</code> perché vogliamo un riferimento al valore dentro l’<code>Option</code> piuttosto che l’ownership del valore. Poiché <code>state</code> è un <code>Option&lt;Box&lt;dyn State&gt;&gt;</code>, quando chiamiamo <code>as_ref</code>, viene restituito un <code>Option&lt;&amp;Box&lt;dyn State&gt;&gt;</code>. Se non chiamassimo <code>as_ref</code>, otterremmo un errore perché non possiamo spostare <code>state</code> fuori dal <code>&amp;self</code> preso in prestito del parametro della funzione.</p>
+<p>Poi chiamiamo il metodo <code>unwrap</code>, che sappiamo non andrà mai in panic perché sappiamo che i metodi su <code>Post</code> assicurano che <code>state</code> conterrà sempre un valore <code>Some</code> quando quei metodi sono completati. Questo è uno dei casi di cui abbiamo parlato nella sezione <a href="ch09-03-to-panic-or-not-to-panic.html#cases-in-which-you-have-more-information-than-the-compiler">“Quando hai più informazioni del compilatore”</a><!-- ignore --> del Capitolo 9, quando sappiamo che un valore <code>None</code> non è mai possibile, anche se il compilatore non è in grado di capirlo.</p>
+<p>A questo punto, quando chiamiamo <code>content</code> sul <code>&amp;Box&lt;dyn State&gt;</code>, la coercizione di dereferenziamento avrà effetto sul <code>&amp;</code> e sul <code>Box</code> in modo che il metodo <code>content</code> sarà infine chiamato sul tipo che implementa il trait <code>State</code>. Questo significa che dobbiamo aggiungere <code>content</code> alla definizione del trait <code>State</code>, ed è lì che metteremo la logica per quale contenuto restituire a seconda di quale stato abbiamo, come mostrato nella Listing 18-18.</p>
+<figure class="listing" id="listing-18-18">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    state: Option&lt;Box&lt;dyn State&gt;&gt;,
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Post {
+</span><span class="boring">    pub fn new() -&gt; Post {
+</span><span class="boring">        Post {
+</span><span class="boring">            state: Some(Box::new(Draft {})),
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        self.state.as_ref().unwrap().content(self)
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn request_review(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.request_review())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn approve(&amp;mut self) {
+</span><span class="boring">        if let Some(s) = self.state.take() {
+</span><span class="boring">            self.state = Some(s.approve())
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>trait State {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;
+</span><span class="boring">
+</span>    fn content&lt;'a&gt;(&amp;self, post: &amp;'a Post) -&gt; &amp;'a str {
+        ""
+    }
+}
+
+// --snip--
+<span class="boring">
+</span><span class="boring">struct Draft {}
+</span><span class="boring">
+</span><span class="boring">impl State for Draft {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(PendingReview {})
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">struct PendingReview {}
+</span><span class="boring">
+</span><span class="boring">impl State for PendingReview {
+</span><span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        Box::new(Published {})
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>struct Published {}
+
+impl State for Published {
+    // --snip--
+<span class="boring">    fn request_review(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    fn approve(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {
+</span><span class="boring">        self
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    fn content&lt;'a&gt;(&amp;self, post: &amp;'a Post) -&gt; &amp;'a str {
+        &amp;post.content
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-18">Listing 18-18</a>: Aggiunta del metodo <code>content</code> al trait <code>State</code></figcaption>
+</figure>
+<p>Aggiungiamo un’implementazione predefinita per il metodo <code>content</code> che restituisce una slice di stringa vuota. Questo significa che non dobbiamo implementare <code>content</code> sulle struct <code>Draft</code> e <code>PendingReview</code>. La struct <code>Published</code> sovrascriverà il metodo <code>content</code> e restituirà il valore in <code>post.content</code>. Sebbene conveniente, avere il metodo <code>content</code> su <code>State</code> che determina il contenuto di <code>Post</code> confonde i confini tra la responsabilità di <code>State</code> e la responsabilità di <code>Post</code>.</p>
+<p>Nota che abbiamo bisogno di annotazioni di lifetime su questo metodo, come discusso nel Capitolo 10. Stiamo prendendo un riferimento a un <code>post</code> come argomento e restituendo un riferimento a una parte di quel <code>post</code>, quindi la lifetime del riferimento restituito è correlata alla lifetime dell’argomento <code>post</code>.</p>
+<p>E abbiamo finito—tutta la Listing 18-11 ora funziona! Abbiamo implementato il pattern state con le regole del flusso di lavoro del post del blog. La logica relativa alle regole risiede negli oggetti stato piuttosto che essere sparsa in tutto <code>Post</code>.</p>
+<section class="note" aria-role="note">
+<h3 id="perché-non-un-enum"><a class="header" href="#perché-non-un-enum">Perché non un Enum?</a></h3>
+<p>Potresti esserti chiesto perché non abbiamo usato un enum con i diversi possibili stati del post come varianti. Questa è certamente una soluzione possibile; provaci e confronta i risultati finali per vedere quale preferisci! Uno svantaggio dell’uso di un enum è che ogni posto che controlla il valore dell’enum avrà bisogno di un’espressione <code>match</code> o simile per gestire ogni possibile variante. Questo potrebbe diventare più ripetitivo di questa soluzione con trait object.</p>
+</section>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="trade-offs-of-the-state-pattern"></a></p>
+<h4 id="valutare-il-pattern-state"><a class="header" href="#valutare-il-pattern-state">Valutare il pattern state</a></h4>
+<p>Abbiamo mostrato che Rust è in grado di implementare il pattern state orientato agli oggetti per incapsulare i diversi tipi di comportamento che un post dovrebbe avere in ogni stato. I metodi su <code>Post</code> non sanno nulla dei vari comportamenti. A causa del modo in cui abbiamo organizzato il codice, dobbiamo guardare in un solo posto per conoscere i diversi modi in cui un post pubblicato può comportarsi: l’implementazione del trait <code>State</code> sulla struct <code>Published</code>.</p>
+<p>Se dovessimo creare un’implementazione alternativa che non usa il pattern state, potremmo invece usare espressioni <code>match</code> nei metodi su <code>Post</code> o anche nel codice <code>main</code> che controllano lo stato del post e cambiano comportamento in quei posti. Questo significherebbe che dovremmo guardare in diversi posti per capire tutte le implicazioni di un post nello stato pubblicato.</p>
+<p>Con il pattern state, i metodi <code>Post</code> e i posti in cui usiamo <code>Post</code> non hanno bisogno di espressioni <code>match</code>, e per aggiungere un nuovo stato, dovremmo solo aggiungere una nuova struct e implementare i metodi del trait su quella singola struct in un’unica posizione.</p>
+<p>L’implementazione che usa il pattern state è facile da estendere per aggiungere più funzionalità. Per vedere la semplicità nel mantenere il codice che usa il pattern state, prova alcuni di questi suggerimenti:</p>
+<ul>
+<li>Aggiungi un metodo <code>reject</code> che cambia lo stato del post da <code>PendingReview</code> di nuovo a <code>Draft</code>.</li>
+<li>Richiedi due chiamate a <code>approve</code> prima che lo stato possa essere cambiato in <code>Published</code>.</li>
+<li>Permetti agli utenti di aggiungere contenuto testuale solo quando un post è nello stato <code>Draft</code>. Suggerimento: rendi l’oggetto stato responsabile di ciò che potrebbe cambiare nel contenuto ma non responsabile della modifica di <code>Post</code>.</li>
+</ul>
+<p>Uno svantaggio del pattern state è che, poiché gli stati implementano le transizioni tra gli stati, alcuni degli stati sono accoppiati tra loro. Se aggiungiamo un altro stato tra <code>PendingReview</code> e <code>Published</code>, come <code>Scheduled</code>, dovremmo cambiare il codice in <code>PendingReview</code> per transitare a <code>Scheduled</code> invece. Sarebbe meno lavoro se <code>PendingReview</code> non dovesse cambiare con l’aggiunta di un nuovo stato, ma questo significherebbe passare a un altro pattern di progettazione.</p>
+<p>Un altro svantaggio è che abbiamo duplicato un po’ di logica. Per eliminare parte della duplicazione, potremmo provare a creare implementazioni predefinite per i metodi <code>request_review</code> e <code>approve</code> sul trait <code>State</code> che restituiscono <code>self</code>. Tuttavia, questo non funzionerebbe: quando si usa <code>State</code> come trait object, il trait non sa cosa sarà esattamente il <code>self</code> concreto, quindi il tipo di ritorno non è noto in fase di compilazione. (Questo è una delle regole di compatibilità dyn menzionate in precedenza.)</p>
+<p>Altra duplicazione include le implementazioni simili dei metodi <code>request_review</code> e <code>approve</code> su <code>Post</code>. Entrambi i metodi usano <code>Option::take</code> con il campo <code>state</code> di <code>Post</code>, e se <code>state</code> è <code>Some</code>, delegano all’implementazione dello stesso valore wrapped e impostano il nuovo valore del campo <code>state</code> al risultato. Se avessimo molti metodi su <code>Post</code> che seguono questo pattern, potremmo considerare la definizione di una macro per eliminare la ripetizione (vedi la sezione <a href="ch20-05-macros.html#macros">“Macros”</a><!-- ignore --> nel Capitolo 20).</p>
+<p>Implementando il pattern state esattamente come è definito per i linguaggi orientati agli oggetti, non sfruttiamo appieno i punti di forza di Rust come potremmo. Diamo un’occhiata ad alcuni cambiamenti che possiamo apportare alla crate <code>blog</code> che possono rendere gli stati e le transizioni non validi errori in fase di compilazione.</p>
+<h3 id="codificare-stati-e-comportamento-come-tipi"><a class="header" href="#codificare-stati-e-comportamento-come-tipi">Codificare stati e comportamento come tipi</a></h3>
+<p>Ti mostreremo come ripensare il pattern state per ottenere un diverso insieme di compromessi. Piuttosto che incapsulare completamente gli stati e le transizioni in modo che il codice esterno non ne abbia conoscenza, codificheremo gli stati in tipi diversi. Di conseguenza, il sistema di controllo dei tipi di Rust impedirà i tentativi di usare post in bozza dove sono consentiti solo post pubblicati emettendo un errore del compilatore.</p>
+<p>Consideriamo la prima parte di <code>main</code> nella Listing 18-11:</p>
+<figure class="listing">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore"><span class="boring">use blog::Post;
+</span><span class="boring">
+</span>fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+    assert_eq!("", post.content());
+<span class="boring">
+</span><span class="boring">    post.request_review();
+</span><span class="boring">    assert_eq!("", post.content());
+</span><span class="boring">
+</span><span class="boring">    post.approve();
+</span><span class="boring">    assert_eq!("I ate a salad for lunch today", post.content());
+</span>}</code></pre>
+</figure>
+<p>Abilitiamo ancora la creazione di nuovi post nello stato di bozza usando <code>Post::new</code> e la capacità di aggiungere testo al contenuto del post. Ma invece di avere un metodo <code>content</code> su un post in bozza che restituisce una stringa vuota, faremo in modo che i post in bozza non abbiano affatto il metodo <code>content</code>. In questo modo, se proviamo a ottenere il contenuto di un post in bozza, otterremo un errore del compilatore che ci dice che il metodo non esiste. Di conseguenza, sarà impossibile per noi visualizzare accidentalmente il contenuto di un post in bozza in produzione perché quel codice non compilerà nemmeno. La Listing 18-19 mostra la definizione di una struct <code>Post</code> e di una struct <code>DraftPost</code>, così come i metodi su ciascuna.</p>
+<figure class="listing" id="listing-18-19">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground">pub struct Post {
+    content: String,
+}
+
+pub struct DraftPost {
+    content: String,
+}
+
+impl Post {
+    pub fn new() -&gt; DraftPost {
+        DraftPost {
+            content: String::new(),
+        }
+    }
+
+    pub fn content(&amp;self) -&gt; &amp;str {
+        &amp;self.content
+    }
+}
+
+impl DraftPost {
+    pub fn add_text(&amp;mut self, text: &amp;str) {
+        self.content.push_str(text);
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-19">Listing 18-19</a>: Una <code>Post</code> con un metodo <code>content</code> e una <code>DraftPost</code> senza un metodo <code>content</code></figcaption>
+</figure>
+<p>Entrambe le struct <code>Post</code> e <code>DraftPost</code> hanno un campo privato <code>content</code> che memorizza il testo del post del blog. Le struct non hanno più il campo <code>state</code> perché stiamo spostando la codifica dello stato nei tipi delle struct. La struct <code>Post</code> rappresenterà un post pubblicato, e ha un metodo <code>content</code> che restituisce il <code>content</code>.</p>
+<p>Abbiamo ancora una funzione <code>Post::new</code>, ma invece di restituire un’istanza di <code>Post</code>, restituisce un’istanza di <code>DraftPost</code>. Poiché <code>content</code> è privato e non ci sono funzioni che restituiscono <code>Post</code>, non è possibile creare un’istanza di <code>Post</code> in questo momento.</p>
+<p>La struct <code>DraftPost</code> ha un metodo <code>add_text</code>, quindi possiamo aggiungere testo a <code>content</code> come prima, ma nota che <code>DraftPost</code> non ha un metodo <code>content</code> definito! Quindi ora il programma assicura che tutti i post inizino come post in bozza, e i post in bozza non hanno il loro contenuto disponibile per la visualizzazione. Qualsiasi tentativo di aggirare questi vincoli risulterà in un errore del compilatore.</p>
+<!-- Vecchi titoli. Non rimuovere o i link potrebbero rompersi. -->
+<p><a id="implementing-transitions-as-transformations-into-different-types"></a></p>
+<p>Quindi, come otteniamo un post pubblicato? Vogliamo imporre la regola che un post in bozza deve essere revisionato e approvato prima di poter essere pubblicato. Un post nello stato di revisione in sospeso non dovrebbe ancora mostrare alcun contenuto. Implementiamo questi vincoli aggiungendo un’altra struct, <code>PendingReviewPost</code>, definendo il metodo <code>request_review</code> su <code>DraftPost</code> per restituire un <code>PendingReviewPost</code> e definendo un metodo <code>approve</code> su <code>PendingReviewPost</code> per restituire un <code>Post</code>, come mostrato nella Listing 18-20.</p>
+<figure class="listing" id="listing-18-20">
+<span class="file-name">Filename: src/lib.rs</span>
+<pre><code class="language-rust noplayground"><span class="boring">pub struct Post {
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">pub struct DraftPost {
+</span><span class="boring">    content: String,
+</span><span class="boring">}
+</span><span class="boring">
+</span><span class="boring">impl Post {
+</span><span class="boring">    pub fn new() -&gt; DraftPost {
+</span><span class="boring">        DraftPost {
+</span><span class="boring">            content: String::new(),
+</span><span class="boring">        }
+</span><span class="boring">    }
+</span><span class="boring">
+</span><span class="boring">    pub fn content(&amp;self) -&gt; &amp;str {
+</span><span class="boring">        &amp;self.content
+</span><span class="boring">    }
+</span><span class="boring">}
+</span><span class="boring">
+</span>impl DraftPost {
+    // --snip--
+<span class="boring">    pub fn add_text(&amp;mut self, text: &amp;str) {
+</span><span class="boring">        self.content.push_str(text);
+</span><span class="boring">    }
+</span><span class="boring">
+</span>    pub fn request_review(self) -&gt; PendingReviewPost {
+        PendingReviewPost {
+            content: self.content,
+        }
+    }
+}
+
+pub struct PendingReviewPost {
+    content: String,
+}
+
+impl PendingReviewPost {
+    pub fn approve(self) -&gt; Post {
+        Post {
+            content: self.content,
+        }
+    }
+}</code></pre>
+<figcaption><a href="#listing-18-20">Listing 18-20</a>: Una <code>PendingReviewPost</code> che viene creata chiamando <code>request_review</code> su <code>DraftPost</code> e un metodo <code>approve</code> che trasforma una <code>PendingReviewPost</code> in un <code>Post</code> pubblicato</figcaption>
+</figure>
+<p>I metodi <code>request_review</code> e <code>approve</code> prendono l’ownership di <code>self</code>, consumando così le istanze di <code>DraftPost</code> e <code>PendingReviewPost</code> e trasformandole in un <code>PendingReviewPost</code> e un <code>Post</code> pubblicato, rispettivamente. In questo modo, non avremo alcuna istanza residua di <code>DraftPost</code> dopo aver chiamato <code>request_review</code> su di esse, e così via. La struct <code>PendingReviewPost</code> non ha un metodo <code>content</code> definito su di essa, quindi tentare di leggere il suo contenuto risulta in un errore del compilatore, come con <code>DraftPost</code>. Poiché l’unico modo per ottenere un’istanza di <code>Post</code> pubblicata che ha un metodo <code>content</code> definito è chiamare il metodo <code>approve</code> su un <code>PendingReviewPost</code>, e l’unico modo per ottenere un <code>PendingReviewPost</code> è chiamare il metodo <code>request_review</code> su un <code>DraftPost</code>, abbiamo ora codificato il flusso di lavoro del post del blog nel sistema dei tipi.</p>
+<p>Ma dobbiamo anche fare alcuni piccoli cambiamenti a <code>main</code>. I metodi <code>request_review</code> e <code>approve</code> restituiscono nuove istanze piuttosto che modificare la struct su cui sono chiamati, quindi dobbiamo aggiungere più assegnazioni di shadowing <code>let post =</code> per salvare le istanze restituite. Non possiamo nemmeno avere le asserzioni sui contenuti dei post in bozza e in revisione in sospeso come stringhe vuote, né ne abbiamo bisogno: non possiamo più compilare codice che cerca di usare il contenuto dei post in quegli stati. Il codice aggiornato in <code>main</code> è mostrato nella Listing 18-21.</p>
+<figure class="listing" id="listing-18-21">
+<span class="file-name">Filename: src/main.rs</span>
+<pre><code class="language-rust ignore">use blog::Post;
+
+fn main() {
+    let mut post = Post::new();
+
+    post.add_text("I ate a salad for lunch today");
+
+    let post = post.request_review();
+
+    let post = post.approve();
+
+    assert_eq!("I ate a salad for lunch today", post.content());
+}</code></pre>
+<figcaption><a href="#listing-18-21">Listing 18-21</a>: Modifiche a <code>main</code> per usare la nuova implementazione del flusso di lavoro del post del blog</figcaption>
+</figure>
+<p>I cambiamenti che abbiamo dovuto apportare a <code>main</code> per riassegnare <code>post</code> significano che questa implementazione non segue più esattamente il pattern state orientato agli oggetti: le trasformazioni tra gli stati non sono più incapsulate completamente all’interno dell’implementazione di <code>Post</code>. Tuttavia, il nostro guadagno è che gli stati non validi sono ora impossibili a causa del sistema dei tipi e del controllo dei tipi che avviene in fase di compilazione! Questo assicura che certi bug, come la visualizzazione del contenuto di un post non pubblicato, saranno scoperti prima che raggiungano la produzione.</p>
+<p>Prova i compiti suggeriti all’inizio di questa sezione sulla crate <code>blog</code> così com’è dopo la Listing 18-21 per vedere cosa ne pensi del design di questa versione del codice. Nota che alcuni dei compiti potrebbero essere già completati in questo design.</p>
+<p>Abbiamo visto che anche se Rust è in grado di implementare pattern di progettazione orientati agli oggetti, altri pattern, come codificare lo stato nel sistema dei tipi, sono anche disponibili in Rust. Questi pattern hanno diversi compromessi. Anche se potresti essere molto familiare con i pattern orientati agli oggetti, ripensare il problema per sfruttare le caratteristiche di Rust può fornire benefici, come prevenire alcuni bug in fase di compilazione. I pattern orientati agli oggetti non saranno sempre la migliore soluzione in Rust a causa di certe caratteristiche, come l’ownership, che i linguaggi orientati agli oggetti non hanno.</p>
+<h2 id="riepilogo"><a class="header" href="#riepilogo">Riepilogo</a></h2>
+<p>Indipendentemente dal fatto che tu pensi che Rust sia un linguaggio orientato agli oggetti dopo aver letto questo capitolo, ora sai che puoi usare i trait object per ottenere alcune caratteristiche orientate agli oggetti in Rust. Il dispatch dinamico può dare al tuo codice una certa flessibilità in cambio di un po’ di prestazioni runtime. Puoi usare questa flessibilità per implementare pattern orientati agli oggetti che possono aiutare la manutenibilità del tuo codice. Rust ha anche altre caratteristiche, come l’ownership, che i linguaggi orientati agli oggetti non hanno. Un pattern orientato agli oggetti non sarà sempre il modo migliore per sfruttare i punti di forza di Rust, ma è un’opzione disponibile.</p>
+<p>Successivamente, esamineremo i pattern, che sono un’altra delle caratteristiche di Rust che abilitano molta flessibilità. Li abbiamo visti brevemente in tutto il libro ma non ne abbiamo ancora visto la piena capacità. Andiamo!</p>
+<div class="quiz-placeholder" data-quiz-name="&quot;ch17-03-oo-design-patterns&quot;" data-quiz-questions="{&quot;questions&quot;:[{&quot;context&quot;:&quot;L&#39;approccio struct/trait è estensibile nel senso che un client dell&#39;API potrebbe potenzialmente&#92;ncreare un nuovo stato (come `Retracted`) senza modificare la funzionalità principale dell&#39;API. Quando&#92;nsi aggiunge questo stato, i metodi degli altri stati non devono essere modificati. Invece, con gli enum,&#92;nun client non può aggiungere un nuovo ramo all&#39;enum. Inoltre, tutte le espressioni `match` devono essere aggiornate&#92;nquando viene aggiunto uno stato.&#92;n&#92;nUn `match` non è probabilmente più lento del dispatch dinamico. Un match è un semplice ramo basato sul&#92;ntag di un enum, mentre il dispatch dinamico richiede un livello di indirezione attraverso la tabella virtuale di un&#92;noggetto trait con chiamate a funzioni non inlineate.&#92;n&#92;nUn client dell&#39;API non può aggiungere un nuovo *metodo* per gli stati esistenti nell&#39;approccio struct/trait, può&#92;nsolo aggiungere nuovi stati. I metodi sono fissati dalla definizione del trait dell&#39;autore dell&#39;API. Nota che potresti&#92;naggiungere un nuovo metodo che si basa solo su metodi esistenti tramite trait di estensione, come:&#92;n&#92;n```&#92;ntrait StateExt {&#92;n    fn request_review_twice(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt;;&#92;n}&#92;n&#92;nimpl&lt;S: State&gt; StateExt for S {&#92;n    fn request_review_twice(self: Box&lt;Self&gt;) -&gt; Box&lt;dyn State&gt; {&#92;n        self.request_review().request_review()&#92;n    }&#92;n}&#92;n```&#92;n&#92;nMa queste estensioni non possono leggere i dati privati degli stati.&#92;n&quot;,&quot;id&quot;:&quot;d19f9e83-d4c2-41d5-9fc7-81db5135eb1e&quot;,&quot;type&quot;:&quot;MultipleChoice&quot;,&quot;answer&quot;:{&quot;answer&quot;:[&quot;Un client dell&#39;API potrebbe aggiungere un nuovo stato al sistema&quot;,&quot;L&#39;aggiunta di un nuovo stato non richiede la modifica dei metodi di tutti gli altri stati&quot;]},&quot;prompt&quot;:{&quot;distractors&quot;:[&quot;L&#39;uso di `match` è più lento in fase di esecuzione rispetto al dispatch dinamico&quot;,&quot;Un client dell&#39;API potrebbe aggiungere un nuovo metodo per tutti gli stati del sistema&quot;],&quot;prompt&quot;:&quot;Nell&#39;esempio di questa sezione, un post del blog poteva avere uno di tre stati: `Draft`, `PendingReview` e `Published`. Nell&#39;esempio, ogni stato era rappresentato come una struct e le transizioni di stato erano rappresentate come metodi di trait che restituivano oggetti trait.&#92;n&#92;nUn&#39;implementazione alternativa potrebbe rappresentare gli stati come un enum, in questo modo:&#92;n&#92;n```&#92;nenum BlogState {&#92;n    Draft,&#92;n    PendingReview,&#92;n    Published&#92;n}&#92;n&#92;nimpl Post {&#92;n    fn request_review(&amp;mut self) {&#92;n        use BlogState::*;&#92;n        self.state = match self.state {&#92;n            Draft =&gt; PendingReview,&#92;n            PendingReview =&gt; PendingReview,&#92;n            Published =&gt; Published&#92;n        }&#92;n    }&#92;n}&#92;n```&#92;n&#92;nQuali delle seguenti sono buone ragioni per preferire la rappresentazione struct/trait rispetto a quella enum?&#92;n&quot;}}]}" data-quiz-fullscreen="true"></div>
+
+<script type="text/javascript" src="quiz/quiz-embed.iife.js"></script><link rel="stylesheet" type="text/css" href="quiz/style.css">
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch18-02-trait-objects.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="ch18-04-inventory.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch18-02-trait-objects.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="ch18-04-inventory.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-c2a407aa.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-a0b12cfe.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ferris-2317480c.js"></script>
+        <script src="avviso-traduzione-e18130b4.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
